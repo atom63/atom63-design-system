@@ -3832,7 +3832,7 @@ export const themeRegistry: readonly [{
     readonly levers: readonly [{
         readonly lever: "edge";
         readonly note: "A button has a hairline and a firmer line at its foot, and a field stands on one strong line; empty choices are drawn in that same line.";
-        readonly tokens: 24;
+        readonly tokens: 25;
     }, {
         readonly lever: "material";
         readonly note: "Menus are acrylic: near opaque, with the desktop’s colour blurred through.";
@@ -3840,7 +3840,7 @@ export const themeRegistry: readonly [{
     }, {
         readonly lever: "paint";
         readonly note: "Cards and controls are a step lighter than the soft grey ground; the accent is a deep blue in light mode and a bright one with black text in dark.";
-        readonly tokens: 72;
+        readonly tokens: 84;
     }, {
         readonly lever: "depth";
         readonly note: "Menus cast a short shadow and windows a long one; what is on the page stays flat.";
@@ -3848,7 +3848,7 @@ export const themeRegistry: readonly [{
     }, {
         readonly lever: "corner";
         readonly note: "Small on everything in the page (4px) and larger (8px) on windows, menus and dialogs.";
-        readonly tokens: 11;
+        readonly tokens: 12;
     }, {
         readonly lever: "focus";
         readonly note: "A solid 2px rectangle, black on light and white on dark, or in the brand’s colour for a brand other than blue.";

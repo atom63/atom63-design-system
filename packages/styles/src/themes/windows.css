@@ -41,6 +41,11 @@
     --a63-segment-gloss: none;
     --a63-segment-border-width: 0px;
     --a63-segment-radius: var(--radius-xs);
+    --a63-segment-foreground: var(--a63-text-secondary);
+    --a63-segment-hover-foreground: var(--a63-text-primary);
+    --a63-segment-selected-foreground: var(--a63-text-primary);
+    --a63-segment-primary-background: var(--a63-action-primary);
+    --a63-segment-primary-foreground: var(--a63-action-primary-foreground);
     /* Rim: one even hairline. */
     --a63-widget-rim-image: linear-gradient(
       135deg,
@@ -130,6 +135,8 @@
     --a63-tabs-plate-background: var(--a63-surface-control);
     --a63-tabs-selected-label: var(--a63-text-primary);
     --a63-tabs-attached-selected-border: var(--a63-border-subtle);
+    --a63-glass-radius: var(--radius-md);
+    --a63-border-danger: var(--a63-text-danger);
   }
 
   /* source: packages/design/tokens/themes/windows/theme.resolver.json#/sets/02-data-a63-theme-windows-is-root-light */
@@ -180,17 +187,23 @@
       in oklab,
       color-mix(in oklab, var(--surface-light-3) 67%, var(--surface-light-2))
         calc(calc(100% - var(--a63-surface-tint)) * var(--a63-surface-opacity)),
-      var(--a63-brand-200) calc(var(--a63-surface-tint) * var(--a63-surface-opacity))
+      var(--a63-brand-100) calc(var(--a63-surface-tint) * var(--a63-surface-opacity))
     );
     --a63-surface-muted: color-mix(
       in oklab,
-      color-mix(in oklab, var(--surface-light-4) 45%, var(--surface-light-3))
+      color-mix(in oklab, var(--surface-light-4) 30%, var(--surface-light-3))
         calc(100% - var(--a63-surface-tint)),
       var(--a63-brand-200) var(--a63-surface-tint)
     );
-    --a63-surface-sidebar-selected: color-mix(in oklab, var(--surface-light-12) 5.5%, transparent);
+    --a63-surface-sidebar-selected: color-mix(in oklab, var(--surface-light-12) 5%, transparent);
+    --a63-surface-control-hover: color-mix(in oklab, var(--surface-light-12) 4%, transparent);
     --a63-text-primary: color-mix(in oklab, var(--surface-light-12) 84%, black);
-    --a63-text-danger: #c42b1c;
+    /* The red of WinUI a shade down, and deeper as the brand tints the ground under it. */
+    --a63-text-danger: color-mix(
+      in oklab,
+      #bc2a1b calc(100% - var(--a63-surface-tint) * 0.2),
+      black
+    );
     --a63-text-tertiary: color-mix(
       in oklab,
       color-mix(in oklab, var(--surface-light-11) 90%, var(--surface-light-10))
@@ -198,6 +211,12 @@
       var(--a63-brand-800) calc(var(--a63-surface-tint) * 0.3)
     );
     --a63-text-accent: color-mix(in oklab, var(--a63-brand-text) 88%, black);
+    --a63-text-secondary: color-mix(
+      in oklab,
+      color-mix(in oklab, var(--surface-light-11) 70%, var(--surface-light-12))
+        calc(100% - var(--a63-surface-tint) * 0.3),
+      var(--a63-brand-900) calc(var(--a63-surface-tint) * 0.3)
+    );
     --a63-border-subtle: color-mix(
       in oklab,
       color-mix(in oklab, var(--surface-light-12) 9%, transparent)
@@ -226,7 +245,7 @@
     --a63-action-neutral: color-mix(in oklab, var(--surface-light-12) 84%, black);
     --a63-action-danger: #c42b1c;
     --a63-action-danger-subtle: color-mix(in oklab, var(--a63-text-danger) 10%, transparent);
-    --a63-action-destructive-hover: color-mix(in oklab, var(--a63-text-danger) 15%, transparent);
+    --a63-action-danger-subtle-foreground: color-mix(in oklab, var(--a63-text-danger) 84%, black);
     --a63-action-control-background: var(--a63-surface-control);
     --a63-action-control-hover-background: color-mix(
       in oklab,
@@ -249,7 +268,7 @@
     );
     /* The Mac’s accent: its own blue where the brand is blue, else the brand’s bright step. */
     --a63-action-primary: var(--windows-accent-light);
-    --a63-action-primary-hover: color-mix(in oklab, var(--a63-action-primary) 90%, white);
+    --a63-action-primary-hover: var(--windows-hover-accent-light);
     --a63-segment-track-background: color-mix(in oklab, var(--surface-light-12) 4%, transparent);
     --a63-segment-selected-background: var(--a63-surface-control);
     --a63-segment-plate-shadow:
@@ -257,6 +276,7 @@
       inset 0 0 0 1px color-mix(in oklch, black 6%, transparent);
     --a63-status-danger: var(--a63-text-danger);
     --a63-status-danger-subtle: color-mix(in oklab, var(--a63-status-danger) 10%, transparent);
+    --a63-status-danger-subtle-foreground: color-mix(in oklab, var(--a63-text-danger) 84%, black);
     --a63-status-success: #0f7b0f;
     --a63-status-warning: #9d5d00;
     /* The foot line of an invalid field, in red. */
@@ -330,6 +350,21 @@
       var(--a63-surface-muted) 96%,
       var(--surface-light-12)
     );
+    --a63-category-red-subtle-foreground: color-mix(
+      in oklch,
+      oklch(0.505 0.213 27.518) /* --color-red-700 */ 88%,
+      black
+    );
+    --a63-category-fuchsia-subtle-foreground: color-mix(
+      in oklch,
+      oklch(0.518 0.253 323.949) /* --color-fuchsia-700 */ 88%,
+      black
+    );
+    --a63-category-sky-subtle-foreground: color-mix(
+      in oklch,
+      oklch(0.5 0.134 242.749) /* --color-sky-700 */ 88%,
+      black
+    );
   }
 
   /* source: packages/design/tokens/themes/windows/theme.resolver.json#/sets/03-data-a63-theme-windows-is-dark */
@@ -390,6 +425,7 @@
       var(--a63-brand-800) var(--a63-surface-tint)
     );
     --a63-surface-sidebar-selected: color-mix(in oklab, var(--surface-dark-12) 7%, transparent);
+    --a63-surface-control-hover: color-mix(in oklab, var(--surface-dark-12) 6%, transparent);
     --a63-text-primary: color-mix(in oklab, var(--surface-dark-12) 10%, white);
     --a63-text-danger: #ff99a4;
     /* A step up from the shared grey: the cards here are lighter than Modern’s. */
@@ -400,6 +436,12 @@
       var(--a63-brand-100) calc(var(--a63-surface-tint) * 0.3)
     );
     --a63-text-accent: var(--a63-brand-400);
+    --a63-text-secondary: color-mix(
+      in oklab,
+      color-mix(in oklab, var(--surface-dark-11) 69%, var(--surface-dark-12))
+        calc(100% - var(--a63-surface-tint) * 0.3),
+      var(--a63-brand-50) calc(var(--a63-surface-tint) * 0.3)
+    );
     --a63-border-subtle: color-mix(
       in oklab,
       color-mix(in oklch, white 8%, transparent) calc(100% - var(--a63-surface-tint)),
@@ -419,7 +461,7 @@
     --a63-action-neutral: color-mix(in oklab, var(--surface-dark-12) 85%, var(--surface-dark-11));
     --a63-action-danger: #c42b1c;
     --a63-action-danger-subtle: color-mix(in oklab, var(--a63-text-danger) 20%, transparent);
-    --a63-action-destructive-hover: color-mix(in oklab, var(--a63-text-danger) 24%, transparent);
+    --a63-action-danger-subtle-foreground: var(--a63-text-danger);
     --a63-action-control-background: var(--a63-surface-control);
     --a63-action-control-hover-background: color-mix(
       in oklab,
@@ -441,7 +483,7 @@
     );
     /* The Mac’s accent: its own blue where the brand is blue, else the brand’s bright step. */
     --a63-action-primary: var(--windows-accent-dark);
-    --a63-action-primary-hover: color-mix(in oklab, var(--a63-action-primary) 90%, black);
+    --a63-action-primary-hover: var(--windows-hover-accent-dark);
     --a63-segment-track-background: color-mix(in oklab, var(--surface-dark-12) 6%, transparent);
     /* The chosen cell is lifted by light. */
     --a63-segment-selected-background: color-mix(
@@ -452,21 +494,17 @@
     --a63-segment-plate-shadow:
       inset 0 1px 0 0 color-mix(in oklch, white 3%, transparent),
       inset 0 0 0 1px color-mix(in oklch, white 7%, transparent);
-    /* An outline button in dark mode is a faint veil of its own edge, and a stronger one on hover. */
-    --a63-control-outline-background: color-mix(
-      in oklab,
-      var(--a63-border-control) 30%,
-      transparent
-    );
+    --a63-control-outline-background: var(--a63-surface-control);
     --a63-control-outline-hover-background: color-mix(
       in oklab,
-      var(--a63-border-control) 50%,
-      transparent
+      var(--a63-surface-control) 94%,
+      var(--surface-dark-12)
     );
     --a63-control-well-background-deep: var(--a63-surface-page);
     --a63-control-well-background-sidebar: var(--a63-surface-muted);
     --a63-status-danger: var(--a63-text-danger);
     --a63-status-danger-subtle: color-mix(in oklab, var(--a63-status-danger) 20%, transparent);
+    --a63-status-danger-subtle-foreground: var(--a63-text-danger);
     --a63-status-success: #6ccb5f;
     --a63-status-warning: #fce100;
     --a63-field-invalid-shadow: inset 0 -2px 0 0 var(--a63-text-danger);
@@ -556,6 +594,8 @@
       oklch(0.712 0.194 13.428) /* --color-rose-400 */ 84%,
       white
     );
+    --a63-category-fuchsia-subtle-foreground: oklch(0.74 0.238 322.16) /* --color-fuchsia-400 */;
+    --a63-category-sky-subtle-foreground: oklch(0.746 0.16 232.661) /* --color-sky-400 */;
     /* A tray has to stand off the ground its pane is filled with. */
     --a63-frame-muted-tray-background: color-mix(
       in oklab,
@@ -622,11 +662,11 @@
         color-mix(in oklab, var(--a63-text-danger) 10%, transparent)
       )
       var(--a63-if-dark, color-mix(in oklab, var(--a63-text-danger) 20%, transparent));
-    --a63-action-destructive-hover: var(
+    --a63-action-danger-subtle-foreground: var(
         --a63-if-light,
-        color-mix(in oklab, var(--a63-text-danger) 15%, transparent)
+        color-mix(in oklab, var(--a63-text-danger) 84%, black)
       )
-      var(--a63-if-dark, color-mix(in oklab, var(--a63-text-danger) 24%, transparent));
+      var(--a63-if-dark, var(--a63-text-danger));
     --a63-action-neutral: var(
         --a63-if-light,
         color-mix(in oklab, var(--surface-light-12) 84%, black)
@@ -637,11 +677,8 @@
     --a63-action-primary-foreground: oklch(
       from var(--a63-action-primary) clamp(0, (0.64 - l) * 1000, 1) 0 h
     );
-    --a63-action-primary-hover: var(
-        --a63-if-light,
-        color-mix(in oklab, var(--a63-action-primary) 90%, white)
-      )
-      var(--a63-if-dark, color-mix(in oklab, var(--a63-action-primary) 90%, black));
+    --a63-action-primary-hover: var(--a63-if-light, var(--windows-hover-accent-light))
+      var(--a63-if-dark, var(--windows-hover-accent-dark));
     --a63-action-secondary-background: var(--a63-surface-control);
     --a63-action-secondary-hover-background: var(
         --a63-if-light,
@@ -668,6 +705,7 @@
           var(--a63-brand-900) var(--a63-surface-tint)
         )
       );
+    --a63-border-danger: var(--a63-text-danger);
     --a63-border-input: var(
         --a63-if-light,
         var(
@@ -714,6 +752,11 @@
           var(--a63-brand-900) var(--a63-surface-tint)
         )
       );
+    --a63-category-fuchsia-subtle-foreground: var(
+        --a63-if-light,
+        color-mix(in oklch, oklch(0.518 0.253 323.949) /* --color-fuchsia-700 */ 88%, black)
+      )
+      var(--a63-if-dark, oklch(0.74 0.238 322.16) /* --color-fuchsia-400 */);
     --a63-category-indigo-subtle-foreground: var(
         --a63-if-light,
         var(--a63-if-light, oklch(0.457 0.24 277.023) /* --color-indigo-700 */)
@@ -743,8 +786,7 @@
       );
     --a63-category-red-subtle-foreground: var(
         --a63-if-light,
-        var(--a63-if-light, oklch(0.505 0.213 27.518) /* --color-red-700 */)
-          var(--a63-if-dark, oklch(0.704 0.191 22.216) /* --color-red-400 */)
+        color-mix(in oklch, oklch(0.505 0.213 27.518) /* --color-red-700 */ 88%, black)
       )
       var(
         --a63-if-dark,
@@ -759,6 +801,11 @@
         --a63-if-dark,
         color-mix(in oklch, oklch(0.712 0.194 13.428) /* --color-rose-400 */ 84%, white)
       );
+    --a63-category-sky-subtle-foreground: var(
+        --a63-if-light,
+        color-mix(in oklch, oklch(0.5 0.134 242.749) /* --color-sky-700 */ 88%, black)
+      )
+      var(--a63-if-dark, oklch(0.746 0.16 232.661) /* --color-sky-400 */);
     --a63-category-violet-subtle-foreground: var(
         --a63-if-light,
         var(--a63-if-light, oklch(0.491 0.27 292.581) /* --color-violet-700 */)
@@ -780,9 +827,12 @@
       )
       var(--a63-if-dark, color-mix(in oklab, var(--surface-dark-12) 58%, transparent));
     --a63-control-outline-background: var(--a63-if-light, var(--a63-surface-panel))
-      var(--a63-if-dark, color-mix(in oklab, var(--a63-border-control) 30%, transparent));
+      var(--a63-if-dark, var(--a63-surface-control));
     --a63-control-outline-hover-background: var(--a63-if-light, var(--a63-surface-muted))
-      var(--a63-if-dark, color-mix(in oklab, var(--a63-border-control) 50%, transparent));
+      var(
+        --a63-if-dark,
+        color-mix(in oklab, var(--a63-surface-control) 94%, var(--surface-dark-12))
+      );
     --a63-control-shadow: 0 0 #0000;
     --a63-control-shadow-active: 0 0 #0000;
     --a63-control-shadow-flat: 0 0 #0000;
@@ -875,6 +925,8 @@
       var(--a63-if-dark, color-mix(in oklab, var(--surface-dark-12) 58%, transparent));
     --a63-rating-on-color: var(--a63-action-primary);
     --a63-scrim-backdrop: none;
+    --a63-segment-foreground: var(--a63-text-secondary);
+    --a63-segment-hover-foreground: var(--a63-text-primary);
     --a63-segment-plate-shadow: var(
         --a63-if-light,
         inset 0 -1px 0 0 color-mix(in oklch, black 10%, transparent),
@@ -885,11 +937,14 @@
         inset 0 1px 0 0 color-mix(in oklch, white 3%, transparent),
         inset 0 0 0 1px color-mix(in oklch, white 7%, transparent)
       );
+    --a63-segment-primary-background: var(--a63-action-primary);
+    --a63-segment-primary-foreground: var(--a63-action-primary-foreground);
     --a63-segment-selected-background: var(--a63-if-light, var(--a63-surface-control))
       var(
         --a63-if-dark,
         color-mix(in oklab, var(--a63-surface-control) 90%, var(--surface-dark-12))
       );
+    --a63-segment-selected-foreground: var(--a63-text-primary);
     --a63-segment-track-background: var(
         --a63-if-light,
         color-mix(in oklab, var(--surface-light-12) 4%, transparent)
@@ -933,6 +988,11 @@
         color-mix(in oklab, var(--a63-status-danger) 10%, transparent)
       )
       var(--a63-if-dark, color-mix(in oklab, var(--a63-status-danger) 20%, transparent));
+    --a63-status-danger-subtle-foreground: var(
+        --a63-if-light,
+        color-mix(in oklab, var(--a63-text-danger) 84%, black)
+      )
+      var(--a63-if-dark, var(--a63-text-danger));
     --a63-status-success: var(--a63-if-light, #0f7b0f) var(--a63-if-dark, #6ccb5f);
     --a63-status-warning: var(--a63-if-light, #9d5d00) var(--a63-if-dark, #fce100);
     --a63-surface-control: var(
@@ -952,11 +1012,16 @@
           var(--a63-brand-900) var(--a63-surface-tint)
         )
       );
+    --a63-surface-control-hover: var(
+        --a63-if-light,
+        color-mix(in oklab, var(--surface-light-12) 4%, transparent)
+      )
+      var(--a63-if-dark, color-mix(in oklab, var(--surface-dark-12) 6%, transparent));
     --a63-surface-muted: var(
         --a63-if-light,
         color-mix(
           in oklab,
-          color-mix(in oklab, var(--surface-light-4) 45%, var(--surface-light-3))
+          color-mix(in oklab, var(--surface-light-4) 30%, var(--surface-light-3))
             calc(100% - var(--a63-surface-tint)),
           var(--a63-brand-200) var(--a63-surface-tint)
         )
@@ -1033,7 +1098,7 @@
           in oklab,
           color-mix(in oklab, var(--surface-light-3) 67%, var(--surface-light-2))
             calc(calc(100% - var(--a63-surface-tint)) * var(--a63-surface-opacity)),
-          var(--a63-brand-200) calc(var(--a63-surface-tint) * var(--a63-surface-opacity))
+          var(--a63-brand-100) calc(var(--a63-surface-tint) * var(--a63-surface-opacity))
         )
       )
       var(
@@ -1047,7 +1112,7 @@
       );
     --a63-surface-sidebar-selected: var(
         --a63-if-light,
-        color-mix(in oklab, var(--surface-light-12) 5.5%, transparent)
+        color-mix(in oklab, var(--surface-light-12) 5%, transparent)
       )
       var(--a63-if-dark, color-mix(in oklab, var(--surface-dark-12) 7%, transparent));
     --a63-switch-off-background: var(--a63-if-light, color-mix(in oklch, black 2.5%, transparent))
@@ -1064,9 +1129,31 @@
     --a63-tabs-selected-label: var(--a63-text-primary);
     --a63-text-accent: var(--a63-if-light, color-mix(in oklab, var(--a63-brand-text) 88%, black))
       var(--a63-if-dark, var(--a63-brand-400));
-    --a63-text-danger: var(--a63-if-light, #c42b1c) var(--a63-if-dark, #ff99a4);
+    --a63-text-danger: var(
+        --a63-if-light,
+        color-mix(in oklab, #bc2a1b calc(100% - var(--a63-surface-tint) * 0.2), black)
+      )
+      var(--a63-if-dark, #ff99a4);
     --a63-text-primary: var(--a63-if-light, color-mix(in oklab, var(--surface-light-12) 84%, black))
       var(--a63-if-dark, color-mix(in oklab, var(--surface-dark-12) 10%, white));
+    --a63-text-secondary: var(
+        --a63-if-light,
+        color-mix(
+          in oklab,
+          color-mix(in oklab, var(--surface-light-11) 70%, var(--surface-light-12))
+            calc(100% - var(--a63-surface-tint) * 0.3),
+          var(--a63-brand-900) calc(var(--a63-surface-tint) * 0.3)
+        )
+      )
+      var(
+        --a63-if-dark,
+        color-mix(
+          in oklab,
+          color-mix(in oklab, var(--surface-dark-11) 69%, var(--surface-dark-12))
+            calc(100% - var(--a63-surface-tint) * 0.3),
+          var(--a63-brand-50) calc(var(--a63-surface-tint) * 0.3)
+        )
+      );
     --a63-text-tertiary: var(
         --a63-if-light,
         color-mix(
@@ -1138,6 +1225,8 @@
     /* The focus rectangle follows a brand other than blue, as the accent does. */
     --windows-focus-ring-light: var(--a63-brand-600);
     --windows-focus-ring-dark: var(--a63-brand-400);
+    --windows-hover-accent-light: var(--a63-brand-700);
+    --windows-hover-accent-dark: color-mix(in oklab, var(--a63-brand-400) 90%, black);
   }
 
   /* source: packages/design/tokens/themes/windows/theme.resolver.json#/sets/05-accent-blue */
@@ -1149,6 +1238,8 @@
     /* Windows draws the rectangle in black on light and in white on dark. */
     --windows-focus-ring-light: #1a1a1a;
     --windows-focus-ring-dark: #ffffff;
+    --windows-hover-accent-light: #1a6fbf;
+    --windows-hover-accent-dark: #56b8e6;
   }
 
   /* source: packages/design/tokens/themes/windows/theme.resolver.json#/sets/06-size */
@@ -1241,6 +1332,8 @@
     --a63-tooltip-radius: var(--radius-xs);
     /* Again on a nested radius scope, so it follows the radius chosen there. */
     --a63-segment-radius: var(--radius-xs);
+    /* Again on a nested radius scope, so it follows the radius chosen there. */
+    --a63-glass-radius: var(--radius-md);
   }
 
   /* source: packages/design/tokens/themes/windows/theme.resolver.json#/sets/09-density-scope */

@@ -1775,6 +1775,8 @@
     "--windows-accent-light",
     "--windows-focus-ring-dark",
     "--windows-focus-ring-light",
+    "--windows-hover-accent-dark",
+    "--windows-hover-accent-light",
     "--z-layer-base",
     "--z-layer-below",
     "--z-layer-chrome",
@@ -7396,6 +7398,12 @@
       "tier": "internal"
     },
     "--windows-focus-ring-light": {
+      "tier": "internal"
+    },
+    "--windows-hover-accent-dark": {
+      "tier": "internal"
+    },
+    "--windows-hover-accent-light": {
       "tier": "internal"
     },
     "--z-layer-base": {

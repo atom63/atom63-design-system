@@ -163,6 +163,32 @@
               "radius": {
                 "$type": "dimension",
                 "$value": "{radius.xs}"
+              },
+              "foreground": {
+                "$type": "color",
+                "$value": "{a63.text.secondary}"
+              },
+              "hover": {
+                "foreground": {
+                  "$type": "color",
+                  "$value": "{a63.text.primary}"
+                }
+              },
+              "selected": {
+                "foreground": {
+                  "$type": "color",
+                  "$value": "{a63.text.primary}"
+                }
+              },
+              "primary": {
+                "background": {
+                  "$type": "color",
+                  "$value": "{a63.action.primary}"
+                },
+                "foreground": {
+                  "$type": "color",
+                  "$value": "{a63.action.primary.foreground}"
+                }
               }
             },
             "widget": {
@@ -961,6 +987,18 @@
                 "$type": "color",
                 "$value": "{a63.border.subtle}"
               }
+            },
+            "glass": {
+              "radius": {
+                "$type": "dimension",
+                "$value": "{radius.md}"
+              }
+            },
+            "border": {
+              "danger": {
+                "$type": "color",
+                "$value": "{a63.text.danger}"
+              }
             }
           }
         }
@@ -1247,7 +1285,7 @@
                         },
                         {
                           "color": {
-                            "ref": "a63.brand.200"
+                            "ref": "a63.brand.100"
                           },
                           "weight": {
                             "calc": {
@@ -1287,7 +1325,7 @@
                                     "ref": "surface.light.4"
                                   },
                                   "weight": {
-                                    "dim": [45, "%"]
+                                    "dim": [30, "%"]
                                   }
                                 },
                                 {
@@ -1338,7 +1376,33 @@
                             "ref": "surface.light.12"
                           },
                           "weight": {
-                            "dim": [5.5, "%"]
+                            "dim": [5, "%"]
+                          }
+                        },
+                        {
+                          "color": {
+                            "keyword": "transparent"
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              "control-hover": {
+                "$type": "color",
+                "$value": "{surface.light.12}",
+                "$extensions": {
+                  "io.atom63.derive": {
+                    "mix": {
+                      "space": "oklab",
+                      "stops": [
+                        {
+                          "color": {
+                            "ref": "surface.light.12"
+                          },
+                          "weight": {
+                            "dim": [4, "%"]
                           }
                         },
                         {
@@ -1383,13 +1447,47 @@
                 "$type": "color",
                 "$value": {
                   "colorSpace": "srgb",
-                  "components": [0.7686, 0.1686, 0.1098]
+                  "components": [0.7373, 0.1647, 0.1059]
                 },
                 "$extensions": {
                   "io.atom63.derive": {
-                    "hex": "#c42b1c"
+                    "mix": {
+                      "space": "oklab",
+                      "stops": [
+                        {
+                          "color": {
+                            "hex": "#bc2a1b"
+                          },
+                          "weight": {
+                            "calc": {
+                              "op": "-",
+                              "args": [
+                                {
+                                  "dim": [100, "%"]
+                                },
+                                {
+                                  "op": "*",
+                                  "args": [
+                                    {
+                                      "ref": "a63.surface.tint"
+                                    },
+                                    0.2
+                                  ]
+                                }
+                              ]
+                            }
+                          }
+                        },
+                        {
+                          "color": {
+                            "keyword": "black"
+                          }
+                        }
+                      ]
+                    }
                   }
-                }
+                },
+                "$description": "The red of WinUI a shade down, and deeper as the brand tints the ground under it."
               },
               "tertiary": {
                 "$type": "color",
@@ -1480,6 +1578,76 @@
                         {
                           "color": {
                             "keyword": "black"
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              "secondary": {
+                "$type": "color",
+                "$value": "{surface.light.11}",
+                "$extensions": {
+                  "io.atom63.derive": {
+                    "mix": {
+                      "space": "oklab",
+                      "stops": [
+                        {
+                          "color": {
+                            "mix": {
+                              "space": "oklab",
+                              "stops": [
+                                {
+                                  "color": {
+                                    "ref": "surface.light.11"
+                                  },
+                                  "weight": {
+                                    "dim": [70, "%"]
+                                  }
+                                },
+                                {
+                                  "color": {
+                                    "ref": "surface.light.12"
+                                  }
+                                }
+                              ]
+                            }
+                          },
+                          "weight": {
+                            "calc": {
+                              "op": "-",
+                              "args": [
+                                {
+                                  "dim": [100, "%"]
+                                },
+                                {
+                                  "op": "*",
+                                  "args": [
+                                    {
+                                      "ref": "a63.surface.tint"
+                                    },
+                                    0.3
+                                  ]
+                                }
+                              ]
+                            }
+                          }
+                        },
+                        {
+                          "color": {
+                            "ref": "a63.brand.900"
+                          },
+                          "weight": {
+                            "calc": {
+                              "op": "*",
+                              "args": [
+                                {
+                                  "ref": "a63.surface.tint"
+                                },
+                                0.3
+                              ]
+                            }
                           }
                         }
                       ]
@@ -1744,32 +1912,30 @@
                         }
                       }
                     }
-                  }
-                }
-              },
-              "destructive": {
-                "hover": {
-                  "$type": "color",
-                  "$value": "{a63.text.danger}",
-                  "$extensions": {
-                    "io.atom63.derive": {
-                      "mix": {
-                        "space": "oklab",
-                        "stops": [
-                          {
-                            "color": {
-                              "ref": "a63.text.danger"
+                  },
+                  "foreground": {
+                    "$type": "color",
+                    "$value": "{a63.text.danger}",
+                    "$extensions": {
+                      "io.atom63.derive": {
+                        "mix": {
+                          "space": "oklab",
+                          "stops": [
+                            {
+                              "color": {
+                                "ref": "a63.text.danger"
+                              },
+                              "weight": {
+                                "dim": [84, "%"]
+                              }
                             },
-                            "weight": {
-                              "dim": [15, "%"]
+                            {
+                              "color": {
+                                "keyword": "black"
+                              }
                             }
-                          },
-                          {
-                            "color": {
-                              "keyword": "transparent"
-                            }
-                          }
-                        ]
+                          ]
+                        }
                       }
                     }
                   }
@@ -2040,29 +2206,7 @@
               },
               "primary-hover": {
                 "$type": "color",
-                "$value": "{a63.action.primary}",
-                "$extensions": {
-                  "io.atom63.derive": {
-                    "mix": {
-                      "space": "oklab",
-                      "stops": [
-                        {
-                          "color": {
-                            "ref": "a63.action.primary"
-                          },
-                          "weight": {
-                            "dim": [90, "%"]
-                          }
-                        },
-                        {
-                          "color": {
-                            "keyword": "white"
-                          }
-                        }
-                      ]
-                    }
-                  }
-                }
+                "$value": "{windows.hover-accent.light}"
               }
             },
             "segment": {
@@ -2229,6 +2373,32 @@
                             {
                               "color": {
                                 "keyword": "transparent"
+                              }
+                            }
+                          ]
+                        }
+                      }
+                    }
+                  },
+                  "foreground": {
+                    "$type": "color",
+                    "$value": "{a63.text.danger}",
+                    "$extensions": {
+                      "io.atom63.derive": {
+                        "mix": {
+                          "space": "oklab",
+                          "stops": [
+                            {
+                              "color": {
+                                "ref": "a63.text.danger"
+                              },
+                              "weight": {
+                                "dim": [84, "%"]
+                              }
+                            },
+                            {
+                              "color": {
+                                "keyword": "black"
                               }
                             }
                           ]
@@ -3557,6 +3727,98 @@
                 },
                 "$description": "A tray has to stand off the ground its pane is filled with."
               }
+            },
+            "category": {
+              "red": {
+                "subtle": {
+                  "foreground": {
+                    "$type": "color",
+                    "$value": "{color.red.700}",
+                    "$extensions": {
+                      "io.atom63.derive": {
+                        "mix": {
+                          "space": "oklch",
+                          "stops": [
+                            {
+                              "color": {
+                                "ref": "color.red.700"
+                              },
+                              "weight": {
+                                "dim": [88, "%"]
+                              }
+                            },
+                            {
+                              "color": {
+                                "keyword": "black"
+                              }
+                            }
+                          ]
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "fuchsia": {
+                "subtle": {
+                  "foreground": {
+                    "$type": "color",
+                    "$value": "{color.fuchsia.700}",
+                    "$extensions": {
+                      "io.atom63.derive": {
+                        "mix": {
+                          "space": "oklch",
+                          "stops": [
+                            {
+                              "color": {
+                                "ref": "color.fuchsia.700"
+                              },
+                              "weight": {
+                                "dim": [88, "%"]
+                              }
+                            },
+                            {
+                              "color": {
+                                "keyword": "black"
+                              }
+                            }
+                          ]
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "sky": {
+                "subtle": {
+                  "foreground": {
+                    "$type": "color",
+                    "$value": "{color.sky.700}",
+                    "$extensions": {
+                      "io.atom63.derive": {
+                        "mix": {
+                          "space": "oklch",
+                          "stops": [
+                            {
+                              "color": {
+                                "ref": "color.sky.700"
+                              },
+                              "weight": {
+                                "dim": [88, "%"]
+                              }
+                            },
+                            {
+                              "color": {
+                                "keyword": "black"
+                              }
+                            }
+                          ]
+                        }
+                      }
+                    }
+                  }
+                }
+              }
             }
           }
         }
@@ -3979,6 +4241,32 @@
                     }
                   }
                 }
+              },
+              "control-hover": {
+                "$type": "color",
+                "$value": "{surface.dark.12}",
+                "$extensions": {
+                  "io.atom63.derive": {
+                    "mix": {
+                      "space": "oklab",
+                      "stops": [
+                        {
+                          "color": {
+                            "ref": "surface.dark.12"
+                          },
+                          "weight": {
+                            "dim": [6, "%"]
+                          }
+                        },
+                        {
+                          "color": {
+                            "keyword": "transparent"
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
               }
             },
             "text": {
@@ -4094,6 +4382,76 @@
               "accent": {
                 "$type": "color",
                 "$value": "{a63.brand.400}"
+              },
+              "secondary": {
+                "$type": "color",
+                "$value": "{surface.dark.11}",
+                "$extensions": {
+                  "io.atom63.derive": {
+                    "mix": {
+                      "space": "oklab",
+                      "stops": [
+                        {
+                          "color": {
+                            "mix": {
+                              "space": "oklab",
+                              "stops": [
+                                {
+                                  "color": {
+                                    "ref": "surface.dark.11"
+                                  },
+                                  "weight": {
+                                    "dim": [69, "%"]
+                                  }
+                                },
+                                {
+                                  "color": {
+                                    "ref": "surface.dark.12"
+                                  }
+                                }
+                              ]
+                            }
+                          },
+                          "weight": {
+                            "calc": {
+                              "op": "-",
+                              "args": [
+                                {
+                                  "dim": [100, "%"]
+                                },
+                                {
+                                  "op": "*",
+                                  "args": [
+                                    {
+                                      "ref": "a63.surface.tint"
+                                    },
+                                    0.3
+                                  ]
+                                }
+                              ]
+                            }
+                          }
+                        },
+                        {
+                          "color": {
+                            "ref": "a63.brand.50"
+                          },
+                          "weight": {
+                            "calc": {
+                              "op": "*",
+                              "args": [
+                                {
+                                  "ref": "a63.surface.tint"
+                                },
+                                0.3
+                              ]
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
               }
             },
             "border": {
@@ -4363,34 +4721,10 @@
                         }
                       }
                     }
-                  }
-                }
-              },
-              "destructive": {
-                "hover": {
-                  "$type": "color",
-                  "$value": "{a63.text.danger}",
-                  "$extensions": {
-                    "io.atom63.derive": {
-                      "mix": {
-                        "space": "oklab",
-                        "stops": [
-                          {
-                            "color": {
-                              "ref": "a63.text.danger"
-                            },
-                            "weight": {
-                              "dim": [24, "%"]
-                            }
-                          },
-                          {
-                            "color": {
-                              "keyword": "transparent"
-                            }
-                          }
-                        ]
-                      }
-                    }
+                  },
+                  "foreground": {
+                    "$type": "color",
+                    "$value": "{a63.text.danger}"
                   }
                 }
               },
@@ -4658,29 +4992,7 @@
               },
               "primary-hover": {
                 "$type": "color",
-                "$value": "{a63.action.primary}",
-                "$extensions": {
-                  "io.atom63.derive": {
-                    "mix": {
-                      "space": "oklab",
-                      "stops": [
-                        {
-                          "color": {
-                            "ref": "a63.action.primary"
-                          },
-                          "weight": {
-                            "dim": [90, "%"]
-                          }
-                        },
-                        {
-                          "color": {
-                            "keyword": "black"
-                          }
-                        }
-                      ]
-                    }
-                  }
-                }
+                "$value": "{windows.hover-accent.dark}"
               }
             },
             "segment": {
@@ -4844,42 +5156,11 @@
               "outline": {
                 "background": {
                   "$type": "color",
-                  "$value": {
-                    "colorSpace": "srgb",
-                    "components": [1, 1, 1],
-                    "alpha": 0.045
-                  },
-                  "$extensions": {
-                    "io.atom63.derive": {
-                      "mix": {
-                        "space": "oklab",
-                        "stops": [
-                          {
-                            "color": {
-                              "ref": "a63.border.control"
-                            },
-                            "weight": {
-                              "dim": [30, "%"]
-                            }
-                          },
-                          {
-                            "color": {
-                              "keyword": "transparent"
-                            }
-                          }
-                        ]
-                      }
-                    }
-                  },
-                  "$description": "An outline button in dark mode is a faint veil of its own edge, and a stronger one on hover."
+                  "$value": "{a63.surface.control}"
                 },
                 "hover-background": {
                   "$type": "color",
-                  "$value": {
-                    "colorSpace": "srgb",
-                    "components": [1, 1, 1],
-                    "alpha": 0.075
-                  },
+                  "$value": "{a63.surface.control}",
                   "$extensions": {
                     "io.atom63.derive": {
                       "mix": {
@@ -4887,15 +5168,15 @@
                         "stops": [
                           {
                             "color": {
-                              "ref": "a63.border.control"
+                              "ref": "a63.surface.control"
                             },
                             "weight": {
-                              "dim": [50, "%"]
+                              "dim": [94, "%"]
                             }
                           },
                           {
                             "color": {
-                              "keyword": "transparent"
+                              "ref": "surface.dark.12"
                             }
                           }
                         ]
@@ -4951,6 +5232,10 @@
                         }
                       }
                     }
+                  },
+                  "foreground": {
+                    "$type": "color",
+                    "$value": "{a63.text.danger}"
                   }
                 }
               },
@@ -6463,6 +6748,22 @@
                     }
                   }
                 }
+              },
+              "fuchsia": {
+                "subtle": {
+                  "foreground": {
+                    "$type": "color",
+                    "$value": "{color.fuchsia.400}"
+                  }
+                }
+              },
+              "sky": {
+                "subtle": {
+                  "foreground": {
+                    "$type": "color",
+                    "$value": "{color.sky.400}"
+                  }
+                }
               }
             },
             "frame": {
@@ -6533,6 +6834,38 @@
                 "$type": "color",
                 "$value": "{a63.brand.400}"
               }
+            },
+            "hover-accent": {
+              "light": {
+                "$type": "color",
+                "$value": "{a63.brand.700}"
+              },
+              "dark": {
+                "$type": "color",
+                "$value": "{a63.brand.400}",
+                "$extensions": {
+                  "io.atom63.derive": {
+                    "mix": {
+                      "space": "oklab",
+                      "stops": [
+                        {
+                          "color": {
+                            "ref": "a63.brand.400"
+                          },
+                          "weight": {
+                            "dim": [90, "%"]
+                          }
+                        },
+                        {
+                          "color": {
+                            "keyword": "black"
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
             }
           }
         }
@@ -6597,6 +6930,32 @@
                 "$extensions": {
                   "io.atom63.derive": {
                     "hex": "#ffffff"
+                  }
+                }
+              }
+            },
+            "hover-accent": {
+              "light": {
+                "$type": "color",
+                "$value": {
+                  "colorSpace": "srgb",
+                  "components": [0.102, 0.4353, 0.749]
+                },
+                "$extensions": {
+                  "io.atom63.derive": {
+                    "hex": "#1a6fbf"
+                  }
+                }
+              },
+              "dark": {
+                "$type": "color",
+                "$value": {
+                  "colorSpace": "srgb",
+                  "components": [0.3373, 0.7216, 0.902]
+                },
+                "$extensions": {
+                  "io.atom63.derive": {
+                    "hex": "#56b8e6"
                   }
                 }
               }
@@ -6861,6 +7220,13 @@
               "radius": {
                 "$type": "dimension",
                 "$value": "{radius.xs}",
+                "$description": "Again on a nested radius scope, so it follows the radius chosen there."
+              }
+            },
+            "glass": {
+              "radius": {
+                "$type": "dimension",
+                "$value": "{radius.md}",
                 "$description": "Again on a nested radius scope, so it follows the radius chosen there."
               }
             }
