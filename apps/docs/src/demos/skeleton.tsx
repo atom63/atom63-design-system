@@ -16,11 +16,12 @@ export default function SkeletonDemo() {
       </div>
       <div className="flex gap-group">
         <Skeleton className="size-8" shape="circle" />
-        <div className="grid flex-1 gap-item pt-tight">
-          <Skeleton className="h-3 w-24" shape="text" />
-          <Skeleton className="h-3 w-full" shape="text" />
-          <Skeleton className="h-3 w-3/5" shape="text" />
-          <Skeleton className="mt-tight h-28 w-full" />
+        <div className="grid flex-1 gap-tight text-sm">
+          <Skeleton className="w-24" shape="line" />
+          <div>
+            <Skeleton shape="line" />
+            <Skeleton className="w-2/5" shape="line" />
+          </div>
         </div>
       </div>
     </div>

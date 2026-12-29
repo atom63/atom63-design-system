@@ -302,6 +302,12 @@
   -webkit-box-orient: vertical;
 }
 
+/* A title still loading has no words to fit: it takes the row, so its placeholder's width is a share
+   of the line. */
+.a63-ItemTitle:has(> .a63-Skeleton[data-shape='line']) {
+  width: 100%;
+}
+
 /* ItemMeta sits on the title line, after the title: ItemContent becomes a
    two-column grid, the title takes the first column and truncates, the meta the
    second, and every other part spans both. */

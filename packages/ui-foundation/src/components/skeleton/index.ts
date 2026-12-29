@@ -4,6 +4,7 @@ export {
   skeletonShapes,
   skeletonSlots,
   skeletonStates,
+  skeletonTones,
   skeletonVisualArchetypes,
 } from './skeleton-contract'
 export type {
@@ -11,5 +12,6 @@ export type {
   SkeletonShape,
   SkeletonSlot,
   SkeletonState,
+  SkeletonTone,
   SkeletonVisualArchetype,
 } from './skeleton-contract'

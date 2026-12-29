@@ -17,22 +17,40 @@
   overflow: hidden;
 }
 
+/* A line of type: as tall as the line it stands in, so the words that replace it move nothing. The
+   bar is the middle 72% of that box, near the ink of a line of text; clipping, not sizing, draws it,
+   so the light and the corners are clipped with it. It fills its part until it is given a width. */
+.a63-Skeleton[data-shape='line'] {
+  display: block;
+  inline-size: 100%;
+  block-size: 1lh;
+  clip-path: inset(0.14lh 0 round var(--radius-sm));
+}
+
 /* ── Recipe: packages/design/components/skeleton/recipe.json ── */
 
 /* The default look: a block, in the placeholder fill, with medium corners. */
 .a63-Skeleton {
+  --skeleton-highlight: var(--a63-skeleton-highlight);
   border-radius: var(--radius-md);
   background-color: var(--a63-skeleton-base);
 }
 
 /* A line of text takes the smaller radius. */
-.a63-Skeleton[data-shape='text'] {
+.a63-Skeleton[data-shape='text'],
+.a63-Skeleton[data-shape='line'] {
   border-radius: var(--radius-sm);
 }
 
 /* An avatar or icon is round. */
 .a63-Skeleton[data-shape='circle'] {
   border-radius: var(--radius-pill);
+}
+
+/* Ink: on a coloured face, the fill and the light are the text colour there, thinned. */
+.a63-Skeleton[data-tone='ink'] {
+  --skeleton-highlight: color-mix(in oklab, currentColor var(--a63-mix-tone-fill), transparent);
+  background-color: color-mix(in oklab, currentColor var(--a63-mix-tone-fill), transparent);
 }
 
 .a63-Skeleton::after {
@@ -44,7 +62,7 @@
   background-image: linear-gradient(
     90deg,
     transparent 0%,
-    var(--a63-skeleton-highlight) 50%,
+    var(--skeleton-highlight) 50%,
     transparent 100%
   );
   animation: a63-skeleton-shimmer var(--a63-motion-skeleton-shimmer-duration) linear infinite;
@@ -64,10 +82,20 @@
   scale: -1 1;
 }
 
+/* A still placeholder: no light at all, so a board of them does not repaint every frame. */
+.a63-Skeleton[data-animated='false']::after {
+  content: none;
+}
+
 /* Forced colors paint the fill as Canvas, so the placeholder keeps a faint edge. */
 @media (forced-colors: active) {
   .a63-Skeleton {
     border: 1px solid GrayText;
+  }
+
+  /* The clip would cut the edge above and below. */
+  .a63-Skeleton[data-shape='line'] {
+    clip-path: none;
   }
 }
 

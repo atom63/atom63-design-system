@@ -7,10 +7,10 @@ import { checkCells, host, type Drawn } from './cells'
 
 /** The Skeleton as the web binding draws a cell. Its states change only the shimmer, which the cells leave out. */
 function draw(id: string): Promise<Drawn> {
-  const [shape] = id.split('/')
+  const [shape, tone] = id.split('/')
   const root = document.createElement('div')
   root.className = 'a63-Skeleton'
-  Object.assign(root.dataset, { slot: 'skeleton', shape })
+  Object.assign(root.dataset, { slot: 'skeleton', shape, tone })
   root.style.width = '120px'
   root.style.height = '40px'
   const probe = document.createElement('i')
