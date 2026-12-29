@@ -33,6 +33,11 @@ type Case = { bad: string; good: string; name: string; options?: OpticalOptions 
 const CASES: Record<keyof typeof opticalRules, Case[]> = {
   edge: [
     {
+      name: 'a title in an open dialog',
+      bad: `<div role="dialog" style="position: fixed; inset: 40px; padding: 16px; border: 1px solid #999"><h2 style="padding-left: 4px">Rename</h2>${lines}</div>`,
+      good: `<div role="dialog" style="position: fixed; inset: 40px; padding: 16px; border: 1px solid #999"><h2>Rename</h2>${lines}</div>`,
+    },
+    {
       name: 'a field that starts 8px before the text',
       bad: `<main>${lines}<div style="margin: 0 -8px; height: 36px; background: #eee; padding: 8px">Search</div></main>`,
       good: `<main>${lines}<div style="height: 36px; background: #eee; padding: 8px">Search</div></main>`,
@@ -62,12 +67,22 @@ const CASES: Record<keyof typeof opticalRules, Case[]> = {
   ],
   centered: [
     {
+      name: 'a word off the middle of its button',
+      bad: `<main><button style="width: 160px; height: 36px; background: #ddd; padding-top: 8px">Save</button></main>`,
+      good: `<main><button style="width: 160px; height: 36px; background: #ddd">Save</button></main>`,
+    },
+    {
       name: 'an icon off the middle of its button',
       bad: `<main><button class="plate" aria-label="Edit" style="padding-left: 6px">${ICON}</button></main>`,
       good: `<main>${plate}</main>`,
     },
   ],
   crowded: [
+    {
+      name: 'buttons with words 2px apart',
+      bad: `<main><div class="row" style="gap: 2px"><button style="padding: 8px 12px; background: #ddd">Save</button><button style="padding: 8px 12px; background: #ddd">Cancel</button></div></main>`,
+      good: `<main><div class="row" style="gap: 8px"><button style="padding: 8px 12px; background: #ddd">Save</button><button style="padding: 8px 12px; background: #ddd">Cancel</button></div></main>`,
+    },
     {
       name: 'round buttons 8px apart with 13px inside',
       bad: `<main><div class="row" style="gap: 8px">${plate}${plate}</div></main>`,
@@ -80,6 +95,11 @@ const CASES: Record<keyof typeof opticalRules, Case[]> = {
     },
   ],
   row: [
+    {
+      name: 'one taller row in a list',
+      bad: `<main><ul style="list-style: none; padding: 0"><li style="height: 44px">One</li><li style="height: 44px">Two</li><li style="height: 48px">Three</li></ul></main>`,
+      good: `<main><ul style="list-style: none; padding: 0"><li style="height: 44px">One</li><li style="height: 44px">Two</li><li style="height: 44px">Three</li></ul></main>`,
+    },
     {
       name: 'controls of two heights in one row',
       bad: `<main><div class="row" style="gap: 8px"><button style="height: 36px; padding: 0 12px; background: #ddd">Save</button><button style="height: 32px; padding: 0 12px; background: #ddd">Cancel</button></div></main>`,
@@ -107,6 +127,11 @@ const CASES: Record<keyof typeof opticalRules, Case[]> = {
   ],
   cut: [
     {
+      name: 'a line its box cuts from below',
+      bad: `<main><div style="height: 12px; overflow: hidden">A title</div></main>`,
+      good: `<main><div style="height: 20px; overflow: hidden">A title</div></main>`,
+    },
+    {
       name: 'a word its box cuts in two',
       bad: `<main><div style="width: 60px; overflow: hidden; white-space: nowrap">A long title here</div></main>`,
       good: `<main><div style="width: 60px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis">A long title here</div></main>`,
@@ -120,6 +145,11 @@ const CASES: Record<keyof typeof opticalRules, Case[]> = {
     },
   ],
   foreign: [
+    {
+      name: 'a native select in a screen of the design system',
+      bad: `<main data-slot="app-view"><p><select><option>Theme</option></select></p></main>`,
+      good: `<main data-slot="app-view"><p data-slot="native-select"><select><option>Theme</option></select></p></main>`,
+    },
     {
       name: 'a menu that is not from the design system',
       bad: `<div role="menu"><div role="menuitem">Cut</div></div>`,
@@ -143,6 +173,7 @@ test('leaves alone what is a choice', async ({ page }) => {
     'the plate of a chosen row, with its words on the edge': `<main>${lines}<button style="margin: 0 -8px; padding: 8px; background: #ddd; text-align: left">Desktop</button></main>`,
     'a list inside a list': `<main><ul style="list-style: none; padding: 0"><li>One</li><li>Two</li><li>Three<ul style="list-style: none; padding: 0 0 0 10px"><li>Four</li></ul></li></ul></main>`,
     'a panel that has slid away': `<main>${lines}</main><div style="position: absolute; top: 0; left: 0; width: 0; overflow: hidden"><p style="width: 200px">Closed</p></div>`,
+    'files in a folder, which are chosen like options': `<main><div role="listbox"><div role="option">Notes</div></div></main>`,
     'a row that scrolls sideways': `<main><div style="overflow-x: auto; white-space: nowrap">${'Chips and more chips '.repeat(6)}</div></main>`,
   }
   for (const [name, body] of Object.entries(choices))
@@ -169,4 +200,14 @@ test('opens a page from the command line', async () => {
     'phone crowded',
     'desktop crowded',
   ])
+})
+
+test('fails when it has nothing to measure', async () => {
+  const cli = path.resolve(import.meta.dirname, '../../../packages/cli/src/bin.mjs')
+  const { stdout } = await promisify(execFile)(
+    process.execPath,
+    [cli, 'optical', 'data:text/html,<p>One</p>', '--scope', '.nope', '--json'],
+    { cwd: path.resolve(import.meta.dirname, '..') }
+  ).catch((error: { stdout: string }) => error)
+  expect((JSON.parse(stdout) as { data: { code: string } }).data.code).toBe('optical.no_match')
 })

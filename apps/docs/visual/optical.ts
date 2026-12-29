@@ -47,8 +47,11 @@ export async function expectOpticalPolish(page: Page, set: string, rules?: Optic
     for (const { detail, rule, where } of findings)
       found.add(`${theme}: ${rule}, ${where} ${detail}`)
   }
-  for (const { scope, theme } of scopes)
+  for (const { scope, theme } of scopes) {
     add(theme, await page.evaluate(measureOptical, { ignore: IGNORE, rules, scope }))
+    // What a row is left out for has nothing to do with its corners.
+    add(theme, await page.evaluate(measureOptical, { rules: ['corner'], scope }))
+  }
   for (const frame of page.frames()) {
     const url = new URL(frame.url())
     if (url.pathname.startsWith('/preview/screen/'))

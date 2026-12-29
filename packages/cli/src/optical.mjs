@@ -14,7 +14,7 @@ export const opticalRules = {
   edge: 'Content of one page starts (or ends) a few pixels off the edge the rest shares.',
   centered: 'An icon is off the middle of its button.',
   crowded: 'Buttons stand closer together, or to a line, than the space inside them suggests.',
-  row: 'Controls side by side differ a little in height or in place, or rows of one menu in height.',
+  row: 'Controls side by side differ a little in height or in place, or rows of one menu or list in height.',
   label: 'A label is off the middle of the icon or the label beside it.',
   grid: 'A grid of centred tiles is off the middle of its page.',
   cut: 'Text is cut off by its box with no ellipsis, or runs out of the window.',
@@ -450,6 +450,37 @@ export function measureOptical({ scope, margin, rules, ignore } = {}) {
     }
   }
 
+  /** Buttons with words on a plate of their own. */
+  const checkTextButtons = root => {
+    const buttons = [...root.querySelectorAll('button:not([role]), [role="button"]')]
+      .filter(button => isVisible(button) && !isLeftOut(button) && read(button).draws)
+      .map(button => ({ button, box: read(button).box, ink: inkIn(button) }))
+      .filter(({ box, ink }) => box.height <= 64 && ink.some(one => one.isText))
+    for (const { button, box, ink } of buttons) {
+      const [word] = ink
+      if (ink.length === 1 && word.isOnly) {
+        const { style } = read(button)
+        const isCentredAcross =
+          style.justifyContent === 'center' ||
+          (style.textAlign === 'center' && !/flex|grid/.test(style.display))
+        const across = isCentredAcross ? middle(word.box, 'x') - middle(box, 'x') : 0
+        const down = middle(word.box, 'y') - middle(box, 'y')
+        if (Math.max(Math.abs(across), Math.abs(down)) > 2)
+          report(
+            'centered',
+            button,
+            `label is ${px(across)} across and ${px(down)} down off centre`
+          )
+      }
+      const next = buttons
+        .filter(other => other.box.left >= box.right && isBeside(box, other.box))
+        .sort((a, b) => a.box.left - b.box.left)[0]
+      const gap = next ? next.box.left - box.right : 0
+      // Buttons that touch are one group.
+      if (gap > 1 && gap < 4) report('crowded', button, `${px(gap)} to the next button`)
+    }
+  }
+
   // --- row ----------------------------------------------------------------------------------
 
   const checkRows = root => {
@@ -479,11 +510,16 @@ export function measureOptical({ scope, margin, rules, ignore } = {}) {
       else if (lower > 1 && lower <= 6)
         report('row', next.element, `stands ${px(lower)} off the control beside it`)
     }
-    for (const menu of root.querySelectorAll('[role="menu"], [role="listbox"]')) {
+    for (const menu of root.querySelectorAll(
+      '[role="menu"], [role="listbox"], ul, ol, [role="list"]'
+    )) {
       if (!isVisible(menu) || isLeftOut(menu)) continue
+      const isMenu = menu.matches('[role="menu"], [role="listbox"]')
       const rows = [
         ...menu.querySelectorAll(
-          '[role="menuitem"], [role="menuitemcheckbox"], [role="menuitemradio"], [role="option"]'
+          isMenu
+            ? '[role="menuitem"], [role="menuitemcheckbox"], [role="menuitemradio"], [role="option"]'
+            : ':scope > li, :scope > [role="listitem"]'
         ),
       ].filter(row => isVisible(row) && inkIn(row).filter(ink => ink.isText).length === 1)
       const heights = new Map()
@@ -493,8 +529,12 @@ export function measureOptical({ scope, margin, rules, ignore } = {}) {
       }
       const [usual, ...others] = [...heights].sort((a, b) => b[1].length - a[1].length)
       for (const [height, [row]] of others)
-        if (Math.abs(height - usual[0]) > 1)
-          report('row', row, `is ${height}px tall in a menu of ${usual[0]}px rows`)
+        if (Math.abs(height - usual[0]) > 1 && (isMenu || Math.abs(height - usual[0]) <= 6))
+          report(
+            'row',
+            row,
+            `is ${height}px tall in a ${isMenu ? 'menu' : 'list'} of ${usual[0]}px rows`
+          )
     }
   }
 
@@ -580,13 +620,33 @@ export function measureOptical({ scope, margin, rules, ignore } = {}) {
 
   // --- cut ----------------------------------------------------------------------------------
 
+  /** The nearest box that clips this line from above or below hides it, and does not scroll. */
+  const isCutDown = (element, line) => {
+    for (let around = element; around; around = around.parentElement) {
+      const { style, box } = read(around)
+      if (
+        style.overflowY === 'visible' ||
+        (box.top <= line.top + 1 && box.bottom >= line.bottom - 1)
+      )
+        continue
+      return (
+        !/auto|scroll/.test(style.overflowY) && box.height > 1 && style.webkitLineClamp === 'none'
+      )
+    }
+    return false
+  }
   const checkCuts = ink => {
     const width = document.documentElement.clientWidth
     for (const { element, box, isText } of ink) {
       if (!isText) continue
-      const seen = clip(box, element)
+      // The element of a line can clip it too.
+      const seen = clip(box, { parentElement: element })
       // Out of sight, such as in a panel that is closed.
-      if (seen.bottom - seen.top < (box.bottom - box.top) / 2) continue
+      if (seen.bottom - seen.top < (box.bottom - box.top) / 3) continue
+      const down = box.bottom - box.top - (seen.bottom - seen.top)
+      // A line box is taller than its letters. Under a scroller's edge it is only scrolled.
+      if (down > 4 && isCutDown(element, box))
+        report('cut', element, `${px(down)} of its height is cut off`, box)
       let isScrolled = false
       for (let around = element; around; around = around.parentElement) {
         const { style, box: edge } = read(around)
@@ -681,9 +741,23 @@ export function measureOptical({ scope, margin, rules, ignore } = {}) {
 
   // --- foreign ------------------------------------------------------------------------------
 
+  /** A slot of its own, or a part made for it right around it. One further up may be the whole app. */
+  const isOurs = element =>
+    element.hasAttribute('data-slot') ||
+    /select|menu|list|combobox|command|autocomplete|picker/.test(
+      element.parentElement?.dataset.slot ?? ''
+    )
+  /** A listbox that lies in the page holds content, such as the files of a folder. */
+  const isPopup = element =>
+    [element, element.parentElement].some(part => read(part).style.zIndex !== 'auto')
   const checkForeign = root => {
     for (const element of root.querySelectorAll('[role="menu"], [role="listbox"], select'))
-      if (isVisible(element) && !isLeftOut(element) && !element.closest('[data-slot]'))
+      if (
+        isVisible(element) &&
+        !isLeftOut(element) &&
+        !isOurs(element) &&
+        (!element.matches('[role="listbox"]') || isPopup(element))
+      )
         report('foreign', element, `a ${element.getAttribute('role') ?? 'select'} of its own`)
   }
 
@@ -702,7 +776,14 @@ export function measureOptical({ scope, margin, rules, ignore } = {}) {
           if (box.width < (page.right - page.left) * 0.95) checkEdges(pane, box)
         }
     }
-    if (isOn('centered') || isOn('crowded')) checkButtons(root)
+    // An open dialog stands over the page with edges of its own.
+    if (isOn('edge') && !scope)
+      for (const layer of root.querySelectorAll('[role="dialog"], [role="alertdialog"]'))
+        if (isVisible(layer) && !isLeftOut(layer)) checkEdges(layer, read(layer).box)
+    if (isOn('centered') || isOn('crowded')) {
+      checkButtons(root)
+      checkTextButtons(root)
+    }
     if (isOn('row')) checkRows(root)
     if (isOn('grid')) checkGrids(root, page)
     if (isOn('corner')) checkCorners(root)

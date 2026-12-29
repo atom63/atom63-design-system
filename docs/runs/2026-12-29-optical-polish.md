@@ -24,6 +24,10 @@ YZ, after pointing out one small miss after another in OS63: 「另外此类的o
 - The hit area of a lone icon is not seen, so the icon keeps the edge, not the 44px around it.
 - Icons that load from the network move the row when they arrive. Stub them, or wait, before measuring.
 
+- A clean report is only worth what it measured. An independent reviewer found that a wrong `--scope` or a 404 passed, that open
+  dialogs were skipped and that buttons with words were never looked at. The first fails now; the others are measured.
+- The command opens a URL and cannot click. For an open menu or window, call `measureOptical` in a Playwright script.
+
 ## Open
 
 - In `WAITING`, to fix in a pull request of their own: the label and description of an `Item` group start 3px after the

@@ -317,7 +317,7 @@ function spacingMeasure(data) {
   return lines.join('\n')
 }
 
-function opticalReport({ url, views, findings, rules, shots }) {
+function opticalReport({ url, views, findings, margin, rules, shots }) {
   const lines = [`${url}, at ${views.join(' and ')}`]
   for (const [rule, meaning] of Object.entries(rules)) {
     const found = findings.filter(finding => finding.rule === rule)
@@ -327,6 +327,11 @@ function opticalReport({ url, views, findings, rules, shots }) {
       lines.push(`  ${view}  ${where} ${detail} (at ${box.x}, ${box.y})`)
   }
   if (findings.length === 0) lines.push('', 'No near misses measured.')
+  if (margin === undefined)
+    lines.push(
+      '',
+      'No --margin given, so a part counts as off the edge only where three others share one. Pass the page margin to hold every part to it.'
+    )
   lines.push(
     '',
     shots.length > 0

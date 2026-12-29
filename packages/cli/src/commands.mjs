@@ -298,6 +298,7 @@ export const errorCodes = [
   'gap.unknown_kind',
   'optical.missing_dependency',
   'optical.unreachable',
+  'optical.no_match',
 ]
 
 /** The self-describing manifest an agent reads once to learn the interface. */
