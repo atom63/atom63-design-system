@@ -34,6 +34,8 @@ const WAITING: Record<string, string[]> = {
   ),
 }
 
+const CORNER: OpticalRule[] = ['corner']
+
 /** Every near miss on the open set, as `theme: rule, part, what is off`. */
 export async function expectOpticalPolish(page: Page, set: string, rules?: OpticalRule[]) {
   const scopes = await page.evaluate<{ scope: string; theme: string }[]>(
@@ -50,7 +52,7 @@ export async function expectOpticalPolish(page: Page, set: string, rules?: Optic
   for (const { scope, theme } of scopes) {
     add(theme, await page.evaluate(measureOptical, { ignore: IGNORE, rules, scope }))
     // What a row is left out for has nothing to do with its corners.
-    add(theme, await page.evaluate(measureOptical, { rules: ['corner'], scope }))
+    add(theme, await page.evaluate(measureOptical, { rules: CORNER, scope }))
   }
   for (const frame of page.frames()) {
     const url = new URL(frame.url())
