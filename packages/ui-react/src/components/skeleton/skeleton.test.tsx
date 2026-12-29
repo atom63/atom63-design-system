@@ -29,6 +29,29 @@ describe('Skeleton', () => {
     expect(shapes).toEqual(['block', 'text', 'circle'])
   })
 
+  it('draws a line as a span, so a paragraph can hold it', () => {
+    const { container } = render(
+      <p>
+        <Skeleton shape="line" />
+      </p>
+    )
+    expect(container.querySelector('p > span[data-shape="line"]')).not.toBeNull()
+  })
+
+  it('is neutral and animated by default, and takes the ink tone and a still form', () => {
+    const { container } = render(
+      <>
+        <Skeleton />
+        <Skeleton animated={false} tone="ink" />
+      </>
+    )
+    const [first, second] = container.querySelectorAll('[data-slot="skeleton"]')
+    expect(first).toHaveAttribute('data-tone', 'neutral')
+    expect(first).not.toHaveAttribute('data-animated')
+    expect(second).toHaveAttribute('data-tone', 'ink')
+    expect(second).toHaveAttribute('data-animated', 'false')
+  })
+
   it('uses the shared shimmer recipe and reduced-motion fallback', () => {
     const contract = getCrossRendererContract('skeleton')
 

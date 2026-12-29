@@ -28,9 +28,12 @@ function GuestPlaceholders() {
             <Skeleton className="size-8" shape="circle" />
           </ItemMedia>
           <ItemContent>
-            {/* Each line is as tall as the text it stands for, so nothing moves when the names arrive. */}
-            <Skeleton className="my-[0.1875rem] h-3.5 w-28" shape="text" />
-            <Skeleton className="my-1 h-3 w-44" shape="text" />
+            <ItemTitle>
+              <Skeleton className="w-28" shape="line" />
+            </ItemTitle>
+            <ItemDescription>
+              <Skeleton className="w-44" shape="line" />
+            </ItemDescription>
           </ItemContent>
         </Item>
       ))}
