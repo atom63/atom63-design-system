@@ -8,6 +8,7 @@ import type * as React from 'react'
 import { page, userEvent } from 'vitest/browser'
 
 import { UIProvider } from '../../provider'
+import { Card } from '../card'
 import {
   Sidebar,
   SidebarContent,
@@ -95,6 +96,38 @@ describe('SidebarInset scroll', () => {
       await vi.waitFor(() => expect(main.scrollTop).toBeGreaterThan(0))
       unmount()
     }
+  })
+
+  it('keeps the height of its content, and lets a child fill the panel', () => {
+    const { getByTestId, getByRole, rerender } = render(
+      <SidebarProvider>
+        <SidebarInset scroll="region">
+          <header data-testid="header" style={{ height: 64 }} />
+          <Card data-testid="card">
+            <div style={{ height: 1500 }} />
+          </Card>
+        </SidebarInset>
+      </SidebarProvider>
+    )
+    expect(getByTestId('header').offsetHeight).toBe(64)
+    expect(getByTestId('card').offsetHeight).toBeGreaterThanOrEqual(1500)
+    expect(getByRole('main').scrollHeight).toBeGreaterThan(1500)
+    rerender(
+      <SidebarProvider>
+        <SidebarInset scroll="region">
+          <header style={{ height: 64 }} />
+          <div data-testid="fill" style={{ flex: 1, minHeight: 0, overflow: 'auto' }}>
+            <div style={{ height: 1500 }} />
+          </div>
+        </SidebarInset>
+      </SidebarProvider>
+    )
+    expect(getByTestId('fill').offsetHeight).toBe(600 - 64)
+    expect(getByRole('main').scrollHeight).toBe(600)
+  })
+
+  it('renders outside a provider', () => {
+    expect(render(<SidebarInset>Text</SidebarInset>).getByRole('main')).toHaveTextContent('Text')
   })
 
   it('scrolls the page on a phone and without the option', async () => {

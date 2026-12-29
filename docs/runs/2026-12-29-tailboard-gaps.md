@@ -27,6 +27,9 @@ A trial of the system in tailboard filed #1112 to #1115. The agent offered to fi
 
 - A static column (`collapsible="none"`) is `height: 100%`. In a wrapper with a set height its margins push it past the end,
   and the page scrolls a little. The region rules let it stretch instead.
+- `SidebarInset` is a flex column: once it has a set height, a child that clips (a `Card`) shrinks to fit and hides its
+  content, so nothing scrolls. The children don't shrink now. The first tests set `flex: none` and hid it; an independent
+  review found it.
 - The contract generator names an axis after its `default…` key plus an "s": `defaultLabelLines` came out as "labelLiness".
 
 ## Open

@@ -405,7 +405,8 @@ function SidebarInset({
   scroll = sidebarContract.defaultInsetScroll,
   ...props
 }: SidebarInsetProps): React.ReactElement {
-  const { isMobile } = useSidebar()
+  // Not useSidebar, which throws: a content area outside a provider is still a plain main.
+  const isMobile = React.useContext(SidebarContext)?.isMobile ?? false
   const scrollsItself = scroll === 'region'
   return (
     <main
