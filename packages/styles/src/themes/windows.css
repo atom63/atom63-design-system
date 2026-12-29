@@ -64,8 +64,8 @@
     --a63-surface-raised-shadow:
       0 1px 3px 0 color-mix(in oklch, black 10%, transparent),
       0 1px 2px -1px color-mix(in oklch, black 10%, transparent);
-    /* A card is an in-page element, so it takes the control corner. */
-    --a63-surface-radius: var(--radius-xs);
+    /* 8px, as a window and a menu: a card holds controls and pictures, and what it holds has the smaller corner. */
+    --a63-surface-radius: var(--radius-md);
     /* The hairline is in the shadow, half a pixel wide. */
     --a63-overlay-border-width: 0px;
     /* 8px: flyouts, dialogs and windows. */
@@ -347,7 +347,7 @@
     /* A tray has to stand off the ground its pane is filled with. */
     --a63-frame-muted-tray-background: color-mix(
       in oklab,
-      var(--a63-surface-muted) 96%,
+      var(--a63-surface-muted) 97%,
       var(--surface-light-12)
     );
     --a63-category-red-subtle-foreground: color-mix(
@@ -880,7 +880,7 @@
       var(--a63-if-dark, var(--windows-focus-ring-dark));
     --a63-frame-muted-tray-background: var(
         --a63-if-light,
-        color-mix(in oklab, var(--a63-surface-muted) 96%, var(--surface-light-12))
+        color-mix(in oklab, var(--a63-surface-muted) 97%, var(--surface-light-12))
       )
       var(--a63-if-dark, color-mix(in oklab, var(--a63-surface-muted) 96%, var(--surface-dark-12)));
     --a63-menu-highlight-background: var(
@@ -1327,7 +1327,7 @@
     /* Again on a nested radius scope, so it follows the radius chosen there. */
     --a63-sidebar-row-radius: var(--radius-xs);
     /* Again on a nested radius scope, so it follows the radius chosen there. */
-    --a63-surface-radius: var(--radius-xs);
+    --a63-surface-radius: var(--radius-md);
     /* Again on a nested radius scope, so it follows the radius chosen there. */
     --a63-tooltip-radius: var(--radius-xs);
     /* Again on a nested radius scope, so it follows the radius chosen there. */

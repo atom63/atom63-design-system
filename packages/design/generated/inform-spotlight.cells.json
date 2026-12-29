@@ -15,7 +15,7 @@
     "--a63-space-2": "8px",
     "--a63-space-4": "16px",
     "--a63-surface-overlay": ["oklch(0.9911 0 none)","oklch(0.285 0 none)","oklch(0.9911 0 none)","oklch(0.2813 0.0165 259.35)","oklch(1 0 none)","oklch(0.2718 0 none)","oklch(1 0 none)","oklch(0.2045 0 none)","oklch(0.8051 0 none)","oklch(0.3485 0 none)","oklch(0.9871 0.0064 213.1)","oklch(0.201 0.0348 259.37)","oklch(0.9911 0 none)","oklch(0.289 0 none)"],
-    "--a63-surface-radius": [null,null,"8px","8px",null,null,null,null,null,null,null,null,"4px","4px"],
+    "--a63-surface-radius": [null,null,"8px","8px",null,null,null,null,null,null,null,null,"8px","8px"],
     "--a63-text-primary": ["oklch(0.2435 0 none)","oklch(0.9491 0 none)","oklch(0.2435 0 none)","oklch(0.9491 0 none)","oklch(0.1827 0 none)","oklch(0.9695 0 none)","oklch(0.1461 0 none)","oklch(0.9847 0 none)","oklch(0.2435 0 none)","oklch(0.9491 0 none)","oklch(0.2016 0.0896 261.44)","oklch(0.9308 0.0424 229.08)","oklch(0.2046 0 none)","oklch(0.9949 0 none)"],
     "--radius-2xl": ["18px","18px","18px","18px","18px","18px","18px","18px","0px","0px","0px","0px","18px","18px"],
     "--radius-lg": ["10px","10px","10px","10px","10px","10px","10px","10px","0px","0px","0px","0px","10px","10px"]
@@ -24,7 +24,7 @@
   "cells": {
     "rest": {
       "cutout": {
-        "property:border-radius": ["10px","10px","8px","8px","10px","10px","10px","10px","0px","0px","0px","0px","4px","4px"],
+        "property:border-radius": ["10px","10px","8px","8px","10px","10px","10px","10px","0px","0px","0px","0px","8px","8px"],
         "property:box-shadow": ["0px 0px 0px 9999px oklch(0 0 none / 0.4)","0px 0px 0px 9999px oklch(0 0 none / 0.4)","0px 0px 0px 9999px oklch(0 0 none / 0.4)","0px 0px 0px 9999px oklch(0 0 none / 0.4)","0px 0px 0px 9999px oklch(0 0 none / 0.1)","0px 0px 0px 9999px oklch(0 0 none / 0.1)","0px 0px 0px 9999px oklch(0 0 none / 0.1)","0px 0px 0px 9999px oklch(0 0 none / 0.1)","0px 0px 0px 9999px oklch(0 0 none / 0.4)","0px 0px 0px 9999px oklch(0 0 none / 0.4)","0px 0px 0px 9999px oklch(0 0 none / 0.4)","0px 0px 0px 9999px oklch(0 0 none / 0.4)","0px 0px 0px 9999px oklch(0 0 none / 0.3)","0px 0px 0px 9999px oklch(0 0 none / 0.3)"]
       },
       "bubble": {

@@ -526,8 +526,8 @@
               },
               "radius": {
                 "$type": "dimension",
-                "$value": "{radius.xs}",
-                "$description": "A card is an in-page element, so it takes the control corner."
+                "$value": "{radius.md}",
+                "$description": "8px, as a window and a menu: a card holds controls and pictures, and what it holds has the smaller corner."
               }
             },
             "overlay": {
@@ -3713,7 +3713,7 @@
                             "ref": "a63.surface.muted"
                           },
                           "weight": {
-                            "dim": [96, "%"]
+                            "dim": [97, "%"]
                           }
                         },
                         {
@@ -7205,7 +7205,7 @@
             "surface": {
               "radius": {
                 "$type": "dimension",
-                "$value": "{radius.xs}",
+                "$value": "{radius.md}",
                 "$description": "Again on a nested radius scope, so it follows the radius chosen there."
               }
             },

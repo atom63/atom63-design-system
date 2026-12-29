@@ -325,7 +325,7 @@ export const themeRegistry = [
       },
       {
         lever: 'corner',
-        note: 'Small on everything in the page (4px) and larger (8px) on windows, menus and dialogs.',
+        note: 'Small on controls (4px) and larger (8px) on cards, windows, menus and dialogs.',
         tokens: 12,
       },
       {

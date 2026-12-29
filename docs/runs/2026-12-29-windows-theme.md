@@ -16,7 +16,8 @@ roadmap on 2026-12-28. The values below are the agent's choice, shown to YZ with
 ## Where the values come from
 
 - Corners: Microsoft Learn, "Geometry in Windows 11" (8px windows, flyouts and dialogs; 4px controls in the page and
-  tooltips; square when snapped or maximized). It says nothing of cards; ours take 4px.
+  tooltips; square when snapped or maximized). It says nothing of cards. Ours take 8px: the first
+  round had 4px, and a picture or a quote inside then had a rounder corner than the card. The runtime craft check found it.
 - Colours: WinUI's published resource values as the agent knows them, not measured on a PC. The red of text is a shade
   below WinUI's `#c42b1c`, which falls under 4.5:1 on a tinted ground.
 - Nothing of Microsoft's is in the repository. The face is asked of the reader's machine by name.
