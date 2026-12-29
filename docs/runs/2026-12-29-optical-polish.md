@@ -1,0 +1,33 @@
+# The optical pass (2026-12-29)
+
+YZ, after pointing out one small miss after another in OS63: 「另外此类的optical polish，不希望每次我提醒」.
+
+## Outcome
+
+- `atom63 optical <url>` opens a page at phone and desktop width and lists near misses in nine rules: `edge`, `centered`,
+  `crowded`, `row`, `label`, `grid`, `cut`, `corner`, `foreign`. `--shots` saves enlarged crops in light and dark.
+- `docs-visual` runs the same rules on every row of the theme review page and every full screen it frames
+  (`apps/docs/visual/optical.ts`). `optical.visual.ts` draws a bad and a good case for each rule.
+- The rule `optical-pass` makes it a step before a screen is shown: measure, fix, then a reviewer who gets only the crops.
+- Tried on OS63 before and after atom63/os63#47 (four looks, phone and desktop, about ten states each). Before, it finds the
+  search field 8px in where the page is 16px, the title bar's plates at 12px, a Settings page 10px short at one side, the
+  slider's thumb off the edge, and toolbar buttons 8px apart with 13px inside. After, the first and the third are gone; the
+  rest wait for the design system's next beta (#1122). Read one by one, neither list holds a false alarm (the agent's reading).
+- Not tried on the real thing: a menu row's height, a menu from outside the system and a label off its icon. They were
+  fixed before this began, so only the small pages of `optical.visual.ts` cover them.
+
+## Gotchas
+
+- Look for near misses, not for values. Two edges 4px apart are a mistake, 40px apart a layout.
+- `checkVisibility()` is false for `display: contents`, and Tailwind writes a clear shadow for none. Both hid whole toolbars.
+- What fills its cell is centred in it too. Only something narrower than three quarters of its cell counts as centred.
+- The hit area of a lone icon is not seen, so the icon keeps the edge, not the 44px around it.
+- Icons that load from the network move the row when they arrive. Stub them, or wait, before measuring.
+
+## Open
+
+- In `WAITING`, to fix in a pull request of their own: the label and description of an `Item` group start 3px after the
+  words of its items (six themes), and the icon of `InformDialog` stands 2px above the middle of its title (aqua, macos,
+  windows).
+- The docs site's logo starts 26px in on a phone where the page is 16px. The review page does not show it.
+- OS63 can run the check in its CI once a beta with this CLI is on npm.

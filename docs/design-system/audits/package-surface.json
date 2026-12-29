@@ -842,10 +842,14 @@
       "exports": {
         ".": "./src/core.mjs",
         "./agents-md": "./src/agents-md.mjs",
+        "./optical": {
+          "types": "./src/optical.d.mts",
+          "default": "./src/optical.mjs"
+        },
         "./agent-index.json": "./generated/agent-index.json",
         "./package.json": "./package.json"
       },
-      "exportKeys": [".", "./agent-index.json", "./agents-md", "./package.json"],
+      "exportKeys": [".", "./agent-index.json", "./agents-md", "./optical", "./package.json"],
       "files": ["generated", "src", "!src/**/*.test.mjs"],
       "sideEffects": null,
       "peerDependencies": {},
