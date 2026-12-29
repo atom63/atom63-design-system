@@ -1,5 +1,24 @@
 # @atom63/styles
 
+## 0.1.0-beta.60
+
+### Patch Changes
+
+- [#1122](https://github.com/atom63/atom63-design-system/pull/1122) [`622593d`](https://github.com/atom63/atom63-design-system/commit/622593dba99a49188d9f03048efbce75b2959f01) Thanks [@atom63](https://github.com/atom63)! - On a phone, a window's toolbar keeps the page's 16px margin at both ends: a plate starts on it, and where
+  the theme draws no plates the icon does, so the tools line up with the text under them. Tools without
+  plates sit evenly apart there, and the Windows theme's title takes the size of the other themes' titles.
+  
+  The plates of the macOS theme stand 12px apart there and 12px above the line under the bar (were 8 and 4), so each
+  group of tools reads as one.
+  
+  The colour sliders of the appearance panel keep their thumb and band inside their column at both ends, and on a touch
+  screen the band sits as near its name as any other control.
+
+- [#1116](https://github.com/atom63/atom63-design-system/pull/1116) [`78bf886`](https://github.com/atom63/atom63-design-system/commit/78bf8861ecc7b2758ab78bb9078553be0d27421a) Thanks [@atom63](https://github.com/atom63)! - - `SidebarInset` takes `scroll="region"`: from the `md` step the content area is as tall as the window and scrolls inside itself, by pointer and keyboard. Beside an inset sidebar it draws the theme's surface edge. The default, `document`, scrolls the page as before.
+  - `MediaTile` takes `labelLines` and `descriptionLines`, 1 (the default) to 3. In a row of tiles of different heights the actions now line up at the bottom, and the whole tile answers a press.
+  - `CopyButton` shows and toasts translated words: `UILabels` gains `copiedShort` ("Copied!") and `copyFailed`. `copiedLabel` also sets the visible confirmation, and `CopyButtonFeedback` takes it too. An explicit `label`, or `aria-label`, now names a button with text; start it with the text shown.
+  - `atom63Styles({ clientOnly: true })` leaves the whole stylesheet out of the build of an app with no server build. The starters set it.
+
 ## 0.1.0-beta.59
 
 ### Minor Changes
