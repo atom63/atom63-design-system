@@ -52,7 +52,7 @@ export function Layout({
           <Container className="docs-frame h-full flex-1 gap-0" maxWidth="fluid" padding="none">
             <header className="docs-header h-(--header-height) shrink-0">
               <Container
-                className="docs-header-frame h-full flex-row items-center gap-0 px-4 md:px-2"
+                className="docs-header-frame h-full flex-row items-center gap-0 ps-1.5 pe-0.5 md:px-2"
                 maxWidth="wider"
                 padding="none"
               >
@@ -192,7 +192,8 @@ function DocsSidebarToggle() {
     <Button
       aria-expanded={openMobile}
       aria-label="Toggle navigation"
-      className="size-11 shrink-0 md:hidden"
+      // 2px from the edge of the screen, so the 3px focus ring comes in by one.
+      className="size-11 shrink-0 focus-visible:-outline-offset-1 md:hidden"
       onClick={toggleSidebar}
       size="icon-sm"
       type="button"

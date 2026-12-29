@@ -25,6 +25,8 @@ YZ, after pointing out one small miss after another in OS63: 「另外此类的o
   other. The tight title was this system's: `AlertDialog` set its title on a line height of 1.
 - `placed` knows a window by `data-window-frame` or the `window` slot. A page without one is not measured, because a dialog in
   a frame of the docs is not in the middle of the screen.
+- The docs site's own header was off on a phone: the logo 10px and the menu icon 14px inside the page margin. Both stand on it
+  now, and `landing-pages.visual.ts` measures them. `edge` reads the start of a row, not its end.
 
 ## Gotchas
 
@@ -43,5 +45,4 @@ YZ, after pointing out one small miss after another in OS63: 「另外此类的o
 
 ## Open
 
-- The docs site's logo starts 26px in on a phone where the page is 16px. The review page does not show it.
 - OS63 can run the check in its CI once a beta with this CLI is on npm.

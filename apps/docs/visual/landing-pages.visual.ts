@@ -1,3 +1,4 @@
+import { measureOptical, type OpticalOptions } from '@atom63/cli/optical'
 import { expect, test } from '@playwright/test'
 
 /** The pages people land on, by the name their screenshots take. */
@@ -29,4 +30,20 @@ for (const [name, route] of Object.entries(PAGES)) {
       await expect(page).toHaveScreenshot(`${name}-${width}.png`)
     })
   }
+}
+
+/* The logo and the menu button have a 44px hit area. What is drawn in it stands on the page margin. */
+const HEADER: OpticalOptions = { margin: 16, rules: ['edge'], scope: '.docs-header' }
+
+for (const width of [320, 390]) {
+  test(`the header keeps the page margin at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 })
+    await page.goto('/components/button')
+    await page.locator('h1').first().waitFor()
+    await expect.poll(() => page.evaluate(measureOptical, HEADER)).toEqual([])
+    // `edge` reads the start of a row, not its end.
+    const icon = page.getByRole('button', { name: 'Toggle navigation' }).locator('span[aria-hidden]')
+    const box = await icon.boundingBox()
+    expect(width - (box ? box.x + box.width : 0)).toBeCloseTo(16, 0)
+  })
 }
