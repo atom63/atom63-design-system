@@ -55092,13 +55092,17 @@
       "name": "a63-window-title-font-size",
       "cssVar": "--a63-window-title-font-size",
       "type": "typography",
-      "value": "var(--typography-xs-font-size)",
+      "value": "calc( var(--typography-xs-font-size) + (var(--typography-sm-font-size) - var(--typography-xs-font-size)) * var(--a63-environment-phone) )",
       "sourceFile": "packages/styles/src/themes/windows.css",
       "source": "packages/design/tokens/themes/windows/theme.resolver.json#/sets/06-size",
       "layer": "theme",
       "lifecycle": "preview",
       "tier": "internal",
-      "aliases": ["--typography-xs-font-size"],
+      "aliases": [
+        "--a63-environment-phone",
+        "--typography-sm-font-size",
+        "--typography-xs-font-size"
+      ],
       "scope": "[data-a63-theme='windows'], [data-a63-theme='windows'] :is( [data-a63-design-language], [data-design-language], [data-a63-form-factor], [data-a63-type-scale], [data-window-size], [data-a63-density], [data-density] ):not( [data-a63-theme='windows'] [data-a63-theme]:not([data-a63-theme='windows']), [data-a63-theme='windows'] [data-a63-theme]:not([data-a63-theme='windows']) * ), [data-a63-theme='windows'] [data-a63-theme]:not([data-a63-theme='windows']) [data-a63-theme='windows'] :is( [data-a63-design-language], [data-design-language], [data-a63-form-factor], [data-a63-type-scale], [data-window-size], [data-a63-density], [data-density] ):not( [data-a63-theme='windows'] [data-a63-theme]:not([data-a63-theme='windows']) [data-a63-theme='windows'] [data-a63-theme]:not([data-a63-theme='windows']), [data-a63-theme='windows'] [data-a63-theme]:not([data-a63-theme='windows']) [data-a63-theme='windows'] [data-a63-theme]:not([data-a63-theme='windows']) * )"
     },
     {

@@ -41303,7 +41303,7 @@
    "values": [
     {
      "scope": "[data-a63-theme='windows'], [data-a63-theme='windows'] :is( [data-a63-design-language], [data-design-language], [data-a63-form-factor], [data-a63-type-scale], [data-window-size], [data-a63-density], [data-density] ):not( [data-a63-theme='windows'] [data-a63-theme]:not([data-a63-theme='windows']), [data-a63-theme='windows'] [data-a63-theme]:not([data-a63-theme='windows']) * ), [data-a63-theme='windows'] [data-a63-theme]:not([data-a63-theme='windows']) [data-a63-theme='windows'] :is( [data-a63-design-language], [data-design-language], [data-a63-form-factor], [data-a63-type-scale], [data-window-size], [data-a63-density], [data-density] ):not( [data-a63-theme='windows'] [data-a63-theme]:not([data-a63-theme='windows']) [data-a63-theme='windows'] [data-a63-theme]:not([data-a63-theme='windows']), [data-a63-theme='windows'] [data-a63-theme]:not([data-a63-theme='windows']) [data-a63-theme='windows'] [data-a63-theme]:not([data-a63-theme='windows']) * )",
-     "value": "var(--typography-xs-font-size)"
+     "value": "calc( var(--typography-xs-font-size) + (var(--typography-sm-font-size) - var(--typography-xs-font-size)) * var(--a63-environment-phone) )"
     },
     {
      "scope": ":where([data-a63-theme])",
