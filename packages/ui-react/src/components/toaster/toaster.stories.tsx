@@ -216,12 +216,17 @@ export const Playground: Story = {
 /* Playground in dark mode. The global applies to <html>, so portals are dark too. */
 export const Dark: Story = { ...Playground, globals: { mode: 'dark' } }
 
-/* Every tone across every theme x light/dark, one host per cell. Each host
-   is a Notifications region, repeated by design. */
-export const Themes: Story = {
-  tags: ['no-visual'],
-  parameters: repeatedLandmarks,
-  render: () => (
+/* Six toasts in every theme, in one mode. Both modes in one story are 72 toasts, which WebKit takes most of a test's time to lay out. */
+function ThemeStages({
+  id,
+  mode,
+  toasterProps,
+}: {
+  id: string
+  mode: 'light' | 'dark'
+  toasterProps?: ComponentProps<typeof Toaster>
+}) {
+  return (
     <div
       style={{
         display: 'grid',
@@ -231,55 +236,52 @@ export const Themes: Story = {
         maxInlineSize: '100%',
       }}
     >
-      {themes.map(theme =>
-        (['light', 'dark'] as const).map(mode => (
-          <ToastStage
-            key={`${theme}-${mode}`}
-            label={`${theme} / ${mode}`}
-            providerProps={{ mode, theme }}
-            toasterId={`themes-${theme}-${mode}`}
-          />
-        ))
-      )}
+      {themes.map(theme => (
+        <ToastStage
+          key={theme}
+          label={`${theme} / ${mode}${toasterProps?.richColors ? ' / richColors' : ''}`}
+          providerProps={{ mode, theme }}
+          toasterId={`${id}-${theme}-${mode}`}
+          toasterProps={toasterProps}
+        />
+      ))}
     </div>
-  ),
+  )
+}
+
+/* Every tone in every theme, one host per cell. Each host is a Notifications
+   region, repeated by design. */
+export const Themes: Story = {
+  tags: ['no-visual'],
+  parameters: repeatedLandmarks,
+  render: () => <ThemeStages id="themes" mode="light" />,
   play: async ({ canvasElement }) => {
-    await waitForToasts(canvasElement, 6 * themes.length * 2)
+    await waitForToasts(canvasElement, 6 * themes.length)
     expectToneFills(canvasElement)
   },
 }
 
+export const ThemesDark: Story = {
+  ...Themes,
+  // Storybook reads tags from the source, so a spread does not carry them.
+  tags: ['no-visual'],
+  render: () => <ThemeStages id="themes" mode="dark" />,
+}
+
 /* richColors on the host: every toned toast lays the status tint of its colour
-   over the overlay fill and edge, across every theme x light/dark. */
+   over the overlay fill and edge, in every theme. */
 export const RichColors: Story = {
   parameters: repeatedLandmarks,
-  render: () => (
-    <div
-      style={{
-        display: 'grid',
-        gap: 12,
-        gridTemplateColumns: 'minmax(0, 1fr)',
-        inlineSize: '26rem',
-        maxInlineSize: '100%',
-      }}
-    >
-      {themes.map(theme =>
-        (['light', 'dark'] as const).map(mode => (
-          <ToastStage
-            key={`${theme}-${mode}`}
-            label={`${theme} / ${mode} / richColors`}
-            providerProps={{ mode, theme }}
-            toasterId={`rich-${theme}-${mode}`}
-            toasterProps={{ richColors: true }}
-          />
-        ))
-      )}
-    </div>
-  ),
+  render: () => <ThemeStages id="rich" mode="light" toasterProps={{ richColors: true }} />,
   play: async ({ canvasElement }) => {
-    await waitForToasts(canvasElement, 6 * themes.length * 2)
-    expectToneFills(canvasElement, { tinted: 4 * themes.length * 2 })
+    await waitForToasts(canvasElement, 6 * themes.length)
+    expectToneFills(canvasElement, { tinted: 4 * themes.length })
   },
+}
+
+export const RichColorsDark: Story = {
+  ...RichColors,
+  render: () => <ThemeStages id="rich" mode="dark" toasterProps={{ richColors: true }} />,
 }
 
 /* richColors on one toast: the error is tinted, the other toned toasts are not. */
