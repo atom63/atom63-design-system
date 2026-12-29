@@ -2,7 +2,6 @@ import { skeletonContract, themes } from '@atom63/ui-foundation'
 import { Skeleton, UIProvider } from '@atom63/ui-react'
 import '@atom63/ui-react/styles.css'
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { expect } from 'storybook/test'
 
 const meta = {
   title: 'UI React/Skeleton',
@@ -62,7 +61,7 @@ export const Lines: Story = {
           key={size}
           style={{ display: 'grid', gap: 24, gridTemplateColumns: 'repeat(2, minmax(0, 1fr))' }}
         >
-          <div data-testid="lines">
+          <div>
             <div>
               <Skeleton shape="line" style={{ width: '60%' }} />
             </div>
@@ -71,7 +70,7 @@ export const Lines: Story = {
               <Skeleton shape="line" style={{ width: '40%' }} />
             </p>
           </div>
-          <div data-testid="words">
+          <div>
             <div>{copy.title}</div>
             <p style={{ height: '2lh', margin: 0, overflow: 'hidden' }}>{copy.body}</p>
           </div>
@@ -79,15 +78,6 @@ export const Lines: Story = {
       ))}
     </div>
   ),
-  play: async ({ canvas }) => {
-    const words = canvas.getAllByTestId('words')
-    for (const [index, lines] of canvas.getAllByTestId('lines').entries()) {
-      await expect(lines.firstElementChild?.getBoundingClientRect().height).toBeCloseTo(
-        words[index]?.firstElementChild?.getBoundingClientRect().height ?? 0,
-        1
-      )
-    }
-  },
 }
 
 /* On a coloured face: neutral, first, stands out as a patch; ink, second, draws from the text colour there. */
@@ -121,11 +111,6 @@ export const Still: Story = {
       ))}
     </div>
   ),
-  play: async ({ canvasElement }) => {
-    for (const cell of canvasElement.querySelectorAll('[data-slot="skeleton"]')) {
-      await expect(getComputedStyle(cell, '::after').content).toBe('none')
-    }
-  },
 }
 
 /* The muted pulse resolves against each DS theme × mode surface. */

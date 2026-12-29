@@ -20,6 +20,8 @@ these three.
 - The bar of a `line` is drawn with `clip-path`, not padding or a margin: margins collapse between two lines, and
   padding squares the corners and lets the light out of the bar.
 - A `line` renders a `span`, because it goes inside a paragraph.
+- A story in `ui-react` must not import `storybook/test`: the package has no `storybook` dependency, so Vite's dependency
+  scan fails and whole story suites fail to load, far from the story. Measure in a `*.browser.test.tsx` instead.
 
 ## Open
 
