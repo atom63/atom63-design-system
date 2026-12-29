@@ -216,6 +216,9 @@ importers:
         specifier: ^4.0.1
         version: 4.0.1
     devDependencies:
+      '@atom63/cli':
+        specifier: workspace:*
+        version: link:../../packages/cli
       '@atom63/eslint-config':
         specifier: workspace:*
         version: link:../../config/eslint-config

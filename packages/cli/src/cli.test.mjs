@@ -49,7 +49,8 @@ describe('atom63 CLI', () => {
     assert.deepEqual(envelope.data.errorCodes, errorCodes)
   })
 
-  for (const command of commands) {
+  // `optical` starts a browser, so apps/docs/visual/optical.visual.ts runs it.
+  for (const command of commands.filter(({ name }) => name !== 'optical')) {
     it(`answers \`${command.name}\` with a declared type, as JSON and as text`, async () => {
       const argv = samples[command.name]
       assert.ok(argv, `add a sample invocation for ${command.name}`)
@@ -64,6 +65,22 @@ describe('atom63 CLI', () => {
       assert.ok(text.output.trim().length > 0)
     })
   }
+
+  it('says what to install when a project has no Playwright to open a page with', () => {
+    const bin = fileURLToPath(new URL('./bin.mjs', import.meta.url))
+    const { status, stdout } = spawnSync(
+      process.execPath,
+      [bin, 'optical', 'http://localhost:1', '--json'],
+      {
+        cwd: mkdtempSync(path.join(tmpdir(), 'atom63-optical-')),
+        encoding: 'utf8',
+        // A machine with a global Playwright names it here.
+        env: { ...process.env, NODE_PATH: '' },
+      }
+    )
+    assert.equal(status, 1)
+    assert.equal(JSON.parse(stdout).data.code, 'optical.missing_dependency')
+  })
 
   it('renders every response type a command declares, including token.results', () => {
     const { envelope } = json(['token', 'on', 'media', 'surface'])

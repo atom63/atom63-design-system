@@ -29,7 +29,8 @@
       "automated": [
         "`check:craft` `physical-properties` requires logical margins and padding (`ms-2`, `ps-4`), but not their values.",
         "The density axis scales the space tokens, so a result built on the scale stays proportional at every density.",
-        "`atom63 spacing <screenshot.png>` measures the ink gaps of a screenshot and flags each one more than 2px from its step."
+        "`atom63 spacing <screenshot.png>` measures the ink gaps of a screenshot and flags each one more than 2px from its step.",
+        "`atom63 optical <url>` fails when buttons stand closer together, or to a line, than the space inside them suggests."
       ],
       "judged": "Which steps are used, whether the ratio holds, whether proximity matches grouping, and whether an optical correction was made in whole steps."
     },
@@ -59,7 +60,8 @@
       "automated": [
         "`check:control-alignment` renders the recipes in Chromium and fails when controls of the same size step differ in height.",
         "`check:craft` `physical-properties` keeps edges logical, so they mirror in right-to-left languages.",
-        "The runtime craft check `nested-radius` fails a story where a surface is rounder than the container it sits close inside."
+        "The runtime craft check `nested-radius` fails a story where a surface is rounder than the container it sits close inside.",
+        "`atom63 optical <url>` opens a page at phone and desktop width and fails on near misses: content a few pixels off the shared edge, icons and labels off centre, rows that differ a little in height. `docs-visual` runs it on the theme review page."
       ],
       "judged": "Which edges a layout uses, text alignment, baselines across components, and optical alignment of icons."
     },
