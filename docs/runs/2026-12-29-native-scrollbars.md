@@ -25,7 +25,7 @@ YZ, on a Quick Look screenshot of OS63: 「scrollbar needs to use scrollarea app
 ## Open
 
 - os63 takes the beta in its own pull request (atom63/os63 #40).
-- slides (15 boxes, 7 already with `scrollbar-reveal`) and resume (2) still scroll natively; neither has the beta yet.
+- The slides and resume fixes are merged and wait for their npm releases.
 - atom63-learn is paused and was not scanned.
 - Real Windows, Safari and Firefox were not checked in any app.
 
@@ -37,12 +37,16 @@ YZ, on a Quick Look screenshot of OS63: 「scrollbar needs to use scrollarea app
 | atom63-creative | #505 | The board's review page and its prompt |
 | harness | #172 | Nothing |
 | axis (atom63/tools until 2026-12-28, now archived) | #10 | The phone editor's layers and sheet |
+| slides | #12 | The player and the editor. No design system in the package, so its own CSS drops the track |
+| resume | #6 | The viewer and the editor, the same way; the PDF is identical |
 
 - **`modal={false}` draws no scrim since ui-react beta.73.** atom63.io's project and resume window lost its blurred page
   with no type error or failing test; before and after screenshots showed it. To keep one, put `DialogOverlay` in a
   `DialogPortal` of its own before `DialogContent`.
 - **Do not paint a `ScrollArea`** (background, border, radius): `no-component-override` reports it. Paint a box around it,
   without `overflow-hidden`, which cuts the viewport's focus ring.
+- **A package without the design system sets `scrollbar-color` on its root only.** It is inherited, so a host on
+  `@atom63/styles` still wins; on the box that scrolls it would switch the host's bar off.
 - **A phone's `1rem` is 16px again**, so an app's own rem sizes there shrink by 6%.
 - **pnpm 12 holds back a version younger than a day** and writes a `pnpm-workspace.yaml`. Where CI runs pnpm 10, take a
   fresh beta with that version (`corepack pnpm@10 …`).
