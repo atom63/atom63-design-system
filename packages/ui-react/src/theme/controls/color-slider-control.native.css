@@ -17,11 +17,38 @@
   min-inline-size: 0;
 }
 
-.a63-ColorSlider .a63-Slider-track {
-  background: var(--color-slider-track);
+/* The thumb travels half of itself in from both ends, so the band and the thumb at its end keep to the column the
+   control is in. Its touch target reaches over the line above and below: it takes no room of its own, and the band sits
+   as near its name as any other control. */
+.a63-ColorSlider .a63-Slider {
+  --color-slider-inset: calc(var(--a63-slider-thumb-thickness, var(--slider-thumb)) / 2);
+
+  margin-block: calc(
+    (var(--slider-thumb) - max(var(--slider-thumb), var(--a63-control-min-size))) / 2
+  );
 }
 
-.a63-ColorSlider:dir(rtl) .a63-Slider-track {
+.a63-ColorSlider .a63-Slider-control {
+  box-sizing: border-box;
+  padding-inline: var(--color-slider-inset);
+}
+
+.a63-ColorSlider .a63-Slider-track {
+  background: none;
+  box-shadow: none;
+}
+
+.a63-ColorSlider .a63-Slider-track::before {
+  position: absolute;
+  inset-block: 0;
+  inset-inline: calc(-1 * var(--color-slider-inset));
+  border-radius: inherit;
+  background: var(--color-slider-track);
+  box-shadow: var(--a63-track-shadow, none);
+  content: '';
+}
+
+.a63-ColorSlider:dir(rtl) .a63-Slider-track::before {
   background: var(--color-slider-track-rtl);
 }
 
