@@ -142,6 +142,6 @@ export const gridColumns = defineRule({
 export const nativeScroll = defineRule({
   description: "Scroll with ScrollArea, not with the browser's own scrollbar.",
   message:
-    "`{{match}}` scrolls with the browser's own scrollbar, which takes room from the content on Windows and stays hidden on most Macs and in headless screenshots. Use `ScrollArea` (`atom63 component scroll-area`). Where it does not fit, add `scrollbar-reveal`, or `scrollbar-none` to a row that shows in another way that it scrolls.",
+    "`{{match}}` scrolls with the browser's own scrollbar, which takes room from the content on Windows and stays hidden on most Macs and in headless screenshots. Use `ScrollArea` (`atom63 component scroll-area`). Where it does not fit, add `scrollbar-reveal`, or `scrollbar-none` to a row that shows in another way that it scrolls, in the same class string.",
   find: fromCraft('native-scroll'),
 })

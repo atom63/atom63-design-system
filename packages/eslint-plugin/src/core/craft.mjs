@@ -247,12 +247,15 @@ const GRID_COLUMNS_PROPERTY = /^(?:grid-template-columns|grid-template|grid)$/
 const GRID_DISPLAY_UTILITY = /^(?:inline-)?grid$/
 const GRID_COLUMNS_UTILITY =
   /^(?:grid-cols-|grid-flow-col|\[grid-template-columns:|\[grid-template:|\[grid:)/
-const NATIVE_SCROLL_UTILITY = /^overflow-(?:[xy]-)?(?:auto|scroll)$/
+const NATIVE_SCROLL_UTILITY =
+  /^(?:overflow-(?:[xy]-)?(?:auto|scroll)|\[overflow(?:-[xy])?:(?:auto|scroll)\])$/
 const OVERFLOW_PROPERTY = /^overflow(?:-(?:x|y|inline|block))?$/
 const SCROLLBAR_HANDLED =
   /(?<![\w-])(?:scrollbar-none|no-scrollbar|scrollbar-reveal|\[scrollbar-width:none\])(?![\w-])/
 const CLASS_NAME = /^[!@\-[a-z0-9][^A-Z]*$/
-const CLASS_STRING = /(["'`])((?:(?!\1)[^\\]|\\.)*)\1/g
+// A quote right after a letter is an apostrophe (`Don't`), and a `'` string ends on its
+// own line; without both, prose in JSX pairs with the next class list's quote.
+const CLASS_STRING = /((?<!\w)(?!'[^'\n]*\n)["']|`)((?:(?!\1)[^\\]|\\.)*)\1/g
 // Strings that name something rather than style it: the value of an `id`,
 // `key` or `name` (an object property or a JSX attribute), and a key read out
 // of a map (`tokens['text-primary']`). They can look like utilities
@@ -487,7 +490,10 @@ export function scanCss(css, { knownTokens, tiers, literals = false } = {}) {
   const blocks = []
   const closeBlock = () => {
     const block = blocks.pop()
-    if (block?.scroll && !block.hidesScrollbar) {
+    // A nested `@media` or `@container` styles the same box as the block around it.
+    const box = [block]
+    while (box.at(-1)?.conditional) box.push(blocks.at(-box.length))
+    if (block?.scroll && !box.some(part => part?.hidesScrollbar)) {
       found.push({ rule: 'native-scroll', match: block.scroll, line: block.scrollLine })
     }
     if (block?.display && !block.columns) {
@@ -503,7 +509,7 @@ export function scanCss(css, { knownTokens, tiers, literals = false } = {}) {
     const text = body.trim()
     if (m[2] === '{') {
       selectors.push(text)
-      blocks.push({})
+      blocks.push({ conditional: text.startsWith('@') })
     }
     if (!text) {
       if (m[2] === '}') {
@@ -524,6 +530,12 @@ export function scanCss(css, { knownTokens, tiers, literals = false } = {}) {
     }
     // A declaration that ends its block (no trailing `;`) closes the block too.
     if (m[2] === '}') statement.lastIndex = m.index + body.length
+    if (text.startsWith('@apply') && !SCROLLBAR_HANDLED.test(text)) {
+      const applied = text
+        .split(/\s+/)
+        .find(name => NATIVE_SCROLL_UTILITY.test(name.split(':').at(-1)))
+      if (applied) found.push({ rule: 'native-scroll', match: applied, line })
+    }
     const colon = text.indexOf(':')
     if (colon === -1 || text.startsWith('@')) continue
     const property = text.slice(0, colon).trim()
@@ -725,7 +737,9 @@ function nativeScroll(src) {
     .map(match => [match.index, match.index + match[0].length])
   const found = []
   for (const match of src.matchAll(/[^\s"'`{}]+/g)) {
-    const utility = match[0].slice(match[0].lastIndexOf(':') + 1).replace(/^!|!$/g, '')
+    const utility = match[0]
+      .replace(/^(?:.*:)?(?=!?(?:overflow-|\[overflow))/, '')
+      .replace(/^!|!$/g, '')
     if (!NATIVE_SCROLL_UTILITY.test(utility)) continue
     if (handled.some(([start, end]) => match.index >= start && match.index < end)) continue
     found.push({ rule: 'native-scroll', match: match[0], line: lineAt(src, match.index) })
