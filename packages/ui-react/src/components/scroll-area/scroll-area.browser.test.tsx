@@ -12,7 +12,7 @@ it('hovering an area shows its own scrollbar, not those of the areas inside it',
     <ScrollArea className="outer" showScrollbarOnHover style={{ height: 200, width: 200 }}>
       <p data-testid="text">Outer</p>
       <ScrollArea className="inner" showScrollbarOnHover style={{ height: 80, width: 200 }}>
-        <div style={{ height: 400 }} />
+        <div data-testid="inner-content" style={{ height: 400 }} />
       </ScrollArea>
       <div style={{ height: 400 }} />
     </ScrollArea>
@@ -22,7 +22,10 @@ it('hovering an area shows its own scrollbar, not those of the areas inside it',
     if (!bar) throw new Error(`no scrollbar in ${area}`)
     return getComputedStyle(bar).opacity
   }
+  // Start inside the inner area, so its bar has to fade out again.
+  await userEvent.hover(getByTestId('inner-content'))
+  await expect.poll(() => opacity('inner')).toBe('1')
   await userEvent.hover(getByTestId('text'))
   await expect.poll(() => opacity('outer')).toBe('1')
-  expect(opacity('inner')).toBe('0')
+  await expect.poll(() => opacity('inner')).toBe('0')
 })

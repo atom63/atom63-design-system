@@ -145,7 +145,7 @@
     var(--feedback-state-accent) var(--a63-mix-tone-edge),
     transparent
   );
-  border-radius: var(--a63-radius-control);
+  border-radius: var(--a63-control-radius);
   background-color: color-mix(
     in oklab,
     var(--feedback-state-accent) var(--a63-mix-tone-wash),

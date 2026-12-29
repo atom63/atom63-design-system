@@ -118,7 +118,7 @@
       }
     },
     {
-      "description": "A row: at least space-8 tall, padded space-2 by space-3, lg radius, the favicon space-3 from the text.",
+      "description": "A row: at least space-8 tall, padded space-2 by space-3, the frame’s corner less its padding and the list’s inset, the favicon space-3 from the text.",
       "part": "row",
       "when": {},
       "properties": {
@@ -142,7 +142,55 @@
           "var": "--a63-space-3"
         },
         "border-radius": {
-          "var": "--radius-lg"
+          "fn": "min",
+          "args": [
+            {
+              "var": "--radius-lg"
+            },
+            {
+              "fn": "max",
+              "args": [
+                {
+                  "calc": {
+                    "op": "-",
+                    "args": [
+                      {
+                        "op": "-",
+                        "args": [
+                          {
+                            "var": "--a63-surface-radius",
+                            "fallback": {
+                              "var": "--radius-2xl"
+                            }
+                          },
+                          {
+                            "var": "--a63-space-1"
+                          }
+                        ]
+                      },
+                      {
+                        "var": "--a63-space-2"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "fn": "min",
+                  "args": [
+                    {
+                      "var": "--a63-surface-radius",
+                      "fallback": {
+                        "var": "--radius-2xl"
+                      }
+                    },
+                    {
+                      "var": "--radius-xs"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
         },
         "background-color": {
           "keyword": "transparent"
@@ -213,7 +261,7 @@
       }
     },
     {
-      "description": "The favicon: a tile two space-3 steps square, on a faint veil inside a faint edge.",
+      "description": "The favicon: a tile two space-3 steps square, on a faint veil inside a faint edge, never rounder than the panel.",
       "part": "favicon",
       "when": {},
       "properties": {
@@ -243,7 +291,28 @@
           "var": "--a63-space-1"
         },
         "border-radius": {
-          "var": "--radius-md"
+          "fn": "min",
+          "args": [
+            {
+              "var": "--radius-md"
+            },
+            {
+              "calc": {
+                "op": "-",
+                "args": [
+                  {
+                    "var": "--a63-surface-radius",
+                    "fallback": {
+                      "var": "--radius-2xl"
+                    }
+                  },
+                  {
+                    "var": "--a63-space-1"
+                  }
+                ]
+              }
+            }
+          ]
         },
         "background-color": {
           "mix": {
@@ -299,7 +368,7 @@
       }
     },
     {
-      "description": "With no favicon, or one that fails to load, the tile shows a dot of the primary action colour on a quiet muted fill.",
+      "description": "With no favicon, or one that fails to load, the tile shows a dot of the primary action colour on a quiet muted fill, never rounder than the panel.",
       "part": "favicon-fallback",
       "when": {},
       "properties": {
@@ -329,7 +398,28 @@
           "var": "--a63-space-1"
         },
         "border-radius": {
-          "var": "--radius-md"
+          "fn": "min",
+          "args": [
+            {
+              "var": "--radius-md"
+            },
+            {
+              "calc": {
+                "op": "-",
+                "args": [
+                  {
+                    "var": "--a63-surface-radius",
+                    "fallback": {
+                      "var": "--radius-2xl"
+                    }
+                  },
+                  {
+                    "var": "--a63-space-1"
+                  }
+                ]
+              }
+            }
+          ]
         },
         "background-color": {
           "mix": {

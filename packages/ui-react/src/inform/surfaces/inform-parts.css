@@ -215,16 +215,22 @@
   gap: var(--a63-space-2);
 }
 
-/* The thumbnail: a space-6 × 2 square in the surface radius, on the muted surface while it loads. */
+/* The thumbnail: a space-6 × 2 square in the surface radius, or the overlay radius where that is tighter, on the muted surface while it loads. */
 .a63-InformThumbnail {
   inline-size: calc(var(--a63-space-6) * 2);
   block-size: calc(var(--a63-space-6) * 2);
-  border-radius: var(--a63-surface-radius, var(--radius-lg));
+  border-radius: min(
+    var(--a63-surface-radius, var(--radius-lg)),
+    var(--a63-overlay-radius, var(--radius-lg))
+  );
   background-color: var(--a63-surface-muted);
 }
 
-/* The media plate: in the surface radius, on the muted surface while it loads. */
+/* The media plate: in the surface radius, or the overlay radius where that is tighter, on the muted surface while it loads. */
 .a63-InformMedia {
-  border-radius: var(--a63-surface-radius, var(--radius-lg));
+  border-radius: min(
+    var(--a63-surface-radius, var(--radius-lg)),
+    var(--a63-overlay-radius, var(--radius-lg))
+  );
   background-color: var(--a63-surface-muted);
 }

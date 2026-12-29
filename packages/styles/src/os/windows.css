@@ -163,6 +163,7 @@
   [data-slot='os-launcher'][data-launcher-variant='taskbar']
   [data-slot='os-launcher-item'],
 [data-a63-os='windows'] [data-slot='os-app-center-trigger'][data-app-center-variant='start-menu'],
+[data-a63-os='windows'] [data-slot='os-launcher-task-view'],
 [data-a63-os='windows'] [data-slot='os-launcher-widgets'],
 [data-a63-os='windows'] [data-slot='os-launcher-quick-settings'],
 [data-a63-os='windows'] [data-slot='os-launcher-clock'] {
@@ -182,6 +183,7 @@
     :hover,
     :focus-visible
   ),
+[data-a63-os='windows'] [data-slot='os-launcher-task-view']:is(:hover, :focus-visible),
 [data-a63-os='windows'] [data-slot='os-launcher-widgets']:is(:hover, :focus-visible),
 [data-a63-os='windows'] [data-slot='os-launcher-quick-settings']:is(:hover, :focus-visible),
 [data-a63-os='windows'] [data-slot='os-launcher-clock']:is(:hover, :focus-visible) {
@@ -193,6 +195,7 @@
   [data-slot='os-launcher-item'][data-focused],
 [data-a63-os='windows']
   [data-slot='os-app-center-trigger'][data-app-center-variant='start-menu'][data-active],
+[data-a63-os='windows'] [data-slot='os-launcher-task-view'][data-active],
 [data-a63-os='windows'] [data-slot='os-launcher-widgets'][data-active],
 [data-a63-os='windows'] [data-slot='os-launcher-quick-settings'][data-active],
 [data-a63-os='windows'] [data-slot='os-launcher-clock'][data-active] {

@@ -65,7 +65,26 @@ When a component has an outer rounded surface and inner children, the inner radi
 
 That is why several components use `calc(var(--radius-lg) - 1px)` or similar values for pseudo-elements and nested controls. The inner corner follows the outer corner instead of inventing a new shape.
 
+A part that follows its container reads the container's corner and subtracts the gap, so the two stay concentric in every theme and on every step of the radius axis:
+
+```css
+border-radius: max(calc(outer - gap), min(outer, var(--radius-xs)));
+```
+
+The second half is for a gap wider than the corner, as in Aqua, whose dialogs are only 6px round: the part keeps a small corner, never rounder than its container.
+
 Card does this on its own: it draws the 3xl corner on a page, `--radius-lg` inside a dialog, sheet, drawer or frame panel, and `--radius-md` inside a popover, so it is never rounder than the surface around it. In a panel you draw yourself, pass it `nested`. The Storybook craft check `nested-radius` fails a story that gets this wrong.
+
+### One corner for each role
+
+Pick a corner by what a surface is, not by how round it should look. Two surfaces with one role share one corner, and a theme changes the role, not the component.
+
+| Role | Components | Modern | Token a theme sets |
+|------|------------|--------|--------------------|
+| Dialog | Dialog, AlertDialog, Command, Card `variant="glass"` | `--radius-xl` (14px) | `--a63-dialog-radius`, `--a63-command-popup-radius` |
+| Popup | DropdownMenu, Popover, Select, toasts | `--radius-lg` (10px) | `--a63-overlay-radius`, `--a63-menu-popup-radius` |
+| Hint | Tooltip, HoverCard | `--radius-md` (8px) | `--a63-overlay-radius` |
+| Control | Button, Input, Select's trigger | `--radius-lg` (10px) | `--a63-control-radius` |
 
 ## Usage guidance
 

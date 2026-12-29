@@ -285,9 +285,9 @@
   opacity: 0;
 }
 
-/* The close button: an unfilled icon button at the control radius, in secondary text. */
+/* The close button: an unfilled icon button at the control radius, never rounder than the popup, in secondary text. */
 .a63-Dialog-popup .a63-Dialog-close-button {
-  border-radius: var(--a63-radius-control);
+  border-radius: min(var(--a63-control-radius), var(--dialog-radius));
   background-color: var(--a63-dialog-close-background, transparent);
   color: var(--a63-dialog-close-label, var(--a63-text-secondary));
   box-shadow: var(--a63-dialog-close-shadow, none);

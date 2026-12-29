@@ -245,31 +245,67 @@
     },
     {
       "description": "glass: the material of the theme’s menus, for a panel that floats over a picture or a desktop: the menu fill over the overlay backdrop, with the overlay edge and shadow and the command palette’s corner. A theme with solid menus draws it solid.",
-      "when": { "variant": "glass" },
+      "when": {
+        "variant": "glass"
+      },
       "slots": {
         "radius": {
           "var": "--a63-command-popup-radius",
-          "fallback": { "var": "--a63-overlay-radius", "fallback": { "var": "--radius-2xl" } }
+          "fallback": {
+            "var": "--a63-overlay-radius",
+            "fallback": {
+              "var": "--radius-xl"
+            }
+          }
         }
       },
       "properties": {
-        "border-width": { "var": "--a63-overlay-border-width" },
-        "border-style": { "var": "--a63-overlay-border-style" },
+        "border-width": {
+          "var": "--a63-overlay-border-width"
+        },
+        "border-style": {
+          "var": "--a63-overlay-border-style"
+        },
         "background-color": {
           "var": "--a63-menu-popup-background",
-          "fallback": { "var": "--a63-surface-overlay" }
+          "fallback": {
+            "var": "--a63-surface-overlay"
+          }
         },
         "background-image": {
-          "list": [{ "var": "--a63-overlay-gloss" }, { "var": "--a63-overlay-texture-image" }]
+          "list": [
+            {
+              "var": "--a63-overlay-gloss"
+            },
+            {
+              "var": "--a63-overlay-texture-image"
+            }
+          ]
         },
         "background-blend-mode": {
-          "list": [{ "keyword": "normal" }, { "var": "--a63-overlay-texture-blend" }]
+          "list": [
+            {
+              "keyword": "normal"
+            },
+            {
+              "var": "--a63-overlay-texture-blend"
+            }
+          ]
         },
-        "backdrop-filter": { "var": "--a63-overlay-backdrop" },
+        "backdrop-filter": {
+          "var": "--a63-overlay-backdrop"
+        },
         "box-shadow": {
           "list": [
-            { "var": "--a63-overlay-inner-shadow", "fallback": { "keyword": "none" } },
-            { "var": "--a63-overlay-shadow" }
+            {
+              "var": "--a63-overlay-inner-shadow",
+              "fallback": {
+                "keyword": "none"
+              }
+            },
+            {
+              "var": "--a63-overlay-shadow"
+            }
           ]
         }
       }

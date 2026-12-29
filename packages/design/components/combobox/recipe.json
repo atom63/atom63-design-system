@@ -5,7 +5,7 @@
   "axes": ["size", "variant"],
   "rules": [
     {
-      "description": "The chips frame is ComboboxInput's InputGroup (Input's recipe draws its box in every size, variant and state); it grows as its chips wrap, never shorter than the field's height, with a tight step above and below each chip row and before the first chip.",
+      "description": "The chips frame is ComboboxInput's InputGroup (Input's recipe draws its box in every size, variant and state); it grows as its chips wrap, never shorter than the field's height, with a tight step above and below each chip row and before the first chip. A chip’s corner is the field’s less its edge and the step around the chip, so the two stay concentric.",
       "part": "chips",
       "when": {},
       "properties": {
@@ -20,6 +20,59 @@
         },
         "padding-inline-start": {
           "var": "--a63-spacing-tight"
+        }
+      },
+      "slots": {
+        "chip-radius": {
+          "fn": "min",
+          "args": [
+            {
+              "var": "--a63-control-radius"
+            },
+            {
+              "fn": "max",
+              "args": [
+                {
+                  "calc": {
+                    "op": "-",
+                    "args": [
+                      {
+                        "op": "-",
+                        "args": [
+                          {
+                            "var": "--a63-field-radius",
+                            "fallback": {
+                              "var": "--a63-control-radius"
+                            }
+                          },
+                          {
+                            "var": "--a63-control-border-width"
+                          }
+                        ]
+                      },
+                      {
+                        "var": "--a63-space-1"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "fn": "min",
+                  "args": [
+                    {
+                      "var": "--a63-field-radius",
+                      "fallback": {
+                        "var": "--a63-control-radius"
+                      }
+                    },
+                    {
+                      "var": "--radius-xs"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
         }
       }
     },
@@ -187,7 +240,17 @@
       }
     },
     {
-      "description": "The remove button: a square of the chip’s own type, a small corner, no fill, in the chip’s ink at rest weight.",
+      "description": "A chip takes the corner its frame gives it.",
+      "part": "chip",
+      "when": {},
+      "properties": {
+        "border-radius": {
+          "ref": "combobox.chip-radius"
+        }
+      }
+    },
+    {
+      "description": "The remove button: a square of the chip’s own type, the chip’s corner, no fill, in the chip’s ink at rest weight.",
       "part": "chip-remove",
       "when": {},
       "properties": {
@@ -198,7 +261,7 @@
           "dim": [1.25, "em"]
         },
         "border-radius": {
-          "var": "--radius-sm"
+          "ref": "combobox.chip-radius"
         },
         "background-color": {
           "keyword": "transparent"

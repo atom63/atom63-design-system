@@ -137,7 +137,7 @@ export const rules = [
     rule: 'Nest corners: a surface close inside a rounded one takes a smaller radius step, never a larger one. A Card steps down by itself inside a Dialog, Sheet, Drawer, Popover or FramePanel; in a panel you draw, pass it `nested`.',
     why: 'Corners that share a frame are read together: a card rounder than its panel looks like a pill dropped into a box, and a short one turns into a pill.',
     unchecked:
-      "the corners meet at render time, so the source does not show which surface sits in which; the Storybook craft test `nested-radius` checks the system's own stories.",
+      "the corners meet at render time, so the source does not show which surface sits in which; the Storybook craft test `nested-radius` checks the system's own stories, and `docs-visual` every part on the theme review page.",
   },
   {
     id: 'scroll-area',
