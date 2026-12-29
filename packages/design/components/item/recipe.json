@@ -1036,7 +1036,17 @@
       "when": {},
       "properties": {
         "padding-inline": {
-          "var": "--a63-space-4"
+          "calc": {
+            "op": "+",
+            "args": [
+              {
+                "var": "--a63-space-3"
+              },
+              {
+                "var": "--a63-control-border-width"
+              }
+            ]
+          }
         },
         "padding-block-end": {
           "var": "--a63-space-2"
@@ -1068,7 +1078,17 @@
       "when": {},
       "properties": {
         "padding-inline": {
-          "var": "--a63-space-4"
+          "calc": {
+            "op": "+",
+            "args": [
+              {
+                "var": "--a63-space-3"
+              },
+              {
+                "var": "--a63-control-border-width"
+              }
+            ]
+          }
         },
         "padding-block-start": {
           "var": "--a63-space-2"

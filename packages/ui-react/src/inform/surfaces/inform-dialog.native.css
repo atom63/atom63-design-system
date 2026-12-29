@@ -17,6 +17,20 @@
   min-inline-size: 0;
 }
 
+/* The icon's box is one line of the small type. Beside a title it moves to the middle of the title's first line. */
+.a63-InformDialog-row:has(> .a63-InformDialog-text > .a63-Dialog-title) {
+  --title-lead: calc(
+    (
+        min(
+            var(--typography-base-font-size) * 1.0667,
+            var(--typography-sm-font-size) * var(--a63-dialog-caption-size, 9)
+          ) *
+          var(--a63-dialog-caption-line-height, 1.375) - var(--typography-sm-font-size) * 1.375
+      ) /
+      2
+  );
+}
+
 /*
  * Where a theme draws the title as a caption bar, the bar runs under the icon to the popup's
  * edge and the icon rides on it in the label's colour, as a window's caption carries one. With
@@ -27,7 +41,7 @@
   z-index: var(--z-layer-default);
   margin-block-start: calc(
     var(--a63-dialog-caption-inset, var(--a63-space-4)) - var(--a63-space-4) +
-      var(--a63-dialog-caption-padding, 0px)
+      var(--a63-dialog-caption-padding, 0px) + var(--title-lead, 0px)
   );
   color: var(--a63-dialog-caption-label, currentColor);
 }

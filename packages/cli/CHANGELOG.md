@@ -1,5 +1,21 @@
 # @atom63/cli
 
+## 0.1.0-beta.48
+
+### Minor Changes
+
+- [#1124](https://github.com/atom63/atom63-design-system/pull/1124) [`535dcc7`](https://github.com/atom63/atom63-design-system/commit/535dcc7819eafaa2248afc8595e238eebb3a01d9) Thanks [@atom63](https://github.com/atom63)! - `atom63 optical <url>` measures the small misses a person sees at once: content off the shared edge, icons and labels
+  off centre, buttons too close for the space inside them, cut text, a part rounder than its box and menus from outside
+  the system. `--shots` saves enlarged crops in light and dark. Tests can run the same rules through
+  `measureOptical` from `@atom63/cli/optical`. A new rule, `optical-pass`, makes it a step before any screen is shown.
+
+### Patch Changes
+
+- [#1116](https://github.com/atom63/atom63-design-system/pull/1116) [`78bf886`](https://github.com/atom63/atom63-design-system/commit/78bf8861ecc7b2758ab78bb9078553be0d27421a) Thanks [@atom63](https://github.com/atom63)! - - `SidebarInset` takes `scroll="region"`: from the `md` step the content area is as tall as the window and scrolls inside itself, by pointer and keyboard. Beside an inset sidebar it draws the theme's surface edge. The default, `document`, scrolls the page as before.
+  - `MediaTile` takes `labelLines` and `descriptionLines`, 1 (the default) to 3. In a row of tiles of different heights the actions now line up at the bottom, and the whole tile answers a press.
+  - `CopyButton` shows and toasts translated words: `UILabels` gains `copiedShort` ("Copied!") and `copyFailed`. `copiedLabel` also sets the visible confirmation, and `CopyButtonFeedback` takes it too. An explicit `label`, or `aria-label`, now names a button with text; start it with the text shown.
+  - `atom63Styles({ clientOnly: true })` leaves the whole stylesheet out of the build of an app with no server build. The starters set it.
+
 ## 0.1.0-beta.47
 
 ### Patch Changes

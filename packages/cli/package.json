@@ -1,6 +1,6 @@
 {
   "name": "@atom63/cli",
-  "version": "0.1.0-beta.47",
+  "version": "0.1.0-beta.48",
   "description": "Query the Atom63 design system from the command line or an MCP host: components, contracts, tokens, examples and docs",
   "license": "MIT",
   "repository": {
@@ -15,6 +15,10 @@
   "exports": {
     ".": "./src/core.mjs",
     "./agents-md": "./src/agents-md.mjs",
+    "./optical": {
+      "types": "./src/optical.d.mts",
+      "default": "./src/optical.mjs"
+    },
     "./agent-index.json": "./generated/agent-index.json",
     "./package.json": "./package.json"
   },

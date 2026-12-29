@@ -14,6 +14,7 @@ import { check } from './check.mjs'
 import { api, component, docsPage, example, rules, search, searchKinds, token } from './core.mjs'
 import { gap, gapKinds } from './gap.mjs'
 import { spacing } from './ink.mjs'
+import { optical } from './optical-run.mjs'
 import { build, copy, template, templateKinds } from './templates.mjs'
 
 export const commands = [
@@ -149,6 +150,40 @@ export const commands = [
     run: (_, { file, axis, scale }) => spacing(file, { axis, scale }),
   },
   {
+    name: 'optical',
+    summary:
+      "Open a page at phone and desktop width and measure the small misses a person sees at once: content off the page's edge, buttons too close for the space inside them, icons and labels off centre, rows a little uneven, text cut off, corners rounder than their box. With --shots, also saves enlarged light and dark screenshots to judge by eye. Needs Playwright in the project; exits 1 when it finds something.",
+    args: [{ name: 'url', description: 'The page, e.g. http://localhost:5173/settings.' }],
+    // Saves pictures and starts a browser, so it is no read-only MCP tool.
+    writes: true,
+    flags: [
+      {
+        name: 'margin',
+        type: 'number',
+        description:
+          'The page margin on a phone in px, e.g. 16. Without it, the edge most lines share counts.',
+      },
+      {
+        name: 'scope',
+        type: 'string',
+        description: 'A selector for the part to measure, e.g. "main"; the whole page by default.',
+      },
+      {
+        name: 'ignore',
+        type: 'string',
+        description: 'A selector for parts to leave out, e.g. ".map".',
+      },
+      {
+        name: 'shots',
+        type: 'string',
+        description: 'A folder for the screenshots and their enlarged crops.',
+      },
+    ],
+    returns: ['optical.report'],
+    exitCode: envelope => (envelope.data.findings.length === 0 ? 0 : 1),
+    run: (_, input) => optical(input),
+  },
+  {
     name: 'gap',
     summary:
       'When the system lacks a token, component, variant or pattern you need, draft the issue that records the gap in the design system (labelled source-gap) instead of writing a local value: its title and body, a prefilled new-issue link and a gh command. Opens nothing itself.',
@@ -261,6 +296,9 @@ export const errorCodes = [
   'check.path_outside_project',
   'gap.empty_need',
   'gap.unknown_kind',
+  'optical.missing_dependency',
+  'optical.unreachable',
+  'optical.no_match',
 ]
 
 /** The self-describing manifest an agent reads once to learn the interface. */

@@ -72,6 +72,9 @@ const packages = {
     'agent.page-controls': 'dist/page-controls/index.d.ts',
     'agent.react': 'dist/react/index.d.ts',
   },
+  'packages/cli': {
+    'cli.optical': 'src/optical.d.mts',
+  },
 }
 
 /* Resolve workspace packages the way consumers do (published .d.ts), not
