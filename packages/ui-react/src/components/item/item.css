@@ -109,7 +109,8 @@
   content: '';
   position: absolute;
   inset-block-start: 0;
-  inset-inline: var(--a63-space-4) 0;
+  /* From the row text: its padding and its border. */
+  inset-inline: calc(var(--a63-space-3) + var(--a63-control-border-width)) 0;
   height: var(--a63-control-border-width);
   background-color: var(--a63-border-subtle);
 }
@@ -849,7 +850,7 @@
 
 /* The group caption: outside the card, in line with the row text, in secondary footnote text, upper case, two units above the card. */
 .a63-ItemGroupLabel {
-  padding-inline: var(--a63-space-4);
+  padding-inline: calc(var(--a63-space-3) + var(--a63-control-border-width));
   padding-block-end: var(--a63-space-2);
   color: var(--a63-text-secondary);
   font-size: var(--a63-type-footnote-font-size, var(--a63-control-font-size-xs));
@@ -860,7 +861,7 @@
 
 /* The group note: in line with the row text, in secondary footnote text, two units under the card. */
 .a63-ItemGroupDescription {
-  padding-inline: var(--a63-space-4);
+  padding-inline: calc(var(--a63-space-3) + var(--a63-control-border-width));
   padding-block-start: var(--a63-space-2);
   color: var(--a63-text-secondary);
   font-size: var(--a63-type-footnote-font-size, var(--a63-control-font-size-xs));

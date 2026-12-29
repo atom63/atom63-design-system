@@ -21,18 +21,7 @@ const IGNORE = [
  * Found when the check came in and waiting for a fix, by set. An entry that no longer happens fails
  * too, so none outlives its fix.
  */
-const WAITING: Record<string, string[]> = {
-  // The label and the description of an Item group start 3px after the words of its items.
-  Parts: ['aqua', 'macos', 'modern', 'retro', 'terminal', 'windows'].flatMap(theme => [
-    `${theme}: edge, item-group-description "Messages stay here for 30 days." starts 16px in, the page 13px`,
-    `${theme}: edge, item-group-label "Inbox" starts 16px in, the page 13px`,
-  ]),
-  // The icon of the dialog stands above the middle of its title.
-  'Full screen': ['aqua', 'macos', 'windows'].map(
-    theme =>
-      `${theme} inform-dialog: label, dialog-title "Before you continue" stands 2.1px below the middle of the icon beside it`
-  ),
-}
+const WAITING: Record<string, string[]> = {}
 
 const CORNER: OpticalRule[] = ['corner']
 

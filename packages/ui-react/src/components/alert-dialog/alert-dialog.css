@@ -257,14 +257,14 @@
   height: 1.5rem;
 }
 
-/* The title: semibold at the xl type step on one line height, in primary text. */
+/* The title: semibold at the xl type step and its line height, since a question often takes two lines, in primary text. */
 .a63-AlertDialog-popup .a63-AlertDialog-title {
   font-size: min(
     var(--typography-xl-font-size),
     calc(var(--typography-sm-font-size) * var(--a63-dialog-caption-size, 9))
   );
   font-weight: var(--a63-dialog-caption-font-weight, var(--font-weight-semibold));
-  line-height: var(--a63-dialog-caption-line-height, 1);
+  line-height: var(--a63-dialog-caption-line-height, var(--typography-xl-line-height));
   color: var(--a63-dialog-caption-label, var(--a63-text-primary));
   background-color: var(--a63-dialog-caption-background, transparent);
   background-image: var(--a63-dialog-caption-gloss, none);

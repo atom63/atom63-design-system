@@ -19,6 +19,8 @@ export const opticalRules = {
   grid: 'A grid of centred tiles is off the middle of its page.',
   cut: 'Text is cut off by its box with no ellipsis, or runs out of the window.',
   corner: 'A part is rounder than the box close around it.',
+  leading: 'The lines of a heading or a paragraph stand too close to each other.',
+  placed: 'A dialog is off the middle of the app window it belongs to.',
   foreign: 'A menu, listbox or select that is not drawn by the design system.',
 }
 
@@ -739,6 +741,61 @@ export function measureOptical({ scope, margin, rules, ignore } = {}) {
     }
   }
 
+  // --- leading ------------------------------------------------------------------------------
+
+  const checkLeading = root => {
+    for (const element of root.querySelectorAll('*')) {
+      if (element.closest('svg') || !isVisible(element) || isLeftOut(element)) continue
+      const text = [...element.childNodes].find(
+        node => node.nodeType === Node.TEXT_NODE && node.data.trim()
+      )
+      if (!text) continue
+      const size = Number.parseFloat(read(element).style.fontSize)
+      // Large display type is set tight on purpose.
+      if (size > 28) continue
+      const [first, second] = linesOf(text)
+      if (!first || !second) continue
+      const step = second.top - first.top
+      if (step > 0 && step < size * 1.12)
+        report('leading', element, `${px(step)} from line to line, for ${px(size)} type`)
+    }
+  }
+
+  // --- placed -------------------------------------------------------------------------------
+
+  const WINDOW = '[data-window-frame], [data-slot="window"]'
+  /** A dialog that stops the work under it, not a popover, a sheet or a tip beside its target. */
+  const isModal = dialog =>
+    dialog.matches('[role="alertdialog"]') || /(^|-)dialog-popup$/.test(dialog.dataset.slot ?? '')
+  const checkPlaced = root => {
+    const order = element => Number(read(element).style.zIndex) || 0
+    for (const dialog of root.querySelectorAll('[role="dialog"], [role="alertdialog"]')) {
+      if (dialog.matches(WINDOW) || !isModal(dialog) || !isVisible(dialog) || isLeftOut(dialog))
+        continue
+      const { box } = read(dialog)
+      // The window it is drawn in, or the front one under it.
+      const [under] = [...document.querySelectorAll(WINDOW)]
+        .filter(isVisible)
+        .filter(({ dataset }) => dataset.inactive === undefined)
+        .filter(one => {
+          const { box: frame } = read(one)
+          return (
+            one.contains(dialog) ||
+            (overlap(box, frame) > 0 && box.right > frame.left && box.left < frame.right)
+          )
+        })
+        .sort((a, b) => b.contains(dialog) - a.contains(dialog) || order(b) - order(a))
+      if (!under) continue
+      const off = middle(box, 'x') - middle(read(under).box, 'x')
+      if (Math.abs(off) > 4)
+        report(
+          'placed',
+          dialog,
+          `stands ${px(Math.abs(off))} ${off > 0 ? 'right' : 'left'} of the middle of its window`
+        )
+    }
+  }
+
   // --- foreign ------------------------------------------------------------------------------
 
   /** A slot of its own, or a part made for it right around it. One further up may be the whole app. */
@@ -787,6 +844,8 @@ export function measureOptical({ scope, margin, rules, ignore } = {}) {
     if (isOn('row')) checkRows(root)
     if (isOn('grid')) checkGrids(root, page)
     if (isOn('corner')) checkCorners(root)
+    if (isOn('leading')) checkLeading(root)
+    if (isOn('placed')) checkPlaced(root)
     if (isOn('foreign')) checkForeign(root)
     if (isOn('label') || isOn('cut')) {
       const ink = inkIn(root)
