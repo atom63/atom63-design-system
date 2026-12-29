@@ -12,12 +12,50 @@
   "retro/blue/light",
   "retro/blue/dark",
   "terminal/blue/light",
-  "terminal/blue/dark"
+  "terminal/blue/dark",
+  "windows/blue/light",
+  "windows/blue/dark"
  ],
  "tokens": {
   "--a63-glass-backdrop": {
    "source": "native-css",
    "trees": [
+    {
+     "seq": [
+      {
+       "fn": "blur",
+       "args": [
+        {
+         "var": "--blur-md"
+        }
+       ]
+      },
+      {
+       "fn": "saturate",
+       "args": [
+        1.25
+       ]
+      }
+     ]
+    },
+    {
+     "seq": [
+      {
+       "fn": "blur",
+       "args": [
+        {
+         "var": "--blur-md"
+        }
+       ]
+      },
+      {
+       "fn": "saturate",
+       "args": [
+        1.25
+       ]
+      }
+     ]
+    },
     {
      "seq": [
       {
@@ -239,6 +277,8 @@
  },
  "values": {
   "--blur-md": [
+   "12px",
+   "12px",
    "12px",
    "12px",
    "12px",

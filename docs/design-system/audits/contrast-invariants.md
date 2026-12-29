@@ -11,7 +11,7 @@ colour change is YZ's call: causes 1, 2, 3, 9 and 11, and cause 10 on the page, 
 
 70520 contexts:
 
-- **Grid:** theme (modern, aqua, macos, retro, terminal) × mode (light, dark) × brand (none, blue, orange, green, pink, violet, rose) ×
+- **Grid:** theme (modern, aqua, macos, retro, terminal, windows) × mode (light, dark) × brand (none, blue, orange, green, pink, violet, rose) ×
   surface palette (none, gray, mauve, slate, sage, olive, sand) × `--a63-surface-tint` at every whole percent from 0 to 100. The
   appearance slider writes integers, and the controller clamps them to 0–100. 49490 contexts.
 - **Wallpaper ramps:** brand `auto` with no plate, using the ramp the personalization controller

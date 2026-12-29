@@ -39,7 +39,7 @@ describe('SwatchTokenControl golden cells match Chromium', () => {
   // SegmentedControl's gel belongs to a bar one line tall; Aqua once stretched it over these cards.
   describe('keeps the tray free of gel in every theme', () => {
     afterEach(() => document.documentElement.removeAttribute('data-a63-theme'))
-    it.each(['modern', 'aqua', 'macos', 'retro', 'terminal'])('%s', async theme => {
+    it.each(['modern', 'aqua', 'macos', 'retro', 'terminal', 'windows'])('%s', async theme => {
       document.documentElement.setAttribute('data-a63-theme', theme)
       const { elements } = await draw('rest')
       expect(getComputedStyle(elements.root).backgroundImage).toBe('none')

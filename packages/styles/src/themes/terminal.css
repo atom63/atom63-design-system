@@ -558,6 +558,7 @@
       var(--a63-text-primary)
     );
     --a63-dialog-close-label: var(--a63-surface-page);
+    --a63-dialog-footer-background: transparent;
     --a63-field-background: var(--a63-if-light, var(--a63-surface-panel))
       var(--a63-if-dark, var(--a63-surface-page));
     --a63-field-shadow: 0 0 #0000;

@@ -13,7 +13,7 @@
  * primary Button's label is the Button. A checked checkbox, radio or switch is
  * form state the system paints in the accent, as the platform's
  * `accent-color` does, not a cue the view chose. So is a neutral selection,
- * Slider or Progress in a theme that paints those in the accent (macOS).
+ * Slider or Progress in a theme that paints those in the accent (macOS, Windows).
  */
 import composition from '../../../packages/design/policies/composition.json'
 import { toRgba } from './boundaries'

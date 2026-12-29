@@ -108,12 +108,23 @@
             "io.atom63.derive": {
               "fn": "max",
               "args": [
-                { "var": "--font-weight-medium", "fallback": 500 },
+                {
+                  "op": "*",
+                  "args": [
+                    { "var": "--font-weight-medium", "fallback": 500 },
+                    { "ref": "a63.control.font.weight-scale" }
+                  ]
+                },
                 { "ref": "a63.control.font.weight-min" }
               ]
             }
           },
           "$description": "Text ramp"
+        },
+        "weight-scale": {
+          "$type": "number",
+          "$value": 1,
+          "$description": "How heavy control text is against the medium weight. A theme with regular labels sets 0.8, and a font with heavier steps still raises it."
         },
         "weight-min": {
           "$type": "fontWeight",

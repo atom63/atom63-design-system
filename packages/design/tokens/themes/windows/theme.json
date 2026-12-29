@@ -1,0 +1,17 @@
+{
+  "$schema": "../../../schema/theme.schema.json",
+  "name": "Windows",
+  "summary": "Windows 11: lighter cards on a soft grey ground, controls with a firmer line at the foot, and acrylic menus.",
+  "modeSplit": true,
+  "defining": ["edge", "material"],
+  "levers": {
+    "edge": "A button has a hairline and a firmer line at its foot, and a field stands on one strong line; empty choices are drawn in that same line.",
+    "material": "Menus are acrylic: near opaque, with the desktop’s colour blurred through.",
+    "paint": "Cards and controls are a step lighter than the soft grey ground; the accent is a deep blue in light mode and a bright one with black text in dark.",
+    "depth": "Menus cast a short shadow and windows a long one; what is on the page stays flat.",
+    "corner": "Small on everything in the page (4px) and larger (8px) on windows, menus and dialogs.",
+    "focus": "A solid 2px rectangle, black on light and white on dark, or in the brand’s colour for a brand other than blue.",
+    "type": "The reader’s own Segoe UI Variable, with control labels in regular weight.",
+    "size": "A switch has a small knob that grows a little when held, and a progress bar is a 3px line."
+  }
+}

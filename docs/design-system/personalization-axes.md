@@ -20,7 +20,7 @@ Attribute stamp map (canonical vs OS63/Storybook bridges):
 | --- | --- | --- | --- | --- |
 | Design language | `data-a63-design-language` | **web**, ios | platform | ✅ |
 | Mode | `data-a63-mode` | **light**, dark, system | appearance | ✅ |
-| Theme | `data-a63-theme` | **modern**, aqua, macos, retro, terminal | appearance | ✅ |
+| Theme | `data-a63-theme` | **modern**, aqua, macos, retro, terminal, windows | appearance | ✅ |
 | Brand | `data-a63-brand` | auto, **blue**, orange, green, pink, violet, rose | appearance | ✅ |
 | Input | `data-a63-input` | touch, **pointer**, keyboard | ergonomics | ✅ |
 | Density | `data-a63-density` | compact, **comfortable** | ergonomics | ✅ |
@@ -117,7 +117,7 @@ Status: ✅ built · 🟡 partial · 🔲 planned
 
 **Font** — *UI type personality.*
 - ✅ font family mapping via `tokens/font.css`
-- ✅ `theme` (the default) follows the theme: the app takes the theme's face (`--a63-font-face`: Aqua's Lucida Grande, macOS's own system face, Retro's Tahoma, Terminal's mono) or sans, and controls take a face of their own where the theme sets one (`--a63-control-font-face`). `sans`, `serif`, `mono` and `pixel` are the user's choice (`--a63-font-choice`) and win over the theme on controls too
+- ✅ `theme` (the default) follows the theme: the app takes the theme's face (`--a63-font-face`: Aqua's Lucida Grande, macOS's own system face, Windows' Segoe UI Variable, Retro's Tahoma, Terminal's mono) or sans, and controls take a face of their own where the theme sets one (`--a63-control-font-face`). `sans`, `serif`, `mono` and `pixel` are the user's choice (`--a63-font-choice`) and win over the theme on controls too
 
 **OS** — *the system's habits and chrome frame (window controls, launcher geometry); peer of Theme.*
 - ✅ platform conventions — dialog action order and shortcuts, from `packages/design/policies/platforms.json` (`platformConventions`, `platformCommands`), read through `UIProvider os` or the personalization controller; unset, nothing changes

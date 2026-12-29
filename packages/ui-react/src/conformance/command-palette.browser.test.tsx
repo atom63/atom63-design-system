@@ -7,6 +7,7 @@ import '@atom63/styles/themes/macos'
 import '@atom63/styles/themes/modern'
 import '@atom63/styles/themes/retro'
 import '@atom63/styles/themes/terminal'
+import '@atom63/styles/themes/windows'
 import '../styles/index.css'
 
 import { render } from '@testing-library/react'
@@ -80,7 +81,7 @@ async function palette(theme: string | undefined, mode: 'dark' | 'light') {
   return { part, popup }
 }
 
-const themes = [undefined, 'aqua', 'macos', 'modern', 'retro', 'terminal']
+const themes = [undefined, 'aqua', 'macos', 'modern', 'retro', 'terminal', 'windows']
 
 afterEach(() => {
   delete root.dataset.a63Density

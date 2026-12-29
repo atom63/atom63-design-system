@@ -1,0 +1,13 @@
+/*
+ * CSS-native values of windows.css: values with no DTCG type. The rest of the contract is
+ * generated from windows/theme.resolver.json. Each declaration here is listed in
+ * native-values.json; see docs/design-system/token-single-source.md.
+ */
+
+[data-a63-theme='windows'] {
+  /* Acrylic: a wide blur with the colour behind it lifted a little. */
+  --a63-overlay-backdrop: saturate(1.25) blur(30px);
+  --a63-widget-rim-backdrop: saturate(1.25) blur(30px);
+  /* A dialog dims what is behind it and leaves it sharp. */
+  --a63-scrim-backdrop: none;
+}

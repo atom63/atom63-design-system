@@ -10,7 +10,7 @@ export const themeLevers = [
     id: 'focus',
     name: 'Focus',
     description:
-      "How keyboard focus is drawn: the ring's colour and width, or the caret's colour in a field with no ring.",
+      "How keyboard focus is drawn: the ring's colour and width, or, in a field with no ring, its foot line or its caret.",
   },
   {
     id: 'corner',
@@ -37,7 +37,7 @@ export const themeLevers = [
     id: 'edge',
     name: 'Edges',
     description:
-      'The lines that bound controls and surfaces: border, bevel, rim, outline and divider.',
+      'The lines that bound controls and surfaces: border, bevel, rim, outline, divider and the line that marks a current row.',
   },
   {
     id: 'motion',
@@ -294,10 +294,61 @@ export const themeRegistry = [
       },
     ],
   },
+  {
+    id: 'windows',
+    name: 'Windows',
+    summary:
+      'Windows 11: lighter cards on a soft grey ground, controls with a firmer line at the foot, and acrylic menus.',
+    default: false,
+    modeSplit: true,
+    defining: ['edge', 'material'],
+    levers: [
+      {
+        lever: 'edge',
+        note: 'A button has a hairline and a firmer line at its foot, and a field stands on one strong line; empty choices are drawn in that same line.',
+        tokens: 24,
+      },
+      {
+        lever: 'material',
+        note: 'Menus are acrylic: near opaque, with the desktop’s colour blurred through.',
+        tokens: 6,
+      },
+      {
+        lever: 'paint',
+        note: 'Cards and controls are a step lighter than the soft grey ground; the accent is a deep blue in light mode and a bright one with black text in dark.',
+        tokens: 72,
+      },
+      {
+        lever: 'depth',
+        note: 'Menus cast a short shadow and windows a long one; what is on the page stays flat.',
+        tokens: 19,
+      },
+      {
+        lever: 'corner',
+        note: 'Small on everything in the page (4px) and larger (8px) on windows, menus and dialogs.',
+        tokens: 11,
+      },
+      {
+        lever: 'focus',
+        note: 'A solid 2px rectangle, black on light and white on dark, or in the brand’s colour for a brand other than blue.',
+        tokens: 7,
+      },
+      {
+        lever: 'type',
+        note: 'The reader’s own Segoe UI Variable, with control labels in regular weight.',
+        tokens: 1,
+      },
+      {
+        lever: 'size',
+        note: 'A switch has a small knob that grows a little when held, and a progress bar is a 3px line.',
+        tokens: 9,
+      },
+    ],
+  },
 ] as const
 
 /** The theme ids, the default first. */
-export const themeIds = ['modern', 'aqua', 'macos', 'retro', 'terminal'] as const
+export const themeIds = ['modern', 'aqua', 'macos', 'retro', 'terminal', 'windows'] as const
 
 /** The theme a scope gets when it names none. */
 export const defaultThemeId = 'modern'

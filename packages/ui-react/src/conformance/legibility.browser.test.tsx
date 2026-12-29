@@ -4,6 +4,7 @@ import '@atom63/styles/themes/aqua'
 import '@atom63/styles/themes/macos'
 import '@atom63/styles/themes/retro'
 import '@atom63/styles/themes/terminal'
+import '@atom63/styles/themes/windows'
 import '../styles/index.css'
 
 import { themes } from '@atom63/ui-foundation'
@@ -58,7 +59,7 @@ function part(root: Element, selector: string) {
 }
 
 // Retro and Terminal are not here: they part the two with a drawn edge.
-describe.each(['modern', 'aqua', 'macos'] as const)('in %s', theme => {
+describe.each(['modern', 'aqua', 'macos', 'windows'] as const)('in %s', theme => {
   it.each(['light', 'dark'] as const)('a Frame panel stands apart from its tray in %s', mode => {
     const { container } = render(
       <UIProvider mode={mode} theme={theme}>

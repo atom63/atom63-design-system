@@ -12,7 +12,9 @@
   "retro/blue/light",
   "retro/blue/dark",
   "terminal/blue/light",
-  "terminal/blue/dark"
+  "terminal/blue/dark",
+  "windows/blue/light",
+  "windows/blue/dark"
  ],
  "tokens": {},
  "values": {}

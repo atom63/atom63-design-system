@@ -12,7 +12,9 @@
   "retro/blue/light",
   "retro/blue/dark",
   "terminal/blue/light",
-  "terminal/blue/dark"
+  "terminal/blue/dark",
+  "windows/blue/light",
+  "windows/blue/dark"
  ],
  "tokens": {
   "--a63-field-border-width": {
@@ -39,12 +41,16 @@
      ]
     },
     null,
+    null,
+    null,
     null
    ]
   }
  },
  "values": {
   "--a63-control-height-md": [
+   "32px",
+   "32px",
    "32px",
    "32px",
    "32px",
@@ -70,6 +76,8 @@
    "10px",
    "10px",
    "10px",
+   "10px",
+   "10px",
    "10px"
   ],
   "--a63-control-font-size-md": [
@@ -84,9 +92,13 @@
    "14px",
    "14px",
    "14px",
+   "14px",
+   "14px",
    "14px"
   ],
   "--a63-control-gap": [
+   "6px",
+   "6px",
    "6px",
    "6px",
    "6px",

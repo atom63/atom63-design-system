@@ -56,7 +56,7 @@ application CSS:
 
 ### Theming
 
-The default import includes the `modern`, `aqua`, `macos`, `retro`, and `terminal`
+The default import includes the `modern`, `aqua`, `macos`, `retro`, `terminal`, and `windows`
 themes. Set theme and mode on a shared ancestor, normally `<html>`:
 
 ```html

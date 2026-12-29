@@ -874,7 +874,13 @@
                     "io.atom63.derive": {
                       "fn": "max",
                       "args": [
-                        { "var": "--font-weight-medium", "fallback": 500 },
+                        {
+                          "op": "*",
+                          "args": [
+                            { "var": "--font-weight-medium", "fallback": 500 },
+                            { "ref": "a63.control.font.weight-scale" }
+                          ]
+                        },
                         { "ref": "a63.control.font.weight-min" }
                       ]
                     }
@@ -1915,6 +1921,15 @@
           "rederive": "{a63.switch.thumb.size}"
         }
       }
+    },
+    "14-control-weight-readers": {
+      "sources": [],
+      "$extensions": {
+        "io.atom63.css": {
+          "selector": ":where([data-a63-theme])",
+          "rederive": "{a63.control.font.weight-scale}"
+        }
+      }
     }
   },
   "resolutionOrder": [
@@ -1983,7 +1998,8 @@
     },
     {
       "$ref": "#/sets/13-switch-thumb-readers"
-    }
+    },
+    { "$ref": "#/sets/14-control-weight-readers" }
   ],
   "$extensions": {
     "io.atom63.css": {

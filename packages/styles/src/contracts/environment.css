@@ -299,7 +299,7 @@
       )
     ) {
     --a63-control-font-weight: max(
-      var(--font-weight-medium, 500),
+      var(--font-weight-medium, 500) * var(--a63-control-font-weight-scale),
       var(--a63-control-font-weight-min)
     );
     --a63-control-font-weight-min: 600;
@@ -324,7 +324,7 @@
     --a63-control-padding-inline-lg: var(--a63-space-2_5);
     --a63-control-padding-inline-xl: var(--a63-space-3_5);
     --a63-control-font-weight: max(
-      var(--font-weight-medium, 500),
+      var(--font-weight-medium, 500) * var(--a63-control-font-weight-scale),
       var(--a63-control-font-weight-min)
     );
     --a63-control-font-weight-min: 1;
@@ -493,5 +493,13 @@
     [data-density]
   ) {
     --a63-choice-switch-thumb-size: var(--a63-switch-thumb-size);
+  }
+
+  /* source: packages/design/tokens/contracts/environment.resolver.json#/sets/14-control-weight-readers */
+  :where([data-a63-theme]) {
+    --a63-control-font-weight: max(
+      var(--font-weight-medium, 500) * var(--a63-control-font-weight-scale),
+      var(--a63-control-font-weight-min)
+    );
   }
 }

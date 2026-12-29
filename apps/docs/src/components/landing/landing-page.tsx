@@ -80,7 +80,7 @@ function Showcase() {
     <section aria-labelledby={titleId} className="flex flex-col items-center gap-6">
       <div className="flex flex-col items-center gap-2 text-center">
         <h2 className="text-title-1 text-foreground" id={titleId}>
-          One system, five themes
+          One system, six themes
         </h2>
         <p className="max-w-xl text-balance text-muted-foreground">
           These are the real components, on the same attributes as the code above. Change the theme

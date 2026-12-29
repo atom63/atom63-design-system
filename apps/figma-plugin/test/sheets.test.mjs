@@ -307,11 +307,11 @@ test('a redraw keeps a board a person edited, and never touches the Handoff page
     calls++
   } while (part.next && calls < 50)
   assert.deepEqual(found, [board.name])
-  // Twelve looks, the page header and the index.
-  assert.equal(calls, 14)
+  // Fourteen looks, the page header and the index.
+  assert.equal(calls, 16)
   const { kept } = await run('radio-01.js')
   assert.equal(kept.length, 1)
   assert.ok(handoff.children.includes(board))
   assert.ok(handoff.children.includes(drawing))
-  assert.equal(page('Radio').children.filter(n => n.name.startsWith('a63-sheet/')).length, 13)
+  assert.equal(page('Radio').children.filter(n => n.name.startsWith('a63-sheet/')).length, 15)
 })

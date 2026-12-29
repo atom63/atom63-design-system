@@ -51,7 +51,7 @@
   /* source: packages/design/tokens/font.resolver.json#/sets/weight-scope */
   [data-a63-font] {
     --a63-control-font-weight: max(
-      var(--font-weight-medium, 500),
+      var(--font-weight-medium, 500) * var(--a63-control-font-weight-scale),
       var(--a63-control-font-weight-min)
     );
   }

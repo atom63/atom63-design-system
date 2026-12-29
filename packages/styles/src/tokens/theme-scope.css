@@ -311,6 +311,7 @@
     --a63-choice-dot-size: initial;
     --a63-choice-focus-ring-width: var(--a63-control-focus-ring-width);
     --a63-choice-indicator-gloss: none;
+    --a63-choice-invalid-shadow: initial;
     --a63-choice-mixed-background: initial;
     --a63-choice-mixed-label: initial;
     --a63-choice-off-background: initial;
@@ -320,6 +321,7 @@
     --a63-choice-on-border: initial;
     --a63-choice-on-label: initial;
     --a63-choice-on-shadow: initial;
+    --a63-choice-size: initial;
     --a63-choice-switch-thumb-size: var(--a63-switch-thumb-size);
     --a63-choice-thumb: var(--a63-selection-thumb);
     --a63-command-field-background: initial;
@@ -344,6 +346,7 @@
       --a63-font-choice,
       var(--a63-control-font-face, var(--a63-font-app))
     );
+    --a63-control-font-weight-scale: 1;
     --a63-control-ghost-hover-shadow: initial;
     --a63-control-gloss: none;
     --a63-control-min-width: initial;
@@ -415,6 +418,9 @@
     --a63-field-filled-background: initial;
     --a63-field-filled-border-width: initial;
     --a63-field-filled-shadow: initial;
+    --a63-field-focus-border: initial;
+    --a63-field-focus-line-width: initial;
+    --a63-field-focus-ring: initial;
     --a63-field-invalid-shadow: initial;
     --a63-field-radius: initial;
     --a63-field-search-radius: initial;
@@ -546,6 +552,7 @@
     --a63-segment-primary-gloss: initial;
     --a63-segment-primary-plate-shadow: initial;
     --a63-segment-primary-shadow: initial;
+    --a63-segment-radius: initial;
     --a63-segment-seam: initial;
     --a63-segment-selected-background: initial;
     --a63-segment-selected-foreground: initial;
@@ -563,6 +570,7 @@
     --a63-select-cap-inset: initial;
     --a63-select-cap-label: initial;
     --a63-select-cap-shadow: initial;
+    --a63-select-focus-ring: initial;
     --a63-select-gloss: initial;
     --a63-select-radius: initial;
     --a63-select-shadow: initial;
@@ -582,6 +590,7 @@
     --a63-sidebar-font-size: initial;
     --a63-sidebar-icon-color: initial;
     --a63-sidebar-label-font-weight: initial;
+    --a63-sidebar-mark-length: initial;
     --a63-sidebar-row-gap: initial;
     --a63-sidebar-row-radius: initial;
     --a63-sidebar-row-scale: initial;
@@ -803,6 +812,7 @@
     --a63-switch-thumb-gap: initial;
     --a63-switch-thumb-gloss: initial;
     --a63-switch-thumb-shadow: initial;
+    --a63-switch-travel: initial;
     --a63-tabs-attached-border: initial;
     --a63-tabs-attached-seam-border: initial;
     --a63-tabs-attached-seam-width: initial;
@@ -876,6 +886,7 @@
     --a63-toggle-shadow: none;
     --a63-tooltip-background: initial;
     --a63-tooltip-label: initial;
+    --a63-tooltip-radius: initial;
     --a63-tooltip-shadow: initial;
     --a63-tooltip-texture-image: initial;
     --a63-track-knob-radius: var(--radius-pill);
@@ -906,6 +917,7 @@
     --a63-widget-rim-image: none;
     --a63-widget-rim-width: 4px;
     --a63-widget-shadow: none;
+    --a63-window-background: initial;
     --a63-window-close-color: initial;
     --a63-window-controls-gap: initial;
     --a63-window-field-background: initial;
@@ -922,6 +934,7 @@
     --a63-window-radius: initial;
     --a63-window-shadow: initial;
     --a63-window-sidebar-border-width: initial;
+    --a63-window-title-font-size: initial;
     --a63-window-title-font-weight: initial;
     --a63-window-tool-on-background: initial;
     --a63-window-tool-radius: initial;

@@ -1035,6 +1035,7 @@
     --a63-dialog-close-label: var(--a63-text-primary);
     --a63-dialog-close-shadow: var(--retro-bevel-raised);
     --a63-dialog-close-shadow-active: var(--retro-bevel-sunken);
+    --a63-dialog-footer-background: transparent;
     --a63-field-background: var(
         --a63-if-light,
         color-mix(

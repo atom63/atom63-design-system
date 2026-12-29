@@ -6,7 +6,7 @@ import { afterEach, describe, expect, it } from 'vitest'
 
 import { root } from '../test/apply-styles'
 
-const THEMES = ['default', 'modern', 'aqua', 'macos', 'retro', 'terminal'] as const
+const THEMES = ['default', 'modern', 'aqua', 'macos', 'retro', 'terminal', 'windows'] as const
 const MODES = ['light', 'dark'] as const
 
 afterEach(() => {

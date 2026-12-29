@@ -12,12 +12,20 @@
   "retro/blue/light",
   "retro/blue/dark",
   "terminal/blue/light",
-  "terminal/blue/dark"
+  "terminal/blue/dark",
+  "windows/blue/light",
+  "windows/blue/dark"
  ],
  "tokens": {
   "--a63-widget-backdrop": {
    "source": "native-css",
    "trees": [
+    {
+     "var": "--a63-overlay-backdrop"
+    },
+    {
+     "var": "--a63-overlay-backdrop"
+    },
     {
      "var": "--a63-overlay-backdrop"
     },
@@ -59,6 +67,26 @@
   "--a63-widget-background-blend": {
    "source": "dtcg",
    "trees": [
+    {
+     "list": [
+      {
+       "keyword": "normal"
+      },
+      {
+       "ref": "a63.overlay.texture.blend"
+      }
+     ]
+    },
+    {
+     "list": [
+      {
+       "keyword": "normal"
+      },
+      {
+       "ref": "a63.overlay.texture.blend"
+      }
+     ]
+    },
     {
      "list": [
       {
@@ -303,6 +331,26 @@
        "ref": "a63.overlay.texture.image"
       }
      ]
+    },
+    {
+     "list": [
+      {
+       "ref": "a63.overlay.gloss"
+      },
+      {
+       "ref": "a63.overlay.texture.image"
+      }
+     ]
+    },
+    {
+     "list": [
+      {
+       "ref": "a63.overlay.gloss"
+      },
+      {
+       "ref": "a63.overlay.texture.image"
+      }
+     ]
     }
    ]
   },
@@ -416,6 +464,48 @@
     },
     {
      "keyword": "none"
+    },
+    {
+     "seq": [
+      {
+       "fn": "saturate",
+       "args": [
+        1.25
+       ]
+      },
+      {
+       "fn": "blur",
+       "args": [
+        {
+         "dim": [
+          30,
+          "px"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "seq": [
+      {
+       "fn": "saturate",
+       "args": [
+        1.25
+       ]
+      },
+      {
+       "fn": "blur",
+       "args": [
+        {
+         "dim": [
+          30,
+          "px"
+         ]
+        }
+       ]
+      }
+     ]
     }
    ]
   },
@@ -477,6 +567,12 @@
        "ref": "retro.bevel.outer-light"
       }
      ]
+    },
+    {
+     "keyword": "transparent"
+    },
+    {
+     "keyword": "transparent"
     },
     {
      "keyword": "transparent"
@@ -602,6 +698,48 @@
     },
     {
      "var": "--a63-panel-backdrop"
+    },
+    {
+     "seq": [
+      {
+       "fn": "saturate",
+       "args": [
+        1.25
+       ]
+      },
+      {
+       "fn": "blur",
+       "args": [
+        {
+         "dim": [
+          30,
+          "px"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "seq": [
+      {
+       "fn": "saturate",
+       "args": [
+        1.25
+       ]
+      },
+      {
+       "fn": "blur",
+       "args": [
+        {
+         "dim": [
+          30,
+          "px"
+         ]
+        }
+       ]
+      }
+     ]
     }
    ]
   },
@@ -643,12 +781,24 @@
     },
     {
      "keyword": "overlay"
+    },
+    {
+     "keyword": "normal"
+    },
+    {
+     "keyword": "normal"
     }
    ]
   },
   "--a63-panel-backdrop": {
    "source": "native-css",
    "trees": [
+    {
+     "keyword": "none"
+    },
+    {
+     "keyword": "none"
+    },
     {
      "keyword": "none"
     },
@@ -701,6 +851,8 @@
    "none",
    "none",
    "none",
+   "none",
+   "none",
    "none"
   ],
   "--a63-overlay-texture-image": [
@@ -715,7 +867,9 @@
    "none",
    "none",
    "repeating-linear-gradient(to bottom, oklch(0.3876 0.1723 261.44 / 0.03) 0px, oklch(0.3876 0.1723 261.44 / 0.03) 1px, oklch(0 0 none / 0) 1px, oklch(0 0 none / 0) 3px)",
-   "repeating-linear-gradient(to bottom, oklch(0.7821 0.1176 246.45 / 0.05) 0px, oklch(0.7821 0.1176 246.45 / 0.05) 1px, oklch(0 0 none / 0) 1px, oklch(0 0 none / 0) 3px)"
+   "repeating-linear-gradient(to bottom, oklch(0.7821 0.1176 246.45 / 0.05) 0px, oklch(0.7821 0.1176 246.45 / 0.05) 1px, oklch(0 0 none / 0) 1px, oklch(0 0 none / 0) 3px)",
+   "none",
+   "none"
   ],
   "--retro-bevel-outer-light": [
    null,
@@ -728,6 +882,8 @@
    null,
    "oklch(1 0 none)",
    "oklch(0.596 0 none)",
+   null,
+   null,
    null,
    null
   ],
@@ -742,6 +898,8 @@
    null,
    "oklch(0.2435 0 none)",
    "oklch(0 0 none)",
+   null,
+   null,
    null,
    null
   ]

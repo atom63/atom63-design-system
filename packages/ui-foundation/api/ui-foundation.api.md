@@ -2556,7 +2556,7 @@ export const personalizationAxes: {
         readonly category: "appearance";
         readonly mechanism: "attribute";
         readonly attribute: "data-a63-theme";
-        readonly values: readonly ["modern", "aqua", "macos", "retro", "terminal"];
+        readonly values: readonly ["modern", "aqua", "macos", "retro", "terminal", "windows"];
         readonly default: "modern";
         readonly runtime: true;
         readonly owns: readonly [{
@@ -3600,13 +3600,13 @@ export type TextTickerVariant = (typeof textTickerVariants)[number];
 export type Theme = (typeof themes)[number];
 
 // @public
-export const themeIds: readonly ["modern", "aqua", "macos", "retro", "terminal"];
+export const themeIds: readonly ["modern", "aqua", "macos", "retro", "terminal", "windows"];
 
 // @public
 export const themeLevers: readonly [{
     readonly id: "focus";
     readonly name: "Focus";
-    readonly description: "How keyboard focus is drawn: the ring's colour and width, or the caret's colour in a field with no ring.";
+    readonly description: "How keyboard focus is drawn: the ring's colour and width, or, in a field with no ring, its foot line or its caret.";
 }, {
     readonly id: "corner";
     readonly name: "Corners";
@@ -3626,7 +3626,7 @@ export const themeLevers: readonly [{
 }, {
     readonly id: "edge";
     readonly name: "Edges";
-    readonly description: "The lines that bound controls and surfaces: border, bevel, rim, outline and divider.";
+    readonly description: "The lines that bound controls and surfaces: border, bevel, rim, outline, divider and the line that marks a current row.";
 }, {
     readonly id: "motion";
     readonly name: "Motion";
@@ -3822,10 +3822,50 @@ export const themeRegistry: readonly [{
         readonly note: "Square by default, pills and round buttons included; a corner the user picks on the radius axis wins.";
         readonly tokens: 12;
     }];
+}, {
+    readonly id: "windows";
+    readonly name: "Windows";
+    readonly summary: "Windows 11: lighter cards on a soft grey ground, controls with a firmer line at the foot, and acrylic menus.";
+    readonly default: false;
+    readonly modeSplit: true;
+    readonly defining: readonly ["edge", "material"];
+    readonly levers: readonly [{
+        readonly lever: "edge";
+        readonly note: "A button has a hairline and a firmer line at its foot, and a field stands on one strong line; empty choices are drawn in that same line.";
+        readonly tokens: 23;
+    }, {
+        readonly lever: "material";
+        readonly note: "Menus are acrylic: near opaque, with the desktop’s colour blurred through.";
+        readonly tokens: 6;
+    }, {
+        readonly lever: "paint";
+        readonly note: "Cards and controls are a step lighter than the soft grey ground; the accent is a deep blue in light mode and a bright one with black text in dark.";
+        readonly tokens: 65;
+    }, {
+        readonly lever: "depth";
+        readonly note: "Menus cast a short shadow and windows a long one; what is on the page stays flat.";
+        readonly tokens: 19;
+    }, {
+        readonly lever: "corner";
+        readonly note: "Small on everything in the page (4px) and larger (8px) on windows, menus and dialogs.";
+        readonly tokens: 12;
+    }, {
+        readonly lever: "focus";
+        readonly note: "A solid 2px rectangle, black on light and white on dark.";
+        readonly tokens: 5;
+    }, {
+        readonly lever: "type";
+        readonly note: "The reader’s own Segoe UI Variable, with control labels in regular weight.";
+        readonly tokens: 1;
+    }, {
+        readonly lever: "size";
+        readonly note: "A switch has a small knob that grows a little when held, and a progress bar is a 3px line.";
+        readonly tokens: 9;
+    }];
 }];
 
 // @public (undocumented)
-export const themes: readonly ["modern", "aqua", "macos", "retro", "terminal"];
+export const themes: readonly ["modern", "aqua", "macos", "retro", "terminal", "windows"];
 
 // @public (undocumented)
 export const toasterContract: {

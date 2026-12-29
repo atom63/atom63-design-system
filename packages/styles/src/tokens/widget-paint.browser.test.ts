@@ -34,7 +34,7 @@ function hasPaint(backgroundColor: string, backgroundImage: string): boolean {
 
 describe('widget surface paint contract', () => {
   it('resolves a visible ::before material via widget background tokens', () => {
-    const themes = ['modern', 'aqua', 'macos', 'retro', 'terminal'] as const
+    const themes = ['modern', 'aqua', 'macos', 'retro', 'terminal', 'windows'] as const
 
     for (const theme of themes) {
       root().setAttribute('data-a63-theme', theme)

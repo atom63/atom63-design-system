@@ -78,7 +78,7 @@
 
 /* The default look: the md size, unchecked. Selection tokens resolve here, at the use site, via var(--a63-selection-X, <semantic>). */
 .a63-Checkbox {
-  --checkbox-size: 1rem;
+  --checkbox-size: var(--a63-choice-size, 1rem);
   --checkbox-glyph-size: 0.875rem;
   --checkbox-accent: var(--a63-selection-accent, var(--a63-action-primary));
   --checkbox-border: var(
@@ -135,7 +135,10 @@
 /* Invalid, the box takes the danger border. */
 .a63-Checkbox[aria-invalid='true'] {
   border-color: var(--a63-border-danger);
-  box-shadow: var(--a63-field-invalid-shadow, var(--checkbox-shadow));
+  box-shadow: var(
+    --a63-choice-invalid-shadow,
+    var(--a63-field-invalid-shadow, var(--checkbox-shadow))
+  );
 }
 
 /* The sm box is 1rem with a 0.75rem glyph. */

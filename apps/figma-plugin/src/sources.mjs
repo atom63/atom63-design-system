@@ -52,6 +52,7 @@ import s41 from '../../../packages/design/tokens/themes/macos/theme.resolver.jso
 import s42 from '../../../packages/design/tokens/themes/modern/theme.resolver.json' with { type: 'json' }
 import s43 from '../../../packages/design/tokens/themes/retro/theme.resolver.json' with { type: 'json' }
 import s44 from '../../../packages/design/tokens/themes/terminal/theme.resolver.json' with { type: 'json' }
+import s45 from '../../../packages/design/tokens/themes/windows/theme.resolver.json' with { type: 'json' }
 
 export const sources = [
   ['tokens/brand-action.resolver.json', s0],
@@ -99,4 +100,5 @@ export const sources = [
   ['themes/modern.resolver.json', s42],
   ['themes/retro.resolver.json', s43],
   ['themes/terminal.resolver.json', s44],
+  ['themes/windows.resolver.json', s45],
 ]

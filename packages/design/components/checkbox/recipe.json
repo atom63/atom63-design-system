@@ -9,7 +9,10 @@
       "when": {},
       "slots": {
         "size": {
-          "dim": [1, "rem"]
+          "var": "--a63-choice-size",
+          "fallback": {
+            "dim": [1, "rem"]
+          }
         },
         "glyph-size": {
           "dim": [0.875, "rem"]
@@ -205,9 +208,12 @@
           "var": "--a63-border-danger"
         },
         "box-shadow": {
-          "var": "--a63-field-invalid-shadow",
+          "var": "--a63-choice-invalid-shadow",
           "fallback": {
-            "ref": "checkbox.shadow"
+            "var": "--a63-field-invalid-shadow",
+            "fallback": {
+              "ref": "checkbox.shadow"
+            }
           }
         }
       }

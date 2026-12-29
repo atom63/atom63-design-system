@@ -9,7 +9,10 @@
       "when": {},
       "slots": {
         "size": {
-          "dim": [1, "rem"]
+          "var": "--a63-choice-size",
+          "fallback": {
+            "dim": [1, "rem"]
+          }
         },
         "dot-size": {
           "var": "--a63-choice-dot-size",

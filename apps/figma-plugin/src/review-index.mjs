@@ -32,7 +32,7 @@ export function reviewIndex({ stamp, date, title }) {
     ],
     [
       'p',
-      `Golden cells: every variant and state in 10 looks (5 themes, light and dark, brand blue), as editable layers bound to the token variables (${SHEETS.length}). Components without a drawn layout yet show each part as a labelled box.`,
+      `Golden cells: every variant and state in 12 looks (6 themes, light and dark, brand blue), as editable layers bound to the token variables (${SHEETS.length}). Components without a drawn layout yet show each part as a labelled box.`,
     ],
     ['h2', 'To change something'],
     ['p', 'Draw it on the Handoff page; its guide says how. Or comment on a tile or a spec row.'],

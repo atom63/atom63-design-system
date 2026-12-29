@@ -428,7 +428,7 @@ function FullCardSpecimen() {
         <img alt="" className="size-full object-cover" src={PICTURE} />
       </CardMedia>
       <CardContent>
-        <CardTitle>Five themes, one set of roles</CardTitle>
+        <CardTitle>Six themes, one set of roles</CardTitle>
         <CardDescription>How a value changes and its name stays.</CardDescription>
         <CardTags>
           <Badge size="sm" variant="secondary">
