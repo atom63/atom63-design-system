@@ -1,5 +1,6 @@
 import {
   sidebarContract,
+  type SidebarInsetScroll,
   type SidebarMenuButtonSize,
   type SidebarMenuButtonTone,
   type SidebarMenuButtonVariant,
@@ -55,8 +56,9 @@ const meta = {
 export default meta
 type Story = StoryObj<typeof meta>
 
-/** The root's props, plus the menu button axes the Playground passes to every menu button. */
+/** The root's props, plus the axes the Playground passes to the other parts. */
 type SidebarPlaygroundArgs = ComponentProps<typeof Sidebar> & {
+  insetScroll?: SidebarInsetScroll
   menuButtonSize?: SidebarMenuButtonSize
   menuButtonTone?: SidebarMenuButtonTone
   menuButtonVariant?: SidebarMenuButtonVariant
@@ -64,7 +66,14 @@ type SidebarPlaygroundArgs = ComponentProps<typeof Sidebar> & {
 }
 
 export const Playground: StoryObj<Meta<SidebarPlaygroundArgs>> = {
-  render: ({ menuButtonSize, menuButtonTone, menuButtonVariant, menuSubButtonSize, ...args }) => (
+  render: ({
+    insetScroll,
+    menuButtonSize,
+    menuButtonTone,
+    menuButtonVariant,
+    menuSubButtonSize,
+    ...args
+  }) => (
     <SidebarProvider>
       <Sidebar {...args}>
         <SidebarHeader>
@@ -130,7 +139,7 @@ export const Playground: StoryObj<Meta<SidebarPlaygroundArgs>> = {
           </SidebarMenu>
         </SidebarFooter>
       </Sidebar>
-      <SidebarInset>
+      <SidebarInset scroll={insetScroll}>
         <div style={{ padding: 16 }}>
           <SidebarTrigger />
           <p>Main content — toggle the sidebar with the button or Cmd/Ctrl+B.</p>
