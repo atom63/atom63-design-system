@@ -139,4 +139,10 @@ export const rules = [
     unchecked:
       "the corners meet at render time, so the source does not show which surface sits in which; the Storybook craft test `nested-radius` checks the system's own stories.",
   },
+  {
+    id: 'scroll-area',
+    rule: 'Scroll with `ScrollArea`, not `overflow-auto` or `overflow-scroll`: `orientation="vertical"` for a list or a panel, `"horizontal"` for a wide table or code. Where it does not fit, add `scrollbar-reveal`, or `scrollbar-none` to a row that shows in another way that it scrolls.',
+    why: "A plain scrolling box shows the browser's own scrollbar, which takes room from the content on Windows. Most Macs and every headless screenshot hide it, so it goes unseen while building.",
+    check: 'native-scroll',
+  },
 ]

@@ -147,9 +147,9 @@ const items: MediaLightboxItem[] = [
     id: 'notes',
     title: 'Release notes',
     render: (
-      <article className="h-[100cqh] w-[100cqw] overflow-y-auto" data-a63-no-drag="">
-        {notes}
-      </article>
+      <ScrollArea className="h-[100cqh] w-[100cqw]" data-a63-no-drag="" orientation="vertical">
+        <article>{notes}</article>
+      </ScrollArea>
     ),
   },
 ]

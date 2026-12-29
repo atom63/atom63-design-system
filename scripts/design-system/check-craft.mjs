@@ -2,7 +2,8 @@
  * Craft lint for the design-system packages: raw colors, physical directions,
  * focus styles outside `:focus-visible`, focus rings drawn as box-shadows,
  * reads of `--a63-*` variables that do not exist, tokens painted outside
- * their role, and internal tokens used outside the component packages (see
+ * their role, internal tokens used outside the component packages, and, in the
+ * templates and the docs site, boxes that scroll without a ScrollArea (see
  * packages/eslint-plugin/src/core/craft.mjs).
  * A name is known when the token manifest lists it or any styles source or
  * scanned file declares it.
@@ -43,6 +44,8 @@ const sourceRoots = [
 // The component packages' recipes are the tokens' implementation and may read
 // internal tokens.
 const consumerRoots = ['packages/templates/src']
+// The docs site is a screen like a consumer's; only its scrolling is held here.
+const nativeScrollRoots = ['apps/docs/src']
 // Generated from the recipes, so its literals are the recipes' literals.
 const generated = new Set(['packages/ui-react/src/styles/utilities.css'])
 
@@ -98,7 +101,22 @@ for (const { file, text } of sources) {
   const found = /\.s?css$/.test(file)
     ? scanCss(text, { knownTokens, tiers: fileTiers, literals: true })
     : scanSource(text, { knownTokens, roles, tiers: fileTiers, literals: true })
-  for (const violation of found) violations.push({ file, ...violation })
+  for (const violation of found) {
+    // A component may scroll its own box (a menu, a Dialog's body): styles draws its bar like
+    // ScrollArea's (utils/scroll-bar.css). Screens built from the components use ScrollArea.
+    if (violation.rule === 'native-scroll' && !isConsumer(file)) continue
+    violations.push({ file, ...violation })
+  }
+}
+
+for (const screenRoot of nativeScrollRoots) {
+  for (const absolute of walk(path.join(root, screenRoot)).filter(isScanned)) {
+    const file = path.relative(root, absolute).split(path.sep).join('/')
+    const scan = file.endsWith('.css') ? scanCss : scanSource
+    for (const violation of scan(readFileSync(absolute, 'utf8'))) {
+      if (violation.rule === 'native-scroll') violations.push({ file, ...violation })
+    }
+  }
 }
 
 const current = countViolations(violations)

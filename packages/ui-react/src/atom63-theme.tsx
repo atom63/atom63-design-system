@@ -6,6 +6,7 @@ import { useRender } from '@base-ui/react/use-render'
 import * as React from 'react'
 
 import { cn } from './lib/cn'
+import { useHostScrollbars } from './lib/use-host-scrollbars'
 
 export type Atom63ThemeMode = Exclude<Mode, 'system'>
 
@@ -39,6 +40,7 @@ export function Atom63Theme({
   theme = defaultUIEnvironment.theme,
   ...props
 }: Atom63ThemeProps): React.ReactElement {
+  useHostScrollbars()
   const themeProps = {
     className: cn('a63-Atom63Theme', withoutModeClasses(className), mode),
     'data-a63-mode': mode,

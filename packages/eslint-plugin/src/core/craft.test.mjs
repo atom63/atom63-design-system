@@ -218,6 +218,37 @@ const c = cn('grid min-w-0 gap-2', wide && 'grid-cols-2')`
   })
 })
 
+describe('native-scroll', () => {
+  it('flags a box that scrolls with the scrollbar of the browser', () => {
+    const source = `<div className="h-64 overflow-auto" />
+<div className="md:overflow-y-auto" />
+<div className="flex [scrollbar-width:none] overflow-x-auto" />
+<div className="scrollbar-reveal overflow-y-scroll" />
+<div className="overflow-hidden overflow-x-clip" />
+const c = cn('scrollbar-none', open && 'overflow-x-scroll')
+const style = \`p-2 \${open ? 'overflow-auto' : ''}\``
+    assert.deepEqual(rules(scanSource(source)), [
+      '1 native-scroll overflow-auto',
+      '2 native-scroll md:overflow-y-auto',
+      '6 native-scroll overflow-x-scroll',
+      '7 native-scroll overflow-auto',
+    ])
+  })
+
+  it('flags overflow: auto in a CSS block that does not hide the bar', () => {
+    const css = `
+      .a { overflow: auto; }
+      .b { overflow-x: auto; scrollbar-width: none; }
+      .c { scrollbar-width: none; overflow: auto hidden }
+      .d { overflow: hidden; }
+      .e { overflow-y: scroll !important }`
+    assert.deepEqual(rules(scanCss(css)), [
+      '2 native-scroll overflow: auto',
+      '6 native-scroll overflow-y: scroll',
+    ])
+  })
+})
+
 describe('scanSource focus rings', () => {
   it('flags ring utilities under a focus variant, but not plain rings or outlines', () => {
     const source = `const a = 'focus-visible:ring-2 focus-visible:ring-[var(--a63-focus-ring)] group-focus-within:ring-inset'

@@ -36,6 +36,7 @@ const rules = {
   'internal-token': craft.internalToken,
   'internal-primitive': craft.internalPrimitive,
   'grid-columns': craft.gridColumns,
+  'native-scroll': craft.nativeScroll,
   'raw-z-index': craft.rawZIndex,
   'raw-motion': craft.rawMotion,
   'raw-shadow': craft.rawShadow,
@@ -58,6 +59,7 @@ const sourceRules = [
   'token-role',
   'internal-token',
   'grid-columns',
+  'native-scroll',
 ]
 /** Rules that read JSX. */
 const jsxRules = [

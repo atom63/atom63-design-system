@@ -17,6 +17,7 @@ import {
   Collapsible,
   CollapsibleContent,
   CopyButton,
+  ScrollArea,
   useChatAutoScroll,
 } from '@atom63/ui-react'
 import { Plus, SquarePen, ThumbsDown, ThumbsUp, X } from 'lucide-react'
@@ -555,48 +556,51 @@ export function ChatThread({
   // moves down to its place as the greeting and the suggestions leave.
   return (
     <div
-      className={['flex min-h-0 flex-1 flex-col', empty && 'overflow-y-auto']
+      className={['flex min-h-0 flex-1 flex-col', empty && 'scrollbar-reveal overflow-y-auto']
         .filter(Boolean)
         .join(' ')}
     >
-      <div
-        className={['px-inset min-h-0 flex-1 overflow-y-auto', !empty && 'py-6']
-          .filter(Boolean)
-          .join(' ')}
-        ref={scroller}
+      <ScrollArea
+        className="min-h-0 flex-1"
+        orientation="vertical"
+        // The message list inside is the one tab stop; its arrow keys scroll this viewport.
+        viewportProps={{ tabIndex: -1 }}
+        viewportRef={scroller}
       >
-        <ChatMessageList
-          aria-label="Conversation"
-          className={column}
-          size={size}
-          tabIndex={empty ? undefined : 0}
-        >
-          {messages.map(message =>
-            message.from === 'user' ? (
-              <ChatMessage
-                attachments={message.parts ? <Files parts={message.parts} /> : undefined}
-                from="user"
-                key={message.id}
-              >
-                {message.text}
-              </ChatMessage>
-            ) : (
-              <Reply
-                announceEnd={message === last && !endedBefore.has(message.id)}
-                key={message.id}
-                message={message}
-                onApproval={onApproval}
-                onFeedback={onFeedback}
-                onRetry={message === last ? onRetry : undefined}
-                renderData={renderData}
-                size={size}
-                toolDetail={toolDetail}
-                toolLabel={toolLabel}
-              />
-            )
-          )}
-        </ChatMessageList>
-      </div>
+        <div className={['px-inset', !empty && 'py-6'].filter(Boolean).join(' ')}>
+          <ChatMessageList
+            aria-label="Conversation"
+            className={column}
+            size={size}
+            tabIndex={empty ? undefined : 0}
+          >
+            {messages.map(message =>
+              message.from === 'user' ? (
+                <ChatMessage
+                  attachments={message.parts ? <Files parts={message.parts} /> : undefined}
+                  from="user"
+                  key={message.id}
+                >
+                  {message.text}
+                </ChatMessage>
+              ) : (
+                <Reply
+                  announceEnd={message === last && !endedBefore.has(message.id)}
+                  key={message.id}
+                  message={message}
+                  onApproval={onApproval}
+                  onFeedback={onFeedback}
+                  onRetry={message === last ? onRetry : undefined}
+                  renderData={renderData}
+                  size={size}
+                  toolDetail={toolDetail}
+                  toolLabel={toolLabel}
+                />
+              )
+            )}
+          </ChatMessageList>
+        </div>
+      </ScrollArea>
       <div className="px-inset pb-4">
         <div className={column}>
           <Collapsible open={empty}>
