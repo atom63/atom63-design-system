@@ -11,6 +11,12 @@ export interface Atom63StylesOptions {
    * server renders: `['Card', 'Badge']`. The name is the block in its class, `a63-Card`.
    */
   keep?: string[]
+  /**
+   * The app has no server build, as an app served from its `index.html`. The whole stylesheet is then
+   * left out of the build, which otherwise keeps it beside the pruned one for a server that links it
+   * by its own name (`import href from './app.css?url'`). A server build with this set stops.
+   */
+  clientOnly?: boolean
 }
 
 /**

@@ -19,7 +19,10 @@
         "use": "image"
       }
     ],
-    "guidance": ["Name every tile, also where its caption is hidden."],
+    "guidance": [
+      "Name every tile, also where its caption is hidden.",
+      "Where titles are long and tiles narrow, as in two columns on a phone, give labelLines or descriptionLines 2 or 3 so more of the text shows."
+    ],
     "related": ["toggle", "card", "panel-setting-button"]
   },
   "anatomy": {
@@ -108,7 +111,8 @@
         "is-a-named-toggle",
         "keeps-its-name-without-a-caption",
         "reports-presses",
-        "keeps-actions-apart"
+        "keeps-actions-apart",
+        "wraps-its-caption"
       ],
       "transitions": [
         {
@@ -135,6 +139,22 @@
     }
   },
   "outcomes": {
+    "wraps-its-caption": {
+      "kind": "shared",
+      "description": "The label and the description take one line each, or up to the lines the caller sets, and end in an ellipsis past them; pictures and actions stay level across a row of tiles.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/media-tile/media-tile.browser.test.tsx",
+          "name": "gives the caption the lines it asks for, and one by default, at both sizes"
+        },
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/media-tile/media-tile.browser.test.tsx",
+          "name": "keeps pictures and actions level across a row with labels of different lengths"
+        }
+      ]
+    },
     "is-a-named-toggle": {
       "kind": "accessibility",
       "description": "The tile is a toggle button named by its label, or a plain action button with onActivate.",
@@ -221,6 +241,7 @@
       "captions": ["visible", "hidden"],
       "indicators": ["none", "check"],
       "tones": ["neutral", "accent"],
+      "captionLines": [1, 2, 3],
       "slots": [
         "media-tile",
         "media-tile-button",
@@ -240,6 +261,7 @@
       "defaultCaption": "visible",
       "defaultIndicator": "none",
       "defaultTone": "neutral",
+      "defaultCaptionLine": 1,
       "sizes": {
         "$ref": "#/lists/sizes"
       },
@@ -260,6 +282,9 @@
       },
       "tones": {
         "$ref": "#/lists/tones"
+      },
+      "captionLines": {
+        "$ref": "#/lists/captionLines"
       }
     }
   }

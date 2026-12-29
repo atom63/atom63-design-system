@@ -2,6 +2,7 @@
 
 import {
   type SidebarCollapsible,
+  type SidebarInsetScroll,
   type SidebarMenuButtonSize,
   type SidebarMenuButtonTone,
   type SidebarMenuButtonVariant,
@@ -388,9 +389,34 @@ function SidebarRail({ className, ...props }: React.ComponentProps<'button'>): R
   )
 }
 
-function SidebarInset({ className, ...props }: React.ComponentProps<'main'>): React.ReactElement {
+export type SidebarInsetProps = React.ComponentProps<'main'> & {
+  /**
+   * What scrolls. `document` (the default): the page does, and the content area grows with its
+   * content. `region`: from the `md` step up the content area is as tall as the window and scrolls
+   * inside itself, as in a desktop app; beside a `variant="inset"` sidebar it is a panel with an
+   * edge. Its `ref` is then the scroll container. Below `md` the page still scrolls. Needs to be a
+   * direct child of `SidebarProvider`, which sets the height: `100svh`, or your own `style.height`.
+   */
+  scroll?: SidebarInsetScroll
+}
+
+function SidebarInset({
+  className,
+  scroll = sidebarContract.defaultInsetScroll,
+  ...props
+}: SidebarInsetProps): React.ReactElement {
+  // Not useSidebar, which throws: a content area outside a provider is still a plain main.
+  const isMobile = React.useContext(SidebarContext)?.isMobile ?? false
+  const scrollsItself = scroll === 'region'
   return (
-    <main className={cn('a63-Sidebar-inset', className)} data-slot="sidebar-inset" {...props} />
+    <main
+      className={cn('a63-Sidebar-inset', className)}
+      data-scroll={scrollsItself ? scroll : undefined}
+      data-slot="sidebar-inset"
+      // A scroll region takes focus so a keyboard can scroll it.
+      tabIndex={scrollsItself && !isMobile ? 0 : undefined}
+      {...props}
+    />
   )
 }
 

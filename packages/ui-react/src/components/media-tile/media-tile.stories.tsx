@@ -257,6 +257,48 @@ export const PicturesOnlyPhone: Story = {
   render: () => <PictureSheet />,
 }
 
+/**
+ * Long titles in two columns on a phone: `labelLines={2}` shows more of each before the ellipsis.
+ * Pictures and actions stay level across a row whatever the length of its labels.
+ */
+export const LongLabels: Story = {
+  render: () => {
+    const posts = [
+      { hue: 'amber', label: 'Everything we changed in the reading page this month, and why' },
+      { hue: 'sky', label: 'Field notes' },
+      { hue: 'violet', label: 'Colour that holds on any picture' },
+      { hue: 'emerald', label: 'Three weeks with one typeface and what it taught us about rhythm' },
+    ]
+    return (
+      <div
+        style={{
+          display: 'grid',
+          gap: 'var(--a63-spacing-item)',
+          gridTemplateColumns: 'repeat(2, minmax(0, 1fr))',
+          inlineSize: '100%',
+          maxInlineSize: 358,
+        }}
+      >
+        {posts.map(({ hue, label }) => (
+          <MediaTile
+            actions={
+              <Button aria-label={`View ${label}`} size="icon-xs" tone="muted" variant="ghost">
+                <Eye aria-hidden />
+              </Button>
+            }
+            aspectRatio="4 / 3"
+            description="12 May"
+            key={label}
+            label={label}
+            labelLines={2}
+            media={<Swatch cover hue={hue} />}
+          />
+        ))}
+      </div>
+    )
+  },
+}
+
 /** The accent tone, for a view where the selection is one of its accent cues. */
 export const AccentTone: Story = {
   render: () => (

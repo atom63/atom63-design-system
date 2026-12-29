@@ -3088,7 +3088,8 @@
         { "name": "sizes", "values": ["sm", "md"], "default": "md" },
         { "name": "captions", "values": ["visible", "hidden"], "default": "visible" },
         { "name": "indicators", "values": ["none", "check"], "default": "none" },
-        { "name": "tones", "values": ["neutral", "accent"], "default": "neutral" }
+        { "name": "tones", "values": ["neutral", "accent"], "default": "neutral" },
+        { "name": "captionLines", "values": ["1", "2", "3"], "default": "1" }
       ],
       "slots": [
         "media-tile",
@@ -4050,6 +4051,7 @@
         { "name": "menuButtonVariants", "values": ["default", "outline"], "default": "default" },
         { "name": "menuButtonSizes", "values": ["sm", "md", "lg"], "default": "md" },
         { "name": "menuSubButtonSizes", "values": ["sm", "md"], "default": "md" },
+        { "name": "insetScrolls", "values": ["document", "region"], "default": "document" },
         { "name": "menuButtonTones", "values": ["neutral", "accent"], "default": "neutral" }
       ],
       "slots": [

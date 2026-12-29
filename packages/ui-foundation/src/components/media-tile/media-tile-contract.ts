@@ -8,6 +8,7 @@ export const mediaTileSizes = ['sm', 'md'] as const
 export const mediaTileCaptions = ['visible', 'hidden'] as const
 export const mediaTileIndicators = ['none', 'check'] as const
 export const mediaTileTones = ['neutral', 'accent'] as const
+export const mediaTileCaptionLines = [1, 2, 3] as const
 export const mediaTileSlots = [
   'media-tile',
   'media-tile-button',
@@ -33,6 +34,7 @@ export type MediaTileSize = (typeof mediaTileSizes)[number]
 export type MediaTileCaption = (typeof mediaTileCaptions)[number]
 export type MediaTileIndicator = (typeof mediaTileIndicators)[number]
 export type MediaTileTone = (typeof mediaTileTones)[number]
+export type MediaTileCaptionLine = (typeof mediaTileCaptionLines)[number]
 export type MediaTileSlot = (typeof mediaTileSlots)[number]
 export type MediaTileState = (typeof mediaTileStates)[number]
 export type MediaTileVisualArchetype = (typeof mediaTileVisualArchetypes)[number]
@@ -42,6 +44,7 @@ export interface MediaTileContract {
   defaultCaption: MediaTileCaption
   defaultIndicator: MediaTileIndicator
   defaultTone: MediaTileTone
+  defaultCaptionLine: MediaTileCaptionLine
   sizes: readonly MediaTileSize[]
   slots: readonly MediaTileSlot[]
   states: readonly MediaTileState[]
@@ -49,6 +52,7 @@ export interface MediaTileContract {
   captions: readonly MediaTileCaption[]
   indicators: readonly MediaTileIndicator[]
   tones: readonly MediaTileTone[]
+  captionLines: readonly MediaTileCaptionLine[]
 }
 
 export const mediaTileContract = {
@@ -56,6 +60,7 @@ export const mediaTileContract = {
   defaultCaption: 'visible',
   defaultIndicator: 'none',
   defaultTone: 'neutral',
+  defaultCaptionLine: 1,
   sizes: mediaTileSizes,
   slots: mediaTileSlots,
   states: mediaTileStates,
@@ -63,4 +68,5 @@ export const mediaTileContract = {
   captions: mediaTileCaptions,
   indicators: mediaTileIndicators,
   tones: mediaTileTones,
+  captionLines: mediaTileCaptionLines,
 } satisfies MediaTileContract

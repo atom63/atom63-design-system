@@ -20,7 +20,8 @@ const element = (tag: string, className: string, data: Record<string, string> = 
  * a static row with a badge of its own, and a nested list with one nested row), a footer and the
  * content beside it; then a static column in its own variant in a wrapper of its own (the
  * --sidebar-* aliases are declared on the wrapper, as SidebarProvider renders it), and the
- * content beside an inset column in a third wrapper, as the content plate is read only there.
+ * content beside an inset column in a third wrapper, as the content plate is read only there, with
+ * the cell's scroll.
  * The badge beside the row button is the row badge, which follows the row's state; the menu
  * badge's own look is read on the badge beside the static row. The cell's states go on the elements that
  * show them: the row and the nested row are current, disabled, open or pressed; hover and focus
@@ -30,6 +31,7 @@ async function draw(id: string): Promise<Drawn> {
   const [
     variant,
     side,
+    insetScroll,
     staticVariant,
     menuButtonVariant,
     menuButtonSize,
@@ -104,6 +106,9 @@ async function draw(id: string): Promise<Drawn> {
   stillWrapper.append(still)
   const plateWrapper = element('div', 'a63-Sidebar-wrapper')
   const plate = element('main', 'a63-Sidebar-inset')
+  if (insetScroll === 'region') plate.dataset.scroll = insetScroll
+  // Only a content area that scrolls on its own takes focus.
+  if (states.includes('focus-visible')) inset.dataset.scroll = 'region'
   plateWrapper.append(element('div', '', { slot: 'sidebar', variant: 'inset' }), plate)
 
   if (states.includes('current')) {
@@ -153,7 +158,7 @@ async function draw(id: string): Promise<Drawn> {
   if (pseudo.length > 0)
     await force(
       states.includes('focus-visible')
-        ? [groupLabel, groupAction, menuButton, menuAction, subButton]
+        ? [inset, groupLabel, groupAction, menuButton, menuAction, subButton]
         : [groupAction, menuButton, menuAction, subButton],
       pseudo
     )

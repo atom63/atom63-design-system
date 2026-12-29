@@ -18,9 +18,19 @@ export interface CopyButtonProps extends Omit<
   'children' | 'size' | 'value' | 'variant'
 > {
   children?: React.ReactNode
+  /**
+   * The confirmation after a copy: what a button with text shows, and an icon-only button's name.
+   * Default: `UILabels` `copiedShort` and `copied`.
+   */
   copiedLabel?: string
   /** Replaces the copy icon (lucide Copy by default). The check that confirms a copy stays. */
   icon?: React.ReactNode
+  /**
+   * The button's accessible name and title. An icon-only button is named by `UILabels` `copy`
+   * without it, one with text by that text. With text, start the label with the words the button
+   * shows ("Copy link to the invoice" on "Copy link"), so people who speak to their device can
+   * press it (WCAG 2.5.3).
+   */
   label?: string
   size?: CopyButtonSize
   successMessage?: string
@@ -31,6 +41,8 @@ export interface CopyButtonProps extends Omit<
 export interface CopyButtonFeedbackProps {
   children?: React.ReactNode
   copied: boolean
+  /** The words shown beside the check when there are children. Default: `UILabels` `copiedShort`. */
+  copiedLabel?: string
   /** Replaces the copy icon (lucide Copy by default). */
   icon?: React.ReactNode
 }
@@ -55,6 +67,7 @@ const reducedMotionTransition = {
  * hover/press icon-scale + one-cell stack live in CSS, not Tailwind).
  */
 export function CopyButton({
+  'aria-label': ariaLabel,
   children,
   className,
   copiedLabel,
@@ -69,7 +82,10 @@ export function CopyButton({
 }: CopyButtonProps): React.ReactElement {
   const labels = useUILabels()
   const copiedText = copiedLabel ?? labels.copied
-  const copyText = label ?? labels.copy
+  // Only a name the caller gives replaces the button's own text.
+  const ownName = label ?? ariaLabel
+  const restName = ownName ?? (children ? undefined : labels.copy)
+  const copiedName = children ? (copiedLabel ?? labels.copiedShort) : copiedText
   const [copied, setCopied] = useState(false)
   const resetTimer = useRef<ReturnType<typeof setTimeout>>(undefined)
   const resolvedSize = size ?? (children ? 'sm' : 'icon-sm')
@@ -84,14 +100,14 @@ export function CopyButton({
       clearTimeout(resetTimer.current)
       resetTimer.current = setTimeout(() => setCopied(false), 2000)
     } catch {
-      toast.error('Failed to copy to clipboard')
+      toast.error(labels.copyFailed)
     }
   }
 
   return (
     <Button
       {...props}
-      aria-label={children ? undefined : copied ? copiedText : copyText}
+      aria-label={copied && restName ? copiedName : restName}
       className={cn('a63-CopyButton', !children && 'a63-CopyButton--icon-only', className)}
       data-copied={copied ? '' : undefined}
       // `handleCopy` is async and swallows its own failures; `void` marks the
@@ -102,10 +118,10 @@ export function CopyButton({
       }}
       size={resolvedSize}
       // The label only: the copied value may be a secret, and a title shows it on hover.
-      title={copyText}
+      title={ownName ?? labels.copy}
       variant={variant}
     >
-      <CopyButtonFeedback copied={copied} icon={icon}>
+      <CopyButtonFeedback copied={copied} copiedLabel={copiedLabel} icon={icon}>
         {children}
       </CopyButtonFeedback>
     </Button>
@@ -116,8 +132,10 @@ export function CopyButton({
 export function CopyButtonFeedback({
   children,
   copied,
+  copiedLabel,
   icon,
 }: CopyButtonFeedbackProps): React.ReactElement {
+  const labels = useUILabels()
   const reduceMotion = useReducedMotion()
   const swapFrom = reduceMotion ? { opacity: 0 } : { filter: 'blur(2px)', opacity: 0 }
   const swapTo = reduceMotion ? { opacity: 1 } : { filter: 'blur(0px)', opacity: 1 }
@@ -156,7 +174,7 @@ export function CopyButtonFeedback({
         }
       >
         <AnimatedCheck className="a63-CopyButton-check" variant={copied ? 'animated' : 'static'} />
-        {children && <span>Copied!</span>}
+        {children && <span>{copiedLabel ?? labels.copiedShort}</span>}
       </motion.span>
     </span>
   )

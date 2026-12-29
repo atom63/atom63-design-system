@@ -147,7 +147,7 @@ import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vite'
 
 export default defineConfig({
-  plugins: [react(), atom63Styles({ themes: ['modern'] })],
+  plugins: [react(), atom63Styles({ themes: ['modern'], clientOnly: true })],
 })
 ```
 
@@ -155,8 +155,7 @@ The starter's app goes from 1,271 KB of CSS (120 KB gzipped) to 948 KB (79 KB) w
 
 - **`themes`** lists every theme the app can show, nested ones and your own included. Leave it out if people can pick a theme. The dev server always has them all, so a theme you leave out by mistake shows in dev and not in the build.
 - **`keep`** names components no client JavaScript mentions, such as one only the server renders: `keep: ['Card', 'Badge']`.
-
-The whole stylesheet stays in the build beside the smaller one, for a server build that links it by its own name (`import href from './app.css?url'`). Pages from `index.html` load the smaller one.
+- **`clientOnly`** ships the smaller stylesheet alone, for an app with no server build. Without it the whole stylesheet stays in the build too, though no page from `index.html` loads it: a server build links it by its own name (`import href from './app.css?url'`), and the client build cannot tell whether there is one. A server build stops with an error while it is set.
 
 The plugin also rewrites the selectors of the themes so a browser matches them faster, without changing a style. In OS63, a style change on a window of 1,800 elements went from 100 ms to 14 ms. The dev server does not do this, so measure speed on a build.
 
