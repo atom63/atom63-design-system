@@ -31,7 +31,10 @@
           }
         },
         "border-radius": {
-          "var": "--radius-xl"
+          "var": "--a63-surface-radius",
+          "fallback": {
+            "var": "--radius-xl"
+          }
         },
         "background-color": {
           "var": "--a63-segment-card-track-background",
@@ -78,7 +81,10 @@
                 "op": "-",
                 "args": [
                   {
-                    "var": "--radius-xl"
+                    "var": "--a63-surface-radius",
+                    "fallback": {
+                      "var": "--radius-xl"
+                    }
                   },
                   {
                     "var": "--a63-spacing-tight"
@@ -136,7 +142,10 @@
                 "op": "-",
                 "args": [
                   {
-                    "var": "--radius-xl"
+                    "var": "--a63-surface-radius",
+                    "fallback": {
+                      "var": "--radius-xl"
+                    }
                   },
                   {
                     "var": "--a63-spacing-tight"
