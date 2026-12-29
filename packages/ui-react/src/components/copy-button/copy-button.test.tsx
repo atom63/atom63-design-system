@@ -2,6 +2,7 @@ import { fireEvent, render, waitFor } from '@testing-library/react'
 import { describe, expect, it, vi } from 'vitest'
 import { toast } from 'sonner'
 
+import { UIProvider } from '../../provider'
 import { CopyButton, CopyButtonFeedback } from './copy-button'
 
 vi.mock('sonner', () => ({
@@ -120,6 +121,78 @@ describe('CopyButton', () => {
     expect(items[1]).not.toHaveAttribute('aria-hidden')
     expect(container.querySelector('.a63-CopyButton-check')).not.toBeNull()
     expect(container.querySelector('.a63-CopyButton-check')).toHaveAttribute('data-animate', 'true')
+  })
+})
+
+describe('CopyButton names and words', () => {
+  const clipboard = (writeText: () => Promise<void>) =>
+    Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText } })
+
+  it('takes its name from an explicit label with text too, and changes it after a copy', async () => {
+    clipboard(() => Promise.resolve())
+    const { getByRole, rerender } = render(
+      <CopyButton label="Copy link to the invoice" value="x">
+        Copy link
+      </CopyButton>
+    )
+    fireEvent.click(getByRole('button', { name: 'Copy link to the invoice' }))
+    await waitFor(() => expect(getByRole('button', { name: 'Copied!' })).toBeInTheDocument())
+    rerender(
+      <CopyButton copiedLabel="Link copied" label="Copy link to the invoice" value="x">
+        Copy link
+      </CopyButton>
+    )
+    expect(getByRole('button', { name: 'Link copied' })).toHaveTextContent('Link copied')
+  })
+
+  it('is named by its text without a label, before and after a copy', async () => {
+    clipboard(() => Promise.resolve())
+    const { getByRole } = render(<CopyButton value="x">Copy link</CopyButton>)
+    const button = getByRole('button', { name: 'Copy link' })
+    expect(button).not.toHaveAttribute('aria-label')
+    fireEvent.click(button)
+    await waitFor(() => expect(getByRole('button', { name: 'Copied!' })).toBe(button))
+  })
+
+  it('takes aria-label as its label, icon-only or with text', () => {
+    const { getByRole } = render(
+      <>
+        <CopyButton aria-label="Copy the install command" value="x" />
+        <CopyButton aria-label="Add Inbox to your app" value="x">
+          Add
+        </CopyButton>
+      </>
+    )
+    expect(getByRole('button', { name: 'Copy the install command' })).toBeInTheDocument()
+    expect(getByRole('button', { name: 'Add Inbox to your app' })).toBeInTheDocument()
+  })
+
+  it('shows no English in a translated app, on success or failure', async () => {
+    vi.mocked(toast.success).mockClear()
+    vi.mocked(toast.error).mockClear()
+    const labels = {
+      copied: '已复制到剪贴板',
+      copiedShort: '已复制',
+      copy: '复制',
+      copyFailed: '复制失败',
+    }
+    clipboard(() => Promise.resolve())
+    const { container, getByRole } = render(
+      <UIProvider labels={labels}>
+        <CopyButton label="复制标题" value="x">
+          复制
+        </CopyButton>
+        <CopyButtonFeedback copied>复制</CopyButtonFeedback>
+      </UIProvider>
+    )
+    fireEvent.click(getByRole('button', { name: '复制标题' }))
+    await waitFor(() => expect(getByRole('button', { name: '已复制' })).toBeInTheDocument())
+    expect(toast.success).toHaveBeenCalledWith('已复制到剪贴板')
+    for (const style of container.querySelectorAll('style')) style.remove()
+    expect(container.textContent).not.toMatch(/[a-z]/i)
+    clipboard(() => Promise.reject(new Error('denied')))
+    fireEvent.click(getByRole('button'))
+    await waitFor(() => expect(toast.error).toHaveBeenCalledWith('复制失败'))
   })
 })
 

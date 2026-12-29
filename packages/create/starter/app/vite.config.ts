@@ -8,8 +8,8 @@ export default defineConfig({
     react(),
     tailwindcss(),
     // The build ships the CSS of the components the app uses. With one theme, list it to drop the rest:
-    // atom63Styles({ themes: ['modern'] }).
-    atom63Styles(),
+    // atom63Styles({ themes: ['modern'], clientOnly: true }). Remove clientOnly if you add a server build.
+    atom63Styles({ clientOnly: true }),
   ],
   resolve: {
     dedupe: ['react', 'react-dom'],

@@ -207,6 +207,7 @@ export { marqueeContract } from './components/marquee/marquee-contract'
 export { mediaTileContract } from './components/media-tile/media-tile-contract'
 export type {
   MediaTileCaption,
+  MediaTileCaptionLine,
   MediaTileIndicator,
   MediaTileSize,
   MediaTileTone,
@@ -278,6 +279,7 @@ export type { SkeletonShape, SkeletonTone } from './components/skeleton'
 export type { SidebarNavTreeTone } from './components/sidebar-nav-tree'
 export type {
   SidebarCollapsible,
+  SidebarInsetScroll,
   SidebarMenuButtonSize,
   SidebarMenuButtonTone,
   SidebarMenuButtonVariant,

@@ -2300,12 +2300,18 @@ export const mediaLightboxContract: {
 // @public (undocumented)
 export type MediaTileCaption = (typeof mediaTileCaptions)[number];
 
+// Warning: (ae-forgotten-export) The symbol "mediaTileCaptionLines" needs to be exported by the entry point index.d.ts
+//
+// @public (undocumented)
+export type MediaTileCaptionLine = (typeof mediaTileCaptionLines)[number];
+
 // @public (undocumented)
 export const mediaTileContract: {
     defaultSize: "md";
     defaultCaption: "visible";
     defaultIndicator: "none";
     defaultTone: "neutral";
+    defaultCaptionLine: 1;
     sizes: readonly ["sm", "md"];
     slots: readonly ["media-tile", "media-tile-button", "media-tile-media", "media-tile-check", "media-tile-corner", "media-tile-caption", "media-tile-label", "media-tile-description", "media-tile-actions"];
     states: readonly ["rest", "hover", "focus-visible", "pressed", "muted", "disabled"];
@@ -2313,6 +2319,7 @@ export const mediaTileContract: {
     captions: readonly ["visible", "hidden"];
     indicators: readonly ["none", "check"];
     tones: readonly ["neutral", "accent"];
+    captionLines: readonly [1, 2, 3];
 };
 
 // Warning: (ae-forgotten-export) The symbol "mediaTileIndicators" needs to be exported by the entry point index.d.ts
@@ -3286,6 +3293,7 @@ export const sidebarContract: {
     defaultCollapsible: "offcanvas";
     defaultMenuButtonVariant: "default";
     defaultMenuButtonSize: "md";
+    defaultInsetScroll: "document";
     defaultMenuButtonTone: "neutral";
     defaultMenuSubButtonSize: "md";
     sides: readonly ["left", "right"];
@@ -3297,8 +3305,14 @@ export const sidebarContract: {
     states: readonly ["expanded", "collapsed", "hover", "pressed", "open", "focus-visible", "disabled", "current"];
     slots: readonly ["sidebar-wrapper", "sidebar", "sidebar-gap", "sidebar-container", "sidebar-inner", "sidebar-trigger", "sidebar-rail", "sidebar-inset", "sidebar-input", "sidebar-header", "sidebar-footer", "sidebar-separator", "sidebar-content", "sidebar-group", "sidebar-group-label", "sidebar-group-action", "sidebar-group-content", "sidebar-menu", "sidebar-menu-item", "sidebar-menu-button", "sidebar-menu-row", "sidebar-menu-action", "sidebar-menu-badge", "sidebar-menu-skeleton", "sidebar-menu-sub", "sidebar-menu-sub-item", "sidebar-menu-sub-button"];
     visualArchetypes: readonly ["surface", "action", "field", "trigger"];
+    insetScrolls: readonly ["document", "region"];
     menuButtonTones: readonly ["neutral", "accent"];
 };
+
+// Warning: (ae-forgotten-export) The symbol "sidebarInsetScrolls" needs to be exported by the entry point index.d.ts
+//
+// @public (undocumented)
+export type SidebarInsetScroll = (typeof sidebarInsetScrolls)[number];
 
 // Warning: (ae-forgotten-export) The symbol "sidebarMenuButtonSizes" needs to be exported by the entry point index.d.ts
 //

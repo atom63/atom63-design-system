@@ -276,6 +276,21 @@
     .a63-Sidebar-inset {
     margin-inline-start: var(--a63-space-2);
   }
+  /*
+   * scroll="region": the wrapper is the window's height (a caller may set its own), and the content
+   * area, which stretches to it less its margins, scrolls inside itself. A static column stretches
+   * too: at 100% its margins would push it past the wrapper.
+   */
+  .a63-Sidebar-wrapper:has(> .a63-Sidebar-inset[data-scroll='region']) {
+    height: 100svh;
+    min-height: 0;
+  }
+  .a63-Sidebar-wrapper:has(> .a63-Sidebar-inset[data-scroll='region']) > .a63-Sidebar--static {
+    height: auto;
+  }
+  .a63-Sidebar-inset[data-scroll='region'] {
+    overflow-y: auto;
+  }
 }
 
 /* ── Input ───────────────────────────────────────────────────────────────── */

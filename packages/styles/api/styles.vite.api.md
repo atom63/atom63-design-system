@@ -12,6 +12,7 @@ export default atom63Styles;
 
 // @public (undocumented)
 export interface Atom63StylesOptions {
+    clientOnly?: boolean
     keep?: string[]
     themes?: ('modern' | 'aqua' | 'macos' | 'retro' | 'terminal' | 'windows' | (string & {}))[]
 }

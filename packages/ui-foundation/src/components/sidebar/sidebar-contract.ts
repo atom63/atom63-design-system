@@ -17,6 +17,7 @@ export const sidebarVariants = ['sidebar', 'floating', 'inset', 'plain'] as cons
 export const sidebarCollapsibles = ['offcanvas', 'icon', 'none'] as const
 export const sidebarMenuButtonVariants = ['default', 'outline'] as const
 export const sidebarMenuButtonSizes = ['sm', 'md', 'lg'] as const
+export const sidebarInsetScrolls = ['document', 'region'] as const
 export const sidebarMenuButtonTones = ['neutral', 'accent'] as const
 export const sidebarMenuSubButtonSizes = ['sm', 'md'] as const
 export const sidebarStates = [
@@ -70,6 +71,7 @@ export type SidebarVariant = (typeof sidebarVariants)[number]
 export type SidebarCollapsible = (typeof sidebarCollapsibles)[number]
 export type SidebarMenuButtonVariant = (typeof sidebarMenuButtonVariants)[number]
 export type SidebarMenuButtonSize = (typeof sidebarMenuButtonSizes)[number]
+export type SidebarInsetScroll = (typeof sidebarInsetScrolls)[number]
 export type SidebarMenuButtonTone = (typeof sidebarMenuButtonTones)[number]
 export type SidebarMenuSubButtonSize = (typeof sidebarMenuSubButtonSizes)[number]
 export type SidebarState = (typeof sidebarStates)[number]
@@ -82,6 +84,7 @@ export interface SidebarContract {
   defaultCollapsible: SidebarCollapsible
   defaultMenuButtonVariant: SidebarMenuButtonVariant
   defaultMenuButtonSize: SidebarMenuButtonSize
+  defaultInsetScroll: SidebarInsetScroll
   defaultMenuButtonTone: SidebarMenuButtonTone
   defaultMenuSubButtonSize: SidebarMenuSubButtonSize
   sides: readonly SidebarSide[]
@@ -93,6 +96,7 @@ export interface SidebarContract {
   states: readonly SidebarState[]
   slots: readonly SidebarSlot[]
   visualArchetypes: readonly SidebarVisualArchetype[]
+  insetScrolls: readonly SidebarInsetScroll[]
   menuButtonTones: readonly SidebarMenuButtonTone[]
 }
 
@@ -102,6 +106,7 @@ export const sidebarContract = {
   defaultCollapsible: 'offcanvas',
   defaultMenuButtonVariant: 'default',
   defaultMenuButtonSize: 'md',
+  defaultInsetScroll: 'document',
   defaultMenuButtonTone: 'neutral',
   defaultMenuSubButtonSize: 'md',
   sides: sidebarSides,
@@ -113,5 +118,6 @@ export const sidebarContract = {
   states: sidebarStates,
   slots: sidebarSlots,
   visualArchetypes: sidebarVisualArchetypes,
+  insetScrolls: sidebarInsetScrolls,
   menuButtonTones: sidebarMenuButtonTones,
 } satisfies SidebarContract

@@ -116,6 +116,7 @@ import { LoadMoreTriggerState } from '@atom63/ui-foundation';
 import { LoadMoreTriggerVariant } from '@atom63/ui-foundation';
 import * as lucide_react from 'lucide-react';
 import { MediaTileCaption } from '@atom63/ui-foundation';
+import { MediaTileCaptionLine } from '@atom63/ui-foundation';
 import { MediaTileIndicator } from '@atom63/ui-foundation';
 import { MediaTileSize } from '@atom63/ui-foundation';
 import { MediaTileTone } from '@atom63/ui-foundation';
@@ -177,6 +178,7 @@ import { SheetSide as SheetSide_2 } from '@atom63/ui-foundation';
 import { SheetVariant as SheetVariant_2 } from '@atom63/ui-foundation';
 import { ShortcutKeys } from '@atom63/ui-foundation';
 import { SidebarCollapsible } from '@atom63/ui-foundation';
+import { SidebarInsetScroll } from '@atom63/ui-foundation';
 import { SidebarMenuButtonSize } from '@atom63/ui-foundation';
 import { SidebarMenuButtonTone } from '@atom63/ui-foundation';
 import { SidebarMenuButtonVariant } from '@atom63/ui-foundation';
@@ -1441,6 +1443,7 @@ export interface CopyButtonFeedbackProps {
     children?: React$1.ReactNode;
     // (undocumented)
     copied: boolean;
+    copiedLabel?: string;
     icon?: React$1.ReactNode;
 }
 
@@ -1448,10 +1451,8 @@ export interface CopyButtonFeedbackProps {
 export interface CopyButtonProps extends Omit<ButtonProps, 'children' | 'size' | 'value' | 'variant'> {
     // (undocumented)
     children?: React$1.ReactNode;
-    // (undocumented)
     copiedLabel?: string;
     icon?: React$1.ReactNode;
-    // (undocumented)
     label?: string;
     // (undocumented)
     size?: CopyButtonSize;
@@ -2284,6 +2285,8 @@ export type MediaTileProps = Omit<React$1.ComponentProps<'div'>, 'children' | 'o
     label: React$1.ReactNode;
     caption?: MediaTileCaption;
     description?: React$1.ReactNode;
+    labelLines?: MediaTileCaptionLine;
+    descriptionLines?: MediaTileCaptionLine;
     actions?: React$1.ReactNode;
     corner?: React$1.ReactNode;
     indicator?: MediaTileIndicator;
@@ -3068,8 +3071,10 @@ export function SidebarHeader(input: React$1.ComponentProps<'div'>): React$1.Rea
 // @public (undocumented)
 export function SidebarInput(input: React$1.ComponentProps<typeof Input>): React$1.ReactElement;
 
+// Warning: (ae-forgotten-export) The symbol "SidebarInsetProps" needs to be exported by the entry point index.d.ts
+//
 // @public (undocumented)
-export function SidebarInset(input: React$1.ComponentProps<'main'>): React$1.ReactElement;
+export function SidebarInset(input: SidebarInsetProps): React$1.ReactElement;
 
 // @public (undocumented)
 export function SidebarMenu(input: React$1.ComponentProps<'ul'>): React$1.ReactElement;
@@ -3638,7 +3643,9 @@ export interface UILabels {
     close: string;
     compare: string;
     copied: string;
+    copiedShort: string;
     copy: string;
+    copyFailed: string;
     elapsed: (seconds: number) => string;
     howItWas: string;
     jumpToLatest: string;

@@ -55,7 +55,7 @@ export const Playground: Story = {
 
 /* With children the button widens and shows a "Copied!" label after the swap. */
 export const WithLabel: Story = {
-  args: { children: 'Copy command' },
+  args: { children: 'Copy command', label: 'Copy command that installs the package' },
 }
 
 /* Every icon-only size beside its equivalent icon + label size. */

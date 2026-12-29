@@ -2,6 +2,7 @@
 export {
   sidebarCollapsibles,
   sidebarContract,
+  sidebarInsetScrolls,
   sidebarMenuButtonSizes,
   sidebarMenuButtonTones,
   sidebarMenuButtonVariants,
@@ -15,6 +16,7 @@ export {
 export type {
   SidebarCollapsible,
   SidebarContract,
+  SidebarInsetScroll,
   SidebarMenuButtonSize,
   SidebarMenuButtonTone,
   SidebarMenuButtonVariant,

@@ -1,10 +1,11 @@
 {
   "$schema": "../../schema/recipe.schema.json",
   "component": "sidebar",
-  "description": "How Sidebar looks. The column sits on the sidebar fill (--sidebar-bg, the muted surface in light mode and the page in dark) in the primary text: as `sidebar` it draws a hairline on its inner edge, as `floating` it is the surface plate (edge, radius, gloss, texture, frost and shadow), as `inset` it shares the fill with the page around a raised content plate, and as `plain` it has no fill. A static (collapsible=\"none\") column takes the same looks on itself. Rows are 2px apart; a row is a control-height button (sm, md or lg) padded by space-2, its icon space-2 from its label, that takes the sidebar plate (--sidebar-accent) when hovered, pressed, open or current; tone accent draws the current row in the accent wash over the page surface instead. An outline row sits on the page surface inside a hairline. Nested rows hang from a hairline on the start edge. Group labels are extra-small secondary text; group and row actions are square icon buttons on the plate when hovered; a row's badge is extra-small medium-weight text that follows the row's text colour. Focus draws a 2px ring in --sidebar-ring. From the md step, the content beside an inset sidebar is the raised surface plate. The web renderer prints it as the rules of sidebar.css; sidebar.native.css holds the --sidebar-* aliases (which callers may set), the layout (the column's width, the fixed container and its safe-area padding, the rail, collapsing to icons or off the canvas, the phone sheet), the touch targets, the transitions and reduced motion.",
+  "description": "How Sidebar looks. The column sits on the sidebar fill (--sidebar-bg, the muted surface in light mode and the page in dark) in the primary text: as `sidebar` it draws a hairline on its inner edge, as `floating` it is the surface plate (edge, radius, gloss, texture, frost and shadow), as `inset` it shares the fill with the page around a raised content plate, and as `plain` it has no fill. A static (collapsible=\"none\") column takes the same looks on itself. Rows are 2px apart; a row is a control-height button (sm, md or lg) padded by space-2, its icon space-2 from its label, that takes the sidebar plate (--sidebar-accent) when hovered, pressed, open or current; tone accent draws the current row in the accent wash over the page surface instead. An outline row sits on the page surface inside a hairline. Nested rows hang from a hairline on the start edge. Group labels are extra-small secondary text; group and row actions are square icon buttons on the plate when hovered; a row's badge is extra-small medium-weight text that follows the row's text colour. Focus draws a 2px ring in --sidebar-ring. From the md step, the content beside an inset sidebar is the raised surface plate; one that scrolls on its own (insetScroll region) also draws the surface edge, since its content is cut there. The web renderer prints it as the rules of sidebar.css; sidebar.native.css holds the --sidebar-* aliases (which callers may set), the layout (the column's width, the fixed container and its safe-area padding, the rail, collapsing to icons or off the canvas, the phone sheet), the touch targets, the transitions and reduced motion.",
   "axes": [
     "variant",
     "side",
+    "insetScroll",
     "staticVariant",
     "menuButtonVariant",
     "menuButtonSize",
@@ -381,6 +382,46 @@
               "var": "--a63-surface-shadow"
             }
           ]
+        }
+      }
+    },
+    {
+      "description": "A plate that scrolls on its own draws the theme's surface edge, as a Card does: content is cut there, and a theme without a surface shadow would not show where.",
+      "part": "inset-plate",
+      "when": {
+        "insetScroll": "region",
+        "viewport": "md"
+      },
+      "properties": {
+        "border-width": {
+          "var": "--a63-surface-border-width"
+        },
+        "border-style": {
+          "var": "--a63-surface-border-style"
+        },
+        "border-color": {
+          "var": "--sidebar-border"
+        }
+      }
+    },
+    {
+      "description": "Focus draws the ring inside a content area that scrolls on its own, where the window's edge cannot cut it.",
+      "part": "inset",
+      "when": {
+        "state": "focus-visible"
+      },
+      "properties": {
+        "outline-width": {
+          "dim": [2, "px"]
+        },
+        "outline-style": {
+          "keyword": "solid"
+        },
+        "outline-color": {
+          "var": "--sidebar-ring"
+        },
+        "outline-offset": {
+          "dim": [-2, "px"]
         }
       }
     },

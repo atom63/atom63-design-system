@@ -1329,6 +1329,7 @@
         },
         "outcomes": {
           "copies-and-confirms": "tested",
+          "speaks-the-apps-language": "tested",
           "names-itself-by-its-label": "tested"
         }
       },
@@ -1347,6 +1348,7 @@
         },
         "outcomes": {
           "copies-and-confirms": "untested",
+          "speaks-the-apps-language": "untested",
           "names-itself-by-its-label": "untested"
         }
       }
@@ -3224,6 +3226,7 @@
           "check": "packages/ui-react/src/conformance/run.tsx › component transitions (packages/design)"
         },
         "outcomes": {
+          "wraps-its-caption": "tested",
           "is-a-named-toggle": "tested",
           "keeps-its-name-without-a-caption": "tested",
           "reports-presses": "tested",
@@ -3243,6 +3246,7 @@
           "cases": 163
         },
         "outcomes": {
+          "wraps-its-caption": "untested",
           "is-a-named-toggle": "untested",
           "keeps-its-name-without-a-caption": "untested",
           "reports-presses": "untested",
@@ -4212,6 +4216,7 @@
           "check": "packages/styles/src/recipe-cells/sidebar.browser.test.ts › Sidebar golden cells match Chromium"
         },
         "outcomes": {
+          "scrolls-inside-its-panel": "tested",
           "toggles-from-its-shortcut": "tested",
           "offcanvas-leaves-the-tab-order": "tested",
           "marks-the-current-page": "tested",
@@ -4227,6 +4232,7 @@
           "status": "missing"
         },
         "outcomes": {
+          "scrolls-inside-its-panel": "untested",
           "toggles-from-its-shortcut": "untested",
           "offcanvas-leaves-the-tab-order": "untested",
           "marks-the-current-page": "untested",

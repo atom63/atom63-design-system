@@ -2,6 +2,7 @@
 
 import {
   type MediaTileCaption,
+  type MediaTileCaptionLine,
   type MediaTileIndicator,
   type MediaTileSize,
   type MediaTileTone,
@@ -28,6 +29,13 @@ export type MediaTileProps = Omit<React.ComponentProps<'div'>, 'children' | 'onC
   caption?: MediaTileCaption
   /** A second line under the label, such as a seed or a size. */
   description?: React.ReactNode
+  /**
+   * How many lines the label may take before it ends in an ellipsis, 1 to 3. Default `1`. Give it
+   * two where titles are long and tiles narrow, as in two columns on a phone.
+   */
+  labelLines?: MediaTileCaptionLine
+  /** How many lines the description may take before it ends in an ellipsis, 1 to 3. Default `1`. */
+  descriptionLines?: MediaTileCaptionLine
   /** Small actions beside the caption, outside the button: view, save, more. */
   actions?: React.ReactNode
   /**
@@ -81,6 +89,8 @@ export function MediaTile({
   media,
   label,
   description,
+  labelLines = mediaTileContract.defaultCaptionLine,
+  descriptionLines = mediaTileContract.defaultCaptionLine,
   actions,
   onActivate,
   pressed,
@@ -110,11 +120,19 @@ export function MediaTile({
         ) : null}
       </span>
       <span className="a63-MediaTile-caption" data-slot="media-tile-caption">
-        <span className="a63-MediaTile-label" data-slot="media-tile-label">
+        <span
+          className="a63-MediaTile-label"
+          data-line-clamp={labelLines > 1 ? labelLines : undefined}
+          data-slot="media-tile-label"
+        >
           {label}
         </span>
         {description ? (
-          <span className="a63-MediaTile-description" data-slot="media-tile-description">
+          <span
+            className="a63-MediaTile-description"
+            data-line-clamp={descriptionLines > 1 ? descriptionLines : undefined}
+            data-slot="media-tile-description"
+          >
             {description}
           </span>
         ) : null}

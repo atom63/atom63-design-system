@@ -22,11 +22,12 @@
     "guidance": [
       "Mount it through Sidebar Provider and keep responsive visibility aligned to the md breakpoint.",
       "The column is a region landmark named by aria-label, so it can hold your own nav; pass role=\"navigation\" when it is only links, or role=\"none\" when it already sits in a landmark or everything in it does.",
+      "To keep the page still and scroll the content inside its panel, as a desktop app does, give SidebarInset scroll=\"region\" as a direct child of Sidebar Provider. For a frame that also holds a top bar, a docked bar or a details column, use App View instead.",
       "For navigation with folding groups and expandable sections, compose Sidebar Nav Tree (SidebarNavGroup collapsible) inside it.",
       "For a dark sidebar on a light app (a mail or chat client), wrap the Sidebar in <UIProvider mode=\"dark\"> and point PortalContainerProvider at an element in that scope so the mobile Sheet inherits the same tokens.",
       "A component you pass as `render` must spread the props it receives onto the element it renders and forward its ref."
     ],
-    "related": ["sidebar-nav-tree", "navigation-menu", "resizable"]
+    "related": ["sidebar-nav-tree", "navigation-menu", "resizable", "app-view"]
   },
   "anatomy": {
     "root": {
@@ -95,7 +96,7 @@
       "presence": "optional"
     },
     "inset": {
-      "role": "The content area beside the sidebar.",
+      "role": "The content area beside the sidebar; it scrolls with the page, or on its own from the md step.",
       "presence": "optional"
     },
     "inset-plate": {
@@ -170,7 +171,7 @@
         "drawn": "recipe"
       },
       "focus-visible": {
-        "description": "A row, a nested row, an action or a group label has keyboard focus, shown by the 2px ring.",
+        "description": "A row, a nested row, an action, a group label or a content area that scrolls on its own has keyboard focus, shown by the 2px ring.",
         "drawn": "recipe"
       },
       "disabled": {
@@ -194,6 +195,11 @@
       "states": ["expanded"],
       "outcomes": ["marks-the-current-page", "renders-through-any-element", "sits-in-a-landmark"]
     },
+    "scroll-inside": {
+      "description": "With scroll=\"region\" the content area is as tall as the window from the md step and scrolls on its own, by pointer and by keyboard, while the page stays still.",
+      "states": ["expanded", "collapsed", "focus-visible"],
+      "outcomes": ["scrolls-inside-its-panel"]
+    },
     "phone": {
       "description": "On a phone it opens as a sheet from the inline start, localised and portalled where asked.",
       "states": ["expanded", "collapsed"],
@@ -201,6 +207,27 @@
     }
   },
   "outcomes": {
+    "scrolls-inside-its-panel": {
+      "kind": "shared",
+      "description": "The page does not scroll, the content area does, it takes keyboard focus, and one edge shows where it ends in every theme; a phone, and a content area without the option, scroll the page.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/sidebar/sidebar.browser.test.tsx",
+          "name": "scrolls the content inside a window-height panel and leaves the page still"
+        },
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/sidebar/sidebar.browser.test.tsx",
+          "name": "scrolls the page on a phone and without the option"
+        },
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/sidebar/sidebar.browser.test.tsx",
+          "name": "draws one edge around the scrolling panel in every theme and mode"
+        }
+      ]
+    },
     "toggles-from-its-shortcut": {
       "kind": "accessibility",
       "description": "Cmd/Ctrl+B toggles it but leaves the key to text fields and editors, and can be turned off; a controlled state is not persisted.",
@@ -333,6 +360,7 @@
       "menuButtonSizes": {
         "values": ["sm", "md", "lg"]
       },
+      "insetScrolls": ["document", "region"],
       "menuButtonTones": ["neutral", "accent"],
       "menuSubButtonSizes": ["sm", "md"],
       "states": [
@@ -382,6 +410,7 @@
       "defaultCollapsible": "offcanvas",
       "defaultMenuButtonVariant": "default",
       "defaultMenuButtonSize": "md",
+      "defaultInsetScroll": "document",
       "defaultMenuButtonTone": "neutral",
       "defaultMenuSubButtonSize": "md",
       "sides": {
@@ -410,6 +439,9 @@
       },
       "visualArchetypes": {
         "$ref": "#/lists/visualArchetypes"
+      },
+      "insetScrolls": {
+        "$ref": "#/lists/insetScrolls"
       },
       "menuButtonTones": {
         "$ref": "#/lists/menuButtonTones"
