@@ -63,11 +63,32 @@ command line. `manifest` lists every command, argument, flag, response type and 
 Error codes are append-only: once shipped, a code keeps its meaning. The command table in
 `src/commands.mjs` defines the CLI and the manifest, and it will define the MCP tools too.
 
+## The optical pass
+
+`atom63 optical <url>` opens a running page with the project's own Playwright, at phone and desktop width, and lists
+near misses: two edges 4px apart are a mistake, two edges 40px apart are a layout. It exits 1 when it finds one.
+
+```bash
+pnpm exec atom63 optical http://localhost:5173/settings --margin 16 --shots shots/settings
+```
+
+`--margin` is the page margin when you know it; without it, the edge most lines share counts. `--scope` measures one
+part, `--ignore` leaves parts out, and `--shots` saves the page and enlarged crops of it in light and dark. A menu or a
+window has to be open to be measured, so a project's own Playwright test can run the same rules in any state:
+
+```js
+import { measureOptical } from '@atom63/cli/optical'
+
+const findings = await page.evaluate(measureOptical, { margin: 16, scope: '[role="dialog"]' })
+```
+
+It measures what can be measured. Whether a screen looks right is still for a pair of fresh eyes on the crops.
+
 ## MCP
 
 `atom63 mcp` serves the same commands as MCP tools over stdio, built with
 `@modelcontextprotocol/server` v2. Each tool has the command's name and a typed input schema, and
-it is marked read-only; `copy`, which writes files, is left out. The result carries the CLI's text as `content` and the `{ type, data }`
+it is marked read-only; `copy` and `optical`, which write files, are left out. The result carries the CLI's text as `content` and the `{ type, data }`
 envelope as `structuredContent`. A failed query is an `isError` result that holds the error
 `code`.
 

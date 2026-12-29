@@ -317,6 +317,25 @@ function spacingMeasure(data) {
   return lines.join('\n')
 }
 
+function opticalReport({ url, views, findings, rules, shots }) {
+  const lines = [`${url}, at ${views.join(' and ')}`]
+  for (const [rule, meaning] of Object.entries(rules)) {
+    const found = findings.filter(finding => finding.rule === rule)
+    if (found.length === 0) continue
+    lines.push('', `${rule}: ${meaning}`)
+    for (const { view, where, detail, box } of found)
+      lines.push(`  ${view}  ${where} ${detail} (at ${box.x}, ${box.y})`)
+  }
+  if (findings.length === 0) lines.push('', 'No near misses measured.')
+  lines.push(
+    '',
+    shots.length > 0
+      ? `Measuring sees only some of it. Now look at the ${shots.length} pictures, light and dark, or have someone who did not build it look: ${shots[0]} …`
+      : 'Measuring sees only some of it. Look at enlarged crops too: add --shots <folder>.'
+  )
+  return lines.join('\n')
+}
+
 function gapReport({ title, body, url, command }) {
   return [
     `Record this gap instead of writing a local value. Open the issue with the link, or run the gh command.`,
@@ -348,6 +367,7 @@ const renderers = {
   'agents.md': data => data.markdown,
   'spacing.measure': spacingMeasure,
   'gap.report': gapReport,
+  'optical.report': opticalReport,
   rules: rulesText,
   manifest: manifestText,
   'check.report': checkReport,

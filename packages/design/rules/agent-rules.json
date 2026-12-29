@@ -112,6 +112,12 @@
       "unchecked": "optical spacing is a fact of rendered pixels the source does not show; `atom63 spacing` measures a screenshot for review."
     },
     {
+      "id": "optical-pass",
+      "rule": "Do the optical pass before you show anyone a screen, without being asked. Run `atom63 optical <url> --shots <dir>` on each changed page and state (open the menu, the sheet, the window) and fix what it finds; pass the page margin with `--margin` when you know it. Then have a reviewer who did not build it, and who gets only the enlarged crops, look at them in light and dark, at phone and desktop width: one shared start and end edge, controls no closer to each other than the space inside them suggests, icons and labels on one middle, nothing cut off, no control from outside the system. Fix what they see, then show it.",
+      "why": "A title 4px off the edge of the text under it is the first thing a person notices and the last thing its builder does: at full size it hides, and lint sees only that each value is a token. Finding it is the builder's work, not the work of whoever gets the screenshot.",
+      "unchecked": "it is a step of the work, not a fact of the source. `atom63 optical` measures what can be measured in the rendered page, and `docs-visual` runs the same rules on the theme review page."
+    },
+    {
       "id": "nested-radius",
       "rule": "Nest corners: a surface close inside a rounded one takes a smaller radius step, never a larger one. A Card steps down by itself inside a Dialog, Sheet, Drawer, Popover or FramePanel; in a panel you draw, pass it `nested`.",
       "why": "Corners that share a frame are read together: a card rounder than its panel looks like a pill dropped into a box, and a short one turns into a pill.",

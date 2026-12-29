@@ -34,6 +34,7 @@
     "remark-gfm": "^4.0.1"
   },
   "devDependencies": {
+    "@atom63/cli": "workspace:*",
     "@atom63/eslint-config": "workspace:*",
     "@atom63/tsconfig": "workspace:*",
     "@mdx-js/rollup": "^3.1.1",

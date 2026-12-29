@@ -22,6 +22,7 @@ const cliQueries = [
   '- `atom63 example <slug> [story]`: a known-good usage sample to start from.',
   '- `atom63 token <name or words>`: a token with its values per theme and mode.',
   '- `atom63 spacing <screenshot.png>`: the gaps between the ink in a screenshot, in CSS px, against the spacing ladder.',
+  '- `atom63 optical <url> --shots <dir>`: opens a running page at phone and desktop width, lists the small misses a person sees at once (content off the shared edge, icons off centre, crowded buttons, cut text) and saves enlarged crops in light and dark. Run it before you show a screen.',
   '- `atom63 rules`: the rules below, with their reasons.',
   '- `atom63 gap <what is missing>`: when the system has no token, component or variant for what you need, the issue to open in the design system instead of writing a local value.',
   '- `atom63 check [paths…]`: lint, the craft rules on stylesheets (undefined `--a63-*` tokens included) and every `atom63` command in your Markdown, in one report. Run it before calling work done, and fix what it names.',

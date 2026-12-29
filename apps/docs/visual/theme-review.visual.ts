@@ -1,6 +1,7 @@
 import path from 'node:path'
 import { expect, type Page, test } from '@playwright/test'
-import { expectCornersByRole, expectNestedCorners } from './corners'
+import { expectCornersByRole } from './corners'
+import { expectOpticalPolish } from './optical'
 import { applySettings, EXTREMES, MODES, openSet, SETS, SHOOT_TIMEOUT } from './theme-review'
 
 /*
@@ -131,8 +132,8 @@ for (const { title } of SETS) {
       expect
         .soft(await page.evaluate(FIND_LEAKING_LAYERS), 'parts stacked over a sticky bar')
         .toEqual([])
-      // The mode moves no corner.
-      if (mode === 'Light') await expectNestedCorners(page)
+      // The mode moves nothing.
+      if (mode === 'Light') await expectOpticalPolish(page, title)
       await compareSections(page, mode.toLowerCase())
     })
   }
@@ -144,7 +145,7 @@ for (const { mode, name, settings } of EXTREMES)
     await openSet(page, 'Components', mode)
     await applySettings(page, settings)
     await expectNoCutText(page)
-    await expectNestedCorners(page)
+    await expectOpticalPolish(page, 'Components', ['corner'])
     await compareSections(page, name)
   })
 
