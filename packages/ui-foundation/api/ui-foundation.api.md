@@ -3352,7 +3352,9 @@ export type SidebarVariant = (typeof sidebarVariants)[number];
 // @public (undocumented)
 export const skeletonContract: {
     defaultShape: "block";
-    shapes: readonly ["block", "text", "circle"];
+    shapes: readonly ["block", "text", "circle", "line"];
+    defaultTone: "neutral";
+    tones: readonly ["neutral", "ink"];
     slots: readonly ["skeleton"];
     states: readonly ["loading", "reduced-motion"];
     visualArchetypes: readonly [];
@@ -3362,6 +3364,11 @@ export const skeletonContract: {
 //
 // @public (undocumented)
 export type SkeletonShape = (typeof skeletonShapes)[number];
+
+// Warning: (ae-forgotten-export) The symbol "skeletonTones" needs to be exported by the entry point index.d.ts
+//
+// @public (undocumented)
+export type SkeletonTone = (typeof skeletonTones)[number];
 
 // @public (undocumented)
 export const sliderContract: {

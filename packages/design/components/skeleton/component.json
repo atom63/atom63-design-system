@@ -20,7 +20,12 @@
       }
     ],
     "guidance": [
-      "Match the expected content shape, set aria-busy=\"true\" on the region being loaded (the skeleton itself is decorative) and remove it with the skeletons."
+      "Match the expected content shape, set aria-busy=\"true\" on the region being loaded (the skeleton itself is decorative) and remove it with the skeletons.",
+      "For text, put shape=\"line\" inside the part that will hold it (ItemTitle, a paragraph): the line takes the height of that part's type, so nothing moves when the words arrive. Use shape=\"text\" with a size of your own only where there is no line of type to stand in.",
+      "Draw what a reader needs to predict the layout, not every element. Merge what reads as one unit (a status dot and its label, a date and a reading time) into one shape. Leave out decoration, and anything that may not come back with the data.",
+      "Keep apart what is read or used apart: an avatar, a price, a column that is compared, a title and the line under it.",
+      "The length of text is unknown while it loads, so do not copy a sample's. Give a title about 60% of its line, fill the lines of a paragraph and stop the last at about 40%, and give the same field the same width in every row.",
+      "On a coloured face set tone=\"ink\", which draws from the text colour there. On a board of many placeholders set animated={false}, so it does not repaint every frame."
     ],
     "related": ["loading-region", "spinner", "progress", "empty"]
   },
@@ -117,7 +122,7 @@
   },
   "motion": {
     "shimmer": {
-      "description": "A light band sweeps across the block toward the inline end, again and again, while content loads.",
+      "description": "A light band sweeps across the block toward the inline end, again and again, while content loads. `animated={false}` leaves it out.",
       "states": ["loading"],
       "duration": {
         "ref": "a63.motion.skeleton.shimmer.duration"
@@ -132,7 +137,8 @@
   "contract": {
     "maturity": "stable",
     "lists": {
-      "shapes": ["block", "text", "circle"],
+      "shapes": ["block", "text", "circle", "line"],
+      "tones": ["neutral", "ink"],
       "states": ["loading", "reduced-motion"],
       "slots": ["skeleton"],
       "visualArchetypes": []
@@ -141,6 +147,10 @@
       "defaultShape": "block",
       "shapes": {
         "$ref": "#/lists/shapes"
+      },
+      "defaultTone": "neutral",
+      "tones": {
+        "$ref": "#/lists/tones"
       },
       "slots": {
         "$ref": "#/lists/slots"

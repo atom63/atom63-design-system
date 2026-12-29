@@ -186,6 +186,7 @@ import { SidebarSide } from '@atom63/ui-foundation';
 import { SidebarState } from '@atom63/ui-foundation';
 import { SidebarVariant } from '@atom63/ui-foundation';
 import { SkeletonShape } from '@atom63/ui-foundation';
+import { SkeletonTone } from '@atom63/ui-foundation';
 import { Slider as Slider_2 } from '@base-ui/react/slider';
 import { SliderTone } from '@atom63/ui-foundation';
 import { StatDirection } from '@atom63/ui-foundation';
@@ -3248,7 +3249,9 @@ export function Skeleton(input: SkeletonProps): React$1.ReactElement;
 
 // @public (undocumented)
 export type SkeletonProps = React$1.ComponentProps<'div'> & {
+    animated?: boolean;
     shape?: SkeletonShape;
+    tone?: SkeletonTone;
 };
 
 // @public (undocumented)
