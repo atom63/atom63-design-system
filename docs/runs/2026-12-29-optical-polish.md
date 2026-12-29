@@ -41,8 +41,12 @@ YZ, after pointing out one small miss after another in OS63: 「另外此类的o
 - `docs-visual` failed once on the toaster page with a cut figure: loading a page can use most of a test's 15 seconds on a
   busy runner, so the toast was still sliding in. The clock for settling starts once the figures are there. CPU throttling
   (`Emulation.setCPUThrottlingRate`) reproduces it.
+- `visual.yml` rewrites only a shot that fails its threshold. A small shift passes and leaves the old picture: remove the shot first.
+- CI's fonts set text a little wider than a sandbox's. A finding near the 12px limit of `edge` can show in one and not in the other.
 - The command opens a URL and cannot click. For an open menu or window, call `measureOptical` in a Playwright script.
 
 ## Open
 
-- OS63 can run the check in its CI once a beta with this CLI is on npm.
+- OS63 runs the check in its CI (atom63/os63#51), on every surface in seven looks. Six findings wait there for this system: on a
+  phone Retro and Terminal fill the plates of a window's toolbar, which stand 4px apart.
+- OS63 leaves out the names under its Quick Settings tiles until a beta has the fix for centred names; then its `ignore` goes.

@@ -84,6 +84,11 @@ const CASES: Record<keyof typeof opticalRules, Case[]> = {
       good: `<main><div class="row" style="gap: 8px"><button style="padding: 8px 12px; background: #ddd">Save</button><button style="padding: 8px 12px; background: #ddd">Cancel</button></div></main>`,
     },
     {
+      name: 'a button beside one in a list, in sight and scrolled away',
+      bad: `<main><div style="position: relative; height: 200px"><div style="position: absolute; left: 0; top: 0; width: 60px; height: 100px; overflow-y: auto"><div style="height: 20px"></div><button style="width: 60px; padding: 8px 0; background: #ddd">Save</button></div><button style="position: absolute; left: 62px; top: 20px; padding: 8px 12px; background: #ddd">Search</button></div></main>`,
+      good: `<main><div style="position: relative; height: 200px"><div style="position: absolute; left: 0; top: 0; width: 60px; height: 100px; overflow-y: auto"><div style="height: 140px"></div><button style="width: 60px; padding: 8px 0; background: #ddd">Save</button></div><button style="position: absolute; left: 62px; top: 140px; padding: 8px 12px; background: #ddd">Search</button></div></main>`,
+    },
+    {
       name: 'round buttons 8px apart with 13px inside',
       bad: `<main><div class="row" style="gap: 8px">${plate}${plate}</div></main>`,
       good: `<main><div class="row" style="gap: 12px">${plate}${plate}</div></main>`,
@@ -183,6 +188,7 @@ for (const [rule, cases] of Object.entries(CASES))
 
 test('leaves alone what is a choice', async ({ page }) => {
   const choices = {
+    'the name under a tile, almost as wide as the tile': `<main>${lines}<div style="width: 80px; display: flex; flex-direction: column; align-items: center"><button style="width: 100%; height: 40px; background: #ddd" aria-label="Dark mode"></button><span><i style="display: inline-block; width: 6px"></i>Dark mode</span></div></main>`,
     'a centred empty state': `<main>${lines}<div style="text-align: center">No notes</div></main>`,
     'the plate of a chosen row, with its words on the edge': `<main>${lines}<button style="margin: 0 -8px; padding: 8px; background: #ddd; text-align: left">Desktop</button></main>`,
     'a list inside a list': `<main><ul style="list-style: none; padding: 0"><li>One</li><li>Two</li><li>Three<ul style="list-style: none; padding: 0 0 0 10px"><li>Four</li></ul></li></ul></main>`,
