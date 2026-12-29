@@ -23,6 +23,7 @@ export function resetRoot(): void {
     'data-a63-os',
     'data-a63-design-language',
     'data-a63-input',
+    'data-a63-form-factor',
   ]) {
     el.removeAttribute(attr)
   }

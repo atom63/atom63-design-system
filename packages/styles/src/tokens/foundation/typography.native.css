@@ -12,10 +12,11 @@
   }
 
   /* The body role (15/23 on the web, 17/22 on a phone), instead of the browser's
-     16px and a 1.5 line height. Set on body, not html, so 1rem stays 16px. A phone
-     scope redeclares the role, so it sets the size again for the text inside it. */
+     16px and a 1.5 line height. Set on body, not html, so 1rem stays 16px, also
+     when html itself carries the phone form factor. A phone scope redeclares the
+     role, so it sets the size again for the text inside it. */
   body,
-  [data-a63-form-factor] {
+  [data-a63-form-factor]:where(:not(:root)) {
     font-size: var(--a63-type-body-font-size);
     line-height: var(--a63-type-body-line-height);
   }
