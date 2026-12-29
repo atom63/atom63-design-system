@@ -4,8 +4,8 @@
     {
       "id": "focus",
       "name": "Focus",
-      "description": "How keyboard focus is drawn: the ring's colour and width, or the caret's colour in a field with no ring.",
-      "match": ["focus-ring", "focus-caret$"]
+      "description": "How keyboard focus is drawn: the ring's colour and width, or, in a field with no ring, its foot line or its caret.",
+      "match": ["focus-ring", "focus-line-width$", "focus-caret$"]
     },
     {
       "id": "corner",
@@ -39,8 +39,8 @@
     {
       "id": "edge",
       "name": "Edges",
-      "description": "The lines that bound controls and surfaces: border, bevel, rim, outline and divider.",
-      "match": ["border", "rim-", "outline", "divider", "menu-separator", "-bevel-"]
+      "description": "The lines that bound controls and surfaces: border, bevel, rim, outline, divider and the line that marks a current row.",
+      "match": ["border", "rim-", "outline", "divider", "menu-separator", "-bevel-", "mark-length$"]
     },
     {
       "id": "motion",
@@ -71,9 +71,10 @@
       "match": [
         "(density|row)-scale$",
         "thumb-(size|aspect)$",
+        "switch-travel$",
         "min-(size|width)(-lg|-xl)?$",
         "font-size",
-        "font-weight$",
+        "font-weight(-scale)?$",
         "-gap$",
         "-padding$",
         "tools-(height|padding-inline)$",

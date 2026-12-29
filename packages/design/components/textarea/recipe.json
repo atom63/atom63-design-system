@@ -397,7 +397,7 @@
       }
     },
     {
-      "description": "With focus, the border takes the focus border and the box draws the focus ring as an outline.",
+      "description": "With focus, the border takes the focus border and the box draws the focus ring as an outline. A theme can draw focus as a line at the foot instead (--a63-field-focus-line-width).",
       "part": "control",
       "when": {
         "state": "focus-visible"
@@ -423,6 +423,40 @@
         },
         "outline-color": {
           "ref": "textarea.focus-ring"
+        },
+        "box-shadow": {
+          "list": [
+            {
+              "seq": [
+                {
+                  "keyword": "inset"
+                },
+                0,
+                {
+                  "calc": {
+                    "op": "*",
+                    "args": [
+                      -1,
+                      {
+                        "var": "--a63-field-focus-line-width",
+                        "fallback": {
+                          "dim": [0, "px"]
+                        }
+                      }
+                    ]
+                  }
+                },
+                0,
+                0,
+                {
+                  "ref": "textarea.focus-border"
+                }
+              ]
+            },
+            {
+              "ref": "textarea.shadow"
+            }
+          ]
         }
       }
     },

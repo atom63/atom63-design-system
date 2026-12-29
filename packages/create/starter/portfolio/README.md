@@ -110,7 +110,7 @@ axis.
 
 ### Theme and mode
 
-Theme (`modern`, `aqua`, `macos`, `retro`, `terminal`) and mode (light, dark) are the visitor's choice, in
+Theme (`modern`, `aqua`, `macos`, `retro`, `terminal`, `windows`) and mode (light, dark) are the visitor's choice, in
 the appearance menu in the header. `src/theme.tsx` holds them, remembers them per browser and
 applies them through `Atom63Theme`. Change the starting theme there (`'modern'`).
 

@@ -13,7 +13,7 @@ export default atom63Styles;
 // @public (undocumented)
 export interface Atom63StylesOptions {
     keep?: string[]
-    themes?: ('modern' | 'aqua' | 'macos' | 'retro' | 'terminal' | (string & {}))[]
+    themes?: ('modern' | 'aqua' | 'macos' | 'retro' | 'terminal' | 'windows' | (string & {}))[]
 }
 
 // (No @packageDocumentation comment for this package)

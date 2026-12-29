@@ -4,6 +4,7 @@ import '@atom63/styles/themes/aqua'
 import '@atom63/styles/themes/macos'
 import '@atom63/styles/themes/retro'
 import '@atom63/styles/themes/terminal'
+import '@atom63/styles/themes/windows'
 import '../styles/index.css'
 
 import { themes } from '@atom63/ui-foundation'

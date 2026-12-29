@@ -26,7 +26,7 @@
   flex: none;
   align-items: center;
   width: calc(
-    var(--switch-thumb) * (1 + var(--switch-thumb-aspect)) + 2px + 2 *
+    var(--switch-thumb) * var(--switch-thumb-aspect) + var(--switch-travel) + 2px + 2 *
       var(--a63-switch-thumb-gap, var(--a63-switch-thumb-inset, 0px))
   );
   height: calc(
@@ -126,6 +126,7 @@
   );
   --switch-current-shadow: var(--switch-shadow);
   --switch-gloss-checked: var(--a63-switch-on-gloss, var(--a63-choice-indicator-gloss, none));
+  --switch-travel: var(--a63-switch-travel, var(--switch-thumb));
   border-color: var(--switch-border);
   background-color: var(--switch-track);
   background-image: var(--a63-switch-off-gloss, none);
@@ -156,9 +157,9 @@
   border-color: var(--a63-switch-on-border, var(--switch-accent));
 }
 
-/* On: the thumb slides one thumb width to the end, and a press squashes it from that end. */
+/* On: the thumb slides its travel, one thumb width unless a theme sets it, to the end, and a press squashes it from that end. */
 .a63-Switch[data-checked] .a63-Switch-thumb {
-  --switch-thumb-x: var(--switch-thumb);
+  --switch-thumb-x: var(--switch-travel);
   transform-origin: right center;
 }
 

@@ -103,6 +103,12 @@
               "keyword": "none"
             }
           }
+        },
+        "travel": {
+          "var": "--a63-switch-travel",
+          "fallback": {
+            "ref": "switch.thumb"
+          }
         }
       },
       "properties": {
@@ -233,14 +239,14 @@
       }
     },
     {
-      "description": "On: the thumb slides one thumb width to the end, and a press squashes it from that end.",
+      "description": "On: the thumb slides its travel, one thumb width unless a theme sets it, to the end, and a press squashes it from that end.",
       "part": "thumb",
       "when": {
         "state": "on"
       },
       "slots": {
         "thumb-x": {
-          "ref": "switch.thumb"
+          "ref": "switch.travel"
         }
       },
       "properties": {

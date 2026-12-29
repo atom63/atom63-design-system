@@ -51,6 +51,8 @@ Figma or iOS, the bullets here win.
   [`docs/runs/2026-12-27-macos-windows-habits.md`](../runs/2026-12-27-macos-windows-habits.md).
 - **Today's macOS as a theme (2026-12-28):** `macos`, beside Aqua, with the tools in the window's title bar and a
   full-height sidebar (#1075 and the pull request after it). Record: [`docs/runs/2026-12-28-macos-theme.md`](../runs/2026-12-28-macos-theme.md).
+- **Windows 11 as a theme (2026-12-29):** `windows`, beside Retro, which stays Windows 95 and 98. Record:
+  [`docs/runs/2026-12-29-windows-theme.md`](../runs/2026-12-29-windows-theme.md).
 - **Open:** lead-harness run outcomes and open questions are in "Outcomes and open questions" at the end.
 
 ## 已确认的前提

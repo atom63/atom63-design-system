@@ -211,6 +211,7 @@
     "--a63-choice-feedback-ease",
     "--a63-choice-focus-ring-width",
     "--a63-choice-indicator-gloss",
+    "--a63-choice-invalid-shadow",
     "--a63-choice-mixed-background",
     "--a63-choice-mixed-label",
     "--a63-choice-off-background",
@@ -220,6 +221,7 @@
     "--a63-choice-on-border",
     "--a63-choice-on-label",
     "--a63-choice-on-shadow",
+    "--a63-choice-size",
     "--a63-choice-switch-thumb-size",
     "--a63-choice-thumb",
     "--a63-choice-thumb-fg",
@@ -252,6 +254,7 @@
     "--a63-control-font-size-xs",
     "--a63-control-font-weight",
     "--a63-control-font-weight-min",
+    "--a63-control-font-weight-scale",
     "--a63-control-gap",
     "--a63-control-ghost-hover-shadow",
     "--a63-control-gloss",
@@ -336,6 +339,9 @@
     "--a63-field-filled-background",
     "--a63-field-filled-border-width",
     "--a63-field-filled-shadow",
+    "--a63-field-focus-border",
+    "--a63-field-focus-line-width",
+    "--a63-field-focus-ring",
     "--a63-field-invalid-shadow",
     "--a63-field-radius",
     "--a63-field-search-radius",
@@ -618,6 +624,7 @@
     "--a63-segment-primary-gloss",
     "--a63-segment-primary-plate-shadow",
     "--a63-segment-primary-shadow",
+    "--a63-segment-radius",
     "--a63-segment-seam",
     "--a63-segment-selected-background",
     "--a63-segment-selected-foreground",
@@ -635,6 +642,7 @@
     "--a63-select-cap-inset",
     "--a63-select-cap-label",
     "--a63-select-cap-shadow",
+    "--a63-select-focus-ring",
     "--a63-select-gloss",
     "--a63-select-radius",
     "--a63-select-shadow",
@@ -652,6 +660,7 @@
     "--a63-sidebar-font-size",
     "--a63-sidebar-icon-color",
     "--a63-sidebar-label-font-weight",
+    "--a63-sidebar-mark-length",
     "--a63-sidebar-row-gap",
     "--a63-sidebar-row-radius",
     "--a63-sidebar-row-scale",
@@ -752,6 +761,7 @@
     "--a63-switch-thumb-inset",
     "--a63-switch-thumb-shadow",
     "--a63-switch-thumb-size",
+    "--a63-switch-travel",
     "--a63-tabs-attached-border",
     "--a63-tabs-attached-seam-border",
     "--a63-tabs-attached-seam-width",
@@ -791,6 +801,7 @@
     "--a63-toggle-text-shadow",
     "--a63-tooltip-background",
     "--a63-tooltip-label",
+    "--a63-tooltip-radius",
     "--a63-tooltip-shadow",
     "--a63-tooltip-texture-image",
     "--a63-track-knob-radius",
@@ -929,6 +940,7 @@
     "--a63-widget-rim-image",
     "--a63-widget-rim-width",
     "--a63-widget-shadow",
+    "--a63-window-background",
     "--a63-window-close-color",
     "--a63-window-controls-gap",
     "--a63-window-field-background",
@@ -945,6 +957,7 @@
     "--a63-window-radius",
     "--a63-window-shadow",
     "--a63-window-sidebar-border-width",
+    "--a63-window-title-font-size",
     "--a63-window-title-font-weight",
     "--a63-window-tool-on-background",
     "--a63-window-tool-radius",
@@ -1758,6 +1771,12 @@
     "--typography-xs-font-size-unscaled",
     "--typography-xs-line-height",
     "--typography-xs-line-height-unscaled",
+    "--windows-accent-dark",
+    "--windows-accent-light",
+    "--windows-focus-ring-dark",
+    "--windows-focus-ring-light",
+    "--windows-hover-accent-dark",
+    "--windows-hover-accent-light",
     "--z-layer-base",
     "--z-layer-below",
     "--z-layer-chrome",
@@ -2608,6 +2627,9 @@
     "--a63-choice-indicator-gloss": {
       "tier": "internal"
     },
+    "--a63-choice-invalid-shadow": {
+      "tier": "internal"
+    },
     "--a63-choice-mixed-background": {
       "tier": "internal"
     },
@@ -2633,6 +2655,9 @@
       "tier": "internal"
     },
     "--a63-choice-on-shadow": {
+      "tier": "internal"
+    },
+    "--a63-choice-size": {
       "tier": "internal"
     },
     "--a63-choice-switch-thumb-size": {
@@ -2732,6 +2757,9 @@
       "tier": "internal"
     },
     "--a63-control-font-weight-min": {
+      "tier": "internal"
+    },
+    "--a63-control-font-weight-scale": {
       "tier": "internal"
     },
     "--a63-control-gap": {
@@ -2989,6 +3017,15 @@
       "tier": "internal"
     },
     "--a63-field-filled-shadow": {
+      "tier": "internal"
+    },
+    "--a63-field-focus-border": {
+      "tier": "internal"
+    },
+    "--a63-field-focus-line-width": {
+      "tier": "internal"
+    },
+    "--a63-field-focus-ring": {
       "tier": "internal"
     },
     "--a63-field-invalid-shadow": {
@@ -3867,6 +3904,9 @@
     "--a63-segment-primary-shadow": {
       "tier": "internal"
     },
+    "--a63-segment-radius": {
+      "tier": "internal"
+    },
     "--a63-segment-seam": {
       "tier": "internal"
     },
@@ -3916,6 +3956,9 @@
       "tier": "internal"
     },
     "--a63-select-cap-shadow": {
+      "tier": "internal"
+    },
+    "--a63-select-focus-ring": {
       "tier": "internal"
     },
     "--a63-select-gloss": {
@@ -3968,6 +4011,9 @@
       "tier": "internal"
     },
     "--a63-sidebar-label-font-weight": {
+      "tier": "internal"
+    },
+    "--a63-sidebar-mark-length": {
       "tier": "internal"
     },
     "--a63-sidebar-row-gap": {
@@ -4281,6 +4327,9 @@
     "--a63-switch-thumb-size": {
       "tier": "internal"
     },
+    "--a63-switch-travel": {
+      "tier": "internal"
+    },
     "--a63-tabs-attached-border": {
       "tier": "internal"
     },
@@ -4396,6 +4445,9 @@
       "tier": "internal"
     },
     "--a63-tooltip-label": {
+      "tier": "internal"
+    },
+    "--a63-tooltip-radius": {
       "tier": "internal"
     },
     "--a63-tooltip-shadow": {
@@ -4831,6 +4883,9 @@
       "tier": "public",
       "readOnly": true
     },
+    "--a63-window-background": {
+      "tier": "internal"
+    },
     "--a63-window-close-color": {
       "tier": "internal"
     },
@@ -4877,6 +4932,9 @@
       "tier": "internal"
     },
     "--a63-window-sidebar-border-width": {
+      "tier": "internal"
+    },
+    "--a63-window-title-font-size": {
       "tier": "internal"
     },
     "--a63-window-title-font-weight": {
@@ -7328,6 +7386,24 @@
       "tier": "internal"
     },
     "--typography-xs-line-height-unscaled": {
+      "tier": "internal"
+    },
+    "--windows-accent-dark": {
+      "tier": "internal"
+    },
+    "--windows-accent-light": {
+      "tier": "internal"
+    },
+    "--windows-focus-ring-dark": {
+      "tier": "internal"
+    },
+    "--windows-focus-ring-light": {
+      "tier": "internal"
+    },
+    "--windows-hover-accent-dark": {
+      "tier": "internal"
+    },
+    "--windows-hover-accent-light": {
       "tier": "internal"
     },
     "--z-layer-base": {

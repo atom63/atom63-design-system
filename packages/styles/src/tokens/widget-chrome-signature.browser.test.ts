@@ -19,7 +19,7 @@ import { root } from '../test/apply-styles'
  * declarations re-resolve per theme with no re-emission needed.
  */
 
-const THEMES = ['modern', 'aqua', 'macos', 'retro', 'terminal'] as const
+const THEMES = ['modern', 'aqua', 'macos', 'retro', 'terminal', 'windows'] as const
 
 /** Mirrors the shell/face split in WIDGET_RIM_SHELL_CLASS + WIDGET_CARD_SURFACE_CLASS. */
 function renderSurface(kind?: 'weather') {

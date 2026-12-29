@@ -221,7 +221,8 @@ const READ_AXES = `(fixed => {
 
 for (const { title } of SETS)
   test(`axes reach ${title}`, async ({ page }) => {
-    test.setTimeout(120_000)
+    // Every axis in every theme on one page: each theme added makes the longest sets slower.
+    test.setTimeout(240_000)
     await openSet(page, title, MODES[0])
     const { findings, read, used } = await page.evaluate<Result>(
       `${READ_AXES}(${JSON.stringify(FIXED)})`

@@ -12,7 +12,9 @@
   "retro/blue/light",
   "retro/blue/dark",
   "terminal/blue/light",
-  "terminal/blue/dark"
+  "terminal/blue/dark",
+  "windows/blue/light",
+  "windows/blue/dark"
  ],
  "tokens": {
   "--a63-overlay-backdrop": {
@@ -131,6 +133,48 @@
     },
     {
      "var": "--a63-panel-backdrop"
+    },
+    {
+     "seq": [
+      {
+       "fn": "saturate",
+       "args": [
+        1.25
+       ]
+      },
+      {
+       "fn": "blur",
+       "args": [
+        {
+         "dim": [
+          30,
+          "px"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "seq": [
+      {
+       "fn": "saturate",
+       "args": [
+        1.25
+       ]
+      },
+      {
+       "fn": "blur",
+       "args": [
+        {
+         "dim": [
+          30,
+          "px"
+         ]
+        }
+       ]
+      }
+     ]
     }
    ]
   },
@@ -172,6 +216,12 @@
     },
     {
      "keyword": "overlay"
+    },
+    {
+     "keyword": "normal"
+    },
+    {
+     "keyword": "normal"
     }
    ]
   },
@@ -243,6 +293,12 @@
     },
     {
      "var": "--a63-panel-backdrop"
+    },
+    {
+     "var": "--a63-panel-backdrop"
+    },
+    {
+     "var": "--a63-panel-backdrop"
     }
    ]
   },
@@ -284,6 +340,12 @@
     },
     {
      "keyword": "overlay"
+    },
+    {
+     "keyword": "normal"
+    },
+    {
+     "keyword": "normal"
     }
    ]
   },
@@ -325,12 +387,20 @@
     },
     {
      "keyword": "none"
+    },
+    {
+     "keyword": "none"
+    },
+    {
+     "keyword": "none"
     }
    ]
   }
  },
  "values": {
   "--blur-lg": [
+   "16px",
+   "16px",
    "16px",
    "16px",
    "16px",

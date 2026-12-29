@@ -24,7 +24,8 @@ jobs:
   # Only a manual run can push baselines, and only through the bot app's token.
   update-baselines:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    # The docs baselines draw every theme and mode; with six themes the job takes over half an hour.
+    timeout-minutes: 50
     # Keep in step with the root `playwright` version and the visual job in ci.yml.
     container: mcr.microsoft.com/playwright:v1.65.1-noble
     # The baseline commit is pushed by the Atom63 bot app, so CI, with its visual
@@ -59,10 +60,11 @@ jobs:
       - name: Regenerate baselines
         run: pnpm --filter @atom63/storybook test:visual --update
 
+      # axes.visual.ts takes no screenshots, and a failure there would keep the baselines from landing.
       - name: Regenerate docs baselines
         run: |
           pnpm --filter @atom63/docs build
-          pnpm --filter @atom63/docs test:visual --update-snapshots
+          pnpm --filter @atom63/docs test:visual --update-snapshots --grep-invert 'axes reach'
 
       - name: Commit updated baselines
         run: |

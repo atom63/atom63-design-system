@@ -2,24 +2,24 @@
 
 Every text and graphic role meets its contrast floor on everything it may sit on, in every
 combination of the axes that change colour. Held by
-`packages/styles/src/tokens/contrast-invariants.browser.test.ts`; measured on 2026-12-07; macOS joined on 2026-12-28, with its own two lower floors (`floorIn`). The
+`packages/styles/src/tokens/contrast-invariants.browser.test.ts`; measured on 2026-12-07; macOS joined on 2026-12-28, with its own two lower floors (`floorIn`), and Windows on 2026-12-29, with none. The
 counterexamples are grouped by cause; each cause is an `it.todo` in the test and a row below. A
 colour change is YZ's call: causes 1, 2, 3, 9 and 11, and cause 10 on the page, were fixed on
 2026-12-07 (see Fixed).
 
 ## Domain
 
-70520 contexts:
+84624 contexts:
 
-- **Grid:** theme (modern, aqua, macos, retro, terminal) × mode (light, dark) × brand (none, blue, orange, green, pink, violet, rose) ×
+- **Grid:** theme (modern, aqua, macos, retro, terminal, windows) × mode (light, dark) × brand (none, blue, orange, green, pink, violet, rose) ×
   surface palette (none, gray, mauve, slate, sage, olive, sand) × `--a63-surface-tint` at every whole percent from 0 to 100. The
-  appearance slider writes integers, and the controller clamps them to 0–100. 49490 contexts.
+  appearance slider writes integers, and the controller clamps them to 0–100. 59388 contexts.
 - **Wallpaper ramps:** brand `auto` with no plate, using the ramp the personalization controller
   writes from a wallpaper (`applyAutoColorRamp`): the fallback colour, grey, and 12 hues ×
-  saturation 0.45 and 0.9. × theme × mode × surface palette × tint 0–100% in steps of 10. 20020
+  saturation 0.45 and 0.9. × theme × mode × surface palette × tint 0–100% in steps of 10. 24024
   contexts.
 - **Plate:** a plate scope (`data-a63-plate` with brand `auto`, the plate-scope test's fixture
-  palette) × theme × mode × every tint. 1010 contexts.
+  palette) × theme × mode × every tint. 1212 contexts.
 
 The colour axes are the `data-a63-*` attributes in the scopes of the manifest's colour
 declarations. The test fails when a new axis or value appears. Density, radius, type scale, font,
@@ -85,7 +85,7 @@ role in the other themes, keeps the floors above.
 | --- | --- | --- | --- |
 | `replays #332 (a5e997ec): secondary and tertiary text on tinted surfaces` | #332 | `a5e997ec^` | both greys measured in every context, and no failure beyond the pinned causes |
 | `replays #145 (8087c69b): focus ring against the control and the page` | #145 | `8087c69b^` | the focus ring measured in every context, and no failure beyond the pinned causes (none are pinned) |
-| `replays #506 (75848f50): light text-secondary a clear step above tertiary` | #506 | `75848f50^` | the step on the untinted light page is at least 1.3 in all 147 contexts outside Modern; and the step elsewhere |
+| `replays #506 (75848f50): light text-secondary a clear step above tertiary` | #506 | `75848f50^` | the step on the untinted light page is at least 1.3 in all 245 contexts outside Modern; and the step elsewhere |
 
 Each replay failed on its own assertion when the parent's token values were set inline on the
 root: the focus ring at 1.27:1, tertiary on the muted fill at 3.63:1, and the light page step at
@@ -163,14 +163,14 @@ pinned, or more than 0.05 below its pinned worst.
 
 ## Domain
 
-共 70520 个上下文：
+共 84624 个上下文：
 
-- **网格**：theme（modern、aqua、macos、retro、terminal）× mode（light、dark）× brand（无、blue、orange、green、pink、violet、rose）× surface 调色板（无、gray、mauve、slate、sage、olive、sand）×
-  `--a63-surface-tint` 从 0 到 100 的每个整数百分比。外观滑杆写入的是整数，controller 会把它夹在 0–100。共 49490 个。
+- **网格**：theme（modern、aqua、macos、retro、terminal、windows）× mode（light、dark）× brand（无、blue、orange、green、pink、violet、rose）× surface 调色板（无、gray、mauve、slate、sage、olive、sand）×
+  `--a63-surface-tint` 从 0 到 100 的每个整数百分比。外观滑杆写入的是整数，controller 会把它夹在 0–100。共 59388 个。
 - **壁纸色阶**：没有 plate 时的 brand `auto`，用个性化 controller 根据壁纸写入的色阶（`applyAutoColorRamp`）：回落色、灰色，
-  以及 12 个色相 × 饱和度 0.45 和 0.9。再 × theme × mode × surface 调色板 × tint 0–100%（步长 10）。共 20020 个。
+  以及 12 个色相 × 饱和度 0.45 和 0.9。再 × theme × mode × surface 调色板 × tint 0–100%（步长 10）。共 24024 个。
 - **Plate**：一个 plate scope（`data-a63-plate` 加 brand `auto`，用 plate-scope 测试的 fixture 调色板）× theme × mode ×
-  每个 tint。共 1010 个。
+  每个 tint。共 1212 个。
 
 颜色轴取自 manifest 里颜色声明 scope 中出现的 `data-a63-*` 属性；出现新的轴或取值时测试会失败。density、radius、type scale、
 font、input、form factor 不设置颜色角色。OS 轴会设置 Windows 标题栏颜色，但这些不在 manifest 里，本测试没有遍历（见任务里的 Later）。
@@ -220,7 +220,7 @@ font、input、form factor 不设置颜色角色。OS 轴会设置 Windows 标�
 | --- | --- | --- | --- |
 | `replays #332 (a5e997ec): secondary and tertiary text on tinted surfaces` | #332 | `a5e997ec^` | 两级灰阶在每个上下文都被测到，且没有超出已钉住成因的失败 |
 | `replays #145 (8087c69b): focus ring against the control and the page` | #145 | `8087c69b^` | focus ring 在每个上下文都被测到，且没有超出已钉住成因的失败（它没有被钉住的成因） |
-| `replays #506 (75848f50): light text-secondary a clear step above tertiary` | #506 | `75848f50^` | 未加 tint 的浅色 page 上，Modern 以外 147 个上下文的级差全部不低于 1.3；其他底色上的级差另行检查 |
+| `replays #506 (75848f50): light text-secondary a clear step above tertiary` | #506 | `75848f50^` | 未加 tint 的浅色 page 上，Modern 以外 245 个上下文的级差全部不低于 1.3；其他底色上的级差另行检查 |
 
 把各父提交的 token 值以内联方式写到 root 上时，每个重放都在自己的断言上失败：focus ring 1.27:1，tertiary 在 muted 上
 3.63:1，浅色 page 的级差 1.14。父提交上缺失的 token 会被记录，不会抛错，所以重放在那里仍能跑完。

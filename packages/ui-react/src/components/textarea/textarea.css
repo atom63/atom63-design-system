@@ -163,7 +163,7 @@
   border-inline-start-color: var(--a63-border-control);
 }
 
-/* With focus, the border takes the focus border and the box draws the focus ring as an outline. */
+/* With focus, the border takes the focus border and the box draws the focus ring as an outline. A theme can draw focus as a line at the foot instead (--a63-field-focus-line-width). */
 .a63-Textarea:not([data-unstyled]):focus-within {
   border-block-start-color: var(--textarea-focus-border);
   border-inline-end-color: var(--textarea-focus-border);
@@ -172,6 +172,9 @@
   outline-width: var(--a63-control-focus-ring-width);
   outline-style: solid;
   outline-color: var(--textarea-focus-ring);
+  box-shadow:
+    inset 0 calc(-1 * var(--a63-field-focus-line-width, 0px)) 0 0 var(--textarea-focus-border),
+    var(--textarea-shadow);
 }
 
 /* Filled, with focus: the focus border. */

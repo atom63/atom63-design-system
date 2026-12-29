@@ -416,6 +416,22 @@
   translate: 0 -50%;
 }
 
+/* A theme can mark the current row with a short upright line at its start edge, as Windows does
+   (--a63-sidebar-mark-length, none by default). */
+.a63-Sidebar-menu-button[data-active='true']::after,
+.a63-Sidebar-menu-sub-button[data-active='true']::after {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  width: 3px;
+  height: min(var(--a63-sidebar-mark-length, 0px), 100%);
+  margin-block: auto;
+  border-radius: var(--radius-full);
+  background-color: var(--a63-action-primary);
+  pointer-events: none;
+  content: '';
+}
+
 .a63-Sidebar-menu-button:disabled,
 .a63-Sidebar-menu-button[aria-disabled='true'] {
   pointer-events: none;

@@ -45,7 +45,10 @@
           "ref": "window.radius"
         },
         "background-color": {
-          "var": "--a63-surface-panel"
+          "var": "--a63-window-background",
+          "fallback": {
+            "var": "--a63-surface-panel"
+          }
         },
         "background-image": {
           "list": [
@@ -229,7 +232,10 @@
       "when": {},
       "properties": {
         "font-size": {
-          "var": "--typography-sm-font-size"
+          "var": "--a63-window-title-font-size",
+          "fallback": {
+            "var": "--typography-sm-font-size"
+          }
         },
         "font-weight": {
           "var": "--a63-window-title-font-weight",
@@ -258,12 +264,19 @@
           "calc": {
             "op": "+",
             "args": [
-              { "var": "--a63-space-2" },
+              {
+                "var": "--a63-space-2"
+              },
               {
                 "op": "*",
                 "args": [
-                  { "var": "--a63-space-1" },
-                  { "var": "--a63-environment-phone", "fallback": 0 }
+                  {
+                    "var": "--a63-space-1"
+                  },
+                  {
+                    "var": "--a63-environment-phone",
+                    "fallback": 0
+                  }
                 ]
               }
             ]
@@ -295,12 +308,19 @@
           "calc": {
             "op": "+",
             "args": [
-              { "var": "--a63-space-2" },
+              {
+                "var": "--a63-space-2"
+              },
               {
                 "op": "*",
                 "args": [
-                  { "var": "--a63-space-1" },
-                  { "var": "--a63-environment-phone", "fallback": 0 }
+                  {
+                    "var": "--a63-space-1"
+                  },
+                  {
+                    "var": "--a63-environment-phone",
+                    "fallback": 0
+                  }
                 ]
               }
             ]

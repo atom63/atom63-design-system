@@ -203,11 +203,12 @@ export const THEME_SURFACES = { light: [242, 239, 243], dark: [38, 38, 38] }
  * Themes whose own fills lie far past that bound, so holding every theme's text to them would
  * darken it for no reason. The scope picks text for each apart, inside that theme only. Retro is
  * the mid grey of Windows 95, and its charcoal lightens where a button is held. Terminal's dim
- * blocks are the phosphor a step down, not a grey.
+ * blocks are the phosphor a step down, not a grey. Windows is a lighter dark than Modern, as Windows 11 is.
  */
 export const THEME_SURFACES_APART = {
   retro: { light: [190, 190, 190], dark: [73, 73, 73] },
   terminal: { light: [225, 225, 225], dark: [38, 38, 38] },
+  windows: { light: [237, 234, 238], dark: [55, 55, 55] },
 }
 
 /**

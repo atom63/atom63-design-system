@@ -109,4 +109,4 @@ takes a deeper blue and a solid ring, `prefers-reduced-transparency` solid menus
 - Compared with the UI kit, with Inter standing in for the system face on Linux. Not checked on a real Mac.
 - A tool that does not fit in a narrow window runs past its edge; there is no overflow menu yet.
 - Modern's `--a63-focus-ring` does not react to `prefers-contrast: more` at the root.
-- Windows 11 as a theme.
+- Windows 11 as a theme: done on 2026-12-29, see [`2026-12-29-windows-theme.md`](2026-12-29-windows-theme.md).

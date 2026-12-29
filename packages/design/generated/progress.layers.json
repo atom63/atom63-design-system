@@ -12,7 +12,9 @@
   "retro/blue/light",
   "retro/blue/dark",
   "terminal/blue/light",
-  "terminal/blue/dark"
+  "terminal/blue/dark",
+  "windows/blue/light",
+  "windows/blue/dark"
  ],
  "tokens": {
   "--a63-progress-band-width": {
@@ -58,6 +60,8 @@
       ]
      }
     },
+    null,
+    null,
     null,
     null,
     null,

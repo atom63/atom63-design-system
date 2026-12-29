@@ -15,7 +15,7 @@
 
 The shipped themes and their signatures are on the docs site's Themes page, generated from each
 folder's `theme.json`; this list only maps ids to folders: `modern` (the default), `aqua`, `macos`,
-`retro` and `terminal`, each in `themes/<id>/`.
+`retro`, `terminal` and `windows`, each in `themes/<id>/`.
 
 ### A theme's signature
 
@@ -50,7 +50,7 @@ fails when any of these differs from the folders, and on a folder with a stray f
 `theme.resolver.json`, a `theme.json` that fails `packages/design/schema/theme.schema.json`, or
 not exactly one default.
 
-### A theme that passes for a system
+### Themes that pass for a system
 
 `macos` draws today's Mac, for OS63 and for apps that should sit on a Mac without standing out (`aqua` stays the early
 Mac OS X). It is a theme like any other, with five rules of its own:
@@ -70,12 +70,24 @@ Mac OS X). It is a theme like any other, with five rules of its own:
 - **Its sizes stop at the phone.** `--a63-environment-desktop` is 1 where the web's sizes apply and 0 in the iOS language
   and on a phone; the theme scales its control sizes by it, so a phone keeps a phone's sizes at any nesting.
 
+`windows` draws Windows 11 in the same way, for OS63's Windows look (`retro` stays Windows 95 and 98):
+
+- **It follows the published guidance and ships none of the system.** Corners are Microsoft's geometry: 4px on controls
+  and tooltips, 8px on windows, menus and dialogs. The face is the reader's own Segoe UI Variable.
+- **Mica is a flat stand-in.** A window and its sidebar lie on one soft grey ground, and what a window holds brings the
+  lighter layer. The wallpaper's hue in that ground is the app's to add.
+- **The edge says what a control is.** A button has a hairline and a firmer line at its foot, a field stands on one strong
+  line that turns to the accent and doubles on focus, and everything else takes the solid 2px focus rectangle.
+- **It leaves sizes alone.** Only the parts Windows sizes itself differ: a 20px checkbox and radio, and a switch whose
+  12px knob crosses a 40px track (`--a63-switch-travel`).
+- **The accent follows the brand.** The system's own blues are only for the blue brand (or none).
+
 The system's behaviour (button order, shortcuts, window controls) is the `data-a63-os` axis, not the theme, and the
 taskbar, Dock and launcher are the app's.
 
 ## Systems are not themes
 
-- `macos` / `windows` under `[data-a63-os]` — windowing + launcher geometry and the system's habits (the `macos` theme is only a look; either works without the other)
+- `macos` / `windows` under `[data-a63-os]` — windowing + launcher geometry and the system's habits (the `macos` and `windows` themes are only looks; a system and a theme work without each other)
 - Theme owns **skin character** (gloss, bevel, glow, texture) under `[data-a63-theme]`; foundation owns **shared** dictionaries. OS owns chrome structure (and may compose semantic paint for caption/launcher fills).
 
 ## Contract shape

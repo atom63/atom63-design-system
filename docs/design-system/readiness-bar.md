@@ -21,7 +21,7 @@ Every criterion is scored 0–4. A score names evidence, not an opinion.
 
 ## Layer 1: tokens and themes
 
-The axes: 5 themes (modern, aqua, macos, retro, terminal), 2 modes, the brand ramps, density, radius and
+The axes: 5 themes (modern, aqua, macos, retro, terminal, windows), 2 modes, the brand ramps, density, radius and
 font.
 
 | Id | Criterion | Checked by | Judged |

@@ -42,9 +42,12 @@
           }
         },
         "focus-ring": {
-          "var": "--a63-field-focus-ring",
+          "var": "--a63-select-focus-ring",
           "fallback": {
-            "var": "--a63-focus-ring"
+            "var": "--a63-field-focus-ring",
+            "fallback": {
+              "var": "--a63-focus-ring"
+            }
           }
         },
         "focus-border": {

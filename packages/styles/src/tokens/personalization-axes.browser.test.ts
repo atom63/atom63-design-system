@@ -86,7 +86,14 @@ describe('radius scale axis', () => {
 })
 
 describe('radius axis over the theme', () => {
-  const SQUARE = { modern: false, aqua: false, macos: false, retro: true, terminal: true }
+  const SQUARE = {
+    modern: false,
+    aqua: false,
+    macos: false,
+    retro: true,
+    terminal: true,
+    windows: false,
+  }
   // The Mac's menu holds its rows 5px from its edge, with no gap between them.
   const MENU = { popup: '4px', gap: '2px' }
   const menuOf = (theme: string) => (theme === 'macos' ? { popup: '5px', gap: '0px' } : MENU)
@@ -619,7 +626,7 @@ describe('panel axis: text on a translucent panel', () => {
 
   it('keeps every text role at 4.5:1 on a translucent panel and overlay over the page', () => {
     const failures: string[] = []
-    for (const theme of ['modern', 'aqua', 'macos', 'retro', 'terminal'])
+    for (const theme of ['modern', 'aqua', 'macos', 'retro', 'terminal', 'windows'])
       for (const mode of ['light', 'dark'])
         for (const tint of [0, 50, 100]) {
           const el = root()

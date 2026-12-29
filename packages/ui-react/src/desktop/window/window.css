@@ -199,7 +199,7 @@
   border-style: var(--a63-overlay-border-style);
   border-color: var(--a63-border-subtle);
   border-radius: var(--window-radius);
-  background-color: var(--a63-surface-panel);
+  background-color: var(--a63-window-background, var(--a63-surface-panel));
   background-image: var(--a63-overlay-gloss), var(--a63-overlay-texture-image);
   background-blend-mode: normal, var(--a63-overlay-texture-blend);
   box-shadow: var(--a63-window-shadow, var(--a63-elevation-3));
@@ -256,7 +256,7 @@
 
 /* The title: the small step at medium weight, on one line. */
 .a63-Window .a63-Window-title {
-  font-size: var(--typography-sm-font-size);
+  font-size: var(--a63-window-title-font-size, var(--typography-sm-font-size));
   font-weight: var(
     --a63-window-title-font-weight,
     var(--a63-dialog-caption-font-weight, var(--font-weight-medium))

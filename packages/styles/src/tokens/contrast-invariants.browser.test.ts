@@ -16,13 +16,13 @@ import { themeIds } from '../test/themes'
  *   grid   theme (every theme folder) x mode (light, dark)
  *          x brand (none, blue … rose) x surface palette (none, gray … sand)
  *          x --a63-surface-tint 0-100% in whole steps (the appearance slider
- *          writes integers; the controller clamps to 0-100)          = 49490
+ *          writes integers; the controller clamps to 0-100)          = 59388
  *   auto   brand `auto` with no plate: the ramp the personalization controller
  *          writes from a wallpaper (applyAutoColorRamp in ui-react), for the
  *          fallback colour, grey (saturation 0) and 12 hues x saturation 0.45
- *          and 0.9; x theme x mode x surface palette x tint 0-100% by 10 = 20020
+ *          and 0.9; x theme x mode x surface palette x tint 0-100% by 10 = 24024
  *   plate  a plate scope (data-a63-plate with brand auto, the plate-scope
- *          test's fixture palette) x theme x mode x tint 0-100%       = 1010
+ *          test's fixture palette) x theme x mode x tint 0-100%       = 1212
  * Pull requests that leave the palette alone walk a sample of it (every tenth tint, and
  * auto at 0, 50 and 100%), which still fails on a new pair or a worse ratio. The whole
  * domain, with the exact contexts of the pinned pairs, takes about four minutes and runs
@@ -371,12 +371,12 @@ const CAUSES: Cause[] = [
     pairs: {
       '--a63-border-danger on --a63-surface-control-hover over --a63-surface-page < 3:1': {
         contexts: 2,
-        fingerprint: '0bc9c3bf',
+        fingerprint: 'd1253151',
         worst: 2.95,
       },
       '--a63-border-danger on --a63-surface-control-hover over --a63-surface-panel < 3:1': {
         contexts: 1,
-        fingerprint: '8e8d4f37',
+        fingerprint: '54fb25e9',
         worst: 2.98,
       },
     },
@@ -387,17 +387,17 @@ const CAUSES: Cause[] = [
     pairs: {
       '--a63-text-danger on --a63-surface-muted < 4.5:1': {
         contexts: 28,
-        fingerprint: 'c6fd5845',
+        fingerprint: 'c65fea45',
         worst: 4.47,
       },
       '--a63-text-danger on --a63-surface-recessed < 4.5:1': {
         contexts: 28,
-        fingerprint: 'c6fd5845',
+        fingerprint: 'c65fea45',
         worst: 4.47,
       },
       '--a63-text-danger on --a63-surface-sidebar < 4.5:1': {
         contexts: 28,
-        fingerprint: 'c6fd5845',
+        fingerprint: 'c65fea45',
         worst: 4.47,
       },
     },
@@ -408,17 +408,17 @@ const CAUSES: Cause[] = [
     pairs: {
       '--a63-text-accent on --a63-surface-muted < 4.5:1': {
         contexts: 438,
-        fingerprint: '04cfb039',
+        fingerprint: '9a7fef4d',
         worst: 4.26,
       },
       '--a63-text-accent on --a63-surface-recessed < 4.5:1': {
         contexts: 438,
-        fingerprint: '04cfb039',
+        fingerprint: '9a7fef4d',
         worst: 4.26,
       },
       '--a63-text-accent on --a63-surface-sidebar < 4.5:1': {
         contexts: 438,
-        fingerprint: '04cfb039',
+        fingerprint: '9a7fef4d',
         worst: 4.26,
       },
     },
@@ -428,11 +428,11 @@ const CAUSES: Cause[] = [
     worst: '4.29 at modern/light brand=rose surface=- tint=98%',
     pairs: {
       '--a63-category-fuchsia-subtle-foreground on --a63-category-fuchsia-subtle over --a63-surface-page < 4.5:1':
-        { contexts: 684, fingerprint: 'e42fd9f7', worst: 4.41 },
+        { contexts: 684, fingerprint: '9c6d22cb', worst: 4.41 },
       '--a63-category-red-subtle-foreground on --a63-category-red-subtle over --a63-surface-page < 4.5:1':
-        { contexts: 488, fingerprint: '58cce70f', worst: 4.45 },
+        { contexts: 488, fingerprint: 'fcf62e1b', worst: 4.45 },
       '--a63-category-sky-subtle-foreground on --a63-category-sky-subtle over --a63-surface-page < 4.5:1':
-        { contexts: 1622, fingerprint: 'f5945b4b', worst: 4.29 },
+        { contexts: 1622, fingerprint: '83a9d72f', worst: 4.29 },
     },
   },
   {
@@ -440,13 +440,13 @@ const CAUSES: Cause[] = [
     worst: '4.10 at modern/light brand=auto(h120 s0.9) surface=- tint=100%',
     pairs: {
       '--a63-selected-accent-foreground on --a63-selected-accent-background over --a63-surface-page < 4.5:1':
-        { contexts: 1935, fingerprint: '2167dd87', worst: 4.1 },
+        { contexts: 1935, fingerprint: 'bc637c71', worst: 4.1 },
       '--a63-selected-accent-foreground on --a63-selected-accent-background over --a63-surface-panel < 4.5:1':
-        { contexts: 1184, fingerprint: 'f8d50cd3', worst: 4.24 },
+        { contexts: 1184, fingerprint: 'f9a6480f', worst: 4.24 },
       'var(--a63-selected-accent-foreground) on var(--a63-selected-accent-background) over --a63-surface-page < 4.5:1':
-        { contexts: 1935, fingerprint: '2167dd87', worst: 4.1 },
+        { contexts: 1935, fingerprint: 'bc637c71', worst: 4.1 },
       'var(--a63-selected-accent-foreground) on var(--a63-selected-accent-background) over --a63-surface-panel < 4.5:1':
-        { contexts: 1184, fingerprint: 'f8d50cd3', worst: 4.24 },
+        { contexts: 1184, fingerprint: 'f9a6480f', worst: 4.24 },
     },
   },
 ]
@@ -553,10 +553,10 @@ function domain(loaded: Loaded): Context[] {
       each((theme, mode) => out.push({ theme, mode, brand: 'auto', tint, plate: true }))
   return out
 }
-const DOMAIN_SIZE = 49490 + 20020 + 1010
+const DOMAIN_SIZE = 59388 + 24024 + 1212
 const FULL = import.meta.env.VITE_CONTRAST_DOMAIN === 'full'
 const inSample = (c: Context) => c.tint % (c.auto ? 50 : 10) === 0
-const SAMPLE_SIZE = 5390 + 5460 + 110
+const SAMPLE_SIZE = 6468 + 6552 + 132
 
 function apply(c: Context, loaded: Loaded) {
   const el = root()
@@ -1027,8 +1027,8 @@ describe('replays #145 (8087c69b): focus ring against the control and the page',
 
 describe('replays #506 (75848f50): light text-secondary a clear step above tertiary', () => {
   it('keeps text-secondary a 1.3 step above text-tertiary on the untinted light page', () => {
-    // 3 themes x 7 brands x 7 surface palettes. Modern draws both in one grey (shadcn-floor.ts).
-    expect(lightPageSteps).toHaveLength(196)
+    // 5 themes x 7 brands x 7 surface palettes. Modern draws both in one grey (shadcn-floor.ts).
+    expect(lightPageSteps).toHaveLength(245)
     const low = lightPageSteps
       .filter(s => s.step < FLOOR.step)
       .map(s => `${s.where}: ${s.step.toFixed(2)}`)

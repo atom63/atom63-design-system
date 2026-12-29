@@ -6,7 +6,7 @@ Other attributes exist as **bridges** for OS63-local CSS; OS63 lives in [atom63-
 
 | Attribute | Status | Who sets it | Who reads it | Notes |
 | --- | --- | --- | --- | --- |
-| `data-a63-theme` | **Canonical** | `applyPersonalization`, scoped `UIProvider`, Storybook shell | `packages/styles/src/themes/*.css` | Values: `modern` · `aqua` · `macos` · `retro` · `terminal`; stamp `modern` explicitly |
+| `data-a63-theme` | **Canonical** | `applyPersonalization`, scoped `UIProvider`, Storybook shell | `packages/styles/src/themes/*.css` | Values: `modern` · `aqua` · `macos` · `retro` · `terminal` · `windows`; stamp `modern` explicitly |
 | `data-a63-os` | **Canonical** | `applyPersonalization` | `packages/styles/src/os/{macos,windows}.css` | Peer of theme; chrome structure (+ allowed chrome paint) |
 | `data-a63-mode` | **Canonical** | `applyPersonalization` / `UIProvider` | Semantics + theme mode-split blocks | Also mirrored by `.light` / `.dark` classes |
 | `data-a63-brand` / `surface` / `radius` / `font` / `type-scale` / `icon-theme` | **Canonical** | `applyPersonalization` | Matching token files under `packages/styles` | See [personalization-axes.md](./personalization-axes.md) |

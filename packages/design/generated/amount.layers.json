@@ -12,11 +12,15 @@
   "retro/blue/light",
   "retro/blue/dark",
   "terminal/blue/light",
-  "terminal/blue/dark"
+  "terminal/blue/dark",
+  "windows/blue/light",
+  "windows/blue/dark"
  ],
  "tokens": {},
  "values": {
   "--a63-type-display-font-size": [
+   "40px",
+   "40px",
    "40px",
    "40px",
    "40px",
@@ -42,9 +46,13 @@
    "44px",
    "44px",
    "44px",
+   "44px",
+   "44px",
    "44px"
   ],
   "--a63-type-display-font-weight": [
+   "600",
+   "600",
    "600",
    "600",
    "600",

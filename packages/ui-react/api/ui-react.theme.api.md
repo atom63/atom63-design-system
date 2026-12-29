@@ -311,7 +311,7 @@ export function parsePersonalization(input: unknown, defaults: PersonalizationSt
 // @public
 export const PERSONALIZATION_AXES: Readonly<{
     mode: readonly ("dark" | "light" | "system")[];
-    theme: readonly ("aqua" | "macos" | "modern" | "retro" | "terminal")[];
+    theme: readonly ("aqua" | "macos" | "modern" | "retro" | "terminal" | "windows")[];
     brand: readonly ("auto" | "blue" | "green" | "orange" | "pink" | "rose" | "violet")[];
     surface: readonly ("gray" | "mauve" | "olive" | "sage" | "sand" | "slate")[];
     typeScale: readonly ("comfortable" | "compact" | "large" | "normal")[];
