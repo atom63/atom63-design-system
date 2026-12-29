@@ -144,6 +144,20 @@ const CASES: Record<keyof typeof opticalRules, Case[]> = {
       good: `<main><div style="border: 1px solid #999; border-radius: 14px; padding: 6px"><div style="height: 60px; background: #ddd; border-radius: 8px"></div></div></main>`,
     },
   ],
+  leading: [
+    {
+      name: 'the title of a dialog on a line height of 1',
+      bad: `<main><h2 style="width: 200px; font-size: 20px; line-height: 1">Are you sure you want to erase the items?</h2></main>`,
+      good: `<main><h2 style="width: 200px; font-size: 20px; line-height: 24px">Are you sure you want to erase the items?</h2></main>`,
+    },
+  ],
+  placed: [
+    {
+      name: 'a dialog in the middle of the screen, off its window',
+      bad: `<div data-slot="window" style="position: absolute; left: 10px; top: 20px; width: 300px; height: 400px; border: 1px solid #999"></div><div role="alertdialog" style="position: fixed; left: 95px; top: 90px; width: 200px; border: 1px solid #999">Empty the bin?</div>`,
+      good: `<div data-slot="window" style="position: absolute; left: 10px; top: 20px; width: 300px; height: 400px; border: 1px solid #999"></div><div role="alertdialog" style="position: fixed; left: 60px; top: 90px; width: 200px; border: 1px solid #999">Empty the bin?</div>`,
+    },
+  ],
   foreign: [
     {
       name: 'a native select in a screen of the design system',

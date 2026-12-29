@@ -1,5 +1,15 @@
 export type OpticalRule =
-  'edge' | 'centered' | 'crowded' | 'row' | 'label' | 'grid' | 'cut' | 'corner' | 'foreign'
+  | 'edge'
+  | 'centered'
+  | 'crowded'
+  | 'row'
+  | 'label'
+  | 'grid'
+  | 'cut'
+  | 'corner'
+  | 'leading'
+  | 'placed'
+  | 'foreign'
 
 export interface OpticalOptions {
   /** A selector for what to measure, such as the window in front. Default: the page. */

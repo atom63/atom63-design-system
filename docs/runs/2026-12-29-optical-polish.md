@@ -16,6 +16,16 @@ YZ, after pointing out one small miss after another in OS63: 「另外此类的o
 - Not tried on the real thing: a menu row's height, a menu from outside the system and a label off its icon. They were
   fixed before this began, so only the small pages of `optical.visual.ts` cover them.
 
+## Second pass
+
+- `WAITING` is empty again: the label and note of an `Item` group, its dividers, and the icon of `InformDialog` are on their
+  edges.
+- YZ on a screenshot of OS63's Recycle Bin: 「这个dialog的position是不是不对」. The review before it was shown had missed that. Two
+  rules came from it: `placed`, a dialog off the middle of the app window under it, and `leading`, lines too close to each
+  other. The tight title was this system's: `AlertDialog` set its title on a line height of 1.
+- `placed` knows a window by `data-window-frame` or the `window` slot. A page without one is not measured, because a dialog in
+  a frame of the docs is not in the middle of the screen.
+
 ## Gotchas
 
 - Look for near misses, not for values. Two edges 4px apart are a mistake, 40px apart a layout.
@@ -26,12 +36,12 @@ YZ, after pointing out one small miss after another in OS63: 「另外此类的o
 
 - A clean report is only worth what it measured. An independent reviewer found that a wrong `--scope` or a 404 passed, that open
   dialogs were skipped and that buttons with words were never looked at. The first fails now; the others are measured.
+- `docs-visual` failed once on the toaster page with a cut figure: loading a page can use most of a test's 15 seconds on a
+  busy runner, so the toast was still sliding in. The clock for settling starts once the figures are there. CPU throttling
+  (`Emulation.setCPUThrottlingRate`) reproduces it.
 - The command opens a URL and cannot click. For an open menu or window, call `measureOptical` in a Playwright script.
 
 ## Open
 
-- In `WAITING`, to fix in a pull request of their own: the label and description of an `Item` group start 3px after the
-  words of its items (six themes), and the icon of `InformDialog` stands 2px above the middle of its title (aqua, macos,
-  windows).
 - The docs site's logo starts 26px in on a phone where the page is 16px. The review page does not show it.
 - OS63 can run the check in its CI once a beta with this CLI is on npm.

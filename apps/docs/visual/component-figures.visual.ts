@@ -41,9 +41,13 @@ test.use({ reducedMotion: 'no-preference' })
 
 for (const slug of slugs) {
   test(`${slug} draws its anatomy and states`, async ({ page }) => {
+    test.setTimeout(90_000)
     const errors: string[] = []
     page.on('pageerror', error => errors.push(error.message))
     await page.goto(`/components/${slug}`)
+    // A slow machine can take 15 seconds to load the page. The time to settle (a toast sliding in is
+    // cut until it lands) starts once the figures are there.
+    await page.locator('.docs-figure-stage').first().waitFor({ state: 'attached', timeout: 45_000 })
     const complete = () =>
       expect
         .poll(() => page.evaluate(READ_FIGURES), { timeout: 15_000 })

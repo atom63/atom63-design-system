@@ -29,7 +29,17 @@ export interface OpticalOptions {
 
 // @public (undocumented)
 export type OpticalRule =
-'edge' | 'centered' | 'crowded' | 'row' | 'label' | 'grid' | 'cut' | 'corner' | 'foreign'
+| 'edge'
+| 'centered'
+| 'crowded'
+| 'row'
+| 'label'
+| 'grid'
+| 'cut'
+| 'corner'
+| 'leading'
+| 'placed'
+| 'foreign'
 
 // @public
 export const opticalRules: Record<OpticalRule, string>;
