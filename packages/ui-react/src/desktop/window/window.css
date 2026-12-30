@@ -91,9 +91,22 @@
 
 /* One step between everything that stands on its own in the bar: groups of tools, and a field beside them. On a phone the tools without a plate show only their icons, so they all sit as far apart as the tools of one group; plates, whose icons stand as far apart inside one as the plates are tall, need a wider step to read as groups. */
 .a63-Window-title-bar[data-variant='toolbar'] {
+  /* A theme that fills its plates on a bar of another colour sets their height for a phone only, where a plate as tall as its tools would fill the bar. Elsewhere the plate is as tall as its tools. */
+  --window-plate-height: var(
+    --a63-window-tools-height,
+    calc(var(--a63-window-phone-tools-height, 0px) * var(--a63-environment-phone, 0))
+  );
+  /* The room a plate leaves its tools: without a height of its own, all they want. */
+  --window-plate-room: var(
+    --a63-window-tools-height,
+    calc(
+      var(--a63-window-phone-tools-height, 100vh) * var(--a63-environment-phone, 0) + 100vh *
+        (1 - var(--a63-environment-phone, 0))
+    )
+  );
   --window-tools-gap: calc(
     var(--a63-spacing-item) * (1 - var(--a63-environment-phone, 0)) +
-      clamp(var(--a63-spacing-tight), var(--a63-window-tools-height, 0px), var(--a63-space-3)) *
+      clamp(var(--a63-spacing-tight), var(--window-plate-height), var(--a63-space-3)) *
       var(--a63-environment-phone, 0)
   );
 }
@@ -110,12 +123,9 @@
   );
   --window-tool-size: min(
     var(--window-tool-full),
-    calc(var(--a63-window-tools-height, 100vh) - 2 * var(--a63-spacing-tight))
+    calc(var(--window-plate-room) - 2 * var(--a63-spacing-tight))
   );
-  --window-tool-inset: max(
-    0px,
-    calc((var(--a63-window-tools-height, 0px) - var(--window-tool-size)) / 2)
-  );
+  --window-tool-inset: max(0px, calc((var(--window-plate-height) - var(--window-tool-size)) / 2));
 }
 
 .a63-Window .a63-Window-title-bar[data-variant='toolbar'] .a63-Toolbar-group > .a63-Toolbar-button {
@@ -501,12 +511,17 @@
 .a63-Window .a63-Window-title-bar[data-variant='toolbar'] {
   gap: var(--window-tools-gap);
 }
+.a63-Window .a63-Window-title-bar[data-variant='toolbar'] .a63-Toolbar-group {
+  min-width: var(--window-plate-height);
+  min-height: var(--window-plate-height);
+}
 
-/* On a phone a bar without the window's own controls keeps the page's margin at both ends: with the edge of a plate or, without one, with the icon, whose button then runs to the edge of the screen. */
+/* On a phone a bar without the window's own controls keeps the page's margin at both ends: with the edge of a plate or, without one, with the icon, whose button then runs to the edge of the screen. A bar that stands in from the window's edge has that much of the margin already. */
 .a63-Window[data-control-style]
   .a63-Window-title-bar[data-variant='toolbar']:not(:has(.a63-Window-controls)) {
-  --window-bar-plate: min(var(--a63-spacing-inset), var(--a63-window-tools-height, 0px));
-  /* Plates stand as far from the line under the bar as from each other. The menu bar above brings its own room. */
+  --window-bar-margin: calc(var(--a63-spacing-inset) - var(--a63-dialog-caption-inset, 0px));
+  --window-bar-plate: min(var(--window-bar-margin), var(--window-plate-height));
+  /* Plates as tall as the bar stand as far from the line under it as from each other. The menu bar above brings its own room. Lower plates stay in the middle of a bar that a theme fills. */
   --window-bar-foot: calc(
     min(var(--a63-spacing-item), var(--a63-window-tools-height, 0px)) *
       var(--a63-environment-phone, 0)
@@ -518,7 +533,7 @@
 
   padding-inline: calc(
       var(--window-bar-start, var(--a63-space-3)) * (1 - var(--a63-environment-phone, 0)) +
-        var(--window-bar-phone-start, var(--a63-spacing-inset)) * var(--a63-environment-phone, 0)
+        var(--window-bar-phone-start, var(--window-bar-margin)) * var(--a63-environment-phone, 0)
     )
     calc(
       var(--window-bar-end, var(--a63-space-2)) * (1 - var(--a63-environment-phone, 0)) +

@@ -300,7 +300,11 @@ describe('a group of tools on a macOS plate', () => {
 describe('the ends of a bar on a phone', () => {
   const PAGE_MARGIN = 16
 
-  function bar(os: 'macos' | 'windows', hasTool: boolean) {
+  function bar(
+    os: 'macos' | 'windows',
+    hasTool: boolean,
+    theme: 'retro' | 'terminal' | typeof os = os
+  ) {
     const tool = (name: string) => (
       <Toolbar aria-label={name}>
         <ToolbarGroup>
@@ -311,7 +315,7 @@ describe('the ends of a bar on a phone', () => {
       </Toolbar>
     )
     render(
-      <UIProvider formFactor="phone" os={os} theme={os}>
+      <UIProvider formFactor="phone" os={os} theme={theme}>
         <Window data-testid="window" style={{ height: 300, width: 390 }}>
           <WindowTitleBar
             leading={hasTool ? tool('Back') : undefined}
@@ -347,6 +351,28 @@ describe('the ends of a bar on a phone', () => {
       0
     )
   })
+
+  it.each([
+    { os: 'macos', theme: 'retro' },
+    { os: 'windows', theme: 'retro' },
+    { os: 'macos', theme: 'terminal' },
+    { os: 'windows', theme: 'terminal' },
+  ] as const)(
+    'shows more of a filled bar around a plate than the plate shows around its icon ($theme, $os)',
+    ({ os, theme }) => {
+      const { group, icon, left, right } = bar(os, true, theme)
+      const back = group('Back')
+      const inside = icon('Back').left - (back?.left ?? 0)
+      const box = screen.getByText('Files').closest('.a63-Window-title-bar')
+      const filled = box?.getBoundingClientRect()
+      const above = (back?.top ?? 0) - (filled?.top ?? 0)
+      const below = (filled?.bottom ?? 0) - (back?.bottom ?? 0)
+      expect((back?.left ?? 0) - left).toBeCloseTo(PAGE_MARGIN, 0)
+      expect(right - (group('Search')?.right ?? 0)).toBeCloseTo(PAGE_MARGIN, 0)
+      expect(above).toBeCloseTo(below, 0)
+      expect(above).toBeGreaterThan(inside)
+    }
+  )
 
   it('puts the icons there where the tools have no plate, as far in at both ends', () => {
     const { icon, left, right } = bar('windows', true)

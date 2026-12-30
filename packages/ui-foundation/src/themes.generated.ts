@@ -212,6 +212,11 @@ export const themeRegistry = [
     defining: ['edge', 'depth'],
     levers: [
       {
+        lever: 'size',
+        note: 'On a phone the tools of a window sit on 32px plates in the title bar, with the bar in view around each.',
+        tokens: 1,
+      },
+      {
         lever: 'edge',
         note: 'Every edge is a bevel of one-pixel lines, light on the top and left. It is the one boundary, so controls and surfaces have no border.',
         tokens: 45,
@@ -257,6 +262,11 @@ export const themeRegistry = [
     modeSplit: true,
     defining: ['paint', 'depth'],
     levers: [
+      {
+        lever: 'size',
+        note: 'On a phone the tools of a window sit on 32px plates in the title bar, with the bar in view around each.',
+        tokens: 1,
+      },
       {
         lever: 'paint',
         note: 'The brand in three intensities on a dark tube, or as dark ink on a lit page. Chosen cells, menu rows, titles and tooltips are reverse video.',
