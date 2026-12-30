@@ -1,5 +1,19 @@
 # @atom63/ui-react
 
+## 0.2.0-beta.78
+
+### Patch Changes
+
+- [#1130](https://github.com/atom63/atom63-design-system/pull/1130) [`f7ce174`](https://github.com/atom63/atom63-design-system/commit/f7ce174cfd66bf908141afdc5b67125deac13454) Thanks [@atom63](https://github.com/atom63)! - On a phone, the tools of a window in Retro and Terminal sit on 32px plates that stand 12px apart, in the middle of the filled title bar. They filled the bar before, 4px from each other.
+
+- [#1126](https://github.com/atom63/atom63-design-system/pull/1126) [`36d3824`](https://github.com/atom63/atom63-design-system/commit/36d38249b26e4220aa791edab9ae3042bc064b3f) Thanks [@atom63](https://github.com/atom63)! - Fix what the optical pass found: an `AlertDialog` title of several lines has room between them, the label and the note of
+  an `Item` group start where the words of its rows do, and the icon of `InformDialog` stands on the middle of its title.
+  `atom63 optical` has two more rules: `leading`, lines of text too close to each other, and `placed`, a dialog off the
+  middle of the app window it belongs to.
+- Updated dependencies [[`f7ce174`](https://github.com/atom63/atom63-design-system/commit/f7ce174cfd66bf908141afdc5b67125deac13454)]:
+  - @atom63/styles@0.1.0-beta.61
+  - @atom63/ui-foundation@0.2.0-beta.55
+
 ## 0.2.0-beta.77
 
 ### Patch Changes
