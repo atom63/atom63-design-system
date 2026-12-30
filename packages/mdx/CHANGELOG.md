@@ -1,5 +1,12 @@
 # @atom63/mdx
 
+## 0.4.0-beta.65
+
+### Patch Changes
+
+- Updated dependencies [[`f7ce174`](https://github.com/atom63/atom63-design-system/commit/f7ce174cfd66bf908141afdc5b67125deac13454)]:
+  - @atom63/styles@0.1.0-beta.61
+
 ## 0.4.0-beta.64
 
 ### Patch Changes

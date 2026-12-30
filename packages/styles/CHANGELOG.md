@@ -1,5 +1,11 @@
 # @atom63/styles
 
+## 0.1.0-beta.61
+
+### Patch Changes
+
+- [#1130](https://github.com/atom63/atom63-design-system/pull/1130) [`f7ce174`](https://github.com/atom63/atom63-design-system/commit/f7ce174cfd66bf908141afdc5b67125deac13454) Thanks [@atom63](https://github.com/atom63)! - On a phone, the tools of a window in Retro and Terminal sit on 32px plates that stand 12px apart, in the middle of the filled title bar. They filled the bar before, 4px from each other.
+
 ## 0.1.0-beta.60
 
 ### Patch Changes
