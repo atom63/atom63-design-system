@@ -954,6 +954,7 @@
     "--a63-window-light-shadow",
     "--a63-window-maximize-color",
     "--a63-window-minimize-color",
+    "--a63-window-phone-tools-height",
     "--a63-window-radius",
     "--a63-window-shadow",
     "--a63-window-sidebar-border-width",
@@ -4923,6 +4924,9 @@
       "tier": "internal"
     },
     "--a63-window-minimize-color": {
+      "tier": "internal"
+    },
+    "--a63-window-phone-tools-height": {
       "tier": "internal"
     },
     "--a63-window-radius": {

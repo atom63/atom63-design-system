@@ -11,6 +11,8 @@ together with a tap on 「发 beta 并上线」.
   15px there. A colour slider keeps its thumb inside its column.
 - Beta #1123: styles beta.60, ui-react beta.77, with #1116, #1122 and #1124. The yes is spent.
 - atom63/os63#47: the beta, one 16px margin for everything in a phone window, and a check of it in `test:corners`.
+- After the beta, in the next one: Retro and Terminal fill a tool's plate on a filled bar, so #1122 left theirs 44px tall
+  and 4px apart. `--a63-window-phone-tools-height` makes them 32px on a phone, 12px apart. `atom63 optical` found them.
 - The Toaster's `Themes` and `RichColors` stories are split by mode. Six themes in two modes were 72 toasts, which took
   WebKit 11 of the 15 seconds a test has, and ran out of time on #1123.
 
