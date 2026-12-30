@@ -787,14 +787,109 @@
   /* source: packages/design/tokens/themes/aqua/theme.resolver.json#/$extensions/io.atom63.css/rescope */
   [data-a63-theme='aqua'],
   [data-a63-theme='aqua']
-    :is([data-a63-brand], [data-a63-surface], [data-a63-panel], .light, .dark, [data-a63-mode]):not(
+    [data-a63-brand]:not(
       [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']),
       [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) *
     ),
   [data-a63-theme='aqua']
     [data-a63-theme]:not([data-a63-theme='aqua'])
     [data-a63-theme='aqua']
-    :is([data-a63-brand], [data-a63-surface], [data-a63-panel], .light, .dark, [data-a63-mode]):not(
+    [data-a63-brand]:not(
+      [data-a63-theme='aqua']
+        [data-a63-theme]:not([data-a63-theme='aqua'])
+        [data-a63-theme='aqua']
+        [data-a63-theme]:not([data-a63-theme='aqua']),
+      [data-a63-theme='aqua']
+        [data-a63-theme]:not([data-a63-theme='aqua'])
+        [data-a63-theme='aqua']
+        [data-a63-theme]:not([data-a63-theme='aqua'])
+        *
+    ),
+  [data-a63-theme='aqua']
+    [data-a63-surface]:not(
+      [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']),
+      [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) *
+    ),
+  [data-a63-theme='aqua']
+    [data-a63-theme]:not([data-a63-theme='aqua'])
+    [data-a63-theme='aqua']
+    [data-a63-surface]:not(
+      [data-a63-theme='aqua']
+        [data-a63-theme]:not([data-a63-theme='aqua'])
+        [data-a63-theme='aqua']
+        [data-a63-theme]:not([data-a63-theme='aqua']),
+      [data-a63-theme='aqua']
+        [data-a63-theme]:not([data-a63-theme='aqua'])
+        [data-a63-theme='aqua']
+        [data-a63-theme]:not([data-a63-theme='aqua'])
+        *
+    ),
+  [data-a63-theme='aqua']
+    [data-a63-panel]:not(
+      [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']),
+      [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) *
+    ),
+  [data-a63-theme='aqua']
+    [data-a63-theme]:not([data-a63-theme='aqua'])
+    [data-a63-theme='aqua']
+    [data-a63-panel]:not(
+      [data-a63-theme='aqua']
+        [data-a63-theme]:not([data-a63-theme='aqua'])
+        [data-a63-theme='aqua']
+        [data-a63-theme]:not([data-a63-theme='aqua']),
+      [data-a63-theme='aqua']
+        [data-a63-theme]:not([data-a63-theme='aqua'])
+        [data-a63-theme='aqua']
+        [data-a63-theme]:not([data-a63-theme='aqua'])
+        *
+    ),
+  [data-a63-theme='aqua']
+    .light:not(
+      [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']),
+      [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) *
+    ),
+  [data-a63-theme='aqua']
+    [data-a63-theme]:not([data-a63-theme='aqua'])
+    [data-a63-theme='aqua']
+    .light:not(
+      [data-a63-theme='aqua']
+        [data-a63-theme]:not([data-a63-theme='aqua'])
+        [data-a63-theme='aqua']
+        [data-a63-theme]:not([data-a63-theme='aqua']),
+      [data-a63-theme='aqua']
+        [data-a63-theme]:not([data-a63-theme='aqua'])
+        [data-a63-theme='aqua']
+        [data-a63-theme]:not([data-a63-theme='aqua'])
+        *
+    ),
+  [data-a63-theme='aqua']
+    .dark:not(
+      [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']),
+      [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) *
+    ),
+  [data-a63-theme='aqua']
+    [data-a63-theme]:not([data-a63-theme='aqua'])
+    [data-a63-theme='aqua']
+    .dark:not(
+      [data-a63-theme='aqua']
+        [data-a63-theme]:not([data-a63-theme='aqua'])
+        [data-a63-theme='aqua']
+        [data-a63-theme]:not([data-a63-theme='aqua']),
+      [data-a63-theme='aqua']
+        [data-a63-theme]:not([data-a63-theme='aqua'])
+        [data-a63-theme='aqua']
+        [data-a63-theme]:not([data-a63-theme='aqua'])
+        *
+    ),
+  [data-a63-theme='aqua']
+    [data-a63-mode]:not(
+      [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']),
+      [data-a63-theme='aqua'] [data-a63-theme]:not([data-a63-theme='aqua']) *
+    ),
+  [data-a63-theme='aqua']
+    [data-a63-theme]:not([data-a63-theme='aqua'])
+    [data-a63-theme='aqua']
+    [data-a63-mode]:not(
       [data-a63-theme='aqua']
         [data-a63-theme]:not([data-a63-theme='aqua'])
         [data-a63-theme='aqua']
