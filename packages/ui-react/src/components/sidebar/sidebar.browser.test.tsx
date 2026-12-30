@@ -92,8 +92,11 @@ describe('SidebarInset scroll', () => {
       expect(main.scrollHeight).toBeGreaterThan(main.clientHeight)
       main.focus()
       expect(main).toHaveFocus()
-      await userEvent.keyboard('{End}')
-      await vi.waitFor(() => expect(main.scrollTop).toBeGreaterThan(0))
+      // WebKit drops a key that comes before it knows the new panel scrolls, so press it again until it does.
+      await vi.waitFor(async () => {
+        await userEvent.keyboard('{End}')
+        expect(main.scrollTop).toBeGreaterThan(0)
+      })
       unmount()
     }
   })
