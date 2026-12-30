@@ -157,6 +157,12 @@ export function measureOptical({ scope, margin, rules, ignore } = {}) {
   }
   const PICTURE = 'svg, img, video, canvas, picture, iframe'
 
+  /** False for what a list has scrolled away: it has a box, but no one sees it. */
+  const isInSight = (element, root) => {
+    const seen = clip(read(element).box, element, root)
+    return seen.right - seen.left > 1 && seen.bottom - seen.top > 1
+  }
+
   /** The ink under an element: each line of text and each picture or icon. */
   const inkIn = root => {
     const ink = []
@@ -266,6 +272,19 @@ export function measureOptical({ scope, margin, rules, ignore } = {}) {
   }
 
   const ROW = 'button, a, li, [role]'
+  /** Narrower than the column that centres its items, such as the name under a tile. */
+  const isCentredItem = element => {
+    const around = element.parentElement
+    if (!around) return false
+    const { box, style } = read(around)
+    const isCentring =
+      (/flex/.test(style.display) &&
+        style.flexDirection.startsWith('column') &&
+        style.alignItems === 'center') ||
+      (/grid/.test(style.display) && style.justifyItems === 'center')
+    const own = read(element).box
+    return isCentring && own.right - own.left < box.right - box.left - 2 * SAME
+  }
   /** Centred in the page, in its own cell or by its text: its edge follows its width. */
   const isCentred = ({ element, box, isText }, page) => {
     // What fills its cell is as centred as it is aligned, so its edge counts.
@@ -275,6 +294,7 @@ export function measureOptical({ scope, margin, rules, ignore } = {}) {
     if (isMiddleOf(page)) return true
     for (let around = element; around && around !== document.body; around = around.parentElement) {
       if (isText && read(around).style.textAlign === 'center') return true
+      if (isText && isCentredItem(around)) return true
       // The hit area of a lone icon is not seen, so it is no cell to stand in the middle of.
       if (around.matches(ROW) && !around.textContent.trim() && !read(around).draws) continue
       if (around !== element && isMiddleOf(read(around).box)) return true
@@ -387,7 +407,7 @@ export function measureOptical({ scope, margin, rules, ignore } = {}) {
   /** Buttons with one icon and no words, each with the plate it stands on. */
   const iconButtonsIn = root =>
     [...root.querySelectorAll(CONTROL)].flatMap(button => {
-      if (!isVisible(button) || isLeftOut(button)) return []
+      if (!isVisible(button) || isLeftOut(button) || !isInSight(button, root)) return []
       const ink = inkIn(button)
       if (ink.length !== 1 || !ink[0].isIcon) return []
       const { box } = read(button)
@@ -455,7 +475,10 @@ export function measureOptical({ scope, margin, rules, ignore } = {}) {
   /** Buttons with words on a plate of their own. */
   const checkTextButtons = root => {
     const buttons = [...root.querySelectorAll('button:not([role]), [role="button"]')]
-      .filter(button => isVisible(button) && !isLeftOut(button) && read(button).draws)
+      .filter(
+        button =>
+          isVisible(button) && !isLeftOut(button) && isInSight(button, root) && read(button).draws
+      )
       .map(button => ({ button, box: read(button).box, ink: inkIn(button) }))
       .filter(({ box, ink }) => box.height <= 64 && ink.some(one => one.isText))
     for (const { button, box, ink } of buttons) {
