@@ -205,14 +205,33 @@
   /* source: packages/design/tokens/themes/macos/theme.resolver.json#/sets/02-data-a63-theme-macos-is-root-light */
   [data-a63-theme='macos']:is(:root, .light, [data-a63-mode='light']),
   [data-a63-theme='macos']
-    :is(.light, [data-a63-mode='light']):not(
+    .light:not(
       [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']),
       [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']) *
     ),
   [data-a63-theme='macos']
     [data-a63-theme]:not([data-a63-theme='macos'])
     [data-a63-theme='macos']
-    :is(.light, [data-a63-mode='light']):not(
+    .light:not(
+      [data-a63-theme='macos']
+        [data-a63-theme]:not([data-a63-theme='macos'])
+        [data-a63-theme='macos']
+        [data-a63-theme]:not([data-a63-theme='macos']),
+      [data-a63-theme='macos']
+        [data-a63-theme]:not([data-a63-theme='macos'])
+        [data-a63-theme='macos']
+        [data-a63-theme]:not([data-a63-theme='macos'])
+        *
+    ),
+  [data-a63-theme='macos']
+    [data-a63-mode='light']:not(
+      [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']),
+      [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']) *
+    ),
+  [data-a63-theme='macos']
+    [data-a63-theme]:not([data-a63-theme='macos'])
+    [data-a63-theme='macos']
+    [data-a63-mode='light']:not(
       [data-a63-theme='macos']
         [data-a63-theme]:not([data-a63-theme='macos'])
         [data-a63-theme='macos']
@@ -405,14 +424,33 @@
   /* source: packages/design/tokens/themes/macos/theme.resolver.json#/sets/03-data-a63-theme-macos-is-dark */
   [data-a63-theme='macos']:is(.dark, [data-a63-mode='dark']),
   [data-a63-theme='macos']
-    :is(.dark, [data-a63-mode='dark']):not(
+    .dark:not(
       [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']),
       [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']) *
     ),
   [data-a63-theme='macos']
     [data-a63-theme]:not([data-a63-theme='macos'])
     [data-a63-theme='macos']
-    :is(.dark, [data-a63-mode='dark']):not(
+    .dark:not(
+      [data-a63-theme='macos']
+        [data-a63-theme]:not([data-a63-theme='macos'])
+        [data-a63-theme='macos']
+        [data-a63-theme]:not([data-a63-theme='macos']),
+      [data-a63-theme='macos']
+        [data-a63-theme]:not([data-a63-theme='macos'])
+        [data-a63-theme='macos']
+        [data-a63-theme]:not([data-a63-theme='macos'])
+        *
+    ),
+  [data-a63-theme='macos']
+    [data-a63-mode='dark']:not(
+      [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']),
+      [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']) *
+    ),
+  [data-a63-theme='macos']
+    [data-a63-theme]:not([data-a63-theme='macos'])
+    [data-a63-theme='macos']
+    [data-a63-mode='dark']:not(
       [data-a63-theme='macos']
         [data-a63-theme]:not([data-a63-theme='macos'])
         [data-a63-theme='macos']
@@ -588,14 +626,109 @@
   /* source: packages/design/tokens/themes/macos/theme.resolver.json#/$extensions/io.atom63.css/rescope */
   [data-a63-theme='macos'],
   [data-a63-theme='macos']
-    :is([data-a63-brand], [data-a63-surface], [data-a63-panel], .light, .dark, [data-a63-mode]):not(
+    [data-a63-brand]:not(
       [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']),
       [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']) *
     ),
   [data-a63-theme='macos']
     [data-a63-theme]:not([data-a63-theme='macos'])
     [data-a63-theme='macos']
-    :is([data-a63-brand], [data-a63-surface], [data-a63-panel], .light, .dark, [data-a63-mode]):not(
+    [data-a63-brand]:not(
+      [data-a63-theme='macos']
+        [data-a63-theme]:not([data-a63-theme='macos'])
+        [data-a63-theme='macos']
+        [data-a63-theme]:not([data-a63-theme='macos']),
+      [data-a63-theme='macos']
+        [data-a63-theme]:not([data-a63-theme='macos'])
+        [data-a63-theme='macos']
+        [data-a63-theme]:not([data-a63-theme='macos'])
+        *
+    ),
+  [data-a63-theme='macos']
+    [data-a63-surface]:not(
+      [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']),
+      [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']) *
+    ),
+  [data-a63-theme='macos']
+    [data-a63-theme]:not([data-a63-theme='macos'])
+    [data-a63-theme='macos']
+    [data-a63-surface]:not(
+      [data-a63-theme='macos']
+        [data-a63-theme]:not([data-a63-theme='macos'])
+        [data-a63-theme='macos']
+        [data-a63-theme]:not([data-a63-theme='macos']),
+      [data-a63-theme='macos']
+        [data-a63-theme]:not([data-a63-theme='macos'])
+        [data-a63-theme='macos']
+        [data-a63-theme]:not([data-a63-theme='macos'])
+        *
+    ),
+  [data-a63-theme='macos']
+    [data-a63-panel]:not(
+      [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']),
+      [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']) *
+    ),
+  [data-a63-theme='macos']
+    [data-a63-theme]:not([data-a63-theme='macos'])
+    [data-a63-theme='macos']
+    [data-a63-panel]:not(
+      [data-a63-theme='macos']
+        [data-a63-theme]:not([data-a63-theme='macos'])
+        [data-a63-theme='macos']
+        [data-a63-theme]:not([data-a63-theme='macos']),
+      [data-a63-theme='macos']
+        [data-a63-theme]:not([data-a63-theme='macos'])
+        [data-a63-theme='macos']
+        [data-a63-theme]:not([data-a63-theme='macos'])
+        *
+    ),
+  [data-a63-theme='macos']
+    .light:not(
+      [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']),
+      [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']) *
+    ),
+  [data-a63-theme='macos']
+    [data-a63-theme]:not([data-a63-theme='macos'])
+    [data-a63-theme='macos']
+    .light:not(
+      [data-a63-theme='macos']
+        [data-a63-theme]:not([data-a63-theme='macos'])
+        [data-a63-theme='macos']
+        [data-a63-theme]:not([data-a63-theme='macos']),
+      [data-a63-theme='macos']
+        [data-a63-theme]:not([data-a63-theme='macos'])
+        [data-a63-theme='macos']
+        [data-a63-theme]:not([data-a63-theme='macos'])
+        *
+    ),
+  [data-a63-theme='macos']
+    .dark:not(
+      [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']),
+      [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']) *
+    ),
+  [data-a63-theme='macos']
+    [data-a63-theme]:not([data-a63-theme='macos'])
+    [data-a63-theme='macos']
+    .dark:not(
+      [data-a63-theme='macos']
+        [data-a63-theme]:not([data-a63-theme='macos'])
+        [data-a63-theme='macos']
+        [data-a63-theme]:not([data-a63-theme='macos']),
+      [data-a63-theme='macos']
+        [data-a63-theme]:not([data-a63-theme='macos'])
+        [data-a63-theme='macos']
+        [data-a63-theme]:not([data-a63-theme='macos'])
+        *
+    ),
+  [data-a63-theme='macos']
+    [data-a63-mode]:not(
+      [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']),
+      [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']) *
+    ),
+  [data-a63-theme='macos']
+    [data-a63-theme]:not([data-a63-theme='macos'])
+    [data-a63-theme='macos']
+    [data-a63-mode]:not(
       [data-a63-theme='macos']
         [data-a63-theme]:not([data-a63-theme='macos'])
         [data-a63-theme='macos']
@@ -1126,30 +1259,128 @@
   /* source: packages/design/tokens/themes/macos/theme.resolver.json#/sets/06-size */
   [data-a63-theme='macos'],
   [data-a63-theme='macos']
-    :is(
-      [data-a63-design-language],
-      [data-design-language],
-      [data-a63-form-factor],
-      [data-a63-type-scale],
-      [data-window-size],
-      [data-a63-density],
-      [data-density]
-    ):not(
+    [data-a63-design-language]:not(
       [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']),
       [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']) *
     ),
   [data-a63-theme='macos']
     [data-a63-theme]:not([data-a63-theme='macos'])
     [data-a63-theme='macos']
-    :is(
-      [data-a63-design-language],
-      [data-design-language],
-      [data-a63-form-factor],
-      [data-a63-type-scale],
-      [data-window-size],
-      [data-a63-density],
-      [data-density]
-    ):not(
+    [data-a63-design-language]:not(
+      [data-a63-theme='macos']
+        [data-a63-theme]:not([data-a63-theme='macos'])
+        [data-a63-theme='macos']
+        [data-a63-theme]:not([data-a63-theme='macos']),
+      [data-a63-theme='macos']
+        [data-a63-theme]:not([data-a63-theme='macos'])
+        [data-a63-theme='macos']
+        [data-a63-theme]:not([data-a63-theme='macos'])
+        *
+    ),
+  [data-a63-theme='macos']
+    [data-design-language]:not(
+      [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']),
+      [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']) *
+    ),
+  [data-a63-theme='macos']
+    [data-a63-theme]:not([data-a63-theme='macos'])
+    [data-a63-theme='macos']
+    [data-design-language]:not(
+      [data-a63-theme='macos']
+        [data-a63-theme]:not([data-a63-theme='macos'])
+        [data-a63-theme='macos']
+        [data-a63-theme]:not([data-a63-theme='macos']),
+      [data-a63-theme='macos']
+        [data-a63-theme]:not([data-a63-theme='macos'])
+        [data-a63-theme='macos']
+        [data-a63-theme]:not([data-a63-theme='macos'])
+        *
+    ),
+  [data-a63-theme='macos']
+    [data-a63-form-factor]:not(
+      [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']),
+      [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']) *
+    ),
+  [data-a63-theme='macos']
+    [data-a63-theme]:not([data-a63-theme='macos'])
+    [data-a63-theme='macos']
+    [data-a63-form-factor]:not(
+      [data-a63-theme='macos']
+        [data-a63-theme]:not([data-a63-theme='macos'])
+        [data-a63-theme='macos']
+        [data-a63-theme]:not([data-a63-theme='macos']),
+      [data-a63-theme='macos']
+        [data-a63-theme]:not([data-a63-theme='macos'])
+        [data-a63-theme='macos']
+        [data-a63-theme]:not([data-a63-theme='macos'])
+        *
+    ),
+  [data-a63-theme='macos']
+    [data-a63-type-scale]:not(
+      [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']),
+      [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']) *
+    ),
+  [data-a63-theme='macos']
+    [data-a63-theme]:not([data-a63-theme='macos'])
+    [data-a63-theme='macos']
+    [data-a63-type-scale]:not(
+      [data-a63-theme='macos']
+        [data-a63-theme]:not([data-a63-theme='macos'])
+        [data-a63-theme='macos']
+        [data-a63-theme]:not([data-a63-theme='macos']),
+      [data-a63-theme='macos']
+        [data-a63-theme]:not([data-a63-theme='macos'])
+        [data-a63-theme='macos']
+        [data-a63-theme]:not([data-a63-theme='macos'])
+        *
+    ),
+  [data-a63-theme='macos']
+    [data-window-size]:not(
+      [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']),
+      [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']) *
+    ),
+  [data-a63-theme='macos']
+    [data-a63-theme]:not([data-a63-theme='macos'])
+    [data-a63-theme='macos']
+    [data-window-size]:not(
+      [data-a63-theme='macos']
+        [data-a63-theme]:not([data-a63-theme='macos'])
+        [data-a63-theme='macos']
+        [data-a63-theme]:not([data-a63-theme='macos']),
+      [data-a63-theme='macos']
+        [data-a63-theme]:not([data-a63-theme='macos'])
+        [data-a63-theme='macos']
+        [data-a63-theme]:not([data-a63-theme='macos'])
+        *
+    ),
+  [data-a63-theme='macos']
+    [data-a63-density]:not(
+      [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']),
+      [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']) *
+    ),
+  [data-a63-theme='macos']
+    [data-a63-theme]:not([data-a63-theme='macos'])
+    [data-a63-theme='macos']
+    [data-a63-density]:not(
+      [data-a63-theme='macos']
+        [data-a63-theme]:not([data-a63-theme='macos'])
+        [data-a63-theme='macos']
+        [data-a63-theme]:not([data-a63-theme='macos']),
+      [data-a63-theme='macos']
+        [data-a63-theme]:not([data-a63-theme='macos'])
+        [data-a63-theme='macos']
+        [data-a63-theme]:not([data-a63-theme='macos'])
+        *
+    ),
+  [data-a63-theme='macos']
+    [data-density]:not(
+      [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']),
+      [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']) *
+    ),
+  [data-a63-theme='macos']
+    [data-a63-theme]:not([data-a63-theme='macos'])
+    [data-a63-theme='macos']
+    [data-density]:not(
       [data-a63-theme='macos']
         [data-a63-theme]:not([data-a63-theme='macos'])
         [data-a63-theme='macos']
@@ -1285,14 +1516,33 @@
 
   /* source: packages/design/tokens/themes/macos/theme.resolver.json#/sets/09-density-scope */
   [data-a63-theme='macos']
-    :is([data-a63-density], [data-density]):not(
+    [data-a63-density]:not(
       [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']),
       [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']) *
     ),
   [data-a63-theme='macos']
     [data-a63-theme]:not([data-a63-theme='macos'])
     [data-a63-theme='macos']
-    :is([data-a63-density], [data-density]):not(
+    [data-a63-density]:not(
+      [data-a63-theme='macos']
+        [data-a63-theme]:not([data-a63-theme='macos'])
+        [data-a63-theme='macos']
+        [data-a63-theme]:not([data-a63-theme='macos']),
+      [data-a63-theme='macos']
+        [data-a63-theme]:not([data-a63-theme='macos'])
+        [data-a63-theme='macos']
+        [data-a63-theme]:not([data-a63-theme='macos'])
+        *
+    ),
+  [data-a63-theme='macos']
+    [data-density]:not(
+      [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']),
+      [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']) *
+    ),
+  [data-a63-theme='macos']
+    [data-a63-theme]:not([data-a63-theme='macos'])
+    [data-a63-theme='macos']
+    [data-density]:not(
       [data-a63-theme='macos']
         [data-a63-theme]:not([data-a63-theme='macos'])
         [data-a63-theme='macos']
@@ -1315,28 +1565,109 @@
     /* source: packages/design/tokens/themes/macos/theme.resolver.json#/sets/11-more-contrast */
     [data-a63-theme='macos']:is(:root, [data-a63-theme]),
     [data-a63-theme='macos']
-      :is(
-        [data-a63-brand],
-        [data-a63-surface],
-        [data-a63-panel],
-        .light,
-        .dark,
-        [data-a63-mode]
-      ):not(
+      [data-a63-brand]:not(
         [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']),
         [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']) *
       ),
     [data-a63-theme='macos']
       [data-a63-theme]:not([data-a63-theme='macos'])
       [data-a63-theme='macos']
-      :is(
-        [data-a63-brand],
-        [data-a63-surface],
-        [data-a63-panel],
-        .light,
-        .dark,
-        [data-a63-mode]
-      ):not(
+      [data-a63-brand]:not(
+        [data-a63-theme='macos']
+          [data-a63-theme]:not([data-a63-theme='macos'])
+          [data-a63-theme='macos']
+          [data-a63-theme]:not([data-a63-theme='macos']),
+        [data-a63-theme='macos']
+          [data-a63-theme]:not([data-a63-theme='macos'])
+          [data-a63-theme='macos']
+          [data-a63-theme]:not([data-a63-theme='macos'])
+          *
+      ),
+    [data-a63-theme='macos']
+      [data-a63-surface]:not(
+        [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']),
+        [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']) *
+      ),
+    [data-a63-theme='macos']
+      [data-a63-theme]:not([data-a63-theme='macos'])
+      [data-a63-theme='macos']
+      [data-a63-surface]:not(
+        [data-a63-theme='macos']
+          [data-a63-theme]:not([data-a63-theme='macos'])
+          [data-a63-theme='macos']
+          [data-a63-theme]:not([data-a63-theme='macos']),
+        [data-a63-theme='macos']
+          [data-a63-theme]:not([data-a63-theme='macos'])
+          [data-a63-theme='macos']
+          [data-a63-theme]:not([data-a63-theme='macos'])
+          *
+      ),
+    [data-a63-theme='macos']
+      [data-a63-panel]:not(
+        [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']),
+        [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']) *
+      ),
+    [data-a63-theme='macos']
+      [data-a63-theme]:not([data-a63-theme='macos'])
+      [data-a63-theme='macos']
+      [data-a63-panel]:not(
+        [data-a63-theme='macos']
+          [data-a63-theme]:not([data-a63-theme='macos'])
+          [data-a63-theme='macos']
+          [data-a63-theme]:not([data-a63-theme='macos']),
+        [data-a63-theme='macos']
+          [data-a63-theme]:not([data-a63-theme='macos'])
+          [data-a63-theme='macos']
+          [data-a63-theme]:not([data-a63-theme='macos'])
+          *
+      ),
+    [data-a63-theme='macos']
+      .light:not(
+        [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']),
+        [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']) *
+      ),
+    [data-a63-theme='macos']
+      [data-a63-theme]:not([data-a63-theme='macos'])
+      [data-a63-theme='macos']
+      .light:not(
+        [data-a63-theme='macos']
+          [data-a63-theme]:not([data-a63-theme='macos'])
+          [data-a63-theme='macos']
+          [data-a63-theme]:not([data-a63-theme='macos']),
+        [data-a63-theme='macos']
+          [data-a63-theme]:not([data-a63-theme='macos'])
+          [data-a63-theme='macos']
+          [data-a63-theme]:not([data-a63-theme='macos'])
+          *
+      ),
+    [data-a63-theme='macos']
+      .dark:not(
+        [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']),
+        [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']) *
+      ),
+    [data-a63-theme='macos']
+      [data-a63-theme]:not([data-a63-theme='macos'])
+      [data-a63-theme='macos']
+      .dark:not(
+        [data-a63-theme='macos']
+          [data-a63-theme]:not([data-a63-theme='macos'])
+          [data-a63-theme='macos']
+          [data-a63-theme]:not([data-a63-theme='macos']),
+        [data-a63-theme='macos']
+          [data-a63-theme]:not([data-a63-theme='macos'])
+          [data-a63-theme='macos']
+          [data-a63-theme]:not([data-a63-theme='macos'])
+          *
+      ),
+    [data-a63-theme='macos']
+      [data-a63-mode]:not(
+        [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']),
+        [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']) *
+      ),
+    [data-a63-theme='macos']
+      [data-a63-theme]:not([data-a63-theme='macos'])
+      [data-a63-theme='macos']
+      [data-a63-mode]:not(
         [data-a63-theme='macos']
           [data-a63-theme]:not([data-a63-theme='macos'])
           [data-a63-theme='macos']
@@ -1362,28 +1693,109 @@
     /* source: packages/design/tokens/themes/macos/theme.resolver.json#/sets/13-less-transparency */
     [data-a63-theme='macos']:is(:root, [data-a63-theme]),
     [data-a63-theme='macos']
-      :is(
-        [data-a63-brand],
-        [data-a63-surface],
-        [data-a63-panel],
-        .light,
-        .dark,
-        [data-a63-mode]
-      ):not(
+      [data-a63-brand]:not(
         [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']),
         [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']) *
       ),
     [data-a63-theme='macos']
       [data-a63-theme]:not([data-a63-theme='macos'])
       [data-a63-theme='macos']
-      :is(
-        [data-a63-brand],
-        [data-a63-surface],
-        [data-a63-panel],
-        .light,
-        .dark,
-        [data-a63-mode]
-      ):not(
+      [data-a63-brand]:not(
+        [data-a63-theme='macos']
+          [data-a63-theme]:not([data-a63-theme='macos'])
+          [data-a63-theme='macos']
+          [data-a63-theme]:not([data-a63-theme='macos']),
+        [data-a63-theme='macos']
+          [data-a63-theme]:not([data-a63-theme='macos'])
+          [data-a63-theme='macos']
+          [data-a63-theme]:not([data-a63-theme='macos'])
+          *
+      ),
+    [data-a63-theme='macos']
+      [data-a63-surface]:not(
+        [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']),
+        [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']) *
+      ),
+    [data-a63-theme='macos']
+      [data-a63-theme]:not([data-a63-theme='macos'])
+      [data-a63-theme='macos']
+      [data-a63-surface]:not(
+        [data-a63-theme='macos']
+          [data-a63-theme]:not([data-a63-theme='macos'])
+          [data-a63-theme='macos']
+          [data-a63-theme]:not([data-a63-theme='macos']),
+        [data-a63-theme='macos']
+          [data-a63-theme]:not([data-a63-theme='macos'])
+          [data-a63-theme='macos']
+          [data-a63-theme]:not([data-a63-theme='macos'])
+          *
+      ),
+    [data-a63-theme='macos']
+      [data-a63-panel]:not(
+        [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']),
+        [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']) *
+      ),
+    [data-a63-theme='macos']
+      [data-a63-theme]:not([data-a63-theme='macos'])
+      [data-a63-theme='macos']
+      [data-a63-panel]:not(
+        [data-a63-theme='macos']
+          [data-a63-theme]:not([data-a63-theme='macos'])
+          [data-a63-theme='macos']
+          [data-a63-theme]:not([data-a63-theme='macos']),
+        [data-a63-theme='macos']
+          [data-a63-theme]:not([data-a63-theme='macos'])
+          [data-a63-theme='macos']
+          [data-a63-theme]:not([data-a63-theme='macos'])
+          *
+      ),
+    [data-a63-theme='macos']
+      .light:not(
+        [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']),
+        [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']) *
+      ),
+    [data-a63-theme='macos']
+      [data-a63-theme]:not([data-a63-theme='macos'])
+      [data-a63-theme='macos']
+      .light:not(
+        [data-a63-theme='macos']
+          [data-a63-theme]:not([data-a63-theme='macos'])
+          [data-a63-theme='macos']
+          [data-a63-theme]:not([data-a63-theme='macos']),
+        [data-a63-theme='macos']
+          [data-a63-theme]:not([data-a63-theme='macos'])
+          [data-a63-theme='macos']
+          [data-a63-theme]:not([data-a63-theme='macos'])
+          *
+      ),
+    [data-a63-theme='macos']
+      .dark:not(
+        [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']),
+        [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']) *
+      ),
+    [data-a63-theme='macos']
+      [data-a63-theme]:not([data-a63-theme='macos'])
+      [data-a63-theme='macos']
+      .dark:not(
+        [data-a63-theme='macos']
+          [data-a63-theme]:not([data-a63-theme='macos'])
+          [data-a63-theme='macos']
+          [data-a63-theme]:not([data-a63-theme='macos']),
+        [data-a63-theme='macos']
+          [data-a63-theme]:not([data-a63-theme='macos'])
+          [data-a63-theme='macos']
+          [data-a63-theme]:not([data-a63-theme='macos'])
+          *
+      ),
+    [data-a63-theme='macos']
+      [data-a63-mode]:not(
+        [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']),
+        [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']) *
+      ),
+    [data-a63-theme='macos']
+      [data-a63-theme]:not([data-a63-theme='macos'])
+      [data-a63-theme='macos']
+      [data-a63-mode]:not(
         [data-a63-theme='macos']
           [data-a63-theme]:not([data-a63-theme='macos'])
           [data-a63-theme='macos']
@@ -1428,14 +1840,33 @@
 
   /* source: packages/design/tokens/themes/macos/theme.resolver.json#/sets/15-page-field */
   [data-a63-theme='macos']
-    :is([data-a63-ground='base'], [data-a63-ground='muted']):not(
+    [data-a63-ground='base']:not(
       [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']),
       [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']) *
     ),
   [data-a63-theme='macos']
     [data-a63-theme]:not([data-a63-theme='macos'])
     [data-a63-theme='macos']
-    :is([data-a63-ground='base'], [data-a63-ground='muted']):not(
+    [data-a63-ground='base']:not(
+      [data-a63-theme='macos']
+        [data-a63-theme]:not([data-a63-theme='macos'])
+        [data-a63-theme='macos']
+        [data-a63-theme]:not([data-a63-theme='macos']),
+      [data-a63-theme='macos']
+        [data-a63-theme]:not([data-a63-theme='macos'])
+        [data-a63-theme='macos']
+        [data-a63-theme]:not([data-a63-theme='macos'])
+        *
+    ),
+  [data-a63-theme='macos']
+    [data-a63-ground='muted']:not(
+      [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']),
+      [data-a63-theme='macos'] [data-a63-theme]:not([data-a63-theme='macos']) *
+    ),
+  [data-a63-theme='macos']
+    [data-a63-theme]:not([data-a63-theme='macos'])
+    [data-a63-theme='macos']
+    [data-a63-ground='muted']:not(
       [data-a63-theme='macos']
         [data-a63-theme]:not([data-a63-theme='macos'])
         [data-a63-theme='macos']

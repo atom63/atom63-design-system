@@ -599,6 +599,11 @@ function cascadeLayer(sourcePath) {
   return relative.startsWith('src/themes/') ? 'a63.themes' : 'a63.tokens'
 }
 
+/** The branches of a selector list, split at the commas outside parentheses. */
+function splitSelectorList(selector) {
+  return selector.split(/,(?![^(]*\))/)
+}
+
 /**
  * A theme rule on scopes below the theme's element (`[data-a63-theme='aqua'] :is(.dark, …)`,
  * `[data-a63-theme='retro'] [data-a63-radius]`) stops at a nested theme: each such branch
@@ -606,10 +611,21 @@ function cascadeLayer(sourcePath) {
  * theme. Only descendants change, so the theme's root element resolves as before. A second
  * branch takes the rule up again where the theme is nested in itself through another
  * (aqua > modern > aqua), and stops in turn at the next theme nested in that one.
+ *
+ * A branch that ends in a list of scopes (`:is([data-a63-brand], .dark, …)`) is written once per
+ * scope. An engine files a rule under a class or attribute of its last element; it does not look
+ * into a list, so such a rule is tried on every element of the page, `:not(…)` and all. WebKit
+ * spent about 95% of its style time there (docs/runs/2026-12-30-theme-selector-cost.md). Every
+ * scope in a list has the specificity of the list, so the cascade is the same.
  */
 function stopAtNestedTheme(selector) {
-  return selector
-    .split(/,(?![^(]*\))/)
+  return splitSelectorList(selector)
+    .flatMap(branch => {
+      const list = /^([\s\S]*\s):is\(([^()]*)\)(\s*)$/.exec(branch)
+      if (!list) return [branch]
+      const [, lead, scopes, trail] = list
+      return splitSelectorList(scopes).map(scope => `${lead}${scope.trim()}${trail}`)
+    })
     .map(branch => {
       const match = /^(\s*)(\[data-a63-theme='([\w-]+)'\])(\s+[\s\S]*\S)(\s*)$/.exec(branch)
       if (!match) return branch
