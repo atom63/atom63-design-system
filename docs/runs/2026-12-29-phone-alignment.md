@@ -14,6 +14,7 @@ together with a tap on 「发 beta 并上线」.
 - Beta #1128: styles beta.61, ui-react beta.78, with #1126, #1129 and #1130, on YZ's tap on 「发 beta 并上线」 of 2026-12-30.
   The yes is spent. #1130: Retro and Terminal fill a tool's plate on a filled bar, so #1122 left theirs 44px tall and 4px
   apart. `--a63-window-phone-tools-height` makes them 32px on a phone, 12px apart. `atom63 optical` found them.
+- atom63/os63#54: that beta, with no exceptions left in `test:corners`. Live 2026-12-30.
 - The Toaster's `Themes` and `RichColors` stories are split by mode. Six themes in two modes were 72 toasts, which took
   WebKit 11 of the 15 seconds a test has, and ran out of time on #1123.
 
@@ -40,4 +41,5 @@ together with a tap on 「发 beta 并上线」.
 - Not checked: Safari on a real iPhone, a screen reader.
 - Theme pages got slower in WebKit, not in Firefox. The 100 theme stories took 112 s in the full CI of 2026-12-26 and
   272 s in that of 2026-12-30, those with one theme 235 s and 334 s. Two more themes explain a part. The list page's
-  `Themes` took 25 s of its 15 in a nightly run. The cost of the theme CSS's selectors is a guess, not measured.
+  `Themes` took 25 s of its 15 in a nightly run. The rest is theme rules that end in an `:is()` list, which WebKit tries on
+  every element: #1132 fixes them. OS63 is not affected, because its build rewrites those rules.
