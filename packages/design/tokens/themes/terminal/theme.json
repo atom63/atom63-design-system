@@ -11,6 +11,7 @@
     "material": "A faint scanline texture on surfaces and overlays, and no gloss.",
     "type": "One mono face for everything, its control labels glowing in dark mode.",
     "focus": "The focus ring takes the brand colour.",
-    "corner": "Square by default, pills and round buttons included; a corner the user picks on the radius axis wins."
+    "corner": "Square by default, pills and round buttons included; a corner the user picks on the radius axis wins.",
+    "size": "On a phone the tools of a window sit on 32px plates in the title bar, with the bar in view around each."
   }
 }

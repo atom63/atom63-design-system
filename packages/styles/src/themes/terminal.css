@@ -184,6 +184,8 @@
     --a63-avatar-radius-default: 0;
     /* Tools on the title bar sit on a plate of the window’s own colour, or they would not read on the bar. */
     --a63-window-tools-background: var(--a63-surface-panel);
+    /* On a phone the bar shows around each plate, wider than the room around the icon on it. */
+    --a63-window-phone-tools-height: 32px;
   }
 
   /* source: packages/design/tokens/themes/terminal/theme.resolver.json#/sets/02-data-a63-theme-terminal-is-root-light-data-a63-m */

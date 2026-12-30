@@ -72,8 +72,8 @@
   ],
   "summary": {
     "sourceFiles": 67,
-    "declarations": 5381,
-    "uniqueCssVariables": 1779,
+    "declarations": 5384,
+    "uniqueCssVariables": 1780,
     "publicCssVariables": 238
   },
   "publicTier": {
@@ -54906,6 +54906,42 @@
       "name": "a63-window-minimize-color",
       "cssVar": "--a63-window-minimize-color",
       "type": "color",
+      "value": "initial",
+      "sourceFile": "packages/styles/src/tokens/theme-scope.css",
+      "source": "packages/design/tokens/theme-scope.resolver.json#/sets/theme-scope",
+      "layer": "semantic",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "scope": ":where([data-a63-theme])"
+    },
+    {
+      "name": "a63-window-phone-tools-height",
+      "cssVar": "--a63-window-phone-tools-height",
+      "type": "dimension",
+      "value": "32px",
+      "sourceFile": "packages/styles/src/themes/retro.css",
+      "source": "packages/design/tokens/themes/retro/theme.resolver.json#/sets/01-data-a63-theme-retro",
+      "layer": "theme",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "scope": "[data-a63-theme='retro']"
+    },
+    {
+      "name": "a63-window-phone-tools-height",
+      "cssVar": "--a63-window-phone-tools-height",
+      "type": "dimension",
+      "value": "32px",
+      "sourceFile": "packages/styles/src/themes/terminal.css",
+      "source": "packages/design/tokens/themes/terminal/theme.resolver.json#/sets/01-data-a63-theme-terminal",
+      "layer": "theme",
+      "lifecycle": "preview",
+      "tier": "internal",
+      "scope": "[data-a63-theme='terminal']"
+    },
+    {
+      "name": "a63-window-phone-tools-height",
+      "cssVar": "--a63-window-phone-tools-height",
+      "type": "dimension",
       "value": "initial",
       "sourceFile": "packages/styles/src/tokens/theme-scope.css",
       "source": "packages/design/tokens/theme-scope.resolver.json#/sets/theme-scope",

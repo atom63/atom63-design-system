@@ -246,6 +246,11 @@ export const themeRegistry = [
         note: 'Tahoma, disabled labels embossed, and weather text with a hard offset shadow.',
         tokens: 3,
       },
+      {
+        lever: 'size',
+        note: 'On a phone the tools of a window sit on 32px plates in the title bar, with the bar in view around each.',
+        tokens: 1,
+      },
     ],
   },
   {
@@ -291,6 +296,11 @@ export const themeRegistry = [
         lever: 'corner',
         note: 'Square by default, pills and round buttons included; a corner the user picks on the radius axis wins.',
         tokens: 12,
+      },
+      {
+        lever: 'size',
+        note: 'On a phone the tools of a window sit on 32px plates in the title bar, with the bar in view around each.',
+        tokens: 1,
       },
     ],
   },

@@ -2397,6 +2397,16 @@
                   "$value": "{a63.surface.panel}",
                   "$description": "Tools on the title bar sit on a plate of the window’s own colour, or they would not read on the bar."
                 }
+              },
+              "phone-tools": {
+                "height": {
+                  "$type": "dimension",
+                  "$value": {
+                    "value": 32,
+                    "unit": "px"
+                  },
+                  "$description": "On a phone the bar shows around each plate, wider than the room around the icon on it."
+                }
               }
             }
           },

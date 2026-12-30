@@ -3799,6 +3799,10 @@ export const themeRegistry: readonly [{
         readonly lever: "type";
         readonly note: "Tahoma, disabled labels embossed, and weather text with a hard offset shadow.";
         readonly tokens: 3;
+    }, {
+        readonly lever: "size";
+        readonly note: "On a phone the tools of a window sit on 32px plates in the title bar, with the bar in view around each.";
+        readonly tokens: 1;
     }];
 }, {
     readonly id: "terminal";
@@ -3835,6 +3839,10 @@ export const themeRegistry: readonly [{
         readonly lever: "corner";
         readonly note: "Square by default, pills and round buttons included; a corner the user picks on the radius axis wins.";
         readonly tokens: 12;
+    }, {
+        readonly lever: "size";
+        readonly note: "On a phone the tools of a window sit on 32px plates in the title bar, with the bar in view around each.";
+        readonly tokens: 1;
     }];
 }, {
     readonly id: "windows";
