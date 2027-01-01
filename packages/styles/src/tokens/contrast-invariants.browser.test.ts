@@ -900,6 +900,7 @@ describe('contrast invariants: the domain', () => {
     expect(SURFACES).toEqual([
       '--a63-surface-control',
       '--a63-surface-control-hover',
+      '--a63-surface-document',
       '--a63-surface-muted',
       '--a63-surface-overlay',
       '--a63-surface-page',

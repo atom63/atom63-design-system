@@ -3862,7 +3862,7 @@ export const themeRegistry: readonly [{
     }, {
         readonly lever: "paint";
         readonly note: "Cards and controls are a step lighter than the soft grey ground; the accent is a deep blue in light mode and a bright one with black text in dark.";
-        readonly tokens: 84;
+        readonly tokens: 85;
     }, {
         readonly lever: "depth";
         readonly note: "Menus cast a short shadow and windows a long one; what is on the page stays flat.";

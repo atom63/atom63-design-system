@@ -700,6 +700,7 @@
             min(l, 0.32) c h / 0.8
         )
       );
+    --a63-surface-document: var(--a63-surface-page);
     --a63-surface-gloss: none;
     --a63-surface-highlight: none;
     --a63-surface-highlight-opacity: 1;
@@ -1083,6 +1084,7 @@
     );
     --a63-status-warning-subtle: color-mix(in oklab, var(--a63-status-warning) 14%, transparent);
     --a63-surface-backdrop: var(--a63-panel-backdrop);
+    --a63-surface-document: var(--a63-surface-page);
     --a63-surface-raised-shadow:
       0 1px 3px color-mix(in oklch, black 8%, transparent),
       0 4px 12px -2px color-mix(in oklch, black 10%, transparent);

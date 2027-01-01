@@ -186,6 +186,12 @@
         calc(100% - var(--a63-surface-tint)),
       var(--a63-brand-100) var(--a63-surface-tint)
     );
+    /* What File Explorer lists its files on: white, a step above the window ground. */
+    --a63-surface-document: color-mix(
+      in oklab,
+      #ffffff calc(100% - var(--a63-surface-tint)),
+      var(--a63-brand-50) var(--a63-surface-tint)
+    );
     --a63-surface-panel: color-mix(
       in oklab,
       var(--surface-light-1) calc(calc(100% - var(--a63-surface-tint)) * var(--a63-surface-opacity)),
@@ -437,6 +443,12 @@
       in oklab,
       color-mix(in oklab, var(--surface-dark-3) 78%, var(--surface-dark-2))
         calc(100% - var(--a63-surface-tint)),
+      var(--a63-brand-950) var(--a63-surface-tint)
+    );
+    /* A step below the window ground, #191919. */
+    --a63-surface-document: color-mix(
+      in oklab,
+      var(--surface-dark-2) calc(100% - var(--a63-surface-tint)),
       var(--a63-brand-950) var(--a63-surface-tint)
     );
     --a63-surface-panel: color-mix(
@@ -1150,6 +1162,22 @@
         color-mix(in oklab, var(--surface-light-12) 4%, transparent)
       )
       var(--a63-if-dark, color-mix(in oklab, var(--surface-dark-12) 6%, transparent));
+    --a63-surface-document: var(
+        --a63-if-light,
+        color-mix(
+          in oklab,
+          #ffffff calc(100% - var(--a63-surface-tint)),
+          var(--a63-brand-50) var(--a63-surface-tint)
+        )
+      )
+      var(
+        --a63-if-dark,
+        color-mix(
+          in oklab,
+          var(--surface-dark-2) calc(100% - var(--a63-surface-tint)),
+          var(--a63-brand-950) var(--a63-surface-tint)
+        )
+      );
     --a63-surface-muted: var(
         --a63-if-light,
         color-mix(
@@ -1365,14 +1393,14 @@
   /* source: packages/design/tokens/themes/windows/theme.resolver.json#/sets/05-accent-blue */
   :root:not([data-a63-brand]),
   [data-a63-brand='blue'] {
-    /* The accent fill of WinUI with the default blue, in light and in dark mode. */
-    --windows-accent-light: #005fb8;
-    --windows-accent-dark: #60cdff;
+    /* The accent fill of Windows 11 with its default blue, in light and in dark mode, measured on 25H2. */
+    --windows-accent-light: #0067c0;
+    --windows-accent-dark: #4cc2ff;
     /* Windows draws the rectangle in black on light and in white on dark. */
     --windows-focus-ring-light: #1a1a1a;
     --windows-focus-ring-dark: #ffffff;
-    --windows-hover-accent-light: #1a6fbf;
-    --windows-hover-accent-dark: #56b8e6;
+    --windows-hover-accent-light: #1a76c6;
+    --windows-hover-accent-dark: #49b3ea;
   }
 
   /* source: packages/design/tokens/themes/windows/theme.resolver.json#/sets/06-size */

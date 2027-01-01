@@ -1071,6 +1071,49 @@
                 },
                 "$description": "The ground of a window, which stands for Mica: #f3f3f3 in the neutral grey."
               },
+              "document": {
+                "$type": "color",
+                "$value": {
+                  "colorSpace": "srgb",
+                  "components": [1.0, 1.0, 1.0]
+                },
+                "$extensions": {
+                  "io.atom63.derive": {
+                    "mix": {
+                      "space": "oklab",
+                      "stops": [
+                        {
+                          "color": {
+                            "hex": "#ffffff"
+                          },
+                          "weight": {
+                            "calc": {
+                              "op": "-",
+                              "args": [
+                                {
+                                  "dim": [100, "%"]
+                                },
+                                {
+                                  "ref": "a63.surface.tint"
+                                }
+                              ]
+                            }
+                          }
+                        },
+                        {
+                          "color": {
+                            "ref": "a63.brand.50"
+                          },
+                          "weight": {
+                            "ref": "a63.surface.tint"
+                          }
+                        }
+                      ]
+                    }
+                  }
+                },
+                "$description": "What File Explorer lists its files on: white, a step above the window ground."
+              },
               "panel": {
                 "$type": "color",
                 "$value": "{surface.light.1}",
@@ -3948,6 +3991,46 @@
                   }
                 },
                 "$description": "The dark ground, #202020."
+              },
+              "document": {
+                "$type": "color",
+                "$value": "{surface.dark.2}",
+                "$extensions": {
+                  "io.atom63.derive": {
+                    "mix": {
+                      "space": "oklab",
+                      "stops": [
+                        {
+                          "color": {
+                            "ref": "surface.dark.2"
+                          },
+                          "weight": {
+                            "calc": {
+                              "op": "-",
+                              "args": [
+                                {
+                                  "dim": [100, "%"]
+                                },
+                                {
+                                  "ref": "a63.surface.tint"
+                                }
+                              ]
+                            }
+                          }
+                        },
+                        {
+                          "color": {
+                            "ref": "a63.brand.950"
+                          },
+                          "weight": {
+                            "ref": "a63.surface.tint"
+                          }
+                        }
+                      ]
+                    }
+                  }
+                },
+                "$description": "A step below the window ground, #191919."
               },
               "panel": {
                 "$type": "color",
@@ -6885,24 +6968,24 @@
                 "$type": "color",
                 "$value": {
                   "colorSpace": "srgb",
-                  "components": [0.0, 0.3725, 0.7216]
+                  "components": [0.0, 0.4039, 0.7529]
                 },
                 "$extensions": {
                   "io.atom63.derive": {
-                    "hex": "#005fb8"
+                    "hex": "#0067c0"
                   }
                 },
-                "$description": "The accent fill of WinUI with the default blue, in light and in dark mode."
+                "$description": "The accent fill of Windows 11 with its default blue, in light and in dark mode, measured on 25H2."
               },
               "dark": {
                 "$type": "color",
                 "$value": {
                   "colorSpace": "srgb",
-                  "components": [0.3765, 0.8039, 1.0]
+                  "components": [0.298, 0.7608, 1.0]
                 },
                 "$extensions": {
                   "io.atom63.derive": {
-                    "hex": "#60cdff"
+                    "hex": "#4cc2ff"
                   }
                 }
               }
@@ -6939,11 +7022,11 @@
                 "$type": "color",
                 "$value": {
                   "colorSpace": "srgb",
-                  "components": [0.102, 0.4353, 0.749]
+                  "components": [0.102, 0.4627, 0.7765]
                 },
                 "$extensions": {
                   "io.atom63.derive": {
-                    "hex": "#1a6fbf"
+                    "hex": "#1a76c6"
                   }
                 }
               },
@@ -6951,11 +7034,11 @@
                 "$type": "color",
                 "$value": {
                   "colorSpace": "srgb",
-                  "components": [0.3373, 0.7216, 0.902]
+                  "components": [0.2863, 0.702, 0.9176]
                 },
                 "$extensions": {
                   "io.atom63.derive": {
-                    "hex": "#56b8e6"
+                    "hex": "#49b3ea"
                   }
                 }
               }
