@@ -1,5 +1,15 @@
 # @atom63/styles
 
+## 0.1.0-beta.62
+
+### Patch Changes
+
+- [#1132](https://github.com/atom63/atom63-design-system/pull/1132) [`c2a9113`](https://github.com/atom63/atom63-design-system/commit/c2a9113b01e92f33444356b91f05e056182ffaf9) Thanks [@atom63](https://github.com/atom63)! - A browser matches the theme rules many times faster, also in an app that does not use `atom63Styles()` from `@atom63/styles/vite`. Each rule for the scopes inside a theme now names its class or attribute instead of ending in an `:is()` list, which browsers try on every element of the page. In WebKit, styling a phone page of 364 elements in one theme takes 9 ms instead of 246 ms. Every token keeps its value.
+
+- [#1134](https://github.com/atom63/atom63-design-system/pull/1134) [`679c201`](https://github.com/atom63/atom63-design-system/commit/679c20122d328946cdf68ffb07bfd62c180cd537) Thanks [@atom63](https://github.com/atom63)! - New public token `--a63-surface-document`: the ground of what a window shows, such as a list of files or an open document. It is the page in every theme but Windows, where a window is a grey ground and the files sit on white (`[#191919](https://github.com/ATOM63/atom63-design-system/issues/191919)` in dark mode).
+  
+  The Windows theme's default blue is the one Windows 11 draws: `#0067c0` in light mode and `#4cc2ff` in dark mode, measured on 25H2. Another brand still replaces it.
+
 ## 0.1.0-beta.61
 
 ### Patch Changes
