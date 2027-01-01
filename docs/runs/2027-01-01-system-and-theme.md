@@ -6,14 +6,15 @@ system.
 
 ## Outcome
 
-- #1136, merged, in the next beta of `@atom63/ui-react`. The state takes `theme: 'system'` (the look of the chosen system)
-  and `os: 'auto'` (the visitor's computer). Both are resolved before `data-a63-theme` and `data-a63-os` are stamped, so no
+- #1136, on npm the same day in `@atom63/ui-react` beta.80 and `@atom63/design` beta.26 (#1138). The state
+  takes `theme: 'system'` (the look of the chosen system) and `os: 'auto'` (the visitor's computer). Both are resolved before `data-a63-theme` and `data-a63-os` are stamped, so no
   CSS changed.
 - The panel offers `THEME_CHOICES`: Match system, Modern, Aqua, Retro, Terminal. `THEME_OPTIONS` still lists every look, for a
   catalog. The System section, where an app shows it, stands before Theme.
 - A saved `macos` or `windows` look keeps working. Where it is the other system's, the panel shows it as one more card until
   another theme is picked.
-- atom63.io: atom63-vite #769, a draft until the beta. A first visit there is still Modern.
+- atom63.io: atom63-vite #769. A first visit there is still Modern.
+- OS63: os63 #57 takes its theme list from `THEME_CHOICES`. Nothing changed on screen.
 
 ## YZ's decisions
 
@@ -35,6 +36,7 @@ system.
 
 ## Open
 
-- OS63 at the next beta: `setTheme` has to map `system` to its own system, and its Match system list can use `THEME_CHOICES`.
+- The other apps stay on beta.79. review-kit and the creative board do not draw the panel, and tools offers only mode and type
+  size. tips and swipefile's review app were not checked.
 - The appearance menu's shortcut reads `Cmd+,` on Windows too.
 - On a 320px phone at the Large type scale, Terminal cuts the radius names Subtle and Normal. It did before this work.
