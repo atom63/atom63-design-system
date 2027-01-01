@@ -34,7 +34,8 @@
     "--a63-track-shadow": ["inset 0px 1px 1px 0px oklch(0 0 none / 0.06)","inset 0px 1px 1px 0px oklch(0 0 none / 0.06)","inset 0px 2px 3px 0px oklch(0 0 none / 0.14), inset 0px -1px 0px 0px oklch(1 0 none / 0.45)","inset 0px 2px 3px 0px oklch(0 0 none / 0.36), inset 0px -1px 0px 0px oklch(1 0 none / 0.1)","0px 0px 0px 0px oklch(0 0 none / 0)","0px 0px 0px 0px oklch(0 0 none / 0)","0px 0px 0px 0px oklch(0 0 none / 0)","0px 0px 0px 0px oklch(0 0 none / 0)","inset 1px 1px 0px 0px oklch(0 0 none / 0.33), inset -1px -1px 0px 0px oklch(1 0 none)","inset 1px 1px 0px 0px oklch(0 0 none / 0.36), inset -1px -1px 0px 0px oklch(1 0 none / 0.38)","0px 0px 0px 0px oklch(0 0 none / 0)","0px 0px 0px 0px oklch(0 0 none / 0)","0px 0px 0px 0px oklch(0 0 none / 0)","0px 0px 0px 0px oklch(0 0 none / 0)"],
     "--font-weight-medium": "500",
     "--radius-xl": ["14px","14px","14px","14px","14px","14px","14px","14px","0px","0px","0px","0px","14px","14px"],
-    "--typography-xs-font-size": "12px"
+    "--typography-xs-font-size": "12px",
+    "--typography-xs-line-height": "18px"
   },
   "base": "rest",
   "cells": {
@@ -66,7 +67,7 @@
       "label": {
         "property:font-size": "12px",
         "property:font-weight": "500",
-        "property:line-height": "1"
+        "property:line-height": "18px"
       }
     },
     "hover": {

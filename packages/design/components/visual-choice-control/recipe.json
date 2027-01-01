@@ -241,7 +241,9 @@
         "font-weight": {
           "var": "--font-weight-medium"
         },
-        "line-height": 1
+        "line-height": {
+          "var": "--typography-xs-line-height"
+        }
       }
     }
   ]

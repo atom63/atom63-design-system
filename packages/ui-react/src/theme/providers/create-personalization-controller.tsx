@@ -6,12 +6,12 @@ import {
   useMemo,
   useRef,
   useState,
-  useSyncExternalStore,
   type ReactNode,
 } from 'react'
 import { UIEnvironmentContext } from '../../environment-context'
 import { applyPersonalization } from '../core/apply-personalization'
-import { resolveOs, themeChoice } from '../core/resolve-system'
+import { themeChoice } from '../core/resolve-system'
+import { useSystem } from '../core/use-system'
 import { parsePersonalization } from '../core/parse-personalization'
 import {
   AUTO_FALLBACK_COLOR,
@@ -58,8 +58,6 @@ const STORED_VERSION = 1
  * the one default every app had, so it follows the visitor's computer.
  */
 const OS_VERSION = 1
-
-const subscribeToNothing = (): (() => void) => () => {}
 
 const followsTheme = (defaultState: PersonalizationState) => defaultState.radius === 'theme'
 
@@ -203,11 +201,7 @@ export function createPersonalizationController({
     // The chosen system reaches the components too: dialogs and shortcuts follow its habits.
     const parent = useContext(UIEnvironmentContext)
     // The server never saw the stored choice, so hydration reads the default it rendered.
-    const os = useSyncExternalStore(
-      subscribeToNothing,
-      () => resolveOs(state.os),
-      () => (defaultState.os === 'auto' ? undefined : defaultState.os)
-    )
+    const os = useSystem(state.os, defaultState.os)
     const environment = useMemo(() => ({ ...parent, os: os ?? parent.os }), [parent, os])
 
     return (

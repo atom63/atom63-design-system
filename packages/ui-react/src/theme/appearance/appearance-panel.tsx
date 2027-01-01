@@ -1,6 +1,6 @@
 'use client'
 
-import * as React from 'react'
+import type * as React from 'react'
 import {
   FontPreview,
   ModePreview,
@@ -22,7 +22,8 @@ import {
   THEME_OPTIONS,
   TYPE_SCALE_OPTIONS,
 } from '../core/options'
-import { isSystemLook, resolveOs, resolveTheme, themeChoice } from '../core/resolve-system'
+import { isSystemLook, resolveTheme, themeChoice } from '../core/resolve-system'
+import { useSystem } from '../core/use-system'
 import { isAutoPrimary } from '../core/auto-primary'
 import { ColorSliderControl, ColorRangeControl } from '../controls/color-slider-control'
 import { SegmentedTokenControl } from '../controls/segmented-token-control'
@@ -55,8 +56,6 @@ const DEFAULT_SECTIONS: readonly AppearanceSectionId[] = [
   'panel',
   'font',
 ]
-
-const subscribeToNothing = (): (() => void) => () => {}
 
 const brandSwatch = (id: BrandId): string =>
   id === 'auto'
@@ -115,11 +114,7 @@ export function AppearancePanel({
     ? BRAND_OPTIONS
     : BRAND_OPTIONS.filter(option => !isAutoPrimary(option.id))
   // The server cannot see the visitor's computer, so hydration reads the system it drew.
-  const os = React.useSyncExternalStore(
-    subscribeToNothing,
-    () => resolveOs(state.os),
-    () => (state.os === 'auto' ? 'macos' : state.os)
-  )
+  const os = useSystem(state.os) ?? 'macos'
   const theme = themeChoice({ os, theme: state.theme })
   // The other system's look is not on offer, but a person who saved it still sees what they have.
   const themes = isSystemLook(theme)

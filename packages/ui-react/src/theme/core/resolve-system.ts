@@ -1,10 +1,14 @@
-import { osSystems } from '@atom63/ui-foundation'
-
 import type { OsChoice, OsSystem, PersonalizationState, ThemeChoice, ThemeId } from './types'
+
+/**
+ * The systems, written here because importing `osSystems` brings the platform data into what an
+ * app loads first. The type keeps it whole, and a test compares it with `osSystems`.
+ */
+const SYSTEM_LOOKS: Record<OsSystem, true> = { macos: true, windows: true }
 
 /** Whether a theme is a system's own look (`macos`, `windows`) rather than one that goes with any system. */
 export function isSystemLook(theme: ThemeChoice): theme is OsSystem {
-  return osSystems.some(os => os === theme)
+  return theme in SYSTEM_LOOKS
 }
 
 /**

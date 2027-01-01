@@ -1,8 +1,9 @@
+import { osSystems } from '@atom63/ui-foundation'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 
 import { applyPersonalization } from './apply-personalization'
-import { THEME_CHOICES } from './options'
-import { resolveOs, resolveTheme, themeChoice } from './resolve-system'
+import { THEME_CHOICES, THEME_OPTIONS } from './options'
+import { isSystemLook, resolveOs, resolveTheme, themeChoice } from './resolve-system'
 import type { OsSystem, PersonalizationState } from './types'
 
 const AGENTS = {
@@ -48,6 +49,11 @@ describe('system and theme', () => {
     on('windows')
     expect(resolveOs('macos')).toBe('macos')
     expect(resolveTheme({ os: 'macos', theme: 'system' })).toBe('macos')
+  })
+
+  it('knows the look of every system', () => {
+    const looks = THEME_OPTIONS.map(({ id }) => id).filter(isSystemLook)
+    expect(new Set(looks)).toEqual(new Set(osSystems))
   })
 
   it('pairs every theme with either system', () => {
