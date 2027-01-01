@@ -14,6 +14,7 @@ import {
   FONT_OPTIONS,
   MODE_OPTIONS,
   RADIUS_OPTIONS,
+  resolveTheme,
   THEME_OPTIONS,
   applyPersonalization,
   type PersonalizationState,
@@ -48,8 +49,14 @@ const LINES: readonly Line[] = [
 
 const DEFAULT_MODE = 'dark'
 
+/** The code shows what is stamped: an attribute takes a theme's name, never `system`. */
+const attributeValue = (state: PersonalizationState, axis: Axis): string =>
+  axis === 'theme' ? resolveTheme(state) : state[axis]
+
 function snippet(state: PersonalizationState): string {
-  const lines = LINES.map(({ attribute, axis }) => `  ${attribute}="${state[axis]}"`)
+  const lines = LINES.map(
+    ({ attribute, axis }) => `  ${attribute}="${attributeValue(state, axis)}"`
+  )
   return `<html\n${lines.join('\n')}\n>`
 }
 
@@ -89,7 +96,7 @@ export function ThemeCode() {
     state.mode === DEFAULT_MODE
 
   const choose = (axis: Axis, value: string) => {
-    if (state[axis] === value) return
+    if (attributeValue(state, axis) === value) return
     const next = { ...state, [axis]: value }
     withPageTransition(() => {
       applyPersonalization(next)
@@ -138,7 +145,7 @@ export function ThemeCode() {
                 <ValueMenu
                   line={line}
                   onChoose={value => choose(line.axis, value)}
-                  value={String(state[line.axis])}
+                  value={attributeValue(state, line.axis)}
                 />
               </span>
             ))}

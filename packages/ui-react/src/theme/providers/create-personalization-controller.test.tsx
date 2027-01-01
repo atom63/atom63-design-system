@@ -171,6 +171,50 @@ describe('createPersonalizationController', () => {
     vi.restoreAllMocks()
   })
 
+  it('keeps a saved Mac look on a Windows PC when the app starts to follow the computer later', async () => {
+    vi.spyOn(navigator, 'userAgent', 'get').mockReturnValue('Mozilla/5.0 (Windows NT 10.0)')
+    localStorage.setItem(
+      STORAGE_KEY,
+      JSON.stringify({ ...DEFAULT_STATE, os: 'macos', theme: 'macos' })
+    )
+    const theme = () => document.documentElement.getAttribute('data-a63-theme')
+    for (const os of ['macos', 'auto', 'auto'] as const) {
+      const { PersonalizationProvider } = createPersonalizationController({
+        storageKey: STORAGE_KEY,
+        defaultState: { ...DEFAULT_STATE, os },
+      })
+      const view = render(<PersonalizationProvider>hi</PersonalizationProvider>)
+      await waitFor(() => expect(theme()).toBe('macos'))
+      view.unmount()
+      resetRoot()
+    }
+    vi.restoreAllMocks()
+  })
+
+  it('moves a default look with its system, with nothing stored', async () => {
+    const { PersonalizationProvider, usePersonalization } = createPersonalizationController({
+      storageKey: STORAGE_KEY,
+      defaultState: { ...DEFAULT_STATE, os: 'macos', theme: 'macos' },
+    })
+    function Probe() {
+      const { setOs } = usePersonalization()
+      return (
+        <button onClick={() => setOs('windows')} type="button">
+          Windows
+        </button>
+      )
+    }
+    render(
+      <PersonalizationProvider>
+        <Probe />
+      </PersonalizationProvider>
+    )
+    const theme = () => document.documentElement.getAttribute('data-a63-theme')
+    await waitFor(() => expect(theme()).toBe('macos'))
+    fireEvent.click(screen.getByRole('button', { name: 'Windows' }))
+    await waitFor(() => expect(theme()).toBe('windows'))
+  })
+
   it("moves the look with the system for a person who saved that system's look by name", async () => {
     localStorage.setItem(
       STORAGE_KEY,

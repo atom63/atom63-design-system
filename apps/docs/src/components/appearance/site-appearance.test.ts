@@ -13,4 +13,14 @@ describe('readStoredAppearance', () => {
       surface: 'slate',
     })
   })
+
+  // The test browser is no Windows PC, so its own system is macOS.
+  it.each([
+    ['macos', 'system'],
+    ['windows', 'windows'],
+    ['aqua', 'aqua'],
+  ])('reads a saved %s theme as %s, on the computer of the visitor', (theme, expected) => {
+    window.localStorage.setItem('ds-appearance', JSON.stringify({ os: 'macos', theme, version: 1 }))
+    expect(readStoredAppearance()).toEqual({ ...DEFAULT_SITE_APPEARANCE, theme: expected })
+  })
 })

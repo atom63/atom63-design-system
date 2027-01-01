@@ -73,8 +73,20 @@ function readOldDefaults(stored: string, defaultState: PersonalizationState): un
     followsTheme(defaultState) && saved.version === undefined && saved.radius === 'default'
   const oldOs =
     followsComputer(defaultState) && saved.osVersion === undefined && saved.os === 'macos'
-  return { ...saved, ...(oldRadius && { radius: 'theme' }), ...(oldOs && { os: 'auto' }) }
+  return {
+    ...saved,
+    ...(oldRadius && { radius: 'theme' }),
+    ...(oldOs && { os: 'auto' }),
+    // The look they had was the Mac's, whatever their computer is.
+    ...(oldOs && saved.theme === 'system' && { theme: 'macos' }),
+  }
 }
+
+/** The look of the state's own system is kept as `system`, so it goes with the system from then on. */
+const withThemeChoice = (state: PersonalizationState): PersonalizationState => ({
+  ...state,
+  theme: themeChoice(state),
+})
 
 function readStoredState(
   storageKey: string,
@@ -86,10 +98,11 @@ function readStoredState(
   try {
     const stored = window.localStorage.getItem(storageKey)
     if (!stored) {
-      return defaultState
+      return withThemeChoice(defaultState)
     }
-    const state = parsePersonalization(readOldDefaults(stored, defaultState), defaultState)
-    return { ...state, theme: themeChoice(state) }
+    return withThemeChoice(
+      parsePersonalization(readOldDefaults(stored, defaultState), defaultState)
+    )
   } catch {
     return defaultState
   }
@@ -161,10 +174,10 @@ export function createPersonalizationController({
     }, [state])
 
     const update = useCallback((partial: Partial<PersonalizationState>) => {
-      setState(current => ({ ...current, ...partial }))
+      setState(current => withThemeChoice({ ...current, ...partial }))
     }, [])
 
-    const reset = useCallback(() => setState(defaultState), [])
+    const reset = useCallback(() => setState(withThemeChoice(defaultState)), [])
 
     const value = useMemo<PersonalizationController>(
       () => ({
