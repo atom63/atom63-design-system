@@ -115,7 +115,14 @@
     "sections": {
       "description": "One titled section per axis the product offers, in a fixed order.",
       "states": ["rest"],
-      "outcomes": ["section-per-axis", "sections-allowlist", "type-scale-readout", "range-readout"]
+      "outcomes": [
+        "section-per-axis",
+        "sections-allowlist",
+        "match-system",
+        "saved-system-look",
+        "type-scale-readout",
+        "range-readout"
+      ]
     }
   },
   "outcomes": {
@@ -138,6 +145,28 @@
           "renderer": "react",
           "file": "packages/ui-react/src/theme/appearance/appearance-panel.test.tsx",
           "name": "honors the sections allowlist"
+        }
+      ]
+    },
+    "match-system": {
+      "kind": "shared",
+      "description": "The theme and the system are two choices: Match system stands in for the systems' own looks and follows the chosen system.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/theme/appearance/appearance-panel.test.tsx",
+          "name": "offers Match system in place of the systems' own looks"
+        }
+      ]
+    },
+    "saved-system-look": {
+      "kind": "shared",
+      "description": "A person who saved the other system's look still sees it as their choice.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/theme/appearance/appearance-panel.test.tsx",
+          "name": "keeps the card of the other system's look for a person who saved it"
         }
       ]
     },

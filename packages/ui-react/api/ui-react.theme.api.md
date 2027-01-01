@@ -269,6 +269,9 @@ export type IconTheme = 'realistic' | 'color' | 'neutral' | 'primary';
 // @public (undocumented)
 export function isAutoPrimary(primary: string): boolean;
 
+// @public
+export function isSystemLook(theme: ThemeChoice): theme is OsSystem;
+
 // @public (undocumented)
 export const MODE_OPTIONS: readonly [{
     readonly id: "light";
@@ -289,6 +292,9 @@ export const OS_OPTIONS: readonly [{
     readonly id: "windows";
     readonly name: "Windows";
 }];
+
+// @public
+export type OsChoice = OsSystem | 'auto';
 
 // @public (undocumented)
 export type OsSystem = 'macos' | 'windows';
@@ -311,14 +317,14 @@ export function parsePersonalization(input: unknown, defaults: PersonalizationSt
 // @public
 export const PERSONALIZATION_AXES: Readonly<{
     mode: readonly ("dark" | "light" | "system")[];
-    theme: readonly ("aqua" | "macos" | "modern" | "retro" | "terminal" | "windows")[];
+    theme: readonly ["system", ...("aqua" | "macos" | "modern" | "retro" | "terminal" | "windows")[]];
     brand: readonly ("auto" | "blue" | "green" | "orange" | "pink" | "rose" | "violet")[];
     surface: readonly ("gray" | "mauve" | "olive" | "sage" | "sand" | "slate")[];
     typeScale: readonly ("comfortable" | "compact" | "large" | "normal")[];
     radius: readonly ("default" | "none" | "round" | "subtle" | "theme")[];
     panel: readonly ("solid" | "translucent")[];
     font: readonly ("mono" | "pixel" | "sans" | "serif" | "theme")[];
-    os: readonly ("macos" | "windows")[];
+    os: readonly ["auto", ...("macos" | "windows")[]];
     iconTheme: readonly ("color" | "neutral" | "primary" | "realistic")[];
 }>;
 
@@ -338,7 +344,7 @@ export interface PersonalizationController {
     // (undocumented)
     setMode: (mode: ColorMode) => void;
     // (undocumented)
-    setOs: (os: OsSystem) => void;
+    setOs: (os: OsChoice) => void;
     setPanel?: (panel: PanelMaterial) => void;
     // (undocumented)
     setRadius: (radius: RadiusScale) => void;
@@ -347,7 +353,7 @@ export interface PersonalizationController {
     // (undocumented)
     setSurfaceTint: (surfaceTint: number) => void;
     // (undocumented)
-    setTheme: (theme: ThemeId) => void;
+    setTheme: (theme: ThemeChoice) => void;
     // (undocumented)
     setTypeScale: (typeScale: TypeScale) => void;
     // (undocumented)
@@ -378,7 +384,7 @@ export interface PersonalizationState {
     // (undocumented)
     mode: ColorMode;
     // (undocumented)
-    os: OsSystem;
+    os: OsChoice;
     panel?: PanelMaterial;
     // (undocumented)
     radius: RadiusScale;
@@ -386,7 +392,7 @@ export interface PersonalizationState {
     surface: SurfaceId;
     surfaceTint: number;
     // (undocumented)
-    theme: ThemeId;
+    theme: ThemeChoice;
     // (undocumented)
     typeScale: TypeScale;
     wallpaper: string | null;
@@ -429,6 +435,12 @@ export interface RangeTokenControlProps {
     // (undocumented)
     value: number;
 }
+
+// @public
+export function resolveOs(os: OsChoice): OsSystem;
+
+// @public
+export function resolveTheme(input: Pick<PersonalizationState, 'os' | 'theme'>): ThemeId;
 
 // @public (undocumented)
 export function SegmentedTokenControl<T extends string>(input: SegmentedTokenControlProps<T>): React_2.ReactElement;
@@ -488,7 +500,16 @@ export interface SwatchTokenControlProps<T extends string> {
 }
 
 // @public
+export const THEME_CHOICES: readonly PersonalizationOption<ThemeChoice>[];
+
+// @public
 export const THEME_OPTIONS: readonly PersonalizationOption<ThemeId>[];
+
+// @public
+export type ThemeChoice = ThemeId | 'system';
+
+// @public
+export function themeChoice(input: Pick<PersonalizationState, 'os' | 'theme'>): ThemeChoice;
 
 // @public (undocumented)
 export type ThemeContextValue = {

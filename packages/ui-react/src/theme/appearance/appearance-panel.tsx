@@ -18,9 +18,11 @@ import {
   PANEL_OPTIONS,
   RADIUS_OPTIONS,
   SURFACE_OPTIONS,
+  THEME_CHOICES,
   THEME_OPTIONS,
   TYPE_SCALE_OPTIONS,
 } from '../core/options'
+import { isSystemLook, resolveOs, resolveTheme, themeChoice } from '../core/resolve-system'
 import { isAutoPrimary } from '../core/auto-primary'
 import { ColorSliderControl, ColorRangeControl } from '../controls/color-slider-control'
 import { SegmentedTokenControl } from '../controls/segmented-token-control'
@@ -110,6 +112,12 @@ export function AppearancePanel({
   const brandOptions = autoBrand
     ? BRAND_OPTIONS
     : BRAND_OPTIONS.filter(option => !isAutoPrimary(option.id))
+  const os = resolveOs(state.os)
+  const theme = themeChoice(state)
+  // The other system's look is not on offer, but a person who saved it still sees what they have.
+  const themes = isSystemLook(theme)
+    ? [...THEME_CHOICES, ...THEME_OPTIONS.filter(option => option.id === theme)]
+    : THEME_CHOICES
   const has = (id: AppearanceSectionId) => sections.includes(id)
   // The tint mixes the brand into the surface: its channel runs from the surface to the primary.
   const surfaceTint = (
@@ -145,18 +153,28 @@ export function AppearancePanel({
             />
           </AppearanceSection>
         )}
+        {has('os') && (
+          <AppearanceSection title="System">
+            <SegmentedTokenControl
+              label="System"
+              onChange={controller.setOs}
+              options={OS_OPTIONS}
+              value={os}
+            />
+          </AppearanceSection>
+        )}
         {has('theme') && (
           <AppearanceSection title="Theme">
             <VisualChoiceControl
               columns={3}
               label="Theme"
               onChange={controller.setTheme}
-              options={THEME_OPTIONS.map(o => ({
+              options={themes.map(o => ({
                 id: o.id,
                 name: o.name,
-                renderVisual: () => <ThemePreview theme={o.id} />,
+                renderVisual: () => <ThemePreview theme={resolveTheme({ os, theme: o.id })} />,
               }))}
-              value={state.theme}
+              value={theme}
             />
           </AppearanceSection>
         )}
@@ -245,16 +263,6 @@ export function AppearancePanel({
                 renderVisual: () => <FontPreview font={o.id} />,
               }))}
               value={state.font}
-            />
-          </AppearanceSection>
-        )}
-        {has('os') && (
-          <AppearanceSection title="System">
-            <SegmentedTokenControl
-              label="System"
-              onChange={controller.setOs}
-              options={OS_OPTIONS}
-              value={state.os}
             />
           </AppearanceSection>
         )}

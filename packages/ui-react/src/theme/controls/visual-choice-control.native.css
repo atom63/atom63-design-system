@@ -32,7 +32,7 @@
   }
 }
 
-/* A name is cut to its box. The box reaches past the one-em line, as on a Badge label, so the tail
+/* A name too long for its card takes a second line, and a word too long for one is cut to its box. The box reaches past the one-em line, as on a Badge label, so the tail
    of the g in Light is not cut; the margin takes the room back. */
 .a63-VisualChoiceControl-label:not(.sr-only) {
   margin-block: calc(var(--a63-space-1) * -1);

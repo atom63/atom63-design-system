@@ -89,9 +89,60 @@ describe('AppearancePanel', () => {
   it('shows each theme as a named preview card', () => {
     render(<AppearancePanel controller={makeController()} sections={['theme']} />)
     const group = screen.getByRole('group', { name: 'Theme' })
-    for (const name of ['Modern', 'Aqua', 'macOS', 'Retro', 'Terminal']) {
+    for (const name of ['Match system', 'Modern', 'Aqua', 'Retro', 'Terminal']) {
       expect(within(group).getByRole('button', { name })).toBeTruthy()
     }
+  })
+
+  const themeCards = () =>
+    within(screen.getByRole('group', { name: 'Theme' }))
+      .getAllByRole('button')
+      .map(card => [card.textContent?.replace('Aa', ''), card.getAttribute('aria-pressed')])
+
+  it("offers Match system in place of the systems' own looks", () => {
+    const setTheme = vi.fn()
+    for (const os of ['macos', 'windows'] as const) {
+      const state = { ...STATE, os, theme: 'system' as const }
+      const view = render(
+        <AppearancePanel controller={makeController({ setTheme, state })} sections={['theme']} />
+      )
+      expect(themeCards()).toEqual([
+        ['Match system', 'true'],
+        ['Modern', 'false'],
+        ['Aqua', 'false'],
+        ['Retro', 'false'],
+        ['Terminal', 'false'],
+      ])
+      // Its card is drawn in that system's look.
+      const match = screen.getByRole('button', { name: 'Match system' })
+      expect(match.querySelector('[data-a63-theme]')?.getAttribute('data-a63-theme')).toBe(os)
+      fireEvent.click(match)
+      expect(setTheme).toHaveBeenLastCalledWith('system')
+      view.unmount()
+    }
+  })
+
+  it("keeps the card of the other system's look for a person who saved it", () => {
+    const cards = (os: 'macos' | 'windows') => {
+      const state = { ...STATE, os, theme: 'windows' as const }
+      const view = render(
+        <AppearancePanel controller={makeController({ state })} sections={['theme']} />
+      )
+      const pressed = themeCards().filter(([, on]) => on === 'true')
+      view.unmount()
+      return pressed
+    }
+    expect(cards('macos')).toEqual([['Windows', 'true']])
+    expect(cards('windows')).toEqual([['Match system', 'true']])
+  })
+
+  it('marks the system the choice stands for, before the theme that follows it', () => {
+    const state = { ...STATE, os: 'auto' as const }
+    render(<AppearancePanel controller={makeController({ state })} sections={['theme', 'os']} />)
+    expect(screen.getByRole('radio', { name: 'macOS' }).getAttribute('aria-checked')).toBe('true')
+    const system = screen.getByRole('radiogroup', { name: 'System' })
+    const theme = screen.getByRole('group', { name: 'Theme' })
+    expect(system.compareDocumentPosition(theme)).toBe(Node.DOCUMENT_POSITION_FOLLOWING)
   })
 
   it('reads out the type scale, whose cards show only a preview', () => {

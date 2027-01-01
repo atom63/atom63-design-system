@@ -1,3 +1,4 @@
+import { resolveOs, resolveTheme } from './resolve-system'
 import type { ColorMode, PersonalizationState } from './types'
 
 function resolveIsDark(mode: ColorMode): boolean {
@@ -41,7 +42,8 @@ export function applyPersonalization(
   // @atom63/styles: its tactile control/field shadow overrides live under
   // [data-a63-theme="modern"], so removing the attr would flatten them to the
   // bare base (--a63-control-shadow: none). Every theme is an attribute value.
-  root.setAttribute('data-a63-theme', state.theme)
+  // `system` is stamped as the look it stands for.
+  root.setAttribute('data-a63-theme', resolveTheme(state))
 
   // Brand — including `auto` (the Phase-1 CSS falls back to blue; the controller
   // fills --color-auto-* asynchronously when brand === 'auto').
@@ -58,6 +60,6 @@ export function applyPersonalization(
   root.setAttribute('data-a63-font', state.font)
 
   // Behavioral axes (read by chrome/icon renderers; no token math).
-  root.setAttribute('data-a63-os', state.os)
+  root.setAttribute('data-a63-os', resolveOs(state.os))
   root.setAttribute('data-a63-icon-theme', state.iconTheme)
 }

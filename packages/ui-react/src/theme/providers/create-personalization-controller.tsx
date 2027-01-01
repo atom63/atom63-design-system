@@ -11,6 +11,7 @@ import {
 } from 'react'
 import { UIEnvironmentContext } from '../../environment-context'
 import { applyPersonalization } from '../core/apply-personalization'
+import { resolveOs, themeChoice } from '../core/resolve-system'
 import { parsePersonalization } from '../core/parse-personalization'
 import {
   AUTO_FALLBACK_COLOR,
@@ -23,13 +24,13 @@ import type {
   ColorMode,
   FontFamily,
   IconTheme,
-  OsSystem,
+  OsChoice,
   PanelMaterial,
   PersonalizationController,
   PersonalizationState,
   RadiusScale,
   SurfaceId,
-  ThemeId,
+  ThemeChoice,
   TypeScale,
 } from '../core/types'
 
@@ -52,18 +53,27 @@ export interface CreatePersonalizationControllerOptions {
  */
 const STORED_VERSION = 1
 
+/**
+ * The same for the system, once the app's default is `auto`: a stored `macos` without this mark was
+ * the one default every app had, so it follows the visitor's computer.
+ */
+const OS_VERSION = 1
+
 const subscribeToNothing = (): (() => void) => () => {}
 
 const followsTheme = (defaultState: PersonalizationState) => defaultState.radius === 'theme'
 
-function followThemeRadius(stored: string, defaultState: PersonalizationState): unknown {
-  const saved = JSON.parse(stored) as (Partial<PersonalizationState> & { version?: number }) | null
-  return followsTheme(defaultState) &&
-    saved &&
-    saved.version === undefined &&
-    saved.radius === 'default'
-    ? { ...saved, radius: 'theme' }
-    : saved
+const followsComputer = (defaultState: PersonalizationState) => defaultState.os === 'auto'
+
+function readOldDefaults(stored: string, defaultState: PersonalizationState): unknown {
+  const saved = JSON.parse(stored) as
+    (Partial<PersonalizationState> & { osVersion?: number; version?: number }) | null
+  if (!saved) return saved
+  const oldRadius =
+    followsTheme(defaultState) && saved.version === undefined && saved.radius === 'default'
+  const oldOs =
+    followsComputer(defaultState) && saved.osVersion === undefined && saved.os === 'macos'
+  return { ...saved, ...(oldRadius && { radius: 'theme' }), ...(oldOs && { os: 'auto' }) }
 }
 
 function readStoredState(
@@ -78,7 +88,8 @@ function readStoredState(
     if (!stored) {
       return defaultState
     }
-    return parsePersonalization(followThemeRadius(stored, defaultState), defaultState)
+    const state = parsePersonalization(readOldDefaults(stored, defaultState), defaultState)
+    return { ...state, theme: themeChoice(state) }
   } catch {
     return defaultState
   }
@@ -100,7 +111,11 @@ export function createPersonalizationController({
       try {
         window.localStorage.setItem(
           storageKey,
-          JSON.stringify(followsTheme(defaultState) ? { ...state, version: STORED_VERSION } : state)
+          JSON.stringify({
+            ...state,
+            ...(followsTheme(defaultState) && { version: STORED_VERSION }),
+            ...(followsComputer(defaultState) && { osVersion: OS_VERSION }),
+          })
         )
       } catch {
         // ignore persistence failures
@@ -157,7 +172,7 @@ export function createPersonalizationController({
         update,
         reset,
         setMode: (mode: ColorMode) => update({ mode }),
-        setTheme: (theme: ThemeId) => update({ theme }),
+        setTheme: (theme: ThemeChoice) => update({ theme }),
         setBrand: (brand: BrandId) => update({ brand }),
         setSurface: (surface: SurfaceId) => update({ surface }),
         setSurfaceTint: (surfaceTint: number) => update({ surfaceTint }),
@@ -165,7 +180,7 @@ export function createPersonalizationController({
         setRadius: (radius: RadiusScale) => update({ radius }),
         setPanel: (panel: PanelMaterial) => update({ panel }),
         setFont: (font: FontFamily) => update({ font }),
-        setOs: (os: OsSystem) => update({ os }),
+        setOs: (os: OsChoice) => update({ os }),
         setIconTheme: (iconTheme: IconTheme) => update({ iconTheme }),
         setWallpaper: (wallpaper: string | null) => update({ wallpaper }),
       }),
@@ -177,10 +192,10 @@ export function createPersonalizationController({
     // The server never saw the stored choice, so hydration reads the default it rendered.
     const os = useSyncExternalStore(
       subscribeToNothing,
-      () => state.os,
-      () => defaultState.os
+      () => resolveOs(state.os),
+      () => (defaultState.os === 'auto' ? undefined : defaultState.os)
     )
-    const environment = useMemo(() => ({ ...parent, os }), [parent, os])
+    const environment = useMemo(() => ({ ...parent, os: os ?? parent.os }), [parent, os])
 
     return (
       <Context.Provider value={value}>

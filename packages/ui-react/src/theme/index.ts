@@ -11,6 +11,7 @@ export {
 } from './appearance/appearance-panel'
 export { AppearanceSection, type AppearanceSectionProps } from './appearance/appearance-section'
 export { applyPersonalization } from './core/apply-personalization'
+export { isSystemLook, resolveOs, resolveTheme, themeChoice } from './core/resolve-system'
 export {
   PERSONALIZATION_AXES,
   parsePersonalization,
@@ -40,6 +41,7 @@ export {
   PANEL_OPTIONS,
   RADIUS_OPTIONS,
   SURFACE_OPTIONS,
+  THEME_CHOICES,
   THEME_OPTIONS,
   TYPE_SCALE_OPTIONS,
 } from './core/options'
@@ -60,6 +62,7 @@ export type {
   ColorMode,
   FontFamily,
   IconTheme,
+  OsChoice,
   OsSystem,
   PanelMaterial,
   PersonalizationController,
@@ -67,6 +70,7 @@ export type {
   PersonalizationState,
   RadiusScale,
   SurfaceId,
+  ThemeChoice,
   ThemeContextValue,
   ThemeId,
   ThemeMode,

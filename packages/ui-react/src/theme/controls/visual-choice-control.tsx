@@ -69,7 +69,11 @@ export function VisualChoiceControl<T extends string>({
         return (
           <button
             aria-pressed={selected}
-            className="a63-VisualChoiceControl-option relative flex flex-col items-center justify-center overflow-hidden text-center"
+            className={cn(
+              'a63-VisualChoiceControl-option relative flex flex-col items-center overflow-hidden text-center',
+              // A name on two lines makes its row taller; the previews beside it stay level.
+              hideLabels ? 'justify-center' : 'justify-start'
+            )}
             data-labels={hideLabels ? 'hidden' : undefined}
             data-slot="visual-choice-option"
             data-state={selected ? 'checked' : 'unchecked'}
@@ -80,7 +84,7 @@ export function VisualChoiceControl<T extends string>({
             {option.renderVisual(selected)}
             <span
               className={cn(
-                'a63-VisualChoiceControl-label max-w-full truncate',
+                'a63-VisualChoiceControl-label max-w-full overflow-hidden text-balance',
                 hideLabels && 'sr-only'
               )}
             >

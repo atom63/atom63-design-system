@@ -451,6 +451,9 @@
     line-height: 0;
     vertical-align: baseline;
   }
+  .text-balance {
+    text-wrap: balance;
+  }
   .whitespace-nowrap {
     white-space: nowrap;
   }

@@ -231,7 +231,7 @@
       }
     },
     {
-      "description": "The name: extra small, medium weight, on a single line.",
+      "description": "The name: extra small, medium weight, on one line, or two where it is too long for the card.",
       "part": "label",
       "when": {},
       "properties": {

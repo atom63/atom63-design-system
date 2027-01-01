@@ -1,4 +1,4 @@
-import { act, render, waitFor } from '@testing-library/react'
+import { act, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 // Mock the canvas extraction (jsdom has no real canvas/Image decoding).
@@ -149,6 +149,66 @@ describe('createPersonalizationController', () => {
     before.unmount()
     visit('theme')
     await waitFor(() => expect(radius()).toBe('theme'))
+  })
+
+  it.each([
+    ['follows the computer with a macOS stored as the old default', { os: 'macos' }, 'windows'],
+    ['keeps a macOS the person picked since', { os: 'macos', osVersion: 1 }, 'macos'],
+    ['keeps a stored Windows', { os: 'windows' }, 'windows'],
+  ])('%s', async (_, saved, expected) => {
+    vi.spyOn(navigator, 'userAgent', 'get').mockReturnValue('Mozilla/5.0 (Windows NT 10.0)')
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({ ...DEFAULT_STATE, ...saved }))
+    const { PersonalizationProvider } = createPersonalizationController({
+      storageKey: STORAGE_KEY,
+      defaultState: { ...DEFAULT_STATE, os: 'auto' },
+    })
+    const view = render(<PersonalizationProvider>hi</PersonalizationProvider>)
+    const os = () => document.documentElement.getAttribute('data-a63-os')
+    await waitFor(() => expect(os()).toBe(expected))
+    view.unmount()
+    render(<PersonalizationProvider>hi</PersonalizationProvider>)
+    await waitFor(() => expect(os()).toBe(expected))
+    vi.restoreAllMocks()
+  })
+
+  it("moves the look with the system for a person who saved that system's look by name", async () => {
+    localStorage.setItem(
+      STORAGE_KEY,
+      JSON.stringify({ ...DEFAULT_STATE, os: 'macos', theme: 'macos' })
+    )
+    const { PersonalizationProvider, usePersonalization } = createPersonalizationController({
+      storageKey: STORAGE_KEY,
+      defaultState: DEFAULT_STATE,
+    })
+    function Probe() {
+      const { setOs, setTheme } = usePersonalization()
+      return (
+        <>
+          <button onClick={() => setOs('macos')} type="button">
+            macOS
+          </button>
+          <button onClick={() => setOs('windows')} type="button">
+            Windows
+          </button>
+          <button onClick={() => setTheme('terminal')} type="button">
+            Terminal
+          </button>
+        </>
+      )
+    }
+    render(
+      <PersonalizationProvider>
+        <Probe />
+      </PersonalizationProvider>
+    )
+    const press = (name: string) => fireEvent.click(screen.getByRole('button', { name }))
+    const theme = () => document.documentElement.getAttribute('data-a63-theme')
+    await waitFor(() => expect(theme()).toBe('macos'))
+    press('Windows')
+    await waitFor(() => expect(theme()).toBe('windows'))
+    press('Terminal')
+    press('macOS')
+    await waitFor(() => expect(theme()).toBe('terminal'))
   })
 
   it('setters update state, attributes, and storage', async () => {

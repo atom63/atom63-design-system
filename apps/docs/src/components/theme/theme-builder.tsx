@@ -5,6 +5,7 @@ import {
   type AppearanceSectionId,
   type PersonalizationController,
   type PersonalizationState,
+  resolveTheme,
 } from '@atom63/ui-react/theme'
 import { RotateCcw } from 'lucide-react'
 import { useId, useMemo, useState, type CSSProperties } from 'react'
@@ -32,7 +33,7 @@ const DEFAULT_STATE: PersonalizationState = {
   radius: 'theme',
   panel: 'solid',
   font: 'theme',
-  os: 'macos',
+  os: 'auto',
   iconTheme: 'realistic',
   wallpaper: null,
 }
@@ -80,7 +81,8 @@ function useBuilderController(): PersonalizationController {
 }
 
 function htmlSnippet(state: PersonalizationState): string {
-  const lines = ATTRIBUTES.map(([axis, attribute]) => `  ${attribute}="${state[axis]}"`)
+  const drawn = { ...state, theme: resolveTheme(state) }
+  const lines = ATTRIBUTES.map(([axis, attribute]) => `  ${attribute}="${drawn[axis]}"`)
   if (state.surfaceTint > 0) lines.push(`  style="--a63-surface-tint: ${state.surfaceTint}%"`)
   return `<html\n${lines.join('\n')}\n>`
 }
@@ -145,7 +147,7 @@ export function ThemeBuilder() {
           mode={isDark ? 'dark' : 'light'}
           role="region"
           style={{ '--a63-surface-tint': `${state.surfaceTint}%` } as CSSProperties}
-          theme={state.theme}
+          theme={resolveTheme(state)}
         >
           <ShowcaseCards layout="stacked" />
         </Atom63Theme>

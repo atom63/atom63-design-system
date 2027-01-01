@@ -23,7 +23,8 @@ const defaults: PersonalizationState = {
 describe('PERSONALIZATION_AXES', () => {
   it('lists the option ids in display order', () => {
     expect(PERSONALIZATION_AXES.mode).toEqual(MODE_OPTIONS.map(option => option.id))
-    expect(PERSONALIZATION_AXES.theme).toEqual([...themeIds])
+    expect(PERSONALIZATION_AXES.theme).toEqual(['system', ...themeIds])
+    expect(PERSONALIZATION_AXES.os).toEqual(['auto', 'macos', 'windows'])
   })
 })
 

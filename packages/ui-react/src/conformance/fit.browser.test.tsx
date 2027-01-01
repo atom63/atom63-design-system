@@ -56,6 +56,7 @@ const controller: PersonalizationController = {
     brand: 'blue',
     font: 'theme',
     mode: 'light',
+    os: 'auto',
     radius: 'theme',
     surface: 'gray',
     surfaceTint: 0,
@@ -94,6 +95,11 @@ beforeEach(async () => {
 })
 
 describe.each(themes)('in %s', theme => {
+  const cutNames = (container: HTMLElement) =>
+    [...container.querySelectorAll('.a63-VisualChoiceControl-label:not(.sr-only)')]
+      .filter(label => label.scrollWidth > label.clientWidth)
+      .map(label => label.textContent)
+
   // 266px is a phone-sized settings pane, 320px a popover.
   it.each([266, 320])('the appearance panel shows every name whole at %ipx', width => {
     const { container } = render(
@@ -103,10 +109,18 @@ describe.each(themes)('in %s', theme => {
         </div>
       </UIProvider>
     )
-    const labels = [
-      ...container.querySelectorAll('.a63-VisualChoiceControl-label:not(.sr-only)'),
-    ].filter(label => label.scrollWidth > label.clientWidth)
-    expect(labels.map(label => label.textContent)).toEqual([])
+    expect(cutNames(container)).toEqual([])
+  })
+
+  it('a theme name too long for its card at the large type scale takes a second line', () => {
+    const { container } = render(
+      <UIProvider theme={theme}>
+        <div data-a63-type-scale="large" style={{ width: 320 }}>
+          <AppearancePanel controller={controller} sections={['theme']} />
+        </div>
+      </UIProvider>
+    )
+    expect(cutNames(container)).toEqual([])
   })
 
   it.each(['sans-serif', 'serif', 'monospace'])(

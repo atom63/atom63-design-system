@@ -1,5 +1,6 @@
 import { themeRegistry } from '@atom63/ui-foundation'
 
+import { isSystemLook } from './resolve-system'
 import type {
   BrandId,
   ColorMode,
@@ -10,6 +11,7 @@ import type {
   PersonalizationOption,
   RadiusScale,
   SurfaceId,
+  ThemeChoice,
   ThemeId,
   TypeScale,
 } from './types'
@@ -24,6 +26,15 @@ export const MODE_OPTIONS = [
 export const THEME_OPTIONS: readonly PersonalizationOption<ThemeId>[] = themeRegistry.map(
   ({ id, name }) => ({ id, name })
 )
+
+/**
+ * What a person picks a theme from. The system and the theme are two choices, so the looks named
+ * after a system are one entry, `Match system`, and every other theme goes with either system.
+ */
+export const THEME_CHOICES: readonly PersonalizationOption<ThemeChoice>[] = [
+  { id: 'system', name: 'Match system' },
+  ...THEME_OPTIONS.filter(({ id }) => !isSystemLook(id)),
+]
 
 export const BRAND_OPTIONS = [
   { id: 'auto', name: 'Auto' },
