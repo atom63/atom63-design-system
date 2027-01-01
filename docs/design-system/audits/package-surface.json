@@ -26,7 +26,7 @@
       "directory": "packages/design",
       "manifestPath": "packages/design/package.json",
       "name": "@atom63/design",
-      "version": "0.1.0-beta.25",
+      "version": "0.1.0-beta.26",
       "private": false,
       "exports": {
         "./package.json": "./package.json",
@@ -303,7 +303,7 @@
       "directory": "packages/ui-react",
       "manifestPath": "packages/ui-react/package.json",
       "name": "@atom63/ui-react",
-      "version": "0.2.0-beta.79",
+      "version": "0.2.0-beta.80",
       "private": false,
       "exports": {
         ".": {

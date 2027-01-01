@@ -1,5 +1,18 @@
 # @atom63/design
 
+## 0.1.0-beta.26
+
+### Patch Changes
+
+- [#1136](https://github.com/atom63/atom63-design-system/pull/1136) [`8d3b820`](https://github.com/atom63/atom63-design-system/commit/8d3b82078116be7360d088ea0d87ecc768cdadb7) Thanks [@atom63](https://github.com/atom63)! - The system and the theme are two choices everywhere. The Theme section of `AppearancePanel` and `AppearanceMenu` offers `Match system`, the look of the chosen system, in place of macOS and Windows, and the System section now comes before it.
+  
+  - `PersonalizationState` takes `theme: 'system'` and `os: 'auto'` (the visitor's own computer: Windows on a Windows PC, macOS on everything else). `applyPersonalization` stamps the look and system they stand for.
+  - New exports: `THEME_CHOICES`, `resolveTheme`, `resolveOs`, `themeChoice`, `isSystemLook`, `ThemeChoice` and `OsChoice`. `THEME_OPTIONS` still lists every theme by name.
+  - A saved `macos` or `windows` theme keeps its look.
+  - A name too long for its `VisualChoiceControl` card takes a second line instead of being cut.
+  
+  Breaking in types: `state.theme` is a `ThemeChoice` and `state.os` an `OsChoice`, and `setTheme` and `setOs` take them. Code that reads the theme's name calls `resolveTheme(state)`. To follow the visitor's computer, set `os: 'auto'` in your `defaultState`; the controller then reads a `macos` stored as the old default as `auto`.
+
 ## 0.1.0-beta.25
 
 ### Patch Changes
