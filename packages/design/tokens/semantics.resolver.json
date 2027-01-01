@@ -1248,6 +1248,11 @@
                   "$type": "color",
                   "$value": "{a63.surface.muted}",
                   "$description": "A panel set back from the page, such as the command palette's list: the muted surface in light mode and the page surface in dark mode."
+                },
+                "document": {
+                  "$type": "color",
+                  "$value": "{a63.surface.page}",
+                  "$description": "The ground of what a window shows, such as a list of files or an open document: the page, except in a theme whose windows sit on a tinted ground (Windows)."
                 }
               },
               "gradient": {
@@ -2643,6 +2648,10 @@
                   }
                 },
                 "recessed": {
+                  "$type": "color",
+                  "$value": "{a63.surface.page}"
+                },
+                "document": {
                   "$type": "color",
                   "$value": "{a63.surface.page}"
                 }

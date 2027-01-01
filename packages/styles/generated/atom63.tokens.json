@@ -72,9 +72,9 @@
   ],
   "summary": {
     "sourceFiles": 67,
-    "declarations": 5384,
-    "uniqueCssVariables": 1780,
-    "publicCssVariables": 238
+    "declarations": 5392,
+    "uniqueCssVariables": 1781,
+    "publicCssVariables": 239
   },
   "publicTier": {
     "--a63-action-danger": {
@@ -1003,6 +1003,10 @@
       "group": "roles",
       "role": "accent",
       "description": "The neutral hover and highlight plate. Not the brand colour."
+    },
+    "--a63-surface-document": {
+      "group": "roles",
+      "description": "The ground of what a window shows: a list of files, an open document. The same as the page, except in a theme whose windows sit on a tinted ground (Windows)."
     },
     "--a63-surface-inner-shadow": {
       "group": "elevation",
@@ -41942,6 +41946,117 @@
       "scope": ":where([data-a63-theme])"
     },
     {
+      "name": "a63-surface-document",
+      "cssVar": "--a63-surface-document",
+      "type": "color",
+      "value": "var( --a63-if-light, color-mix( in oklab, #ffffff calc(100% - var(--a63-surface-tint)), var(--a63-brand-50) var(--a63-surface-tint) ) ) var( --a63-if-dark, color-mix( in oklab, var(--surface-dark-2) calc(100% - var(--a63-surface-tint)), var(--a63-brand-950) var(--a63-surface-tint) ) )",
+      "sourceFile": "packages/styles/src/themes/windows.css",
+      "source": "packages/design/tokens/themes/windows/theme.resolver.json#/$extensions/io.atom63.css/rescope",
+      "layer": "theme",
+      "lifecycle": "stable",
+      "tier": "public",
+      "aliases": [
+        "--a63-brand-50",
+        "--a63-brand-950",
+        "--a63-if-dark",
+        "--a63-if-light",
+        "--a63-surface-tint",
+        "--surface-dark-2"
+      ],
+      "scope": "[data-a63-theme='windows'], [data-a63-theme='windows'] [data-a63-brand]:not( [data-a63-theme='windows'] [data-a63-theme]:not([data-a63-theme='windows']), [data-a63-theme='windows'] [data-a63-theme]:not([data-a63-theme='windows']) * ), [data-a63-theme='windows'] [data-a63-theme]:not([data-a63-theme='windows']) [data-a63-theme='windows'] [data-a63-brand]:not( [data-a63-theme='windows'] [data-a63-theme]:not([data-a63-theme='windows']) [data-a63-theme='windows'] [data-a63-theme]:not([data-a63-theme='windows']), [data-a63-theme='windows'] [data-a63-theme]:not([data-a63-theme='windows']) [data-a63-theme='windows'] [data-a63-theme]:not([data-a63-theme='windows']) * ), [data-a63-theme='windows'] [data-a63-surface]:not( [data-a63-theme='windows'] [data-a63-theme]:not([data-a63-theme='windows']), [data-a63-theme='windows'] [data-a63-theme]:not([data-a63-theme='windows']) * ), [data-a63-theme='windows'] [data-a63-theme]:not([data-a63-theme='windows']) [data-a63-theme='windows'] [data-a63-surface]:not( [data-a63-theme='windows'] [data-a63-theme]:not([data-a63-theme='windows']) [data-a63-theme='windows'] [data-a63-theme]:not([data-a63-theme='windows']), [data-a63-theme='windows'] [data-a63-theme]:not([data-a63-theme='windows']) [data-a63-theme='windows'] [data-a63-theme]:not([data-a63-theme='windows']) * ), [data-a63-theme='windows'] [data-a63-panel]:not( [data-a63-theme='windows'] [data-a63-theme]:not([data-a63-theme='windows']), [data-a63-theme='windows'] [data-a63-theme]:not([data-a63-theme='windows']) * ), [data-a63-theme='windows'] [data-a63-theme]:not([data-a63-theme='windows']) [data-a63-theme='windows'] [data-a63-panel]:not( [data-a63-theme='windows'] [data-a63-theme]:not([data-a63-theme='windows']) [data-a63-theme='windows'] [data-a63-theme]:not([data-a63-theme='windows']), [data-a63-theme='windows'] [data-a63-theme]:not([data-a63-theme='windows']) [data-a63-theme='windows'] [data-a63-theme]:not([data-a63-theme='windows']) * ), [data-a63-theme='windows'] .light:not( [data-a63-theme='windows'] [data-a63-theme]:not([data-a63-theme='windows']), [data-a63-theme='windows'] [data-a63-theme]:not([data-a63-theme='windows']) * ), [data-a63-theme='windows'] [data-a63-theme]:not([data-a63-theme='windows']) [data-a63-theme='windows'] .light:not( [data-a63-theme='windows'] [data-a63-theme]:not([data-a63-theme='windows']) [data-a63-theme='windows'] [data-a63-theme]:not([data-a63-theme='windows']), [data-a63-theme='windows'] [data-a63-theme]:not([data-a63-theme='windows']) [data-a63-theme='windows'] [data-a63-theme]:not([data-a63-theme='windows']) * ), [data-a63-theme='windows'] .dark:not( [data-a63-theme='windows'] [data-a63-theme]:not([data-a63-theme='windows']), [data-a63-theme='windows'] [data-a63-theme]:not([data-a63-theme='windows']) * ), [data-a63-theme='windows'] [data-a63-theme]:not([data-a63-theme='windows']) [data-a63-theme='windows'] .dark:not( [data-a63-theme='windows'] [data-a63-theme]:not([data-a63-theme='windows']) [data-a63-theme='windows'] [data-a63-theme]:not([data-a63-theme='windows']), [data-a63-theme='windows'] [data-a63-theme]:not([data-a63-theme='windows']) [data-a63-theme='windows'] [data-a63-theme]:not([data-a63-theme='windows']) * ), [data-a63-theme='windows'] [data-a63-mode]:not( [data-a63-theme='windows'] [data-a63-theme]:not([data-a63-theme='windows']), [data-a63-theme='windows'] [data-a63-theme]:not([data-a63-theme='windows']) * ), [data-a63-theme='windows'] [data-a63-theme]:not([data-a63-theme='windows']) [data-a63-theme='windows'] [data-a63-mode]:not( [data-a63-theme='windows'] [data-a63-theme]:not([data-a63-theme='windows']) [data-a63-theme='windows'] [data-a63-theme]:not([data-a63-theme='windows']), [data-a63-theme='windows'] [data-a63-theme]:not([data-a63-theme='windows']) [data-a63-theme='windows'] [data-a63-theme]:not([data-a63-theme='windows']) * )"
+    },
+    {
+      "name": "a63-surface-document",
+      "cssVar": "--a63-surface-document",
+      "type": "color",
+      "value": "color-mix( in oklab, #ffffff calc(100% - var(--a63-surface-tint)), var(--a63-brand-50) var(--a63-surface-tint) )",
+      "sourceFile": "packages/styles/src/themes/windows.css",
+      "source": "packages/design/tokens/themes/windows/theme.resolver.json#/sets/02-data-a63-theme-windows-is-root-light",
+      "layer": "theme",
+      "lifecycle": "stable",
+      "tier": "public",
+      "aliases": ["--a63-brand-50", "--a63-surface-tint"],
+      "scope": "[data-a63-theme='windows']:is(:root, .light, [data-a63-mode='light']), [data-a63-theme='windows'] .light:not( [data-a63-theme='windows'] [data-a63-theme]:not([data-a63-theme='windows']), [data-a63-theme='windows'] [data-a63-theme]:not([data-a63-theme='windows']) * ), [data-a63-theme='windows'] [data-a63-theme]:not([data-a63-theme='windows']) [data-a63-theme='windows'] .light:not( [data-a63-theme='windows'] [data-a63-theme]:not([data-a63-theme='windows']) [data-a63-theme='windows'] [data-a63-theme]:not([data-a63-theme='windows']), [data-a63-theme='windows'] [data-a63-theme]:not([data-a63-theme='windows']) [data-a63-theme='windows'] [data-a63-theme]:not([data-a63-theme='windows']) * ), [data-a63-theme='windows'] [data-a63-mode='light']:not( [data-a63-theme='windows'] [data-a63-theme]:not([data-a63-theme='windows']), [data-a63-theme='windows'] [data-a63-theme]:not([data-a63-theme='windows']) * ), [data-a63-theme='windows'] [data-a63-theme]:not([data-a63-theme='windows']) [data-a63-theme='windows'] [data-a63-mode='light']:not( [data-a63-theme='windows'] [data-a63-theme]:not([data-a63-theme='windows']) [data-a63-theme='windows'] [data-a63-theme]:not([data-a63-theme='windows']), [data-a63-theme='windows'] [data-a63-theme]:not([data-a63-theme='windows']) [data-a63-theme='windows'] [data-a63-theme]:not([data-a63-theme='windows']) * )"
+    },
+    {
+      "name": "a63-surface-document",
+      "cssVar": "--a63-surface-document",
+      "type": "color",
+      "value": "color-mix( in oklab, var(--surface-dark-2) calc(100% - var(--a63-surface-tint)), var(--a63-brand-950) var(--a63-surface-tint) )",
+      "sourceFile": "packages/styles/src/themes/windows.css",
+      "source": "packages/design/tokens/themes/windows/theme.resolver.json#/sets/03-data-a63-theme-windows-is-dark",
+      "layer": "theme",
+      "lifecycle": "stable",
+      "tier": "public",
+      "aliases": ["--a63-brand-950", "--a63-surface-tint", "--surface-dark-2"],
+      "scope": "[data-a63-theme='windows']:is(.dark, [data-a63-mode='dark']), [data-a63-theme='windows'] .dark:not( [data-a63-theme='windows'] [data-a63-theme]:not([data-a63-theme='windows']), [data-a63-theme='windows'] [data-a63-theme]:not([data-a63-theme='windows']) * ), [data-a63-theme='windows'] [data-a63-theme]:not([data-a63-theme='windows']) [data-a63-theme='windows'] .dark:not( [data-a63-theme='windows'] [data-a63-theme]:not([data-a63-theme='windows']) [data-a63-theme='windows'] [data-a63-theme]:not([data-a63-theme='windows']), [data-a63-theme='windows'] [data-a63-theme]:not([data-a63-theme='windows']) [data-a63-theme='windows'] [data-a63-theme]:not([data-a63-theme='windows']) * ), [data-a63-theme='windows'] [data-a63-mode='dark']:not( [data-a63-theme='windows'] [data-a63-theme]:not([data-a63-theme='windows']), [data-a63-theme='windows'] [data-a63-theme]:not([data-a63-theme='windows']) * ), [data-a63-theme='windows'] [data-a63-theme]:not([data-a63-theme='windows']) [data-a63-theme='windows'] [data-a63-mode='dark']:not( [data-a63-theme='windows'] [data-a63-theme]:not([data-a63-theme='windows']) [data-a63-theme='windows'] [data-a63-theme]:not([data-a63-theme='windows']), [data-a63-theme='windows'] [data-a63-theme]:not([data-a63-theme='windows']) [data-a63-theme='windows'] [data-a63-theme]:not([data-a63-theme='windows']) * )"
+    },
+    {
+      "name": "a63-surface-document",
+      "cssVar": "--a63-surface-document",
+      "type": "color",
+      "value": "var(--a63-surface-page)",
+      "sourceFile": "packages/styles/src/tokens/semantics.css",
+      "source": "packages/design/tokens/semantics.resolver.json#/modifiers/mode/contexts/dark",
+      "layer": "semantic",
+      "lifecycle": "stable",
+      "tier": "public",
+      "aliases": ["--a63-surface-page"],
+      "scope": ":is(.dark, [data-a63-mode='dark'])"
+    },
+    {
+      "name": "a63-surface-document",
+      "cssVar": "--a63-surface-document",
+      "type": "color",
+      "value": "var(--a63-surface-page)",
+      "sourceFile": "packages/styles/src/tokens/semantics.css",
+      "source": "packages/design/tokens/semantics.resolver.json#/modifiers/mode/contexts/light",
+      "layer": "semantic",
+      "lifecycle": "stable",
+      "tier": "public",
+      "aliases": ["--a63-surface-page"],
+      "scope": ":root, .light, [data-a63-mode='light']"
+    },
+    {
+      "name": "a63-surface-document",
+      "cssVar": "--a63-surface-document",
+      "type": "color",
+      "value": "var(--a63-surface-page)",
+      "sourceFile": "packages/styles/src/tokens/semantics.css",
+      "source": "packages/design/tokens/semantics.resolver.json#/$extensions/io.atom63.css/rescope",
+      "layer": "semantic",
+      "lifecycle": "stable",
+      "tier": "public",
+      "aliases": ["--a63-surface-page"],
+      "scope": "[data-a63-brand], [data-a63-surface], [data-a63-panel]"
+    },
+    {
+      "name": "a63-surface-document",
+      "cssVar": "--a63-surface-document",
+      "type": "color",
+      "value": "var(--a63-surface-page)",
+      "sourceFile": "packages/styles/src/tokens/theme-scope.css",
+      "source": "packages/design/tokens/theme-scope.resolver.json#/sets/color-scope",
+      "layer": "semantic",
+      "lifecycle": "stable",
+      "tier": "public",
+      "aliases": ["--a63-surface-page"],
+      "scope": ":where([data-a63-brand], [data-a63-surface], [data-a63-panel], .light, .dark, [data-a63-mode])"
+    },
+    {
+      "name": "a63-surface-document",
+      "cssVar": "--a63-surface-document",
+      "type": "color",
+      "value": "var(--a63-surface-page)",
+      "sourceFile": "packages/styles/src/tokens/theme-scope.css",
+      "source": "packages/design/tokens/theme-scope.resolver.json#/sets/theme-scope",
+      "layer": "semantic",
+      "lifecycle": "stable",
+      "tier": "public",
+      "aliases": ["--a63-surface-page"],
+      "scope": ":where([data-a63-theme])"
+    },
+    {
       "name": "a63-surface-gloss",
       "cssVar": "--a63-surface-gloss",
       "type": "color",
@@ -70246,7 +70361,7 @@
       "name": "windows-accent-dark",
       "cssVar": "--windows-accent-dark",
       "type": "color",
-      "value": "#60cdff",
+      "value": "#4cc2ff",
       "sourceFile": "packages/styles/src/themes/windows.css",
       "source": "packages/design/tokens/themes/windows/theme.resolver.json#/sets/05-accent-blue",
       "layer": "theme",
@@ -70271,7 +70386,7 @@
       "name": "windows-accent-light",
       "cssVar": "--windows-accent-light",
       "type": "color",
-      "value": "#005fb8",
+      "value": "#0067c0",
       "sourceFile": "packages/styles/src/themes/windows.css",
       "source": "packages/design/tokens/themes/windows/theme.resolver.json#/sets/05-accent-blue",
       "layer": "theme",
@@ -70346,7 +70461,7 @@
       "name": "windows-hover-accent-dark",
       "cssVar": "--windows-hover-accent-dark",
       "type": "color",
-      "value": "#56b8e6",
+      "value": "#49b3ea",
       "sourceFile": "packages/styles/src/themes/windows.css",
       "source": "packages/design/tokens/themes/windows/theme.resolver.json#/sets/05-accent-blue",
       "layer": "theme",
@@ -70371,7 +70486,7 @@
       "name": "windows-hover-accent-light",
       "cssVar": "--windows-hover-accent-light",
       "type": "color",
-      "value": "#1a6fbf",
+      "value": "#1a76c6",
       "sourceFile": "packages/styles/src/themes/windows.css",
       "source": "packages/design/tokens/themes/windows/theme.resolver.json#/sets/05-accent-blue",
       "layer": "theme",

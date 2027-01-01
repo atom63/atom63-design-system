@@ -326,7 +326,7 @@ export const themeRegistry = [
       {
         lever: 'paint',
         note: 'Cards and controls are a step lighter than the soft grey ground; the accent is a deep blue in light mode and a bright one with black text in dark.',
-        tokens: 84,
+        tokens: 85,
       },
       {
         lever: 'depth',

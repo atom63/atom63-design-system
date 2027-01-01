@@ -10,6 +10,9 @@
           "role": "background",
           "description": "The page background."
         },
+        "--a63-surface-document": {
+          "description": "The ground of what a window shows: a list of files, an open document. The same as the page, except in a theme whose windows sit on a tinted ground (Windows)."
+        },
         "--a63-text-primary": {
           "role": "foreground",
           "description": "Body text and icons on every surface; also card-, popover- and accent-foreground."

@@ -726,6 +726,7 @@
     "--a63-surface-border-width",
     "--a63-surface-control",
     "--a63-surface-control-hover",
+    "--a63-surface-document",
     "--a63-surface-gloss",
     "--a63-surface-highlight",
     "--a63-surface-highlight-opacity",
@@ -4220,6 +4221,9 @@
       "tier": "public"
     },
     "--a63-surface-control-hover": {
+      "tier": "public"
+    },
+    "--a63-surface-document": {
       "tier": "public"
     },
     "--a63-surface-gloss": {
