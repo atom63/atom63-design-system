@@ -22,14 +22,14 @@ const ids = <T extends string>(options: readonly { id: T }[]): readonly T[] =>
  */
 export const PERSONALIZATION_AXES = Object.freeze({
   mode: ids(MODE_OPTIONS),
-  theme: ids(THEME_OPTIONS),
+  theme: Object.freeze(['system', ...ids(THEME_OPTIONS)] as const),
   brand: ids(BRAND_OPTIONS),
   surface: ids(SURFACE_OPTIONS),
   typeScale: ids(TYPE_SCALE_OPTIONS),
   radius: ids(RADIUS_OPTIONS),
   panel: ids(PANEL_OPTIONS),
   font: ids(FONT_OPTIONS),
-  os: ids(OS_OPTIONS),
+  os: Object.freeze(['auto', ...ids(OS_OPTIONS)] as const),
   iconTheme: ids(ICON_THEME_OPTIONS),
 })
 

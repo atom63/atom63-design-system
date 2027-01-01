@@ -282,6 +282,8 @@
         "outcomes": {
           "section-per-axis": "tested",
           "sections-allowlist": "tested",
+          "match-system": "tested",
+          "saved-system-look": "tested",
           "type-scale-readout": "tested",
           "range-readout": "tested"
         }
@@ -295,6 +297,8 @@
         "outcomes": {
           "section-per-axis": "untested",
           "sections-allowlist": "untested",
+          "match-system": "untested",
+          "saved-system-look": "untested",
           "type-scale-readout": "untested",
           "range-readout": "untested"
         }

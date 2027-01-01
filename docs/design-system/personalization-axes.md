@@ -33,6 +33,11 @@ Attribute stamp map (canonical vs OS63/Storybook bridges):
 | OS | `data-a63-os` | **macos**, windows | system | ✅ |
 | Icon theme | `data-a63-icon-theme` | **realistic**, color, neutral, primary | system | ✅ |
 
+The attributes take a name. In the personalization state (`@atom63/ui-react/theme`) two axes have one
+more value, resolved before the stamp: `theme: 'system'` is the look of the chosen system, and
+`os: 'auto'` is the system of the visitor's own computer. People pick a theme from `THEME_CHOICES`,
+where `Match system` stands in for macOS and Windows, so system and theme never read as one list.
+
 The brand values were `b1`–`b6` and the surface values `n1`–`n6` before they took color names
 (b1 blue, b2 orange, b3 green, b4 pink, b5 violet, b6 rose; n1 gray, n2 mauve, n3 slate, n4 sage,
 n5 olive, n6 sand). The old values, and the old primitives `--color-b1-*` / `--color-n1-*` (now

@@ -30,6 +30,7 @@ Attributes set by apply:
 - `.dark` / `.light` + `data-a63-mode`
 - `data-a63-theme`, `data-a63-brand`, `data-a63-surface`
 - `--a63-surface-tint` (inline; the one allowed exception)
+- `theme: 'system'` and `os: 'auto'` are resolved first (`resolveTheme`, `resolveOs`), so the attributes always carry a name
 - `data-a63-type-scale`, `data-a63-radius`, `data-a63-font`, `data-a63-os`, `data-a63-icon-theme`
 
 ## Auto brand

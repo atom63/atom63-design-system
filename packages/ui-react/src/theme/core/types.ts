@@ -11,6 +11,8 @@ import type { Theme } from '@atom63/ui-foundation'
 export type ColorMode = 'light' | 'dark' | 'system'
 /** A theme folder's id in packages/design/tokens/themes (the generated registry). */
 export type ThemeId = Theme
+/** `system` is the look of the chosen system (`os`), and follows it when it changes. */
+export type ThemeChoice = ThemeId | 'system'
 export type BrandId = 'auto' | 'blue' | 'orange' | 'green' | 'pink' | 'violet' | 'rose'
 export type SurfaceId = 'gray' | 'mauve' | 'slate' | 'sage' | 'olive' | 'sand'
 export type TypeScale = 'compact' | 'normal' | 'comfortable' | 'large'
@@ -20,11 +22,13 @@ export type PanelMaterial = 'solid' | 'translucent'
 /** `theme` follows the theme's own faces; any other value wins over them. */
 export type FontFamily = 'theme' | 'sans' | 'serif' | 'mono' | 'pixel'
 export type OsSystem = 'macos' | 'windows'
+/** `auto` is the system of the visitor's own computer, until they pick one. */
+export type OsChoice = OsSystem | 'auto'
 export type IconTheme = 'realistic' | 'color' | 'neutral' | 'primary'
 
 export interface PersonalizationState {
   mode: ColorMode
-  theme: ThemeId
+  theme: ThemeChoice
   brand: BrandId
   surface: SurfaceId
   /** 0–100; bends the neutral surfaces toward the brand hue. */
@@ -34,7 +38,7 @@ export interface PersonalizationState {
   /** Panel and overlay fills: solid (the default when left out) or translucent. */
   panel?: PanelMaterial
   font: FontFamily
-  os: OsSystem
+  os: OsChoice
   iconTheme: IconTheme
   /** Wallpaper id (consumer-defined catalog); null = none. Feeds the auto brand. */
   wallpaper: string | null
@@ -50,7 +54,7 @@ export interface PersonalizationOption<T extends string = string> {
 export interface PersonalizationController {
   state: PersonalizationState
   setMode: (mode: ColorMode) => void
-  setTheme: (theme: ThemeId) => void
+  setTheme: (theme: ThemeChoice) => void
   setBrand: (brand: BrandId) => void
   setSurface: (surface: SurfaceId) => void
   setSurfaceTint: (surfaceTint: number) => void
@@ -59,7 +63,7 @@ export interface PersonalizationController {
   /** Optional, so a controller written before the panel axis still type-checks; the appearance panel shows the Panels section only when it is there. */
   setPanel?: (panel: PanelMaterial) => void
   setFont: (font: FontFamily) => void
-  setOs: (os: OsSystem) => void
+  setOs: (os: OsChoice) => void
   setIconTheme: (iconTheme: IconTheme) => void
   setWallpaper: (wallpaper: string | null) => void
   update: (partial: Partial<PersonalizationState>) => void

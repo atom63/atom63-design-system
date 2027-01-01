@@ -62,7 +62,7 @@ There are four related APIs, and their names should not be treated as interchang
 
 | API | Responsibility |
 |-----|----------------|
-| `applyPersonalization(state, root?)` | Resolves `system` mode, stamps `.light` / `.dark`, mode, theme, brand, surface, type, radius, font, OS, and icon attributes, plus `--a63-surface-tint`. It always stamps `modern` explicitly. |
+| `applyPersonalization(state, root?)` | Resolves `system` mode, the `system` theme and the `auto` OS, then stamps `.light` / `.dark`, mode, theme, brand, surface, type, radius, font, OS, and icon attributes, plus `--a63-surface-tint`. It always stamps `modern` explicitly. |
 | `createPersonalizationController(...)` | Adds persisted state and optional wallpaper-derived auto-brand behavior around `applyPersonalization`. Existing product stores may implement the same `PersonalizationController` interface instead. |
 | `UIProvider` | Creates a scoped subtree and stamps only supplied design-language, mode, theme, brand, input, density, and surface props. Unspecified axes inherit. Its local `mode='system'` path currently resolves to `light`; root system tracking belongs to the mode/personalization controller. |
 | `createThemeProvider(...)` | Despite the legacy name, owns color mode only. It persists `light` / `dark` / `system` and writes the root mode class; it does not select a material theme or stamp `data-a63-theme`. |

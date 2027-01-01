@@ -39,7 +39,7 @@ import { PERSONALIZATION_AXES, applyPersonalization, parsePersonalization } from
 
 const state = parsePersonalization(cookies.get('appearance'), defaultState)
 applyPersonalization(state, document.documentElement)
-PERSONALIZATION_AXES.theme // ['modern', 'aqua', 'macos', 'retro', 'terminal', 'windows']
+PERSONALIZATION_AXES.theme // ['system', 'modern', 'aqua', 'macos', 'retro', 'terminal', 'windows']
 ```
 
 Runtime availability and implementation completeness answer different questions: an axis can be stampable while one of its owned token groups is still expanding. The live registry in `packages/ui-foundation/src/axes.ts` is the source of truth for that implementation metadata; public documentation describes the stable contract rather than duplicating the internal backlog.
@@ -95,6 +95,16 @@ The stylesheet stays inside the semantic layer. It writes the accent's ramp to `
 Theme is material character. OS is platform structure. I split them because "Windows" should not imply one permanent visual skin, and "Terminal" should not dictate where caption controls live.
 
 This lets OS63 compose coordinates such as `theme=terminal` with `os=macos`, or `theme=aqua` with `os=windows`, without inventing new theme names.
+
+In `@atom63/ui-react/theme` the two stay apart for the person too. The Theme section offers **Match system**, which is the look of the chosen system, beside Modern, Aqua, Retro and Terminal; macOS and Windows are not themes to pick. The system follows the visitor's computer (`os: 'auto'`) until they pick one, and the System section shows only where a product asks for it.
+
+| State | Means |
+|-------|-------|
+| `theme: 'system'` | The look of the system in `os`; it changes with it. |
+| `theme: 'terminal'` | Terminal, on either system. |
+| `os: 'auto'` | Windows on a Windows PC, macOS on everything else. |
+
+`resolveTheme(state)` and `resolveOs(state.os)` give the values that are stamped. `data-a63-theme` and `UIProvider theme` still take the look by name.
 
 ### What a system decides
 

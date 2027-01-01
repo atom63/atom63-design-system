@@ -21,6 +21,8 @@ import {
 
 `AppearancePanel` is a bare body driven by a `PersonalizationController` and a `sections` allow-list. `AppearanceMenu` supplies the floating web surface, portal, trigger/shortcut, and Reset action. OS63 mounts the bare panel in Settings and opts into `os` and `iconTheme`.
 
+Theme and system are two choices. The Theme section offers `Match system` in place of macOS and Windows, and `os: 'auto'` follows the visitor's computer, so a web page needs no System control; add `os` to the sections where the product lets a person pick the system itself. `THEME_CHOICES` is the same list for a control of your own. A person who saved the other system's look keeps it, and its card stays until they pick another theme.
+
 The available panel sections are `mode`, `theme`, `brand`, `surface`, `surfaceTint`, `typeScale`, `radius`, `font`, `os`, and `iconTheme`. Design language, input, and density are live foundation axes, but they are not currently appearance-panel sections.
 
 ## Ownership
@@ -46,7 +48,7 @@ const defaultState: PersonalizationState = {
   typeScale: 'normal',
   radius: 'theme',
   font: 'theme',
-  os: 'macos',
+  os: 'auto',
   iconTheme: 'realistic',
   wallpaper: null,
 }
@@ -62,10 +64,10 @@ The applied state is exact:
 | Axis | Applied as |
 |------|------------|
 | Color mode | `.light` / `.dark` and `data-a63-mode` after resolving `system` |
-| Theme, brand, surface | `data-a63-theme`, `data-a63-brand`, `data-a63-surface` |
+| Theme, brand, surface | `data-a63-theme` after resolving `system`, `data-a63-brand`, `data-a63-surface` |
 | Surface tint | `--a63-surface-tint` clamped to 0–100% |
 | Type scale, radius, font | `data-a63-type-scale`, `data-a63-radius`, `data-a63-font` |
-| OS, icon theme | `data-a63-os`, `data-a63-icon-theme` |
+| OS, icon theme | `data-a63-os` after resolving `auto`, `data-a63-icon-theme` |
 
 Wallpaper is consumer-defined state used by the controller's auto-brand extraction. It is not stamped as an attribute.
 

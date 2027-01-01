@@ -231,7 +231,10 @@ const distDirectory = path.join(workspaceRoot, 'packages/ui-react/dist')
 // keys take it to about 172, so it moves to 174. The root does not import them.
 // The letters of a Windows menu bar (picking and drawing them, Alt and F10 from anywhere, the focus
 // back where it was) take it to 174.9, so it moves to 177. The root does not import them.
-const gzipBudgetBytes = 177 * 1024
+// The system and the theme as two choices (Match system, the visitor's own system, and the saved looks
+// of earlier versions read as they were drawn) take it from 176.3 to 177.3, so it moves to 178. What an
+// app loads first stays inside its own budget below.
+const gzipBudgetBytes = 178 * 1024
 const files = (await readdir(distDirectory, { recursive: true }))
   .filter(file => file.endsWith('.js'))
   .sort()

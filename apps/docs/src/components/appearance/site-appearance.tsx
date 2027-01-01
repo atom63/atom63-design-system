@@ -2,6 +2,7 @@ import {
   type PersonalizationController,
   type PersonalizationState,
   applyPersonalization,
+  themeChoice,
   withColorNames,
 } from '@atom63/ui-react/theme'
 import {
@@ -31,7 +32,7 @@ export const DEFAULT_SITE_APPEARANCE: SiteAppearance = {
   radius: 'theme',
   panel: 'solid',
   font: 'theme',
-  os: 'macos',
+  os: 'auto',
   iconTheme: 'color',
   wallpaper: null,
 }
@@ -49,10 +50,13 @@ export function readStoredAppearance(): SiteAppearance {
     const { version, ...axes } = saved
     if (version === undefined && axes.radius === 'default') axes.radius = 'theme'
     // withColorNames reads an old brand or surface id (b2, n3) as its color name.
-    const appearance = withColorNames({
+    const named = withColorNames({
       ...DEFAULT_SITE_APPEARANCE,
       ...axes,
+      // The site offers no System control, so a saved system was only the old default.
+      os: DEFAULT_SITE_APPEARANCE.os,
     })
+    const appearance = { ...named, theme: themeChoice(named) }
     // The docs site has no wallpaper, so it does not offer the Auto primary; an
     // Auto saved by an older visit falls back to the default brand.
     return appearance.brand === 'auto'

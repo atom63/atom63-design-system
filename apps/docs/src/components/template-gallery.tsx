@@ -16,7 +16,7 @@ import {
   TabsContent,
   TabsTrigger,
 } from '@atom63/ui-react'
-import { THEME_OPTIONS } from '@atom63/ui-react/theme'
+import { resolveTheme, THEME_OPTIONS } from '@atom63/ui-react/theme'
 import { ArrowUpRight, ChevronDown } from 'lucide-react'
 import { useEffect, useId, useRef, useState } from 'react'
 import { useSiteAppearance } from './appearance/site-appearance'
@@ -136,7 +136,7 @@ function TemplateShowcase({ entry }: { entry: TemplateEntry }) {
   const { controller } = useSiteAppearance()
   // Each template starts in the site's theme and can switch on its own.
   const [theme, setTheme] = useState<string | null>(null)
-  const activeTheme = theme ?? controller.state.theme
+  const activeTheme = theme ?? resolveTheme(controller.state)
   const frame = useRef<HTMLIFrameElement>(null)
   const [tab, setTab] = useState('preview')
   const [viewport, setViewport] = useState<Viewport>('desktop')
