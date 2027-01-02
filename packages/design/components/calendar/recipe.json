@@ -1,7 +1,7 @@
 {
   "$schema": "../../schema/recipe.schema.json",
   "component": "calendar",
-  "description": "How a Calendar and its dates look in each state: the value of each slot and, where a value is drawn straight onto a part, that property. A grid of square cells the size of a large control (never under the minimum target) in the control face, primary text; the caption at the sm control size, medium weight; weekdays in secondary text at xs. A date is a control-cornered button in primary text that takes the control hover surface under the pointer, and the primary action colour when selected; a range ties its ends together (the facing corners square) and tints its middle with the hover surface. Outside dates read in secondary text, disabled ones fainter and struck through. Today shows a small dot in the primary colour under the number, in the page colour on a selected end, and faint when disabled. The nav buttons are quiet square controls and the caption dropdown an outlined control, each with the focus ring. The web renderer prints it as the custom properties and rules of calendar.css; calendar.native.css holds the month layout, the caption row and nav, the cell grid, the native select over the dropdown label, the day button’s box, the today dot’s box, motion and rdp’s hidden cells.",
+  "description": "How a Calendar and its dates look in each state: the value of each slot and, where a value is drawn straight onto a part, that property. A grid of square cells the size of a large control (never under the minimum target) in the control face, primary text; the caption at the sm control size, medium weight; weekdays in secondary text at xs. A date is a control-cornered button in primary text that takes the control hover surface under the pointer, and the primary action colour when selected; a range ties its ends together (the facing corners square) and tints its middle with the hover surface. Outside dates read in secondary text, disabled ones fainter and struck through. Today shows a small dot in the primary colour under the number, in the colour of the number on a selected end, and faint when disabled. The nav buttons are quiet square controls and the caption dropdown an outlined control, each with the focus ring. The web renderer prints it as the custom properties and rules of calendar.css; calendar.native.css holds the month layout, the caption row and nav, the cell grid, the native select over the dropdown label, the day button’s box, the today dot’s box, motion and rdp’s hidden cells.",
   "axes": [],
   "rules": [
     {
@@ -418,7 +418,7 @@
       }
     },
     {
-      "description": "On a selected end the dot turns to the page colour, to show on the primary fill.",
+      "description": "On a selected end the dot takes the colour of the number, to show on the primary fill.",
       "part": "today-dot",
       "when": {
         "state": "selected",
@@ -428,7 +428,7 @@
       },
       "properties": {
         "background-color": {
-          "var": "--a63-surface-page"
+          "var": "--a63-action-primary-foreground"
         }
       }
     },
