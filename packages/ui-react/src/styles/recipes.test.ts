@@ -212,7 +212,7 @@ describe('recipes.css cascade layering', () => {
       expect(buttonCss).toContain('aspect-ratio: 1')
     })
 
-    it('sizes icon-only glyphs from the icon-only ramp, and labelled ones from the icon ramp', () => {
+    it('sizes icon-only glyphs from the icon-only ramp, and labelled ones never above it', () => {
       const buttonCss = readRecipe('button')
       for (const [size, step] of [
         ['icon-xs', 'xs'],
@@ -227,9 +227,14 @@ describe('recipes.css cascade layering', () => {
           )
         )
       }
-      expect(buttonCss).toMatch(
-        /\[data-size='sm'\] \{[^}]*--button-icon-size: var\(--a63-control-icon-size-sm\)/
-      )
+      // The md step is the recipe's base, so it has no size selector of its own.
+      for (const step of ['xs', 'sm', 'md', 'lg', 'xl']) {
+        expect(buttonCss).toMatch(
+          new RegExp(
+            String.raw`--button-icon-size: min\(\s*var\(--a63-control-icon-size-${step}\),\s*var\(--a63-control-icon-only-size-${step}\)\s*\)`
+          )
+        )
+      }
     })
 
     it.each(['button', 'button-group'])('%s retains the lg/xl size hierarchy', name => {

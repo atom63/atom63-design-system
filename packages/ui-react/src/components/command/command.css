@@ -110,6 +110,8 @@
 .a63-Command-input {
   flex: 1;
   min-width: 0;
+  /* A placeholder too long for the row ends in an ellipsis, not in half a letter. */
+  text-overflow: ellipsis;
   border: none;
   background: transparent;
   outline: none;

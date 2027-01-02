@@ -93,7 +93,11 @@
           ]
         },
         "icon-size": {
-          "ref": "a63.control.icon.size.md"
+          "fn": "min",
+          "args": [
+            { "ref": "a63.control.icon.size.md" },
+            { "ref": "a63.control.icon.only.size.md" }
+          ]
         },
         "motion-press": {
           "var": "--a63-control-press-transform"
@@ -1681,7 +1685,11 @@
           "ref": "a63.control.padding.inline.xs"
         },
         "icon-size": {
-          "ref": "a63.control.icon.size.xs"
+          "fn": "min",
+          "args": [
+            { "ref": "a63.control.icon.size.xs" },
+            { "ref": "a63.control.icon.only.size.xs" }
+          ]
         },
         "gap": {
           "ref": "a63.space.1"
@@ -1751,7 +1759,11 @@
           "ref": "a63.control.padding.inline.sm"
         },
         "icon-size": {
-          "ref": "a63.control.icon.size.sm"
+          "fn": "min",
+          "args": [
+            { "ref": "a63.control.icon.size.sm" },
+            { "ref": "a63.control.icon.only.size.sm" }
+          ]
         },
         "gap": {
           "ref": "a63.space.1"
@@ -1824,7 +1836,11 @@
           "ref": "a63.control.padding.inline.lg"
         },
         "icon-size": {
-          "ref": "a63.control.icon.size.lg"
+          "fn": "min",
+          "args": [
+            { "ref": "a63.control.icon.size.lg" },
+            { "ref": "a63.control.icon.only.size.lg" }
+          ]
         }
       },
       "properties": {
@@ -1882,7 +1898,11 @@
           "ref": "a63.control.padding.inline.xl"
         },
         "icon-size": {
-          "ref": "a63.control.icon.size.xl"
+          "fn": "min",
+          "args": [
+            { "ref": "a63.control.icon.size.xl" },
+            { "ref": "a63.control.icon.only.size.xl" }
+          ]
         }
       },
       "properties": {

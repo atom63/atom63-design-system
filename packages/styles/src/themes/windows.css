@@ -214,10 +214,10 @@
         calc(calc(100% - var(--a63-surface-tint)) * var(--a63-surface-opacity)),
       var(--a63-brand-100) calc(var(--a63-surface-tint) * var(--a63-surface-opacity))
     );
+    /* A step below the window ground, which is grey itself: a shade nearer and a chip or a selected tab vanishes on the page. */
     --a63-surface-muted: color-mix(
       in oklab,
-      color-mix(in oklab, var(--surface-light-4) 30%, var(--surface-light-3))
-        calc(100% - var(--a63-surface-tint)),
+      var(--surface-light-4) calc(100% - var(--a63-surface-tint)),
       var(--a63-brand-200) var(--a63-surface-tint)
     );
     --a63-surface-sidebar-selected: color-mix(in oklab, var(--surface-light-12) 5%, transparent);
@@ -1182,8 +1182,7 @@
         --a63-if-light,
         color-mix(
           in oklab,
-          color-mix(in oklab, var(--surface-light-4) 30%, var(--surface-light-3))
-            calc(100% - var(--a63-surface-tint)),
+          var(--surface-light-4) calc(100% - var(--a63-surface-tint)),
           var(--a63-brand-200) var(--a63-surface-tint)
         )
       )

@@ -492,11 +492,10 @@
         calc(calc(100% - var(--a63-surface-tint)) * var(--a63-surface-opacity)),
       var(--a63-brand-950) calc(var(--a63-surface-tint) * var(--a63-surface-opacity))
     );
-    /* A step above the window’s own grey. */
+    /* A clear step above the window’s own grey: the page, a panel and a control share that grey, so the muted fill alone draws a chip, a key cap or a track on any of them. */
     --a63-surface-muted: color-mix(
       in oklab,
-      color-mix(in oklab, var(--surface-dark-3) 65%, var(--surface-dark-4))
-        calc(100% - var(--a63-surface-tint)),
+      var(--surface-dark-4) calc(100% - var(--a63-surface-tint)),
       var(--a63-brand-800) var(--a63-surface-tint)
     );
     /* The current row is a neutral plate; its icon keeps the accent. */
@@ -505,7 +504,7 @@
     --a63-text-danger: var(--color-danger-400);
     --a63-text-tertiary: color-mix(
       in oklab,
-      color-mix(in oklab, var(--surface-dark-11) 37%, var(--surface-dark-10))
+      color-mix(in oklab, var(--surface-dark-11) 39%, var(--surface-dark-10))
         calc(100% - var(--a63-surface-tint) * 0.3),
       var(--a63-brand-100) calc(var(--a63-surface-tint) * 0.3)
     );
@@ -542,6 +541,12 @@
     --a63-action-primary: var(--macos-accent-dark);
     --a63-action-primary-hover: color-mix(in oklab, var(--a63-action-primary) 92%, black);
     --a63-segment-track-background: color-mix(in oklab, var(--surface-dark-12) 8%, transparent);
+    /* The chosen card is the lighter plate, as the front one on a Mac; the window’s own grey would read as a hole in the tray. */
+    --a63-segment-card-selected-background: color-mix(
+      in oklab,
+      var(--surface-dark-12) 14%,
+      transparent
+    );
     /* An outline button in dark mode is a faint veil of its own edge, and a stronger one on hover. */
     --a63-control-outline-background: color-mix(
       in oklab,
@@ -954,7 +959,8 @@
     --a63-scrim-backdrop: none;
     --a63-segment-card-foreground: var(--a63-text-secondary);
     --a63-segment-card-hover-foreground: var(--a63-text-primary);
-    --a63-segment-card-selected-background: var(--a63-surface-panel);
+    --a63-segment-card-selected-background: var(--a63-if-light, var(--a63-surface-panel))
+      var(--a63-if-dark, color-mix(in oklab, var(--surface-dark-12) 14%, transparent));
     --a63-segment-card-selected-foreground: var(--a63-text-primary);
     --a63-segment-card-track-background: var(--a63-control-well-background);
     --a63-segment-foreground: var(--a63-text-primary);
@@ -1049,8 +1055,7 @@
         --a63-if-dark,
         color-mix(
           in oklab,
-          color-mix(in oklab, var(--surface-dark-3) 65%, var(--surface-dark-4))
-            calc(100% - var(--a63-surface-tint)),
+          var(--surface-dark-4) calc(100% - var(--a63-surface-tint)),
           var(--a63-brand-800) var(--a63-surface-tint)
         )
       );
@@ -1167,7 +1172,7 @@
         --a63-if-dark,
         color-mix(
           in oklab,
-          color-mix(in oklab, var(--surface-dark-11) 37%, var(--surface-dark-10))
+          color-mix(in oklab, var(--surface-dark-11) 39%, var(--surface-dark-10))
             calc(100% - var(--a63-surface-tint) * 0.3),
           var(--a63-brand-100) calc(var(--a63-surface-tint) * 0.3)
         )
@@ -1430,12 +1435,28 @@
     );
     --a63-control-min-size-lg: var(--a63-control-min-size);
     --a63-control-min-size-xl: var(--a63-control-min-size);
+    /* The glyph of an icon-only control on a Mac’s shorter ones: 12, 13, 14, 15 and 16px in 18, 21, 24, 27 and 30, each on a whole pixel. A labelled button’s icon is never larger than these. A phone keeps its own sizes. */
+    --a63-control-icon-only-size-xs: calc(
+      0.875rem - (0.875rem - 0.75rem) * var(--a63-environment-desktop)
+    );
+    --a63-control-icon-only-size-sm: calc(
+      1rem - (1rem - 0.8125rem) * var(--a63-environment-desktop)
+    );
+    --a63-control-icon-only-size-md: calc(
+      1.125rem - (1.125rem - 0.875rem) * var(--a63-environment-desktop)
+    );
+    --a63-control-icon-only-size-lg: calc(
+      1.25rem - (1.25rem - 0.9375rem) * var(--a63-environment-desktop)
+    );
+    --a63-control-icon-only-size-xl: calc(
+      1.375rem - (1.375rem - 1rem) * var(--a63-environment-desktop)
+    );
     /* A wide knob in a 54 by 24px track. */
     --a63-switch-thumb-size: calc(22px - (22px - 20px) * var(--a63-environment-desktop));
     --a63-switch-thumb-inset: calc(2px - (2px - 1px) * var(--a63-environment-desktop));
-    /* 22px beside 13px rows, a Mac’s first title size: a search starts here, so the field leads. It follows the type scale up to 24px. */
-    --a63-command-field-font-size: min(var(--a63-control-font-size-md) * 1.7, 1.5rem);
-    --a63-command-field-icon-size: min(var(--a63-control-font-size-md) * 1.7, 1.5rem);
+    /* 22px beside 13px rows, a Mac’s first title size: a search starts here, so the field leads. It follows the type scale up to 24px. On a phone the screen’s width holds it back, so a sentence-long placeholder fits. */
+    --a63-command-field-font-size: min(var(--a63-control-font-size-md) * 1.7, 1.5rem, 4.75vw);
+    --a63-command-field-icon-size: min(var(--a63-control-font-size-md) * 1.7, 1.5rem, 4.75vw);
     --a63-menu-item-font-size: var(--a63-control-font-size-md);
     /* A shortcut is as large as its command. */
     --a63-menu-shortcut-font-size: var(--a63-control-font-size-md);
@@ -1456,6 +1477,8 @@
     --a63-window-tool-radius: calc(
       var(--radius-lg) * (1.4 + (1.8 - 1.4) * var(--a63-environment-phone))
     );
+    /* A tool’s glyph is sized for its 36px capsule, not for the 24px button in it. */
+    --a63-window-tool-icon-size: 1.125rem;
   }
 
   /* source: packages/design/tokens/themes/macos/theme.resolver.json#/sets/08-radius-scope */
@@ -1915,6 +1938,11 @@
     );
     --a63-control-min-size-lg: var(--a63-control-min-size);
     --a63-control-min-size-xl: var(--a63-control-min-size);
+    --a63-control-icon-only-size-xs: 0.875rem;
+    --a63-control-icon-only-size-sm: 1rem;
+    --a63-control-icon-only-size-md: 1.125rem;
+    --a63-control-icon-only-size-lg: 1.25rem;
+    --a63-control-icon-only-size-xl: 1.375rem;
     --a63-menu-item-font-size: var(--a63-control-font-size-md);
     --a63-switch-thumb-size: calc(1.375rem - (1.375rem - 1rem) * var(--a63-environment-desktop));
     --a63-switch-thumb-inset: calc(2px - (2px - 0px) * var(--a63-environment-desktop));

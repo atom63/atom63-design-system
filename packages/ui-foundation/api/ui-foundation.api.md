@@ -3652,7 +3652,7 @@ export const themeLevers: readonly [{
 }, {
     readonly id: "size";
     readonly name: "Size";
-    readonly description: "How tall controls and rows are and how large their text is, before the density and type-scale axes scale them.";
+    readonly description: "How tall controls and rows are and how large their text and lone icons are, before the density and type-scale axes scale them.";
 }];
 
 // @public
@@ -3758,7 +3758,7 @@ export const themeRegistry: readonly [{
     }, {
         readonly lever: "size";
         readonly note: "Controls and menu rows are 24px tall with 13px text at the default density; sidebar rows stay at 32px.";
-        readonly tokens: 29;
+        readonly tokens: 35;
     }, {
         readonly lever: "focus";
         readonly note: "A soft 4px halo in the accent at about half strength, solid under prefers-contrast: more; a highlighted menu row is its fill alone.";

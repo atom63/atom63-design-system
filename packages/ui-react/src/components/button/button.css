@@ -327,7 +327,7 @@
     var(--a63-control-min-size),
     var(--button-content-floor)
   );
-  --button-icon-size: var(--a63-control-icon-size-md);
+  --button-icon-size: min(var(--a63-control-icon-size-md), var(--a63-control-icon-only-size-md));
   --button-motion-press: var(--a63-control-press-transform);
   --button-padding-inline: var(--a63-control-padding-inline-md);
   --button-radius: var(--a63-action-control-radius, var(--a63-control-radius));
@@ -738,7 +738,7 @@
     var(--button-content-floor)
   );
   --button-padding-inline: var(--a63-control-padding-inline-xs);
-  --button-icon-size: var(--a63-control-icon-size-xs);
+  --button-icon-size: min(var(--a63-control-icon-size-xs), var(--a63-control-icon-only-size-xs));
   /* Tighter icon↔label than md: a small button keeps its icon and label as one mark. */
   --button-gap: var(--a63-space-1);
   /* Four fifths of the control radius, so a short button does not read as a pill. */
@@ -755,7 +755,7 @@
     var(--button-content-floor)
   );
   --button-padding-inline: var(--a63-control-padding-inline-sm);
-  --button-icon-size: var(--a63-control-icon-size-sm);
+  --button-icon-size: min(var(--a63-control-icon-size-sm), var(--a63-control-icon-only-size-sm));
   /* Tighter icon↔label than md: a small button keeps its icon and label as one mark. */
   --button-gap: var(--a63-space-1);
   /* Four fifths of the control radius, so a short button does not read as a pill. */
@@ -772,7 +772,7 @@
     var(--button-content-floor)
   );
   --button-padding-inline: var(--a63-control-padding-inline-lg);
-  --button-icon-size: var(--a63-control-icon-size-lg);
+  --button-icon-size: min(var(--a63-control-icon-size-lg), var(--a63-control-icon-only-size-lg));
   min-width: var(--a63-control-min-size-lg, var(--a63-control-min-size));
   font-size: var(--a63-control-font-size-lg);
   line-height: var(--typography-base-line-height);
@@ -786,7 +786,7 @@
     var(--button-content-floor)
   );
   --button-padding-inline: var(--a63-control-padding-inline-xl);
-  --button-icon-size: var(--a63-control-icon-size-xl);
+  --button-icon-size: min(var(--a63-control-icon-size-xl), var(--a63-control-icon-only-size-xl));
   min-width: var(--a63-control-min-size-xl, var(--a63-control-min-size));
   font-size: var(--a63-control-font-size-xl);
   line-height: var(--typography-lg-line-height);
