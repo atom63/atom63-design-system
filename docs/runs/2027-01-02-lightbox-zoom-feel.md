@@ -26,6 +26,9 @@ The pan limits now hold the photo's edge to the edge of the slide, clear of the 
   at the thumbnail when the zoom hook mounts, and limits taken from there left the photo off to the side for good.
 - Measure at the start of each gesture. The photo is fitted again once the dock has been measured, and no resize event says so.
 - Motion skips an `inertia` animation whose two keyframes are equal. Pass one: `animate(from, [from], { type: 'inertia' })`.
+- A settle moves the transform to its target at once while the chrome follows on arrival. Anything that interrupts it (the gallery
+  turning, a key in mid-drag) must reset both; an independent reviewer found four such cases, each now a test.
+- The `ui-react` size budget moves from 178 to 181 kB: this adds 2.2 kB gzip to `./media`, nothing to the root.
 
 ## Open
 
