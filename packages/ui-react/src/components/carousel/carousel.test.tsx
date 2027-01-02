@@ -159,6 +159,22 @@ describe('Carousel', () => {
     expect(embla.api.scrollNext).toHaveBeenCalledOnce()
   })
 
+  it('leaves an arrow key that the caller or a control inside already answered', () => {
+    const { container } = render(
+      <Carousel>
+        <CarouselContent>
+          <CarouselItem>
+            <div data-testid="own" onKeyDown={event => event.preventDefault()} tabIndex={-1} />
+          </CarouselItem>
+        </CarouselContent>
+      </Carousel>
+    )
+    fireEvent.keyDown(container.querySelector('[data-testid="own"]') as HTMLElement, {
+      key: 'ArrowRight',
+    })
+    expect(embla.api.scrollNext).not.toHaveBeenCalled()
+  })
+
   it('does not render the cursor overlay by default', () => {
     const { container } = render(<Fixture />)
     const root = container.querySelector('.a63-Carousel')

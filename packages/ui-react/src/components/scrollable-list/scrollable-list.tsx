@@ -168,22 +168,29 @@ function ScrollableList({
       moved = false
       startX = event.clientX
       startScroll = viewport.scrollLeft
-      // A pointer that is no longer active (lifted already, or synthesised by a script) cannot be
-      // captured; the drag still follows it while it stays over the list.
-      try {
-        viewport.setPointerCapture(event.pointerId)
-      } catch {
-        // Drag without capture.
-      }
       viewport.dataset.dragging = 'true'
     }
     const onPointerMove = (event: PointerEvent) => {
       if (!isDown) {
         return
       }
+      // The button came up outside the list before the drag had the pointer, so no pointerup came.
+      if (event.buttons === 0) {
+        endDrag(event)
+        return
+      }
       const dx = event.clientX - startX
-      if (Math.abs(dx) > 3) {
+      if (!moved && Math.abs(dx) > 3) {
         moved = true
+        // Take the pointer once the press is a drag, not before: a captured press sends its click
+        // to the viewport, and the button under it never hears it. A pointer that is no longer
+        // active (lifted already, or synthesised by a script) cannot be captured; the drag still
+        // follows it while it stays over the list.
+        try {
+          viewport.setPointerCapture(event.pointerId)
+        } catch {
+          // Drag without capture.
+        }
       }
       viewport.scrollLeft = startScroll - dx
     }
