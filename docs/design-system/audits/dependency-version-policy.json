@@ -22,14 +22,14 @@
   "packages": [
     {
       "name": "@atom63/design",
-      "version": "0.1.0-beta.28",
+      "version": "0.1.0-beta.29",
       "dir": "packages/design",
       "peerDependencies": {},
       "dependencies": {}
     },
     {
       "name": "@atom63/styles",
-      "version": "0.1.0-beta.64",
+      "version": "0.1.0-beta.65",
       "dir": "packages/styles",
       "peerDependencies": { "vite": "^8.0.0" },
       "dependencies": {
@@ -40,14 +40,14 @@
     },
     {
       "name": "@atom63/ui-foundation",
-      "version": "0.2.0-beta.58",
+      "version": "0.2.0-beta.59",
       "dir": "packages/ui-foundation",
       "peerDependencies": {},
       "dependencies": {}
     },
     {
       "name": "@atom63/ui-react",
-      "version": "0.2.0-beta.83",
+      "version": "0.2.0-beta.84",
       "dir": "packages/ui-react",
       "peerDependencies": {
         "react": "^19.2.0",
@@ -71,7 +71,7 @@
     },
     {
       "name": "@atom63/mdx",
-      "version": "0.4.0-beta.68",
+      "version": "0.4.0-beta.69",
       "dir": "packages/mdx",
       "peerDependencies": {
         "@atom63/ui-react": "workspace:^0.2.0-beta.29",
@@ -94,14 +94,14 @@
     },
     {
       "name": "@atom63/agent",
-      "version": "0.3.0-beta.4",
+      "version": "0.3.0-beta.5",
       "dir": "packages/agent",
       "peerDependencies": { "react": "^19.1.0" },
       "dependencies": { "zustand": "^5.1.0" }
     },
     {
       "name": "@atom63/cli",
-      "version": "0.1.0-beta.52",
+      "version": "0.1.0-beta.53",
       "dir": "packages/cli",
       "peerDependencies": {},
       "dependencies": {
@@ -111,14 +111,14 @@
     },
     {
       "name": "@atom63/create",
-      "version": "0.1.0-beta.44",
+      "version": "0.1.0-beta.45",
       "dir": "packages/create",
       "peerDependencies": {},
       "dependencies": { "@atom63/cli": "workspace:*" }
     },
     {
       "name": "@atom63/eslint-plugin",
-      "version": "0.1.0-beta.34",
+      "version": "0.1.0-beta.35",
       "dir": "packages/eslint-plugin",
       "peerDependencies": { "eslint": ">=9", "typescript": ">=5" },
       "dependencies": {}
