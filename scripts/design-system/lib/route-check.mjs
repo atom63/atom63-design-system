@@ -114,13 +114,16 @@ function measureDeadScroll(tolerance) {
 }
 
 /**
- * Runs in the page. Waits until no animation that ends has run for 250 ms, for
- * at most 3 s. axe reads a text halfway through its fade as low contrast, and on
- * a busy runner the table of contents trigger can still be swapping its label,
- * or only be about to start, when the fixed delay is over.
+ * Runs in the page. Waits until five looks in a row, a frame and 50 ms apart,
+ * find no running animation that ends and no change in the DOM, for at most 10 s.
+ * axe reads a text halfway through its fade as low contrast, and while the table
+ * of contents trigger swaps its label it holds both. Looks, not elapsed time: on a
+ * busy runner one long task makes any quiet period pass while the swap is still
+ * about to start. DOM changes, because a spring driven from script is not in
+ * `getAnimations`.
  */
 async function settleAnimations() {
-  const deadline = performance.now() + 3000
+  const deadline = performance.now() + 10000
   const running = () =>
     document
       .getAnimations()
@@ -129,11 +132,23 @@ async function settleAnimations() {
           animation.playState === 'running' &&
           Number.isFinite(animation.effect?.getComputedTiming().endTime)
       )
-  let quietSince = performance.now()
-  while (performance.now() - quietSince < 250 && performance.now() < deadline) {
-    await new Promise(resolve => setTimeout(resolve, 50))
-    if (running()) quietSince = performance.now()
+  let changed = false
+  const observer = new MutationObserver(() => {
+    changed = true
+  })
+  observer.observe(document.body, {
+    attributes: true,
+    characterData: true,
+    childList: true,
+    subtree: true,
+  })
+  let quietLooks = 0
+  while (quietLooks < 5 && performance.now() < deadline) {
+    await new Promise(resolve => requestAnimationFrame(() => setTimeout(resolve, 50)))
+    quietLooks = changed || running() ? 0 : quietLooks + 1
+    changed = false
   }
+  observer.disconnect()
 }
 
 /**

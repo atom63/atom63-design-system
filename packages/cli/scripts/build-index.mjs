@@ -40,7 +40,7 @@ const entryDocs = {
   '@atom63/ui-react/chart': 'component-overview',
   '@atom63/ui-react/layout': 'pattern-layout',
   '@atom63/ui-react/media': 'pattern-media',
-  '@atom63/ui-react/media/lightbox': 'pattern-media',
+  '@atom63/ui-react/media/lightbox': 'pattern-lightbox',
   '@atom63/ui-react/preview': 'architecture-preview-exports',
   '@atom63/ui-react/theme': 'architecture-appearance-ui',
   '@atom63/ui-react/theme/appearance-menu': 'architecture-appearance-ui',

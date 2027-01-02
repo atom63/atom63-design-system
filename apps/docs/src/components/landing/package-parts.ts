@@ -75,7 +75,7 @@ export const PACKAGE_PARTS: readonly { name: string; parts: readonly PackagePart
     name: 'Media',
     parts: [
       part('Carousel'),
-      part('Lightbox', 'MediaLightbox', 'pattern-media'),
+      part('Lightbox', 'MediaLightbox', 'pattern-lightbox'),
       part('Marquee'),
       part('Media frame'),
       part('Media tile'),
