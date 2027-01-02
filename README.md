@@ -1,3 +1,8 @@
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset=".github/readme/looks-dark.webp" />
+  <img src=".github/readme/looks-light.webp" alt="One billing window cut into six strips, each in another look: macOS, Aqua, Modern, Retro, Terminal and Windows" width="100%" />
+</picture>
+
 # Atom63
 
 [![npm](https://img.shields.io/npm/v/@atom63/ui-react/beta?label=%40atom63%2Fui-react)](https://www.npmjs.com/package/@atom63/ui-react)
@@ -40,11 +45,45 @@ To start from a whole project, run `pnpm dlx @atom63/create@beta my-app`.
 | `theme` | Colour, material, corners, type | `modern`, `aqua`, `macos`, `windows`, `retro`, `terminal` |
 | `os` | Window buttons, menus, shortcuts, selection, the order of dialog buttons | `macos`, `windows` |
 
+<img src=".github/readme/habits.gif" alt="An Aqua window changes from Mac to Windows habits: its buttons move from left to right, its menus move from the top of the screen into the window, and Command S becomes Control S" width="100%" />
+
 Any theme goes with either system, and your components stay the same. Aqua can have its window buttons on the right, and
 Terminal can have a Mac menu bar. [Desktop](https://system.atom63.io/docs/desktop) lists what each system changes.
 
 Mode, brand colour, density, radius, font and type size are settings of their own.
 [Try them](https://system.atom63.io/themes).
+
+## Make your own theme
+
+<img src=".github/readme/own-theme.webp" alt="The same billing card in three custom themes: square cards with a serif on cream, lime on dark green, and round corners on pink" width="100%" />
+
+A theme is a block of CSS that sets public tokens. The three above set about a dozen each. This is the start of the green
+one:
+
+```css
+[data-a63-theme='moss'] {
+  --a63-font-app: 'Space Grotesk', sans-serif;
+  --a63-radius-default: 0.5;
+  --a63-surface-page: oklch(0.2 0.035 155);
+  --a63-surface-panel: oklch(0.25 0.04 155);
+  --a63-text-primary: oklch(0.95 0.03 130);
+  --a63-action-primary: oklch(0.87 0.2 125);
+  --a63-action-primary-foreground: oklch(0.22 0.05 150);
+}
+```
+
+```tsx
+<UIProvider data-a63-theme="moss" mode="dark">
+```
+
+[Extend Atom63](https://system.atom63.io/docs/extending) lists every public token.
+
+## Built with it: OS63
+
+[<img src=".github/readme/os63.webp" alt="OS63, a desktop in the browser, with its file manager and settings open over a wallpaper" width="100%" />](https://os.atom63.io)
+
+[OS63](https://os.atom63.io) is a desktop in the browser. Its windows, menus, settings and controls come from Atom63, so
+it is where the system is tested hardest. The code is in [atom63/os63](https://github.com/atom63/os63).
 
 ## What is in it
 
