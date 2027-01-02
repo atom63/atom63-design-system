@@ -153,7 +153,9 @@ export function DatePicker(props: DatePickerProps): React.ReactElement {
         : ''
   const formValue =
     props.mode === 'range'
-      ? [range?.from, range?.to].map(date => (date ? isoDate(date) : '')).join('/')
+      ? range?.from || range?.to
+        ? [range.from, range.to].map(date => (date ? isoDate(date) : '')).join('/')
+        : ''
       : single
         ? isoDate(single)
         : ''
@@ -171,12 +173,12 @@ export function DatePicker(props: DatePickerProps): React.ReactElement {
   const popupRef = React.useRef<HTMLDivElement>(null)
   const focusDay = () =>
     popupRef.current?.querySelector<HTMLElement>('.a63-Calendar-day-button[tabindex="0"]') ?? true
-  // Range mode: the first press after opening starts the range, the second ends it and closes.
-  const rangeStarted = React.useRef(false)
-  const openChange = (next: boolean) => {
-    if (next) rangeStarted.current = false
-    setOpen(next)
-  }
+  // Range mode: the first press after opening starts a new range, whatever was chosen before, and
+  // the second ends it and closes. The start is kept here as well as reported, so a caller that
+  // ignores a range with one end still gets the new one.
+  const [rangeStart, setRangeStart] = React.useState<Date | null>(null)
+  // A range left half done is dropped on every close, also one the caller makes through `open`.
+  if (!open && rangeStart) setRangeStart(null)
 
   const calendar =
     props.mode === 'range' ? (
@@ -186,12 +188,14 @@ export function DatePicker(props: DatePickerProps): React.ReactElement {
         data-slot="date-picker-calendar"
         defaultMonth={month}
         mode="range"
-        onSelect={next => {
-          setRange(next ?? null)
-          if (rangeStarted.current) openChange(false)
-          else rangeStarted.current = true
+        onSelect={(next, day) => {
+          const chosen = rangeStart ? next : { from: day, to: undefined }
+          setRange(chosen ?? null)
+          const done = Boolean(chosen?.from && chosen.to)
+          setRangeStart(done ? null : (chosen?.from ?? null))
+          if (done) setOpen(false)
         }}
-        selected={range ?? undefined}
+        selected={rangeStart ? { from: rangeStart, to: undefined } : (range ?? undefined)}
       />
     ) : (
       <Calendar
@@ -202,14 +206,14 @@ export function DatePicker(props: DatePickerProps): React.ReactElement {
         mode="single"
         onSelect={next => {
           setSingle(next ?? null)
-          openChange(false)
+          setOpen(false)
         }}
         selected={single ?? undefined}
       />
     )
 
   return (
-    <Popover onOpenChange={openChange} open={open}>
+    <Popover onOpenChange={setOpen} open={open}>
       <PopoverTrigger
         aria-invalid={isInvalid ? true : undefined}
         aria-labelledby={labelIds ? `${labelIds} ${valueId}` : undefined}

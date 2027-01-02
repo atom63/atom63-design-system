@@ -66,6 +66,24 @@ export function useCarousel(): CarouselContextProps {
   return context
 }
 
+/* Controls that use the left and right arrow keys themselves: to move the caret, a thumb, a
+ * playhead or the selection. */
+const ARROW_KEY_CONTROLS = [
+  'input:not([type="button"], [type="checkbox"], [type="file"], [type="reset"], [type="submit"])',
+  'textarea, select, audio, video, [contenteditable]:not([contenteditable="false"])',
+  '[role="combobox"], [role="grid"], [role="listbox"], [role="menu"], [role="menubar"]',
+  '[role="radiogroup"], [role="searchbox"], [role="separator"][tabindex], [role="slider"]',
+  '[role="spinbutton"], [role="tablist"], [role="textbox"], [role="toolbar"], [role="tree"]',
+].join(', ')
+
+/** Whether an arrow key belongs to something inside the carousel, or to a popup opened from it. */
+function isKeyTaken({ currentTarget, defaultPrevented, target }: React.KeyboardEvent): boolean {
+  if (defaultPrevented) return true
+  if (!(target instanceof Element) || !currentTarget.contains(target)) return true
+  const control = target.closest(ARROW_KEY_CONTROLS)
+  return control !== null && control !== currentTarget && currentTarget.contains(control)
+}
+
 /**
  * A paged row or column of slides, scrolled in place on the page.
  *
@@ -82,6 +100,7 @@ export function Carousel({
   className,
   children,
   cursorIndicator = false,
+  onKeyDown,
   ...props
 }: React.ComponentProps<'div'> & CarouselProps): React.ReactElement {
   // Embla needs the content direction to scroll right-to-left lists the right way. Unless the
@@ -130,6 +149,8 @@ export function Carousel({
 
   const handleKeyDown = React.useCallback(
     (event: React.KeyboardEvent<HTMLDivElement>) => {
+      onKeyDown?.(event)
+      if (isKeyTaken(event)) return
       // In a right-to-left carousel the previous slide is to the right.
       if (event.key === 'ArrowLeft') {
         event.preventDefault()
@@ -141,7 +162,7 @@ export function Carousel({
         else scrollNext()
       }
     },
-    [mirrored, scrollPrev, scrollNext]
+    [mirrored, onKeyDown, scrollPrev, scrollNext]
   )
 
   React.useEffect(() => {
@@ -243,7 +264,7 @@ export function Carousel({
         data-orientation={orientation}
         data-slot="carousel"
         onClick={cursorIndicator ? handleCursorClick : undefined}
-        onKeyDownCapture={handleKeyDown}
+        onKeyDown={handleKeyDown}
         onPointerDown={cursorIndicator ? handlePointerDown : undefined}
         onPointerLeave={cursorIndicator ? handlePointerLeave : undefined}
         onPointerMove={cursorIndicator ? handlePointerMove : undefined}

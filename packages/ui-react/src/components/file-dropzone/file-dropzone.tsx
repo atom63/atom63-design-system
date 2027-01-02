@@ -5,6 +5,7 @@ import { Upload } from 'lucide-react'
 import * as React from 'react'
 
 import { cn } from '../../lib/cn'
+import { mergeRefs } from '../../lib/merge-refs'
 import { Spinner } from '../spinner'
 
 export type FileDropzoneProps = Omit<React.ComponentProps<'div'>, 'onChange' | 'title'> & {
@@ -93,14 +94,23 @@ export function FileDropzone({
   const labelId = React.useId()
   const descriptionId = React.useId()
   const depth = React.useRef(0)
+  const inputRef = React.useRef<HTMLInputElement>(null)
+  const callerRef = inputProps?.ref
+  const ref = React.useMemo(() => mergeRefs(inputRef, callerRef), [callerRef])
   const [dragging, setDragging] = React.useState(false)
   const blocked = disabled || busy
 
-  const take = (list: FileList | null | undefined) => {
+  const take = (list: FileList | null | undefined, dropped = false) => {
     const files = Array.from(list ?? [])
     const matching = files.filter(file => matchesAccept(file, accept))
     const taken = multiple ? matching : matching.slice(0, 1)
     const rejected = files.filter(file => !taken.includes(file))
+    // A form submits the files from the input. The picker puts them there; a drop does not.
+    if (dropped && name !== undefined && taken.length > 0 && inputRef.current) {
+      const transfer = new DataTransfer()
+      for (const file of taken) transfer.items.add(file)
+      inputRef.current.files = transfer.files
+    }
     if (taken.length > 0) onFilesChange?.(taken)
     if (rejected.length > 0) onFilesRejected?.(rejected)
   }
@@ -149,7 +159,7 @@ export function FileDropzone({
         if (!carriesFiles(event)) return
         event.preventDefault()
         endDrag()
-        if (!blocked) take(event.dataTransfer.files)
+        if (!blocked) take(event.dataTransfer.files, true)
       }}
       {...props}
     >
@@ -191,6 +201,7 @@ export function FileDropzone({
           // unless a form submits the files from it.
           if (name === undefined) event.target.value = ''
         }}
+        ref={ref}
         type="file"
       />
     </div>

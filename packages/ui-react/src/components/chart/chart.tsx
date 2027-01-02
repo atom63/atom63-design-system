@@ -133,13 +133,17 @@ export function Chart({
 }: ChartProps): React.ReactElement {
   const id = React.useId()
   const text = { ...defaultLabels, ...labels }
-  const [active, setActive] = React.useState<number | null>(null)
+  const [picked, setPicked] = React.useState<number | null>(null)
   const [announce, setAnnounce] = React.useState(false)
   const [tableOpen, setTableOpen] = React.useState(false)
   const plotRef = React.useRef<HTMLDivElement>(null)
 
   const empty = categories.length === 0 || series.length === 0
   const count = empty ? 0 : categories.length
+  // New data can be shorter than the category being read. Nothing is active then, and the pick is
+  // dropped, so it does not come back when the data grows again.
+  const active = picked !== null && picked < count ? picked : null
+  if (active !== picked) setPicked(active)
   const stacks = layout === 'stacked' && type !== 'line'
   const colors = series.map(
     (item, index) => item.color ?? chartContract.colors[index % chartContract.colors.length]
@@ -158,7 +162,7 @@ export function Chart({
   React.useEffect(() => {
     if (active === null) return
     const clear = (event: PointerEvent) => {
-      if (!plotRef.current?.contains(event.target as Node)) setActive(null)
+      if (!plotRef.current?.contains(event.target as Node)) setPicked(null)
     }
     document.addEventListener('pointerdown', clear)
     return () => document.removeEventListener('pointerdown', clear)
@@ -238,7 +242,7 @@ export function Chart({
         })
 
   const pick = (category: number | null, fromKeyboard: boolean) => {
-    setActive(category)
+    setPicked(category)
     setAnnounce(fromKeyboard && category !== null)
   }
 
