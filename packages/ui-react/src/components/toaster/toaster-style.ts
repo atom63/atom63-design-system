@@ -24,7 +24,7 @@ export const toastRecipeStyle = {
     fontFamily: 'var(--a63-font-app, var(--font-family-sans))',
     fontSize: 'var(--a63-type-subhead-font-size)',
     gap: 'var(--a63-space-2)',
-    paddingBlock: 'var(--a63-space-2)',
+    paddingBlock: 'var(--a63-space-1)',
     paddingInline: 'var(--a63-space-4)',
   },
 } as const satisfies Record<string, Record<string, string>>

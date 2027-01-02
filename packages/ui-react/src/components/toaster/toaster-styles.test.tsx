@@ -73,7 +73,7 @@ describe('Toaster with only the documented styles', () => {
     const inverse = toasterCss.match(/\.a63-Toast\.a63-Toast--inverse \{[^}]*\}/)?.[0]
     expect(inverse).toContain('--toaster-background: var(--a63-action-neutral);')
     expect(inverse).toContain('--toaster-foreground: var(--a63-action-neutral-foreground);')
-    expect(inverse).toContain('--toaster-radius: var(--radius-pill);')
+    expect(inverse).toContain('--toaster-radius: min(var(--radius-pill), var(--a63-space-5));')
   })
 
   it("feeds Sonner's colour and corner variables from the recipe's slots", () => {

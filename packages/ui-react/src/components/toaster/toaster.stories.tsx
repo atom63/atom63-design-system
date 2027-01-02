@@ -912,7 +912,7 @@ function RaiseActionOnMount() {
   return null
 }
 
-/** The action of an inverse toast is words in the pill's own text, so the page's main button stays the loudest. */
+/** The action of an inverse toast is a faint capsule inside the pill, so the page's main button stays the loudest. */
 export const InverseAction: Story = {
   args: { position: 'bottom-center', variant: 'inverse' },
   render: args => (

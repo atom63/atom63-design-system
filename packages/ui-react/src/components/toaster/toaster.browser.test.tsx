@@ -3,7 +3,7 @@ import '@atom63/styles'
 import '../../styles/index.css'
 
 import { act, render, waitFor } from '@testing-library/react'
-import { page, userEvent } from 'vitest/browser'
+import { cdp, page, server, userEvent } from 'vitest/browser'
 
 import { UIProvider } from '../../.'
 import { toast, Toaster, type ToasterProps } from './index'
@@ -31,6 +31,42 @@ async function pill(width: number, message: string, props: ToasterProps, dir: 'l
   toast.dismiss()
   unmount()
   return { end: width - right, size, start: left }
+}
+
+/** An open inverse toast with its icon and an action. */
+async function inverse(options: Parameters<typeof toast>[1] = {}) {
+  await page.viewport(390, 640)
+  document.documentElement.dir = 'ltr'
+  const { unmount } = render(
+    <UIProvider mode="light">
+      <Toaster position="bottom-center" variant="inverse" />
+    </UIProvider>
+  )
+  act(() => {
+    toast.success('Saved', {
+      action: { label: 'Undo', onClick: () => {} },
+      duration: Number.POSITIVE_INFINITY,
+      ...options,
+    })
+  })
+  const pill = await waitFor(() => {
+    const node = document.querySelector<HTMLElement>('[data-sonner-toast][data-mounted="true"]')
+    if (!node) throw new Error('no toast yet')
+    return node
+  })
+  await Promise.all(pill.getAnimations().map(animation => animation.finished))
+  return {
+    close: () => {
+      toast.dismiss()
+      unmount()
+    },
+    find: (selector: string) => {
+      const node = pill.querySelector<HTMLElement>(selector)
+      if (!node) throw new Error(`no ${selector}`)
+      return node
+    },
+    pill,
+  }
 }
 
 describe('Toaster on a phone', () => {
@@ -69,38 +105,26 @@ describe('Toaster on a phone', () => {
 })
 
 describe('inverse Toaster buttons', () => {
-  it('draws the action as words after the icon, and every part readable on the pill', async () => {
-    const { unmount } = render(
-      <UIProvider mode="light" theme="modern">
-        <Toaster position="bottom-center" variant="inverse" />
-      </UIProvider>
-    )
-    act(() => {
-      toast.success('Saved', {
-        action: { label: 'Undo', onClick: () => {} },
-        cancel: { label: 'Cancel', onClick: () => {} },
-        closeButton: true,
-        description: 'It is in the list',
-        duration: Number.POSITIVE_INFINITY,
-      })
+  it('draws the action as a faint capsule after the icon, and every part readable', async () => {
+    const {
+      find,
+      pill,
+      close: leave,
+    } = await inverse({
+      cancel: { label: 'Cancel', onClick: () => {} },
+      description: 'It is in the list',
     })
-    const pill = await waitFor(() => {
-      const node = document.querySelector<HTMLElement>('[data-sonner-toast][data-mounted="true"]')
-      if (!node) throw new Error('no toast yet')
-      return node
-    })
-    const find = (selector: string) => {
-      const node = pill.querySelector<HTMLElement>(selector)
-      if (!node) throw new Error(`no ${selector}`)
-      return node
-    }
     const action = find('[data-button]:not([data-cancel])')
     for (const button of [action, find('[data-cancel]')]) {
-      expect(getComputedStyle(button).backgroundColor).toBe('rgba(0, 0, 0, 0)')
       expect(button.getBoundingClientRect().left).toBeGreaterThan(
         find('[data-icon]').getBoundingClientRect().right
       )
     }
+    expect(getComputedStyle(find('[data-cancel]')).backgroundColor).toBe('rgba(0, 0, 0, 0)')
+    expect(getComputedStyle(action).backgroundColor).not.toBe('rgba(0, 0, 0, 0)')
+    expect(getComputedStyle(action).backgroundColor).not.toBe(
+      getComputedStyle(pill).backgroundColor
+    )
     expect(getComputedStyle(action).color).toBe(getComputedStyle(pill).color)
     const canvas = document.createElement('canvas').getContext('2d')
     if (!canvas) throw new Error('no canvas')
@@ -121,12 +145,72 @@ describe('inverse Toaster buttons', () => {
     for (const selector of ['[data-description]', '[data-cancel]', '[data-close-button]']) {
       expect(contrast(getComputedStyle(find(selector)).color, fill), selector).toBeGreaterThan(4.5)
     }
-    const close = find('[data-close-button]')
-    await userEvent.hover(close)
-    await Promise.all(close.getAnimations().map(animation => animation.finished))
-    const { backgroundColor, color } = getComputedStyle(close)
-    expect(contrast(color, backgroundColor), 'the × stays under the pointer').toBeGreaterThan(4.5)
-    toast.dismiss()
-    unmount()
+    expect(
+      contrast(getComputedStyle(action).color, getComputedStyle(action).backgroundColor)
+    ).toBeGreaterThan(4.5)
+    leave()
   })
+
+  it('sets a button 4px from the end, the top and the bottom of a one-line toast', async () => {
+    const { close, find, pill } = await inverse()
+    const outer = pill.getBoundingClientRect()
+    const inner = find('[data-button]').getBoundingClientRect()
+    expect(outer.height).toBe(40)
+    expect(inner.top - outer.top).toBeCloseTo(4, 1)
+    expect(outer.bottom - inner.bottom).toBeCloseTo(4, 1)
+    expect(outer.right - inner.right).toBeCloseTo(4, 1)
+    close()
+  })
+
+  it('has no close button on a toast that cannot be dismissed', async () => {
+    const { close, find } = await inverse({ dismissible: false })
+    expect(getComputedStyle(find('[data-close-button]')).display).toBe('none')
+    close()
+  })
+
+  it('keeps the close button for the keyboard', async () => {
+    const { close, find } = await inverse()
+    const button = find('[data-close-button]')
+    expect(getComputedStyle(button).opacity).toBe('0')
+    expect(getComputedStyle(button).pointerEvents).toBe('none')
+    await userEvent.keyboard('{Shift}')
+    button.focus()
+    await waitFor(() => expect(getComputedStyle(button).opacity).toBe('1'))
+    await userEvent.keyboard('{Enter}')
+    await waitFor(() => expect(document.querySelector('[data-sonner-toast]')).toBeNull())
+    close()
+  })
+
+  it.runIf(server.browser === 'chromium').each(['mouse', 'touch'] as const)(
+    'leaves when a %s drags it to the edge',
+    async pointer => {
+      const { close, find } = await inverse()
+      // Words selected on the page do not stop it.
+      const words = document.body.appendChild(document.createElement('p'))
+      words.textContent = 'Selected before'
+      window.getSelection()?.selectAllChildren(words)
+      const { height, left, top } = find('[data-title]').getBoundingClientRect()
+      const frame = window.frameElement?.getBoundingClientRect()
+      const at = (step: number) => ({
+        x: left + 8 + (frame?.left ?? 0),
+        y: top + height / 2 + step * 20 + (frame?.top ?? 0),
+      })
+      for (const step of [0, 1, 2, 3, 4]) {
+        await (pointer === 'mouse'
+          ? cdp().send('Input.dispatchMouseEvent', {
+              ...at(step),
+              button: 'left',
+              clickCount: 1,
+              type: step === 0 ? 'mousePressed' : step === 4 ? 'mouseReleased' : 'mouseMoved',
+            })
+          : cdp().send('Input.dispatchTouchEvent', {
+              touchPoints: step === 4 ? [] : [at(step)],
+              type: step === 0 ? 'touchStart' : step === 4 ? 'touchEnd' : 'touchMove',
+            }))
+      }
+      await waitFor(() => expect(document.querySelector('[data-sonner-toast]')).toBeNull())
+      words.remove()
+      close()
+    }
+  )
 })
