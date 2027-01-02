@@ -28,6 +28,17 @@ async function measure(page: Page, body: string, options: OpticalOptions = {}) {
   return findings.map(({ rule }) => rule)
 }
 
+/** An app window with a bar, a sidebar and a body, drawn as the design system draws it. */
+const appWindow = (body: string, { bar = '', sidebar = '' } = {}) => `<style>
+  .a63-Window { --a63-surface-document: #fff; --a63-surface-sidebar: #f4f4f4; --a63-border-subtle: #ddd; width: 360px }
+  .a63-Window-title-bar { height: 40px; background: var(--a63-surface-sidebar) }
+  .a63-Window-sidebar { width: 100px; background: var(--a63-surface-sidebar); border-right: 1px solid var(--a63-border-subtle) }
+  .a63-Window-body { flex: 1; height: 300px; background: var(--a63-surface-document) }
+  .panes { display: flex; border-top: 1px solid var(--a63-border-subtle) }
+</style><div class="a63-Window" data-slot="window"><div class="a63-Window-title-bar" style="${bar}"></div><div class="panes"><div class="a63-Window-sidebar" style="${sidebar}"></div><div class="a63-Window-body">${body}</div></div></div>`
+const pane = (style: string) =>
+  `<div style="height: 270px"></div><div style="height: 30px; ${style}"></div>`
+
 type Case = { bad: string; good: string; name: string; options?: OpticalOptions }
 
 const CASES: Record<keyof typeof opticalRules, Case[]> = {
@@ -163,6 +174,39 @@ const CASES: Record<keyof typeof opticalRules, Case[]> = {
       good: `<div data-slot="window" style="position: absolute; left: 10px; top: 20px; width: 300px; height: 400px; border: 1px solid #999"></div><div role="alertdialog" style="position: fixed; left: 60px; top: 90px; width: 200px; border: 1px solid #999">Empty the bin?</div>`,
     },
   ],
+  window: [
+    {
+      name: 'a status bar on a ground of its own',
+      bad: appWindow(pane('background: #e8e8e8; border-top: 1px solid var(--a63-border-subtle)')),
+      good: appWindow(
+        pane(
+          'background: var(--a63-surface-sidebar); border-top: 1px solid var(--a63-border-subtle)'
+        )
+      ),
+    },
+    {
+      name: 'a line in another colour',
+      bad: appWindow(pane('border-top: 1px solid #999')),
+      good: appWindow(pane('border-top: 1px solid var(--a63-border-subtle)')),
+    },
+    {
+      name: 'a pane on the other ground with no line',
+      bad: appWindow(pane('background: var(--a63-surface-sidebar)')),
+      good: appWindow(pane('background: var(--a63-surface-document)')),
+    },
+    {
+      name: 'a second line beside the sidebar',
+      bad: appWindow(
+        '<div style="height: 300px; border-left: 1px solid var(--a63-border-subtle)"></div>'
+      ),
+      good: appWindow('<div style="height: 300px"></div>'),
+    },
+    {
+      name: 'a sidebar an app gives its own fill',
+      bad: appWindow('', { sidebar: 'background: #eef' }),
+      good: appWindow('', { bar: 'background: #008' }),
+    },
+  ],
   foreign: [
     {
       name: 'a native select in a screen of the design system',
@@ -189,6 +233,9 @@ for (const [rule, cases] of Object.entries(CASES))
 test('leaves alone what is a choice', async ({ page }) => {
   const choices = {
     'the name under a tile, almost as wide as the tile': `<main>${lines}<div style="width: 80px; display: flex; flex-direction: column; align-items: center"><button style="width: 100%; height: 40px; background: #ddd" aria-label="Dark mode"></button><span><i style="display: inline-block; width: 6px"></i>Dark mode</span></div></main>`,
+    'a chosen row as wide as its window': appWindow(
+      '<ul style="list-style: none; padding: 0"><li style="height: 30px; background: #06c; border-bottom: 1px solid #999"></li></ul>'
+    ),
     'a centred empty state': `<main>${lines}<div style="text-align: center">No notes</div></main>`,
     'the plate of a chosen row, with its words on the edge': `<main>${lines}<button style="margin: 0 -8px; padding: 8px; background: #ddd; text-align: left">Desktop</button></main>`,
     'a list inside a list': `<main><ul style="list-style: none; padding: 0"><li>One</li><li>Two</li><li>Three<ul style="list-style: none; padding: 0 0 0 10px"><li>Four</li></ul></li></ul></main>`,

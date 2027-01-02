@@ -39,6 +39,7 @@ export type OpticalRule =
 | 'corner'
 | 'leading'
 | 'placed'
+| 'window'
 | 'foreign'
 
 // @public
