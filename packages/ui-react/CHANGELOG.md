@@ -1,5 +1,29 @@
 # @atom63/ui-react
 
+## 0.2.0-beta.85
+
+### Minor Changes
+
+- [#1168](https://github.com/atom63/atom63-design-system/pull/1168) [`a2880fa`](https://github.com/atom63/atom63-design-system/commit/a2880fad65fd4df657707486e0a983e0d3082e89) Thanks [@atom63](https://github.com/atom63)! - `Badge variant="overlay"`: a badge over a photo or video, such as a duration on a cover. It is dark with white text in light and dark mode, where the default badge turns light on a dark page. `glass` follows the mode, and its description no longer offers it for pictures.
+
+### Patch Changes
+
+- [#1172](https://github.com/atom63/atom63-design-system/pull/1172) [`3412d51`](https://github.com/atom63/atom63-design-system/commit/3412d511399a74cc5b63bc44c990081e0d3e64c0) Thanks [@atom63](https://github.com/atom63)! - `MediaLightbox`: after paging to another picture, closing puts the keyboard focus on the thumbnail the photo closed into, not on the one it opened from. The agent index has the new Lightbox docs page.
+
+- [#1169](https://github.com/atom63/atom63-design-system/pull/1169) [`2e49aa7`](https://github.com/atom63/atom63-design-system/commit/2e49aa7ce7ac71877f85099070d10fa440cc2f09) Thanks [@atom63](https://github.com/atom63)! - Shared code for the icons of Autocomplete, Combobox, ContextMenu and DropdownMenu, and for the HSL conversion behind image colours. Nothing looks or behaves differently.
+
+- [#1167](https://github.com/atom63/atom63-design-system/pull/1167) [`d742a49`](https://github.com/atom63/atom63-design-system/commit/d742a49892ccdb5ee100c27c0f88fedcb669359b) Thanks [@atom63](https://github.com/atom63)! - Six fixes:
+  
+  - `InformProvider` no longer breaks the page in a browser that blocks site data. Messages show as if none had been dismissed.
+  - `Chart` no longer crashes, or shows an empty tooltip, when its data shrinks while a category is being read.
+  - `DatePicker` in range mode starts a new range on the first press after opening, and reports it as `{ from, to: undefined }` until the second. An empty range submits an empty value instead of `/`.
+  - `FileDropzone` with a `name` puts dropped files in its file input, so the form submits them.
+  - `ScrollableList` with `draggable` lets the buttons and links inside be clicked.
+  - `Carousel` leaves the arrow keys to a field, slider or other control inside a slide that uses them. An `onKeyDown` handler can call `preventDefault()` to keep a key from changing the slide.
+- Updated dependencies [[`a2880fa`](https://github.com/atom63/atom63-design-system/commit/a2880fad65fd4df657707486e0a983e0d3082e89)]:
+  - @atom63/styles@0.1.0-beta.66
+  - @atom63/ui-foundation@0.2.0-beta.60
+
 ## 0.2.0-beta.84
 
 ### Minor Changes

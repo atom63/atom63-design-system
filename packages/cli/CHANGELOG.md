@@ -1,5 +1,15 @@
 # @atom63/cli
 
+## 0.1.0-beta.54
+
+### Patch Changes
+
+- [#1168](https://github.com/atom63/atom63-design-system/pull/1168) [`a2880fa`](https://github.com/atom63/atom63-design-system/commit/a2880fad65fd4df657707486e0a983e0d3082e89) Thanks [@atom63](https://github.com/atom63)! - `Badge variant="overlay"`: a badge over a photo or video, such as a duration on a cover. It is dark with white text in light and dark mode, where the default badge turns light on a dark page. `glass` follows the mode, and its description no longer offers it for pictures.
+
+- [#1172](https://github.com/atom63/atom63-design-system/pull/1172) [`3412d51`](https://github.com/atom63/atom63-design-system/commit/3412d511399a74cc5b63bc44c990081e0d3e64c0) Thanks [@atom63](https://github.com/atom63)! - `MediaLightbox`: after paging to another picture, closing puts the keyboard focus on the thumbnail the photo closed into, not on the one it opened from. The agent index has the new Lightbox docs page.
+
+- [#1170](https://github.com/atom63/atom63-design-system/pull/1170) [`5a6357d`](https://github.com/atom63/atom63-design-system/commit/5a6357d7fdde2b67cc6213cff2e40b66fe78aff2) Thanks [@atom63](https://github.com/atom63)! - The `window` rule of `atom63 optical` no longer takes the track of a classic scrollbar for a pane.
+
 ## 0.1.0-beta.53
 
 ### Patch Changes
