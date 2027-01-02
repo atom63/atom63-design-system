@@ -600,23 +600,32 @@ function TooltipSpecimen() {
   )
 }
 
-function RaiseToasts({ toasterId }: { toasterId: string }) {
+type ExternalToast = NonNullable<Parameters<typeof toast>[1]>
+
+const PLAIN_TOASTS = (options: (id: string) => ExternalToast) => {
+  toast('Moved to Trash', { ...options('plain'), action: { label: 'Undo', onClick: () => {} } })
+  toast.success('Invoice sent', options('success'))
+  toast.error('Could not save', options('error'))
+}
+
+const INVERSE_TOASTS = (options: (id: string) => ExternalToast) => {
+  const action = { label: 'Undo', onClick: () => {} }
+  toast('Moved to Trash', { ...options('plain'), action })
+  toast.success('Invoice sent', { ...options('success'), action })
+  toast('Update ready', { ...options('error'), action, description: 'Reload to get it.' })
+}
+
+function RaiseToasts({ raise, toasterId }: { raise: typeof PLAIN_TOASTS; toasterId: string }) {
   useEffect(() => {
-    const options = (id: string) => ({ duration: Infinity, id: `${toasterId}-${id}`, toasterId })
-    toast('Moved to Trash', {
-      ...options('plain'),
-      action: { label: 'Undo', onClick: () => {} },
-    })
-    toast.success('Invoice sent', options('success'))
-    toast.error('Could not save', options('error'))
+    raise(id => ({ duration: Infinity, id: `${toasterId}-${id}`, toasterId }))
     return () => {
       for (const id of ['plain', 'success', 'error']) toast.dismiss(`${toasterId}-${id}`)
     }
-  }, [toasterId])
+  }, [raise, toasterId])
   return null
 }
 
-function ToastSpecimen() {
+function ToastStage({ variant }: { variant?: 'inverse' }) {
   const id = useId()
   return (
     <OverlayStage height={220}>
@@ -629,10 +638,19 @@ function ToastSpecimen() {
         position="bottom-center"
         // Sonner's width is a fixed 356px, wider than a pane.
         style={{ '--width': 'calc(100% - 2 * var(--a63-spacing-item))' } as CSSProperties}
+        variant={variant}
       />
-      <RaiseToasts toasterId={id} />
+      <RaiseToasts raise={variant ? INVERSE_TOASTS : PLAIN_TOASTS} toasterId={id} />
     </OverlayStage>
   )
+}
+
+function ToastSpecimen() {
+  return <ToastStage />
+}
+
+function InverseToastSpecimen() {
+  return <ToastStage variant="inverse" />
 }
 
 const COMMAND_GROUPS = [
@@ -1127,6 +1145,7 @@ const groups: readonly ThemeSpecimenGroup[] = [
       { covers: ['popover'], label: 'Popover', Specimen: PopoverSpecimen },
       { covers: ['tooltip'], label: 'Tooltip', Specimen: TooltipSpecimen },
       { covers: ['toaster'], label: 'Toast', Specimen: ToastSpecimen },
+      { covers: ['toaster'], label: 'Toast, inverse', Specimen: InverseToastSpecimen },
     ],
   },
   {

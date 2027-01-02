@@ -46,3 +46,21 @@ those of a tile with its caption hidden.
   as their only answer to a finger. `"press": true` in the binding draws it under `:active` on a touchscreen.
 - Gotcha: a reset that clears a fill under `:hover` must stay outside the query when the rule it clears is outside it. A reviewer found
   the current row of `SidebarNavTree` with a second plate after a tap, in macOS and Windows.
+
+## Follow-up: the inverse toast's action again
+
+YZ, 2027-01-02, on the before and after picture: 「你不觉得改了后反而slop了吗」, 「而且不需要左边的那个x button，手动拖就能dismiss」 and
+「改后对其也出了问题 剧中问题」. From three drawn options YZ picked a capsule inside the pill, over a hairline split and a coloured word.
+
+- **Action:** a faint fill of the pill's text colour, 32px in a 40px pill, 4px from the end, the top and the bottom. Cancel has the same
+  shape and no fill. This replaces the words above.
+- **Close button:** gone for a pointer in the inverse variant only. It is on by default there and shows with keyboard focus, so a toast that
+  stays can still be closed: Alt+T, Tab, Enter.
+- **Dragging by mouse did not work.** Sonner gives a drag up when the page has a selection, and a mouse that starts on the words selects
+  them. The pill is `user-select: none`.
+- **Centring:** the boxes were level and the letters up to 1.6px high, because a browser rounds where it paints a line. Title,
+  description and button are trimmed to their capitals (`text-box`), which Firefox does not support yet; there they stay as they were.
+- **Why `atom63 optical` passed it:** no row of the theme review page showed an inverse toast, its `label` rule looked only at words after an
+  icon, and it reads boxes, where the same toast was 0.75px off. The page has the row now, the rule looks both ways, and
+  `apps/docs/visual/toast-ink.visual.ts` measures the painted letters in every theme. It fails on the old style.
+- Gotcha: a name such as `--a63-space-10` that no stylesheet declares drops the whole declaration without an error.

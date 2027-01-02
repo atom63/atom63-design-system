@@ -1,7 +1,7 @@
 {
   "$schema": "../../schema/recipe.schema.json",
   "component": "toaster",
-  "description": "How a toast looks in each variant and tone. A toast reads its fill, edge, text colour and corner from four slots, which Sonner paints. default is a card on the overlay surface: the overlay fill, a subtle border at the overlay width and style, the overlay radius, gloss, texture, backdrop and shadow, in primary text; its icon takes the status colour of its tone; with the status tint (Sonner’s richColors) a toned toast also lays the status tint of that colour over the overlay fill and mixes its status edge into the border, and so does its close button; its description reads in secondary text, its cancel is a muted button in primary text and its close button sits on the toast’s own fill and edge. inverse is a compact pill in the inverse colours (the neutral action and its foreground, no edge, the pill radius) at the subhead size, a tight step around and between. Every toast is in the app face, and its action button rounds at the control radius; an inverse toast’s action and cancel are words in the pill’s own text, with no fill at rest, and its close button is drawn from the same two colours. The web renderer prints it as the custom properties and rules of toaster.css and, for what Sonner’s unlayered sheet paints on the toast, as the inline style in toaster-style.ts; toaster.native.css holds the pill’s width and placement, the icon order and alignment, the focus ring, the touch targets, the button rows, the buttons’ hover and press and the status word.",
+  "description": "How a toast looks in each variant and tone. A toast reads its fill, edge, text colour and corner from four slots, which Sonner paints. default is a card on the overlay surface: the overlay fill, a subtle border at the overlay width and style, the overlay radius, gloss, texture, backdrop and shadow, in primary text; its icon takes the status colour of its tone; with the status tint (Sonner’s richColors) a toned toast also lays the status tint of that colour over the overlay fill and mixes its status edge into the border, and so does its close button; its description reads in secondary text, its cancel is a muted button in primary text and its close button sits on the toast’s own fill and edge. inverse is a compact capsule in the inverse colours (the neutral action and its foreground, no edge, a corner of half its one-line height) at the subhead size. Every toast is in the app face, and its action button rounds at the control radius; an inverse toast’s action is a small capsule with a faint fill of the toast’s own text, its cancel the same shape with no fill, and its close button is drawn from the same two colours. The web renderer prints it as the custom properties and rules of toaster.css and, for what Sonner’s unlayered sheet paints on the toast, as the inline style in toaster-style.ts; toaster.native.css holds the pill’s width and placement, the icon order and alignment, the focus ring, the touch targets, the button rows, the buttons’ hover and press and the status word.",
   "axes": ["variant", "tone", "tint"],
   "axisDefaults": {
     "tone": "neutral",
@@ -102,7 +102,7 @@
       }
     },
     {
-      "description": "inverse: a compact pill in the inverse colours (the neutral action and its foreground, no edge, the pill radius) at the subhead size, a tight step around and between.",
+      "description": "inverse: a compact capsule in the inverse colours (the neutral action and its foreground, no edge) at the subhead size. Its corner is half the height of one line, so a toast of one line is a capsule and one with a description keeps the same corner. The space above and below stands on the message (toaster.native.css), so a button can lie closer to the edge.",
       "part": "toast",
       "when": {
         "variant": "inverse"
@@ -118,7 +118,15 @@
           "var": "--a63-action-neutral-foreground"
         },
         "radius": {
-          "var": "--radius-pill"
+          "fn": "min",
+          "args": [
+            {
+              "var": "--radius-pill"
+            },
+            {
+              "var": "--a63-space-5"
+            }
+          ]
         }
       },
       "properties": {
@@ -129,7 +137,7 @@
           "var": "--a63-space-2"
         },
         "padding-block": {
-          "var": "--a63-space-2"
+          "var": "--a63-space-1"
         },
         "padding-inline": {
           "var": "--a63-space-4"
@@ -703,14 +711,31 @@
       }
     },
     {
-      "description": "An inverse toast’s action is words, not a second solid: no fill, the pill’s own text at the message’s size and line, so the two share a baseline, a step heavier, so it stays under the page’s main action. Its plate under the pointer takes the pill’s corner.",
+      "description": "An inverse toast’s action is a small capsule in the capsule: a faint fill of the toast’s own text, so it reads as a button and stays under the page’s main action, and the message’s size and weight.",
       "part": "action",
       "when": {
         "variant": "inverse"
       },
       "properties": {
         "background-color": {
-          "keyword": "transparent"
+          "mix": {
+            "space": "oklab",
+            "stops": [
+              {
+                "color": {
+                  "ref": "toaster.foreground"
+                },
+                "weight": {
+                  "var": "--a63-mix-tone-fill"
+                }
+              },
+              {
+                "color": {
+                  "ref": "toaster.background"
+                }
+              }
+            ]
+          }
         },
         "border-radius": {
           "ref": "toaster.radius"
@@ -722,13 +747,13 @@
           "var": "--a63-type-subhead-font-size"
         },
         "font-weight": {
-          "var": "--font-weight-semibold"
+          "var": "--font-weight-medium"
         },
         "line-height": 1.5
       }
     },
     {
-      "description": "An inverse toast’s cancel: like the action, in the softened text.",
+      "description": "An inverse toast’s cancel: the action’s shape with no fill at rest, in the softened text.",
       "part": "cancel",
       "when": {
         "variant": "inverse"
@@ -760,7 +785,7 @@
       }
     },
     {
-      "description": "An inverse toast’s close button sits on the pill’s own fill, its edge mixed from the pill’s text.",
+      "description": "An inverse toast’s close button sits on the pill’s own fill, its edge mixed from the pill’s text, while the keyboard is on it (toaster.native.css).",
       "part": "close-button",
       "when": {
         "variant": "inverse"
