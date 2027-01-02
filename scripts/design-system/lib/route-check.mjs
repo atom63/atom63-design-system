@@ -114,10 +114,10 @@ function measureDeadScroll(tolerance) {
 }
 
 /**
- * Runs in the page. Waits until every animation that ends has ended, for at
- * most 3 s. axe reads a text halfway through its fade as low contrast, and on
- * a busy runner the table of contents trigger can still be swapping its label
- * when the fixed delay is over.
+ * Runs in the page. Waits until no animation that ends has run for 250 ms, for
+ * at most 3 s. axe reads a text halfway through its fade as low contrast, and on
+ * a busy runner the table of contents trigger can still be swapping its label,
+ * or only be about to start, when the fixed delay is over.
  */
 async function settleAnimations() {
   const deadline = performance.now() + 3000
@@ -129,8 +129,10 @@ async function settleAnimations() {
           animation.playState === 'running' &&
           Number.isFinite(animation.effect?.getComputedTiming().endTime)
       )
-  while (running() && performance.now() < deadline) {
+  let quietSince = performance.now()
+  while (performance.now() - quietSince < 250 && performance.now() < deadline) {
     await new Promise(resolve => setTimeout(resolve, 50))
+    if (running()) quietSince = performance.now()
   }
 }
 

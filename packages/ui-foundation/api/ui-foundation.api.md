@@ -358,9 +358,9 @@ export const badgeContract: {
     semanticVariants: readonly ["error", "info", "success", "warning"];
     sizes: readonly ["sm", "md", "lg"];
     slots: readonly ["badge", "badge-dot"];
-    solidVariants: readonly ["default", "primary", "secondary", "destructive", "outline", "glass", "muted", "accent"];
+    solidVariants: readonly ["default", "primary", "secondary", "destructive", "outline", "glass", "overlay", "muted", "accent"];
     states: readonly ["rest", "interactive", "disabled", "focus-visible"];
-    variants: readonly ["default", "primary", "secondary", "destructive", "outline", "glass", "muted", "accent", "error", "info", "success", "warning", "red", "orange", "amber", "yellow", "lime", "green", "emerald", "teal", "cyan", "sky", "blue", "indigo", "violet", "purple", "fuchsia", "pink", "rose", "neutral"];
+    variants: readonly ["default", "primary", "secondary", "destructive", "outline", "glass", "overlay", "muted", "accent", "error", "info", "success", "warning", "red", "orange", "amber", "yellow", "lime", "green", "emerald", "teal", "cyan", "sky", "blue", "indigo", "violet", "purple", "fuchsia", "pink", "rose", "neutral"];
     visualArchetypes: readonly ["marker"];
 };
 

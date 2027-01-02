@@ -16,6 +16,7 @@ export const badgeSolidVariants = [
   'destructive',
   'outline',
   'glass',
+  'overlay',
   'muted',
   'accent',
 ] as const

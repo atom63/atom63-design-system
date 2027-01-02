@@ -64,3 +64,9 @@ YZ, 2027-01-02, on the before and after picture: 「你不觉得改了后反而s
   icon, and it reads boxes, where the same toast was 0.75px off. The page has the row now, the rule looks both ways, and
   `apps/docs/visual/toast-ink.visual.ts` measures the painted letters in every theme. It fails on the old style.
 - Gotcha: a name such as `--a63-space-10` that no stylesheet declares drops the whole declaration without an error.
+
+## Follow-up: a badge on a cover
+
+The same app reported that the mark on a video cover turns light in dark mode. It puts a default `Badge` in `MediaTile`'s `corner`, and the
+default follows the mode. The system had no badge for pictures: `glass` was described as one, but it follows the mode too, and our own
+story drew its duration by hand. `Badge variant="overlay"` takes the on-media tokens, named after `Button`'s `overlay`.
