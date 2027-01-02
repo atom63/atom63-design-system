@@ -10,6 +10,7 @@ import { Autocomplete as AutocompletePrimitive } from '@base-ui/react/autocomple
 import type * as React from 'react'
 
 import { cn } from '../../lib/cn'
+import { ChevronsUpDownIcon, CloseIcon } from '../../lib/icons'
 import { useUILabels } from '../../labels'
 import { menuToneAttribute } from '../../lib/menu-tone'
 import { InputGroupButton } from '../input/input-group'
@@ -32,34 +33,6 @@ import { ScrollArea } from '../scroll-area/scroll-area'
  */
 
 export const Autocomplete: typeof AutocompletePrimitive.Root = AutocompletePrimitive.Root
-
-function ChevronsUpDownIcon() {
-  return (
-    <svg aria-hidden fill="none" height="16" viewBox="0 0 16 16" width="16">
-      <path
-        d="M5 6.5 8 3.5 11 6.5M5 9.5l3 3 3-3"
-        stroke="currentColor"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        strokeWidth="1.5"
-      />
-    </svg>
-  )
-}
-
-function CloseIcon() {
-  return (
-    <svg aria-hidden fill="none" height="16" viewBox="0 0 16 16" width="16">
-      <path
-        d="m4 4 8 8M12 4l-8 8"
-        stroke="currentColor"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        strokeWidth="1.5"
-      />
-    </svg>
-  )
-}
 
 export interface AutocompleteInputProps extends Omit<AutocompletePrimitive.Input.Props, 'size'> {
   showTrigger?: boolean
