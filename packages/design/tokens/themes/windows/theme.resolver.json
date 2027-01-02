@@ -21,7 +21,10 @@
                 },
                 "inset": {
                   "$type": "dimension",
-                  "$value": { "value": 0, "unit": "px" }
+                  "$value": {
+                    "value": 0,
+                    "unit": "px"
+                  }
                 }
               },
               "shadow": {
@@ -756,11 +759,6 @@
               "radius": {
                 "$type": "dimension",
                 "$value": "{radius.md}"
-              },
-              "background": {
-                "$type": "color",
-                "$value": "{a63.surface.sidebar}",
-                "$description": "A window lies on the ground that stands for Mica; its content brings the lighter layer."
               }
             },
             "dialog": {

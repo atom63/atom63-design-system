@@ -3716,7 +3716,7 @@ export const themeRegistry: readonly [{
     }, {
         readonly lever: "paint";
         readonly note: "Its own page and panel greys per mode, grey-white gel bars with the front tab in the brand’s gel, flat badges, solid brand menu rows and yellow tooltips.";
-        readonly tokens: 88;
+        readonly tokens: 89;
     }, {
         readonly lever: "edge";
         readonly note: "Surfaces drop their border and keep the gel shadow alone.";
@@ -3760,7 +3760,7 @@ export const themeRegistry: readonly [{
     }, {
         readonly lever: "edge";
         readonly note: "Controls have no border; a field and a menu’s groups have one hairline.";
-        readonly tokens: 26;
+        readonly tokens: 25;
     }, {
         readonly lever: "corner";
         readonly note: "Small corners on controls, rounder ones on menus and rounder still on windows; a selected cell fills its bar.";
@@ -3792,7 +3792,7 @@ export const themeRegistry: readonly [{
     readonly levers: readonly [{
         readonly lever: "edge";
         readonly note: "Every edge is a bevel of one-pixel lines, light on the top and left. It is the one boundary, so controls and surfaces have no border.";
-        readonly tokens: 45;
+        readonly tokens: 46;
     }, {
         readonly lever: "depth";
         readonly note: "Raised can be pressed, sunken can be filled in, windows are raised from the outside. Nothing casts a soft or offset shadow.";
@@ -3844,7 +3844,7 @@ export const themeRegistry: readonly [{
     }, {
         readonly lever: "edge";
         readonly note: "Single lines in the brand colour, close to the text in strength.";
-        readonly tokens: 17;
+        readonly tokens: 18;
     }, {
         readonly lever: "material";
         readonly note: "A faint scanline texture on surfaces and overlays, and no gloss.";
@@ -3888,7 +3888,7 @@ export const themeRegistry: readonly [{
     }, {
         readonly lever: "paint";
         readonly note: "Cards and controls are a step lighter than the soft grey ground; the accent is a deep blue in light mode and a bright one with black text in dark.";
-        readonly tokens: 85;
+        readonly tokens: 84;
     }, {
         readonly lever: "depth";
         readonly note: "Menus cast a short shadow and windows a long one; what is on the page stays flat.";

@@ -10416,6 +10416,13 @@
               }
             },
             "control": {
+              "well": {
+                "background-sidebar": {
+                  "$type": "color",
+                  "$value": "{a63.control.well.background-deep}",
+                  "$description": "Aqua's dark panel and muted surfaces are one step apart, too close to part a well from the sidebar, so the well sinks below it."
+                }
+              },
               "shadow": {
                 "$root": {
                   "$type": "shadow",

@@ -292,6 +292,8 @@
     --a63-window-tools-background: var(--a63-surface-panel);
     /* On a phone the bar shows around each plate, wider than the room around the icon on it. */
     --a63-window-phone-tools-height: 32px;
+    /* The filled title bar is an edge of its own, so no line follows it. */
+    --a63-window-toolbar-border-color: transparent;
     /* A push button: white and black outside, pale grey and mid grey inside, a pixel each. */
     --retro-bevel-raised:
       inset 1px 1px 0 var(--retro-bevel-light), inset -1px -1px 0 var(--retro-bevel-dark),

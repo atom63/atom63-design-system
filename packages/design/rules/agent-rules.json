@@ -118,6 +118,12 @@
       "unchecked": "it is a step of the work, not a fact of the source. `atom63 optical` measures what can be measured in the rendered page, and `docs-visual` runs the same rules on the theme review page."
     },
     {
+      "id": "window-grounds",
+      "rule": "An app window has two grounds and one line, and `Window` draws both. What the window shows lies on `--a63-surface-document`, the way around it on `--a63-surface-sidebar`, and every seam is one `--a63-border-subtle` hairline. Never give `WindowTitleBar`, `WindowMenubar`, `WindowSidebar` or `WindowBody` a background or a border in an app. A pane of your own (a status bar, a list beside its detail) stays clear or takes one of the two grounds, with one such hairline where it meets the other.",
+      "why": "Each app that picks its own fill and border puts a line at one seam, none at the next and two at a third, in greys that almost match. Side by side the windows stop looking like one system.",
+      "unchecked": "the seams meet at render time. The `window` rule of `atom63 optical` measures them in a running app, and `docs-visual` on the theme review page."
+    },
+    {
       "id": "nested-radius",
       "rule": "Nest corners: a surface close inside a rounded one takes a smaller radius step, never a larger one. A Card steps down by itself inside a Dialog, Sheet, Drawer, Popover or FramePanel; in a panel you draw, pass it `nested`.",
       "why": "Corners that share a frame are read together: a card rounder than its panel looks like a pill dropped into a box, and a short one turns into a pill.",
