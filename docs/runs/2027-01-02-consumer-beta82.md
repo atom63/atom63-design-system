@@ -12,7 +12,7 @@ Styles beta.64 and ui-react beta.82, the release with the hover plate, taken int
 | review-kit | harness #202 | beta.79 | merged |
 | creative board | atom63-creative #524 | beta.79 | merged |
 | swipefile review | swipefile #12 | beta.79 | merged |
-| OS63 | os63 #60 | beta.80 | green, waits for YZ |
+| OS63 | os63 #60 | beta.80 | merged, on YZ's card tap 「上线」 |
 
 - At rest atom63.io looks the same as before.
 - OS63 in the macOS look changes in two places: in dark Settings the chosen card is lighter than its tray, where it read as a hole,
@@ -31,5 +31,4 @@ Styles beta.64 and ui-react beta.82, the release with the hover plate, taken int
 
 ## Open
 
-- os63 #60.
 - tailboard is upgraded by its own project, and atom63-learn is paused.
