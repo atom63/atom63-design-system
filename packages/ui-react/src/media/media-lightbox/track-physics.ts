@@ -52,6 +52,16 @@ export function rubberBand(overshoot: number, dimension: number): number {
   return (1 - 1 / ((overshoot * RUBBER_BAND_COEFFICIENT) / dimension + 1)) * dimension
 }
 
+/** The pull that `rubberBand` draws as `moved` pixels: its inverse. */
+export function stretchFor(moved: number, dimension: number): number {
+  if (moved <= 0 || dimension <= 0) {
+    return 0
+  }
+  // The band only ever approaches `dimension`; short of it the pull is finite.
+  const reached = Math.min(moved, dimension * 0.95)
+  return (reached * dimension) / (RUBBER_BAND_COEFFICIENT * (dimension - reached))
+}
+
 /**
  * Applies edge resistance to a raw position: inside `[0, lastIndex]` the
  * track follows the pointer exactly, and past either end it stretches.
