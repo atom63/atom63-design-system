@@ -1,6 +1,6 @@
 {
   "name": "@atom63/agent",
-  "version": "0.3.0-beta.4",
+  "version": "0.3.0-beta.5",
   "description": "A headless chat and agent runtime with React hooks. Bring your own transport and UI",
   "license": "MIT",
   "repository": {
