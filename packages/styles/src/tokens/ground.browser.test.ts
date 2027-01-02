@@ -9,6 +9,11 @@ import { themeIds } from '../test/themes'
  */
 
 const STEP = 0.02
+/*
+ * The least step a chip, a key cap or a track needs to show on the page with no border. macOS dark at 0.029 and
+ * Windows light at 0.015 did not; a dark step has to be wider, since it starts from so little light.
+ */
+const VISIBLE = { light: 0.025, dark: 0.045 }
 const AA_TEXT = 4.5
 const modes = ['light', 'dark'] as const
 const brands = ['blue', 'orange', 'green', 'pink', 'violet', 'rose'] as const
@@ -107,6 +112,19 @@ describe('ground', () => {
           ).toBeGreaterThanOrEqual(STEP)
           column.remove()
         }
+      })
+    }
+  }
+
+  // The looks of the two systems, whose page is a window's own grey. The other themes draw an edge.
+  for (const theme of ['macos', 'windows']) {
+    for (const mode of modes) {
+      it(`${theme} ${mode}: the muted fill shows on the page`, () => {
+        root().setAttribute('data-a63-theme', theme)
+        root().classList.add(mode)
+        const page = lightness(paint('--a63-surface-page', document.body))
+        const muted = lightness(paint('--a63-surface-muted', document.body))
+        expect(Math.abs(muted - page)).toBeGreaterThanOrEqual(VISIBLE[mode])
       })
     }
   }

@@ -5488,8 +5488,8 @@
               },
               "muted": {
                 "$type": "color",
-                "$value": "{surface.dark.3}",
-                "$description": "A step above the window’s own grey.",
+                "$value": "{surface.dark.4}",
+                "$description": "A clear step above the window’s own grey: the page, a panel and a control share that grey, so the muted fill alone draws a chip, a key cap or a track on any of them.",
                 "$extensions": {
                   "io.atom63.derive": {
                     "mix": {
@@ -5497,24 +5497,7 @@
                       "stops": [
                         {
                           "color": {
-                            "mix": {
-                              "space": "oklab",
-                              "stops": [
-                                {
-                                  "color": {
-                                    "ref": "surface.dark.3"
-                                  },
-                                  "weight": {
-                                    "dim": [65, "%"]
-                                  }
-                                },
-                                {
-                                  "color": {
-                                    "ref": "surface.dark.4"
-                                  }
-                                }
-                              ]
-                            }
+                            "ref": "surface.dark.4"
                           },
                           "weight": {
                             "calc": {
@@ -5620,7 +5603,7 @@
                                     "ref": "surface.dark.11"
                                   },
                                   "weight": {
-                                    "dim": [37, "%"]
+                                    "dim": [39, "%"]
                                   }
                                 },
                                 {
@@ -6107,6 +6090,37 @@
                         ]
                       }
                     }
+                  }
+                }
+              },
+              "card": {
+                "selected": {
+                  "background": {
+                    "$type": "color",
+                    "$value": "{surface.dark.12}",
+                    "$extensions": {
+                      "io.atom63.derive": {
+                        "mix": {
+                          "space": "oklab",
+                          "stops": [
+                            {
+                              "color": {
+                                "ref": "surface.dark.12"
+                              },
+                              "weight": {
+                                "dim": [14, "%"]
+                              }
+                            },
+                            {
+                              "color": {
+                                "keyword": "transparent"
+                              }
+                            }
+                          ]
+                        }
+                      }
+                    },
+                    "$description": "The chosen card is the lighter plate, as the front one on a Mac; the window’s own grey would read as a hole in the tray."
                   }
                 }
               }
@@ -8456,7 +8470,7 @@
               "field-font-size": {
                 "$type": "dimension",
                 "$value": "{a63.control.font-size.md}",
-                "$description": "22px beside 13px rows, a Mac’s first title size: a search starts here, so the field leads. It follows the type scale up to 24px.",
+                "$description": "22px beside 13px rows, a Mac’s first title size: a search starts here, so the field leads. It follows the type scale up to 24px. On a phone the screen’s width holds it back, so a sentence-long placeholder fits.",
                 "$extensions": {
                   "io.atom63.derive": {
                     "fn": "min",
@@ -8472,6 +8486,9 @@
                       },
                       {
                         "dim": [1.5, "rem"]
+                      },
+                      {
+                        "dim": [4.75, "vw"]
                       }
                     ]
                   }
@@ -8495,6 +8512,9 @@
                       },
                       {
                         "dim": [1.5, "rem"]
+                      },
+                      {
+                        "dim": [4.75, "vw"]
                       }
                     ]
                   }
