@@ -575,11 +575,20 @@
         "state": "hover"
       },
       "properties": {
-        "background-color": {
-          "var": "--sidebar-accent"
-        },
         "color": {
           "var": "--sidebar-accent-fg"
+        }
+      }
+    },
+    {
+      "description": "The plate behind its icon.",
+      "part": "group-action-plate",
+      "when": {
+        "state": "hover"
+      },
+      "properties": {
+        "background-color": {
+          "var": "--sidebar-accent"
         }
       }
     },
@@ -746,10 +755,34 @@
       }
     },
     {
-      "description": "A hovered, pressed or open row takes the sidebar plate.",
+      "description": "A hovered row takes the plate text.",
       "part": "menu-button",
       "when": {
-        "state": ["hover", "pressed", "open"]
+        "state": "hover"
+      },
+      "properties": {
+        "color": {
+          "var": "--sidebar-accent-fg"
+        }
+      }
+    },
+    {
+      "description": "The plate behind a hovered row.",
+      "part": "menu-button-plate",
+      "when": {
+        "state": "hover"
+      },
+      "properties": {
+        "background-color": {
+          "var": "--sidebar-accent"
+        }
+      }
+    },
+    {
+      "description": "A pressed or open row takes the sidebar plate.",
+      "part": "menu-button",
+      "when": {
+        "state": ["pressed", "open"]
       },
       "properties": {
         "background-color": {
@@ -757,6 +790,18 @@
         },
         "color": {
           "var": "--sidebar-accent-fg"
+        }
+      }
+    },
+    {
+      "description": "It fills the row itself, so the plate steps aside.",
+      "part": "menu-button-plate",
+      "when": {
+        "state": ["pressed", "open"]
+      },
+      "properties": {
+        "background-color": {
+          "keyword": "transparent"
         }
       }
     },
@@ -1137,11 +1182,20 @@
         "state": "hover"
       },
       "properties": {
-        "background-color": {
-          "var": "--sidebar-accent"
-        },
         "color": {
           "var": "--sidebar-accent-fg"
+        }
+      }
+    },
+    {
+      "description": "The plate behind its icon.",
+      "part": "menu-action-plate",
+      "when": {
+        "state": "hover"
+      },
+      "properties": {
+        "background-color": {
+          "var": "--sidebar-accent"
         }
       }
     },
@@ -1286,10 +1340,34 @@
       }
     },
     {
-      "description": "A hovered or pressed nested row takes the sidebar plate.",
+      "description": "A hovered nested row takes the plate text.",
       "part": "menu-sub-button",
       "when": {
-        "state": ["hover", "pressed"]
+        "state": "hover"
+      },
+      "properties": {
+        "color": {
+          "var": "--sidebar-accent-fg"
+        }
+      }
+    },
+    {
+      "description": "The plate behind a hovered nested row.",
+      "part": "menu-sub-button-plate",
+      "when": {
+        "state": "hover"
+      },
+      "properties": {
+        "background-color": {
+          "var": "--sidebar-accent"
+        }
+      }
+    },
+    {
+      "description": "A pressed nested row takes the sidebar plate.",
+      "part": "menu-sub-button",
+      "when": {
+        "state": "pressed"
       },
       "properties": {
         "background-color": {
@@ -1297,6 +1375,18 @@
         },
         "color": {
           "var": "--sidebar-accent-fg"
+        }
+      }
+    },
+    {
+      "description": "It fills the row itself, so the plate steps aside.",
+      "part": "menu-sub-button-plate",
+      "when": {
+        "state": "pressed"
+      },
+      "properties": {
+        "background-color": {
+          "keyword": "transparent"
         }
       }
     },

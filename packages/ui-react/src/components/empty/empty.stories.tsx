@@ -95,9 +95,9 @@ function expectToggleContrast(canvasElement: HTMLElement) {
 
 /* The canonical empty state: an icon chip, title, description + a primary CTA. */
 export const Playground: Story = {
-  render: () => (
+  render: ({ variant }) => (
     <div style={{ maxWidth: 420 }}>
-      <Empty>
+      <Empty variant={variant}>
         <EmptyHeader>
           <EmptyMedia variant="icon">
             <Inbox aria-hidden />
@@ -440,6 +440,26 @@ export const Endpoints: Story = {
         </UIProvider>
       ))}
     </div>
+  ),
+}
+
+/** `plain` has no box: for a page or a panel that holds nothing else. */
+export const Plain: Story = {
+  render: () => (
+    <Empty variant="plain">
+      <EmptyHeader>
+        <EmptyMedia variant="icon">
+          <Inbox aria-hidden />
+        </EmptyMedia>
+        <EmptyTitle>No messages</EmptyTitle>
+        <EmptyDescription>New ones show here as they arrive.</EmptyDescription>
+      </EmptyHeader>
+      <EmptyContent>
+        <Button size="sm" variant="outline">
+          Write one
+        </Button>
+      </EmptyContent>
+    </Empty>
   ),
 }
 

@@ -26,6 +26,10 @@
     --aqua-overlay-drop:
       0 12px 32px -8px color-mix(in oklch, black 30%, transparent),
       0 2px 8px -3px color-mix(in oklch, black 16%, transparent);
+    /* Still: the system this theme is drawn after does not grow its hover. */
+    --a63-control-hover-plate-scale: 1;
+    --a63-control-hover-plate-scale-row: 1;
+    --a63-control-hover-plate-inset: 0px;
     --a63-control-radius: var(--radius-md);
     --a63-control-focus-ring-width: 4px;
     --a63-control-shadow:

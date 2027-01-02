@@ -97,6 +97,12 @@
     --a63-control-focus-ring-color: var(--a63-focus-ring);
     --a63-control-feedback-duration: var(--a63-motion-control-feedback-duration);
     --a63-control-feedback-ease: var(--a63-motion-ease-standard);
+    /* Hover plate: the size a quiet control's hover fill grows from, such as a ghost Button's. 1 keeps it still, as a theme drawn after a system that does not move its hover sets. */
+    --a63-control-hover-plate-scale: 0.9;
+    /* The same for a row as wide as its list, which has less to grow. */
+    --a63-control-hover-plate-scale-row: 0.97;
+    /* How far the hover plate of a row joined to others in one card stays from the card's edge and the hairlines. 0 fills the row. */
+    --a63-control-hover-plate-inset: 4px;
     /* A gloss layer painted over the control fill (background-image). An empty list is none; a glossy theme sets a gradient, with its geometry in the derive tree. */
     --a63-control-gloss: none;
     /* A gloss reflection panel painted in the top of the control (the recipe's highlight part). An empty list is none: no reflection. Themes set a gradient (e.g. aqua's glass highlight). */

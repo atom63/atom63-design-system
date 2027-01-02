@@ -1,0 +1,101 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "component": "media-frame",
+  "intent": "Give one picture or video its own shape on the page before the file has loaded, as large as its column and a largest height allow.",
+  "usage": {
+    "summary": "MediaFrame holds one picture or video at its own ratio, as large as its width and a largest height allow, before the file has loaded.",
+    "when": "One picture or video of any shape shown large, when its ratio is known from data and its height has a limit.",
+    "whenNot": [
+      {
+        "case": "A picture people press or pick",
+        "use": "media-tile"
+      },
+      {
+        "case": "A picture at a fixed ratio in a grid or a card",
+        "instead": "Image from @atom63/ui-react/media"
+      },
+      {
+        "case": "Pictures looked at full screen",
+        "instead": "MediaLightbox from @atom63/ui-react/media-lightbox"
+      }
+    ],
+    "guidance": [
+      "Pass the ratio from the file's own width and height, kept with its address, so the box is right before the file arrives.",
+      "Give maxHeight in a length of the viewport or of a size container, such as 70svh or 100cqh; a percentage has nothing to measure.",
+      "The frame draws the corner, the edge and the ground, so the media inside needs none; an Image takes aspectRatio=\"fill\"."
+    ],
+    "related": ["media-tile", "carousel"]
+  },
+  "anatomy": {
+    "root": {
+      "role": "The box: it holds the ratio, clips the media to its corners and gives it a ground while it loads.",
+      "presence": "always"
+    },
+    "edge": {
+      "role": "The 1px hairline just inside the box, over the media, in place of an Image's own.",
+      "presence": "always"
+    }
+  },
+  "states": {
+    "precedence": ["rest"],
+    "values": {
+      "rest": {
+        "description": "The media, or the muted ground while it loads.",
+        "drawn": "base",
+        "required": true
+      }
+    }
+  },
+  "behavior": {
+    "fit": {
+      "description": "The box keeps the given ratio at every width, never passes its container's width or the largest height, and does not move when the file arrives.",
+      "states": ["rest"],
+      "outcomes": ["reserves-its-box", "stays-within-both-limits"]
+    }
+  },
+  "outcomes": {
+    "reserves-its-box": {
+      "kind": "shared",
+      "description": "The box has its final size from the ratio alone, with no file loaded.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/media-frame/media-frame.browser.test.tsx",
+          "name": "has its size before the file has loaded"
+        }
+      ]
+    },
+    "stays-within-both-limits": {
+      "kind": "shared",
+      "description": "The width and the largest height both hold, and the ratio with them.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/media-frame/media-frame.browser.test.tsx",
+          "name": "keeps the ratio within both limits"
+        }
+      ]
+    }
+  },
+  "motion": "none",
+  "contract": {
+    "maturity": "preview",
+    "lists": {
+      "slots": ["media-frame"],
+      "states": ["rest"],
+      "visualArchetypes": ["surface"]
+    },
+    "contract": {
+      "slots": {
+        "$ref": "#/lists/slots"
+      },
+      "states": {
+        "$ref": "#/lists/states"
+      },
+      "visualArchetypes": {
+        "$ref": "#/lists/visualArchetypes"
+      }
+    },
+    "description": "One media box: the ratio and the largest height are values of the picture at hand, not axes, so they are props of each renderer."
+  }
+}

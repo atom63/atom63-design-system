@@ -1,6 +1,7 @@
 import { AuthCard, SettingsSection, SettingsSwitchRow, StatRow } from '@atom63/templates'
 import {
   Accordion,
+  AccordionActions,
   AccordionContent,
   AccordionItem,
   AccordionTrigger,
@@ -732,6 +733,11 @@ function ItemSpecimen() {
         </AccordionItem>
         <AccordionItem value="b">
           <AccordionTrigger>Is it accessible?</AccordionTrigger>
+          <AccordionActions>
+            <Button size="sm" variant="outline">
+              Test
+            </Button>
+          </AccordionActions>
           <AccordionContent>Yes.</AccordionContent>
         </AccordionItem>
       </Accordion>
@@ -885,20 +891,24 @@ function ProgressSpecimen() {
 
 function EmptySpecimen() {
   return (
-    <Empty>
-      <EmptyHeader>
-        <EmptyMedia variant="icon">
-          <Inbox aria-hidden />
-        </EmptyMedia>
-        <EmptyTitle>No projects yet</EmptyTitle>
-        <EmptyDescription>Create one to see it here.</EmptyDescription>
-      </EmptyHeader>
-      <EmptyContent>
-        <Button size="sm" variant="primary">
-          New project
-        </Button>
-      </EmptyContent>
-    </Empty>
+    <Stack>
+      {(['default', 'plain'] as const).map(variant => (
+        <Empty key={variant} variant={variant}>
+          <EmptyHeader>
+            <EmptyMedia variant="icon">
+              <Inbox aria-hidden />
+            </EmptyMedia>
+            <EmptyTitle>No projects yet</EmptyTitle>
+            <EmptyDescription>Create one to see it here.</EmptyDescription>
+          </EmptyHeader>
+          <EmptyContent>
+            <Button size="sm" variant={variant === 'plain' ? 'outline' : 'primary'}>
+              New project
+            </Button>
+          </EmptyContent>
+        </Empty>
+      ))}
+    </Stack>
   )
 }
 
@@ -1162,7 +1172,7 @@ const groups: readonly ThemeSpecimenGroup[] = [
           />
         ),
       },
-      { covers: ['empty'], label: 'Empty', Specimen: EmptySpecimen },
+      { covers: ['empty'], label: 'Empty, framed and plain', Specimen: EmptySpecimen },
     ],
   },
   {

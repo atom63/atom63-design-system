@@ -1,7 +1,7 @@
 {
   "$schema": "../../schema/recipe.schema.json",
   "component": "item",
-  "description": "How an Item row, its parts and its group look in each variant, size, tone and state: the value of each slot and, where a value is drawn straight onto a part, that property. A row is a large-cornered box with a transparent hairline edge, its title at body size and weight 500, its description and meta in secondary text. default draws no chrome, outline the subtle border, muted half the muted fill. A row that acts takes half the selected fill on hover and a focus ring (the focus colour on its edge, a half-strength outline); a selected or current row takes the selected fill and text, or the accent wash with tone accent, and tone destructive draws its title and icons in the danger text colour. md, sm and xs step the gap, the padding (block padding from the row contract) and, at xs, the type down to the control ramp. Media is transparent by default, an icon is sized at four units, an image is a small-cornered frame whose height steps with the row and whose aspect sets its width, and an icon with a hue is a filled tile in that category hue’s subtle pair. An inset group is one panel card with a hairline in light mode, or a muted card; its caption and note sit outside in secondary footnote text. The web renderer prints it as the custom properties and rules of item.css; item.native.css holds the layout, the group’s gaps and joined rows with their dividers and row heights, the floor of a row that acts, the stretched title link, the meta column, the unread mark, the disabled fade, the line heights, rows in a side surface or a menu, and forced colours.",
+  "description": "How an Item row, its parts and its group look in each variant, size, tone and state: the value of each slot and, where a value is drawn straight onto a part, that property. A row is a large-cornered box with a transparent hairline edge, its title at body size and weight 500, its description and meta in secondary text. default draws no chrome, outline the subtle border, muted half the muted fill. A row that acts takes half the selected fill on hover, on a plate behind its content, and a focus ring (the focus colour on its edge, a half-strength outline); a selected or current row takes the selected fill and text, or the accent wash with tone accent, and tone destructive draws its title and icons in the danger text colour. md, sm and xs step the gap, the padding (block padding from the row contract) and, at xs, the type down to the control ramp. Media is transparent by default, an icon is sized at four units, an image is a small-cornered frame whose height steps with the row and whose aspect sets its width, and an icon with a hue is a filled tile in that category hue’s subtle pair. An inset group is one panel card with a hairline in light mode, or a muted card; its caption and note sit outside in secondary footnote text. The web renderer prints it as the custom properties and rules of item.css; item.native.css holds the layout, the group’s gaps and joined rows with their dividers and row heights, the floor of a row that acts, the stretched title link, the meta column, the unread mark, the disabled fade, the line heights, rows in a side surface or a menu, and forced colours.",
   "axes": [
     "variant",
     "size",
@@ -35,34 +35,6 @@
         },
         "font-size": {
           "var": "--a63-control-font-size-md"
-        }
-      }
-    },
-    {
-      "description": "Hover on a row that acts: half the neutral selected fill, so a selected row stays visibly stronger than a hovered one.",
-      "when": {
-        "state": "hover"
-      },
-      "properties": {
-        "background-color": {
-          "mix": {
-            "space": "oklab",
-            "stops": [
-              {
-                "color": {
-                  "var": "--a63-selected-background"
-                },
-                "weight": {
-                  "var": "--a63-mix-state-hover"
-                }
-              },
-              {
-                "color": {
-                  "keyword": "transparent"
-                }
-              }
-            ]
-          }
         }
       }
     },
@@ -231,6 +203,47 @@
         },
         "color": {
           "var": "--a63-selected-accent-foreground"
+        }
+      }
+    },
+    {
+      "description": "Hover on a row that acts: half the neutral selected fill, so a selected row stays visibly stronger than a hovered one.",
+      "part": "plate",
+      "when": {
+        "state": "hover"
+      },
+      "properties": {
+        "background-color": {
+          "mix": {
+            "space": "oklab",
+            "stops": [
+              {
+                "color": {
+                  "var": "--a63-selected-background"
+                },
+                "weight": {
+                  "var": "--a63-mix-state-hover"
+                }
+              },
+              {
+                "color": {
+                  "keyword": "transparent"
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "description": "A selected or current row keeps its own fill under the pointer, with no plate over it.",
+      "part": "plate",
+      "when": {
+        "state": ["selected", "current"]
+      },
+      "properties": {
+        "background-color": {
+          "keyword": "transparent"
         }
       }
     },

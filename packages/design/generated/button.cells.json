@@ -627,9 +627,12 @@
     },
     "ghost/md/default/neutral/-/hover": {
       "root": {
-        "property:background-color": ["oklch(0.94 0 none / 0.8)","oklch(0.32 0 none / 0.8)","oklch(0.94 0 none / 0.8)","oklch(0.32 0 none / 0.8)","oklch(0.94 0 none / 0.8)","oklch(0.32 0 none / 0.8)","oklch(0.94 0 none / 0.8)","oklch(0.32 0 none / 0.8)","oklch(0.9067 0 none)","oklch(0.4 0 none / 0.8)","oklch(0.9355 0.0396 227.62)","oklch(0.2768 0.0454 255.03)","oklch(0.2435 0 none / 0.04)","oklch(0.9491 0 none / 0.06)"],
+        "property:background-color": "oklch(0 0 none / 0)",
         "property:border-color": "oklch(0 0 none / 0)",
         "slot:shadow": ["0px 0px 0px 0px oklch(0 0 none / 0)","0px 0px 0px 0px oklch(0 0 none / 0)","0px 0px 0px 0px oklch(0 0 none / 0)","0px 0px 0px 0px oklch(0 0 none / 0)","0px 0px 0px 0px oklch(0 0 none / 0)","0px 0px 0px 0px oklch(0 0 none / 0)","0px 0px 0px 0px oklch(0 0 none / 0)","0px 0px 0px 0px oklch(0 0 none / 0)","inset 1px 1px 0px 0px oklch(1 0 none), inset -1px -1px 0px 0px oklch(0 0 none / 0.33)","inset 1px 1px 0px 0px oklch(1 0 none / 0.38), inset -1px -1px 0px 0px oklch(0 0 none / 0.36)","0px 0px 0px 0px oklch(0 0 none / 0)","0px 0px 0px 0px oklch(0 0 none / 0)","0px 0px 0px 0px oklch(0 0 none / 0)","0px 0px 0px 0px oklch(0 0 none / 0)"]
+      },
+      "plate": {
+        "property:background-color": ["oklch(0.94 0 none / 0.8)","oklch(0.32 0 none / 0.8)","oklch(0.94 0 none / 0.8)","oklch(0.32 0 none / 0.8)","oklch(0.94 0 none / 0.8)","oklch(0.32 0 none / 0.8)","oklch(0.94 0 none / 0.8)","oklch(0.32 0 none / 0.8)","oklch(0.9067 0 none)","oklch(0.4 0 none / 0.8)","oklch(0.9355 0.0396 227.62)","oklch(0.2768 0.0454 255.03)","oklch(0.2435 0 none / 0.04)","oklch(0.9491 0 none / 0.06)"]
       }
     },
     "ghost/md/default/neutral/-/focus-visible": {},
@@ -983,11 +986,14 @@
     },
     "ghost/md/default/muted/-/hover": {
       "root": {
-        "property:background-color": ["oklch(0.94 0 none / 0.8)","oklch(0.32 0 none / 0.8)","oklch(0.94 0 none / 0.8)","oklch(0.32 0 none / 0.8)","oklch(0.94 0 none / 0.8)","oklch(0.32 0 none / 0.8)","oklch(0.94 0 none / 0.8)","oklch(0.32 0 none / 0.8)","oklch(0.9067 0 none)","oklch(0.4 0 none / 0.8)","oklch(0.9355 0.0396 227.62)","oklch(0.2768 0.0454 255.03)","oklch(0.2435 0 none / 0.04)","oklch(0.9491 0 none / 0.06)"],
+        "property:background-color": "oklch(0 0 none / 0)",
         "property:border-color": "oklch(0 0 none / 0)",
         "slot:foreground": ["oklch(0.2435 0 none)","oklch(0.9491 0 none)","oklch(0.2435 0 none)","oklch(0.9491 0 none)","oklch(0.1827 0 none)","oklch(0.9695 0 none)","oklch(0.1461 0 none)","oklch(0.9847 0 none)","oklch(0.2435 0 none)","oklch(0.9491 0 none)","oklch(0.2016 0.0896 261.44)","oklch(0.9308 0.0424 229.08)","oklch(0.2046 0 none)","oklch(0.9949 0 none)"],
         "slot:loading-foreground": ["oklch(0.2435 0 none)","oklch(0.9491 0 none)","oklch(0.2435 0 none)","oklch(0.9491 0 none)","oklch(0.1827 0 none)","oklch(0.9695 0 none)","oklch(0.1461 0 none)","oklch(0.9847 0 none)","oklch(0.2435 0 none)","oklch(0.9491 0 none)","oklch(0.2016 0.0896 261.44)","oklch(0.9308 0.0424 229.08)","oklch(0.2046 0 none)","oklch(0.9949 0 none)"],
         "slot:shadow": ["0px 0px 0px 0px oklch(0 0 none / 0)","0px 0px 0px 0px oklch(0 0 none / 0)","0px 0px 0px 0px oklch(0 0 none / 0)","0px 0px 0px 0px oklch(0 0 none / 0)","0px 0px 0px 0px oklch(0 0 none / 0)","0px 0px 0px 0px oklch(0 0 none / 0)","0px 0px 0px 0px oklch(0 0 none / 0)","0px 0px 0px 0px oklch(0 0 none / 0)","inset 1px 1px 0px 0px oklch(1 0 none), inset -1px -1px 0px 0px oklch(0 0 none / 0.33)","inset 1px 1px 0px 0px oklch(1 0 none / 0.38), inset -1px -1px 0px 0px oklch(0 0 none / 0.36)","0px 0px 0px 0px oklch(0 0 none / 0)","0px 0px 0px 0px oklch(0 0 none / 0)","0px 0px 0px 0px oklch(0 0 none / 0)","0px 0px 0px 0px oklch(0 0 none / 0)"]
+      },
+      "plate": {
+        "property:background-color": ["oklch(0.94 0 none / 0.8)","oklch(0.32 0 none / 0.8)","oklch(0.94 0 none / 0.8)","oklch(0.32 0 none / 0.8)","oklch(0.94 0 none / 0.8)","oklch(0.32 0 none / 0.8)","oklch(0.94 0 none / 0.8)","oklch(0.32 0 none / 0.8)","oklch(0.9067 0 none)","oklch(0.4 0 none / 0.8)","oklch(0.9355 0.0396 227.62)","oklch(0.2768 0.0454 255.03)","oklch(0.2435 0 none / 0.04)","oklch(0.9491 0 none / 0.06)"]
       }
     },
     "ghost/md/default/muted/-/focus-visible": {

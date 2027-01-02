@@ -7,6 +7,7 @@
   "slotPrefix": "--button-",
   "parts": {
     "root": "",
+    "plate": "::after",
     "label": " .a63-Button-label"
   },
   "axes": {

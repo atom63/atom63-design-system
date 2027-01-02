@@ -47,6 +47,11 @@
       "role": "One row, a link or button when it acts.",
       "presence": "always"
     },
+    "plate": {
+      "role": "The hover fill behind the content, which fades in and grows from just under its size under the pointer.",
+      "presence": "state",
+      "states": ["hover"]
+    },
     "glyph": {
       "role": "An icon anywhere in the row, which a destructive row draws in the danger colour.",
       "presence": "optional"
@@ -182,7 +187,7 @@
   },
   "motion": {
     "hover-feedback": {
-      "description": "An interactive row eases its fill as the pointer moves over it.",
+      "description": "The plate fades in and grows to its full size under the pointer, and goes back the same way; the content stays still. Under reduced motion it only fades.",
       "states": ["hover"],
       "duration": {
         "ref": "a63.motion.control.feedback.duration"

@@ -99,6 +99,7 @@ async function draw(id: string): Promise<Drawn> {
       'group-description': note,
       separator,
     },
+    pseudos: { plate: { element: root, pseudo: '::after' } },
     probes,
   }
 }

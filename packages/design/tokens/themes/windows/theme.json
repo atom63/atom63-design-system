@@ -12,6 +12,7 @@
     "corner": "Small on controls (4px) and larger (8px) on cards, windows, menus and dialogs.",
     "focus": "A solid 2px rectangle, black on light and white on dark, or in the brand’s colour for a brand other than blue.",
     "type": "The reader’s own Segoe UI Variable, with control labels in regular weight.",
-    "size": "A switch has a small knob that grows a little when held, and a progress bar is a 3px line."
+    "size": "A switch has a small knob that grows a little when held, and a progress bar is a 3px line.",
+    "motion": "Hover fills in place: nothing grows under the pointer."
   }
 }

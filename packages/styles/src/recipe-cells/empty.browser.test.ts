@@ -7,7 +7,7 @@ import { checkCells, host, type Drawn } from './cells'
 
 /** The Empty as the web binding draws a cell: every part, the error box open. */
 function draw(id: string): Promise<Drawn> {
-  const [mediaVariant] = id.split('/')
+  const [variant, mediaVariant] = id.split('/')
   const part = (tag: string, name: string, slot: string) => {
     const element = document.createElement(tag)
     element.className = `a63-Empty${name ? `-${name}` : ''}`
@@ -15,6 +15,7 @@ function draw(id: string): Promise<Drawn> {
     return element
   }
   const root = part('div', '', '')
+  root.dataset.variant = variant
   const header = part('div', 'header', 'header')
   const icon = part('div', 'media', 'icon')
   icon.dataset.variant = mediaVariant

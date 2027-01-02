@@ -4,9 +4,11 @@
 
 import type { VisualArchetypeId } from '../../visual-archetypes'
 
-// Empty is a composed low-emphasis state surface. EmptyMedia carries its only variant axis;
-// EmptyErrorDetail adds a disclosure action inside that surface.
+// Empty is a composed low-emphasis state surface. variant (default/plain, data-variant) draws its
+// dashed frame or none; EmptyMedia carries its own variant axis; EmptyErrorDetail adds a disclosure
+// action inside that surface.
 
+export const emptyVariants = ['default', 'plain'] as const
 export const emptyMediaVariants = ['default', 'icon'] as const
 export const emptySlots = [
   'empty',
@@ -27,12 +29,15 @@ export const emptyVisualArchetypes = [
   'action',
 ] as const satisfies readonly VisualArchetypeId[]
 
+export type EmptyVariant = (typeof emptyVariants)[number]
 export type EmptyMediaVariant = (typeof emptyMediaVariants)[number]
 export type EmptySlot = (typeof emptySlots)[number]
 export type EmptyState = (typeof emptyStates)[number]
 export type EmptyVisualArchetype = (typeof emptyVisualArchetypes)[number]
 
 export interface EmptyContract {
+  defaultVariant: EmptyVariant
+  variants: readonly EmptyVariant[]
   defaultMediaVariant: EmptyMediaVariant
   mediaVariants: readonly EmptyMediaVariant[]
   slots: readonly EmptySlot[]
@@ -41,6 +46,8 @@ export interface EmptyContract {
 }
 
 export const emptyContract = {
+  defaultVariant: 'default',
+  variants: emptyVariants,
   defaultMediaVariant: 'default',
   mediaVariants: emptyMediaVariants,
   slots: emptySlots,

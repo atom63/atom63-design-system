@@ -53,7 +53,7 @@
       "presence": "optional"
     },
     "back": {
-      "role": "The link back to the parent page, with its name.",
+      "role": "The link back to the parent page, with its name; the hover plate behind it grows from just under its size.",
       "presence": "optional"
     }
   },

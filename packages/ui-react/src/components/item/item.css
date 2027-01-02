@@ -46,13 +46,29 @@
   pointer-events: none;
 }
 
+/* A joined row's plate keeps clear of the card's edge and the hairlines, its corner concentric
+   with the card's. In a theme whose plate fills the row it is square, and the card cuts it. */
+.a63-ItemGroup[data-variant='inset'] > .a63-Item::after,
+.a63-ItemGroup[data-variant='inset'] > .a63-ItemGroup-entry > .a63-Item::after {
+  inset: calc(var(--a63-control-hover-plate-inset) - var(--a63-control-border-width));
+  border-radius: clamp(
+    0px,
+    calc(var(--a63-inset-group-radius, var(--radius-lg)) - var(--a63-control-hover-plate-inset)),
+    calc(var(--a63-control-hover-plate-inset) * 99)
+  );
+}
+
 /* surface="muted": a row's hover (half the muted fill) would vanish on the grey
    card, so it darkens the card's own fill instead. */
 .a63-ItemGroup[data-variant='inset'][data-surface='muted']
-  > :where(a, button, [role='button'], [role='link']).a63-Item:hover,
+  > :where(a, button, [role='button'], [role='link']).a63-Item:where(
+    :not([aria-current]:not([aria-current='false']), [data-selected]:not([data-selected='false']))
+  ):hover::after,
 .a63-ItemGroup[data-variant='inset'][data-surface='muted']
   > .a63-ItemGroup-entry
-  > :where(a, button, [role='button'], [role='link']).a63-Item:hover {
+  > :where(a, button, [role='button'], [role='link']).a63-Item:where(
+    :not([aria-current]:not([aria-current='false']), [data-selected]:not([data-selected='false']))
+  ):hover::after {
   background-color: color-mix(
     in oklab,
     var(--a63-surface-muted),
@@ -178,6 +194,17 @@
   text-decoration: none;
   outline: none;
   transition: background-color var(--a63-control-feedback-duration) var(--a63-control-feedback-ease);
+}
+
+/* The hover plate (@atom63/styles/utils/hover-plate) covers the row's transparent edge too. */
+.a63-Item::after {
+  inset: calc(var(--a63-control-border-width) * -1);
+}
+
+/* An outlined row shows its edge, so the plate stays inside it. */
+.a63-Item[data-variant='outline']::after {
+  inset: 0;
+  border-radius: max(0px, calc(var(--radius-lg) - var(--a63-control-border-width)));
 }
 
 /* Interaction belongs to the rendered semantic element, never to a static row.
@@ -442,18 +469,6 @@
   font-size: var(--a63-control-font-size-md);
 }
 
-/* Hover on a row that acts: half the neutral selected fill, so a selected row stays visibly stronger than a hovered one. */
-.a63-Item:where(a, button, [role='button'], [role='link']):where(
-    :not(:disabled, [aria-disabled='true'], [data-disabled])
-  ):hover,
-.a63-Item:has(:where(.a63-ItemTitle:is(a, button))):hover {
-  background-color: color-mix(
-    in oklab,
-    var(--a63-selected-background) var(--a63-mix-state-hover),
-    transparent
-  );
-}
-
 /* Focus on a row that acts: the focus colour on its edge and a half-strength focus outline. */
 .a63-Item:focus-visible,
 .a63-Item:has(:where(.a63-ItemTitle:is(a, button)):focus-visible) {
@@ -513,6 +528,24 @@
 .a63-Item[data-tone='accent'][aria-current]:where(:not([aria-current='false'])) {
   background-color: var(--a63-selected-accent-background);
   color: var(--a63-selected-accent-foreground);
+}
+
+/* Hover on a row that acts: half the neutral selected fill, so a selected row stays visibly stronger than a hovered one. */
+.a63-Item:where(a, button, [role='button'], [role='link']):where(
+    :not(:disabled, [aria-disabled='true'], [data-disabled])
+  ):hover::after,
+.a63-Item:has(:where(.a63-ItemTitle:is(a, button))):hover::after {
+  background-color: color-mix(
+    in oklab,
+    var(--a63-selected-background) var(--a63-mix-state-hover),
+    transparent
+  );
+}
+
+/* A selected or current row keeps its own fill under the pointer, with no plate over it. */
+.a63-Item[data-selected]:where(:not([data-selected='false']))::after,
+.a63-Item[aria-current]:where(:not([aria-current='false']))::after {
+  background-color: transparent;
 }
 
 /* md: four units between the parts; the block padding comes from the row contract, so the design language can retune row density. */

@@ -43,7 +43,7 @@ export const themeLevers = [
     id: 'motion',
     name: 'Motion',
     description:
-      'An animation a theme gives a control, such as the pulse of a dialog’s main button.',
+      'An animation a theme gives a control, such as the pulse of a dialog’s main button, or how much its hover fill grows.',
   },
   {
     id: 'paint',
@@ -147,8 +147,8 @@ export const themeRegistry = [
       },
       {
         lever: 'motion',
-        note: 'The main button of a dialog pulses three times when it opens, then rests.',
-        tokens: 1,
+        note: 'The main button of a dialog pulses three times when it opens, then rests. Hover fills in place: nothing grows under the pointer.',
+        tokens: 3,
       },
     ],
   },
@@ -201,6 +201,11 @@ export const themeRegistry = [
         note: 'A soft 4px halo in the accent at about half strength, solid under prefers-contrast: more; a highlighted menu row is its fill alone.',
         tokens: 4,
       },
+      {
+        lever: 'motion',
+        note: 'Hover fills in place: nothing grows under the pointer.',
+        tokens: 2,
+      },
     ],
   },
   {
@@ -250,6 +255,11 @@ export const themeRegistry = [
         lever: 'size',
         note: 'On a phone the tools of a window sit on 32px plates in the title bar, with the bar in view around each.',
         tokens: 1,
+      },
+      {
+        lever: 'motion',
+        note: 'Hover fills in place: nothing grows under the pointer.',
+        tokens: 2,
       },
     ],
   },
@@ -302,6 +312,11 @@ export const themeRegistry = [
         note: 'On a phone the tools of a window sit on 32px plates in the title bar, with the bar in view around each.',
         tokens: 1,
       },
+      {
+        lever: 'motion',
+        note: 'Hover fills in place: nothing grows under the pointer.',
+        tokens: 2,
+      },
     ],
   },
   {
@@ -352,6 +367,11 @@ export const themeRegistry = [
         lever: 'size',
         note: 'A switch has a small knob that grows a little when held, and a progress bar is a 3px line.',
         tokens: 9,
+      },
+      {
+        lever: 'motion',
+        note: 'Hover fills in place: nothing grows under the pointer.',
+        tokens: 2,
       },
     ],
   },

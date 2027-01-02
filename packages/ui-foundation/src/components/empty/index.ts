@@ -4,6 +4,7 @@ export {
   emptyMediaVariants,
   emptySlots,
   emptyStates,
+  emptyVariants,
   emptyVisualArchetypes,
 } from './empty-contract'
 export type {
@@ -11,5 +12,6 @@ export type {
   EmptyMediaVariant,
   EmptySlot,
   EmptyState,
+  EmptyVariant,
   EmptyVisualArchetype,
 } from './empty-contract'

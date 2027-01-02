@@ -1,6 +1,6 @@
 'use client'
 
-import { type EmptyMediaVariant, emptyContract } from '@atom63/ui-foundation'
+import { type EmptyMediaVariant, type EmptyVariant, emptyContract } from '@atom63/ui-foundation'
 import type * as React from 'react'
 import { useId, useState } from 'react'
 
@@ -8,7 +8,7 @@ import { cn } from '../../lib/cn'
 import { Button } from '../button'
 import { CopyButton } from '../copy-button'
 
-export type { EmptyMediaVariant }
+export type { EmptyMediaVariant, EmptyVariant }
 
 /*
  * Empty — the empty/error-state layout parts ported faithfully from prod
@@ -19,8 +19,25 @@ export type { EmptyMediaVariant }
  * error text.
  */
 
-export function Empty({ className, ...props }: React.ComponentProps<'div'>): React.ReactElement {
-  return <div className={cn('a63-Empty', className)} data-slot="empty" {...props} />
+export function Empty({
+  className,
+  variant = emptyContract.defaultVariant,
+  ...props
+}: React.ComponentProps<'div'> & {
+  /**
+   * `default` draws a dashed frame that marks a place beside other content. `plain` draws no box,
+   * for a page, a panel or a card that holds nothing else.
+   */
+  variant?: EmptyVariant
+}): React.ReactElement {
+  return (
+    <div
+      className={cn('a63-Empty', className)}
+      data-slot="empty"
+      data-variant={variant}
+      {...props}
+    />
+  )
 }
 
 export function EmptyHeader({

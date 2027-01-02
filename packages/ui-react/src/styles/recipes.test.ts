@@ -392,7 +392,7 @@ describe('recipes.css cascade layering', () => {
         .map(([selector]) => selector.trim())
       expect(clipping).toEqual([])
       expect(buttonCss).toMatch(
-        /\.a63-Button\[data-size\^='icon'\]::after \{[^}]*clip-path: inset\(0 round var\(--button-radius\)/
+        /\.a63-Button\[data-size\^='icon'\]:not\(\[data-variant='ghost'\]\)::after \{[^}]*clip-path: inset\(0 round var\(--button-radius\)/
       )
     })
 

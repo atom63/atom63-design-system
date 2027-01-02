@@ -12,6 +12,7 @@ export const accordionSlots = [
   'accordion-item',
   'accordion-trigger',
   'accordion-indicator',
+  'accordion-actions',
   'accordion-content',
   'accordion-content-inner',
 ] as const

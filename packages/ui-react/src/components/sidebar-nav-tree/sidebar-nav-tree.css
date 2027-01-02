@@ -25,14 +25,18 @@
   color: var(--sidebar-fg);
 }
 
-/* Under the pointer a row takes half the Sidebar's selected plate. */
+/* Under the pointer a row keeps the Sidebar's text. */
 .a63-SidebarNavTree-item:hover {
+  color: var(--sidebar-fg);
+}
+
+/* Under the pointer a row takes half the Sidebar's selected plate, on the plate behind its label. */
+.a63-SidebarNavTree-item:hover:not([data-active='true'])::after {
   background-color: color-mix(
     in oklab,
     var(--sidebar-accent) var(--a63-mix-state-hover),
     transparent
   );
-  color: var(--sidebar-fg);
 }
 
 /* The current page's row takes the full plate, hovered or not. */
@@ -137,6 +141,10 @@
   white-space: nowrap;
   text-overflow: ellipsis;
 }
+/* A pressed row fills itself (Sidebar's press), so the plate steps aside. */
+.a63-SidebarNavTree-item:not([data-active='true']):active::after {
+  background-color: transparent;
+}
 /* Under the pointer an accent current row takes the hover plate and keeps its accent text. */
 .a63-SidebarNavTree-item[data-active='true'][data-tone='accent']:hover {
   background-color: color-mix(
@@ -172,8 +180,10 @@
   border-radius: var(--radius-md);
   transition: background-color var(--a63-control-feedback-duration) var(--a63-control-feedback-ease);
 }
-.a63-SidebarNavTree-row:hover,
-.a63-SidebarNavTree-row:focus-within {
+/* Under the pointer the fill is the row's hover plate (@atom63/styles/utils/hover-plate); with the
+   focus inside, it is the row's own, so it arrives with the focus. */
+.a63-SidebarNavTree-row:hover::after,
+.a63-SidebarNavTree-row:focus-within:not(:hover) {
   background-color: color-mix(
     in oklab,
     var(--sidebar-accent) var(--a63-mix-state-hover),
@@ -186,7 +196,8 @@
   border-start-end-radius: 0;
   border-end-end-radius: 0;
 }
-.a63-SidebarNavTree-row-item:hover {
+/* The row draws the plate for both, so the link draws none. */
+.a63-SidebarNavTree-row-item:not([data-active='true']):hover::after {
   background-color: transparent;
 }
 .a63-SidebarNavTree-row:hover .a63-SidebarNavTree-row-item {
@@ -201,6 +212,11 @@
   > .a63-SidebarNavTree-row-item[data-active='true']:not([data-tone='accent'])
 ) {
   background-color: var(--sidebar-accent);
+}
+.a63-SidebarNavTree-row:has(
+    > .a63-SidebarNavTree-row-item[data-active='true']:not([data-tone='accent'])
+  ):hover::after {
+  background-color: transparent;
 }
 .a63-SidebarNavTree-row:hover .a63-SidebarNavTree-row-item[data-active='true'] {
   color: var(--sidebar-fg);

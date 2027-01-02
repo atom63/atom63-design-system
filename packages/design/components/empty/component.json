@@ -17,7 +17,8 @@
     ],
     "guidance": [
       "It announces nothing to a screen reader.",
-      "Explain why content is absent and offer an action only when there is a useful next step."
+      "Explain why content is absent and offer an action only when there is a useful next step.",
+      "Keep the dashed frame where it marks a place beside other content. Use variant=\"plain\" when the page, panel or card holds nothing else."
     ],
     "related": ["feedback-state", "alert", "button"]
   },
@@ -187,8 +188,9 @@
   "motion": "none",
   "contract": {
     "maturity": "stable",
-    "description": "Empty is a composed low-emphasis state surface. EmptyMedia carries its only variant axis; EmptyErrorDetail adds a disclosure action inside that surface.",
+    "description": "Empty is a composed low-emphasis state surface. variant (default/plain, data-variant) draws its dashed frame or none; EmptyMedia carries its own variant axis; EmptyErrorDetail adds a disclosure action inside that surface.",
     "lists": {
+      "variants": ["default", "plain"],
       "mediaVariants": ["default", "icon"],
       "slots": [
         "empty",
@@ -207,6 +209,10 @@
       "visualArchetypes": ["surface", "action"]
     },
     "contract": {
+      "defaultVariant": "default",
+      "variants": {
+        "$ref": "#/lists/variants"
+      },
       "defaultMediaVariant": "default",
       "mediaVariants": {
         "$ref": "#/lists/mediaVariants"
@@ -222,14 +228,27 @@
       }
     },
     "intent": {
-      "description": "What an empty state is, independent of any platform: how its media is drawn and its tone.",
+      "description": "What an empty state is, independent of any platform: its frame, how its media is drawn and its tone.",
       "axes": {
+        "frame": ["dashed", "none"],
         "media": ["default", "icon"],
         "tone": ["neutral", "error"]
       },
       "platforms": {
         "web": {
           "props": {
+            "variant": {
+              "list": "variants",
+              "map": {
+                "default": {
+                  "frame": "dashed"
+                },
+                "plain": {
+                  "frame": "none"
+                }
+              },
+              "extensions": {}
+            },
             "mediaVariant": {
               "list": "mediaVariants",
               "map": {

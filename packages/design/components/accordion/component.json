@@ -15,7 +15,10 @@
         "use": "tabs"
       }
     ],
-    "guidance": ["Name each section so it makes sense while closed."],
+    "guidance": [
+      "Name each section so it makes sense while closed.",
+      "For a row that opens and also has an action of its own, put the button in AccordionActions, between the trigger and the content."
+    ],
     "related": ["collapsible", "tabs"]
   },
   "anatomy": {
@@ -31,9 +34,18 @@
       "role": "The heading row that opens and closes its section.",
       "presence": "always"
     },
+    "plate": {
+      "role": "The hover fill behind the content, which fades in and grows from just under its size under the pointer.",
+      "presence": "state",
+      "states": ["hover"]
+    },
     "indicator": {
       "role": "The chevron that turns to say whether the section is open.",
       "presence": "always"
+    },
+    "actions": {
+      "role": "The item's own controls at the end of its row, outside the heading, such as a button. Pressing one does not open the section.",
+      "presence": "optional"
     },
     "content": {
       "role": "The panel that grows open and shrinks closed.",
@@ -55,7 +67,7 @@
         "required": true
       },
       "hover": {
-        "description": "A pointer is over a trigger; it takes the trigger hover fill.",
+        "description": "A pointer is over a trigger; the plate behind it takes the trigger hover fill.",
         "drawn": "recipe"
       },
       "open": {
@@ -251,7 +263,7 @@
       "reducedMotion": "static"
     },
     "trigger-feedback": {
-      "description": "The trigger row eases its fill, shadow and text colour on hover and focus.",
+      "description": "The trigger row eases its shadow and text colour, and its plate fades in and grows to its full size, on hover and focus.",
       "states": ["hover", "focus-visible"],
       "duration": {
         "ref": "a63.trigger.feedback.duration"
@@ -275,6 +287,7 @@
         "accordion-item",
         "accordion-trigger",
         "accordion-indicator",
+        "accordion-actions",
         "accordion-content",
         "accordion-content-inner"
       ],

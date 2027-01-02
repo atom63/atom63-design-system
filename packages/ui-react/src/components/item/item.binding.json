@@ -1,5 +1,5 @@
 {
-  "$comment": "How the web renderer draws Item's recipe (packages/design/components/item/recipe.json): the row as the root, each part's selector (a glyph is any icon in the row, the media's glyph an icon not sized by its caller, the group, its caption and note and the separator stand outside the row), the attribute of each axis (the media's and the group's axes go on those parts), the selectors of each state (hover and focus belong to a row rendered as a link or button, or to its stretched title link; a description link has its own hover), and the custom-property prefix of the slots. `pnpm generate:design` reads it to write item.css.",
+  "$comment": "How the web renderer draws Item's recipe (packages/design/components/item/recipe.json): the row as the root, each part's selector (the plate is the row's ::after, a glyph is any icon in the row, the media's glyph an icon not sized by its caller, the group, its caption and note and the separator stand outside the row), the attribute of each axis (the media's and the group's axes go on those parts), the selectors of each state (hover and focus belong to a row rendered as a link or button, or to its stretched title link; a description link has its own hover), and the custom-property prefix of the slots. `pnpm generate:design` reads it to write item.css.",
   "recipe": "packages/design/components/item/recipe.json",
   "native": "item.native.css",
   "output": "item.css",
@@ -7,6 +7,7 @@
   "slotPrefix": "--item-",
   "parts": {
     "root": "",
+    "plate": "::after",
     "glyph": " svg",
     "media": " .a63-ItemMedia",
     "media-glyph": {

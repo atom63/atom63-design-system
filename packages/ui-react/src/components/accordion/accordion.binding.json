@@ -9,15 +9,38 @@
     "root": "",
     "item": " .a63-Accordion-item",
     "trigger": " .a63-Accordion-trigger",
-    "indicator": { "in": "trigger", "selector": " .a63-Accordion-indicator" },
+    "plate": {
+      "in": "trigger",
+      "selector": "::after"
+    },
+    "indicator": {
+      "in": "trigger",
+      "selector": " .a63-Accordion-indicator"
+    },
+    "actions": " .a63-Accordion-actions",
     "content": " .a63-Accordion-panel",
-    "content-inner": { "in": "content", "selector": " .a63-Accordion-content-inner" }
+    "content-inner": {
+      "in": "content",
+      "selector": " .a63-Accordion-content-inner"
+    }
   },
   "axes": {},
   "states": {
-    "hover": { "part": "trigger", "selectors": [":hover"] },
-    "open": { "part": "trigger", "selectors": ["[data-panel-open]"] },
-    "focus-visible": { "part": "trigger", "selectors": [":focus-visible"] },
-    "disabled": { "part": "trigger", "selectors": ["[data-disabled]"] }
+    "hover": {
+      "part": "trigger",
+      "selectors": [":hover"]
+    },
+    "open": {
+      "part": "trigger",
+      "selectors": ["[data-panel-open]"]
+    },
+    "focus-visible": {
+      "part": "trigger",
+      "selectors": [":focus-visible"]
+    },
+    "disabled": {
+      "part": "trigger",
+      "selectors": ["[data-disabled]"]
+    }
   }
 }

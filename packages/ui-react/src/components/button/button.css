@@ -55,7 +55,7 @@
    quarters of the button's radius and 7px, and its corners are that radius less
    the 2px top inset, so it spans the face like a gel highlight. The 7px keeps it
    from shrinking to the middle of a long pill. */
-.a63-Button::after {
+.a63-Button:not([data-variant='ghost'])::after {
   content: '';
   position: absolute;
   top: 2px;
@@ -66,6 +66,18 @@
   background: var(--button-highlight);
   opacity: var(--button-highlight-opacity);
   pointer-events: none;
+}
+
+/* A ghost button has no gloss: its ::after is the hover plate (@atom63/styles/utils/hover-plate).
+   It covers the transparent edge too. */
+.a63-Button[data-variant='ghost']::after {
+  inset: calc(var(--button-border-width) * -1);
+}
+
+/* The plate covers the edge a theme draws inside a hovered face, so it draws that edge again. A
+   pressed button has its fill and edge on itself: a second copy would darken it. */
+.a63-Button[data-variant='ghost']:hover:not(:active, [data-pressed])::after {
+  box-shadow: var(--a63-control-ghost-hover-shadow, none);
 }
 
 /* Interaction floor without inflating the rendered box — the same pattern
@@ -103,7 +115,7 @@
  * Only geometry changes — the fill (--button-highlight) stays theme-driven, so
  * this is inert off Aqua (modern leaves it `none`). Keyed on the icon sizes,
  * which are the aspect-ratio:1 buttons. */
-.a63-Button[data-size^='icon']::after {
+.a63-Button[data-size^='icon']:not([data-variant='ghost'])::after {
   top: 1px;
   inset-inline: 0;
   height: 52%;
@@ -642,6 +654,20 @@
 /* A theme may give a ghost button an edge under the pointer, as a flat toolbar button has. */
 .a63-Button[data-variant='ghost']:where(:not(:disabled, [data-disabled])):hover {
   --button-shadow: var(--a63-control-ghost-hover-shadow, 0 0 #0000);
+}
+
+/* A ghost button draws its hover on the plate behind its label, so the fill can grow into place. Pressed, it takes the press fill itself, which a toolbar or a group may set. */
+.a63-Button[data-variant='ghost']:where(:not(:disabled, [data-disabled])):hover:where(
+    :not(:active, [data-pressed])
+  ) {
+  background-color: transparent;
+}
+
+/* The plate of a ghost button: the hover fill under the pointer. */
+.a63-Button[data-variant='ghost']:where(:not(:disabled, [data-disabled])):hover:where(
+    :not(:active, [data-pressed])
+  )::after {
+  background-color: var(--button-state-hover-background);
 }
 
 /* Muted tone: a quiet secondary action (toolbar, row and card-header actions). The glyph and label rest in the secondary text colour and go to full contrast under the pointer, on keyboard focus, while pressed and while its menu is open. Only ghost reads the tone. */

@@ -70,13 +70,28 @@
       "role": "A row that navigates or acts, marked current for the page shown.",
       "presence": "always"
     },
+    "menu-button-plate": {
+      "role": "The row's hover fill, behind its content, which grows from just under its size.",
+      "presence": "state",
+      "states": ["hover"]
+    },
     "menu-sub-button": {
       "role": "A nested row.",
       "presence": "optional"
     },
+    "menu-sub-button-plate": {
+      "role": "The nested row's hover fill, behind its content, which grows from just under its size.",
+      "presence": "state",
+      "states": ["hover"]
+    },
     "menu-action": {
       "role": "A secondary action at a row's end.",
       "presence": "optional"
+    },
+    "menu-action-plate": {
+      "role": "The row action's hover fill, behind its content, which grows from just under its size.",
+      "presence": "state",
+      "states": ["hover"]
     },
     "trigger": {
       "role": "The button that collapses and expands the sidebar.",
@@ -118,6 +133,11 @@
     "group-action": {
       "role": "An icon button at a group title's end.",
       "presence": "optional"
+    },
+    "group-action-plate": {
+      "role": "The group action's hover fill, behind its content, which grows from just under its size.",
+      "presence": "state",
+      "states": ["hover"]
     },
     "menu-row": {
       "role": "A row that does not act (a static item), laid out as a row button is.",

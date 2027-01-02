@@ -882,8 +882,14 @@
 /* A hovered group action takes the sidebar plate. */
 @media (hover: hover) {
   .a63-Sidebar-group-action:hover {
-    background-color: var(--sidebar-accent);
     color: var(--sidebar-accent-fg);
+  }
+}
+
+/* The plate behind its icon. */
+@media (hover: hover) {
+  .a63-Sidebar-group-action:hover::after {
+    background-color: var(--sidebar-accent);
   }
 }
 
@@ -929,12 +935,27 @@
   box-shadow: 0 0 0 1px var(--sidebar-border);
 }
 
-/* A hovered, pressed or open row takes the sidebar plate. */
-.a63-Sidebar-menu-button:hover,
+/* A hovered row takes the plate text. */
+.a63-Sidebar-menu-button:hover {
+  color: var(--sidebar-accent-fg);
+}
+
+/* The plate behind a hovered row. */
+.a63-Sidebar-menu-button:hover:not([data-active='true'])::after {
+  background-color: var(--sidebar-accent);
+}
+
+/* A pressed or open row takes the sidebar plate. */
 .a63-Sidebar-menu-button:active,
 .a63-Sidebar-menu-button[data-open] {
   background-color: var(--sidebar-accent);
   color: var(--sidebar-accent-fg);
+}
+
+/* It fills the row itself, so the plate steps aside. */
+.a63-Sidebar-menu-button:active:not([data-active='true'])::after,
+.a63-Sidebar-menu-button[data-open]:not([data-active='true'])::after {
+  background-color: transparent;
 }
 
 /* Focus draws the ring around a row. */
@@ -1034,8 +1055,14 @@
 /* A hovered row action takes the sidebar plate. */
 @media (hover: hover) {
   .a63-Sidebar-menu-action:hover {
-    background-color: var(--sidebar-accent);
     color: var(--sidebar-accent-fg);
+  }
+}
+
+/* The plate behind its icon. */
+@media (hover: hover) {
+  .a63-Sidebar-menu-action:hover::after {
+    background-color: var(--sidebar-accent);
   }
 }
 
@@ -1090,11 +1117,25 @@
   text-decoration: none;
 }
 
-/* A hovered or pressed nested row takes the sidebar plate. */
-.a63-Sidebar-menu-sub-button:hover,
+/* A hovered nested row takes the plate text. */
+.a63-Sidebar-menu-sub-button:hover {
+  color: var(--sidebar-accent-fg);
+}
+
+/* The plate behind a hovered nested row. */
+.a63-Sidebar-menu-sub-button:hover:not([data-active='true'])::after {
+  background-color: var(--sidebar-accent);
+}
+
+/* A pressed nested row takes the sidebar plate. */
 .a63-Sidebar-menu-sub-button:active {
   background-color: var(--sidebar-accent);
   color: var(--sidebar-accent-fg);
+}
+
+/* It fills the row itself, so the plate steps aside. */
+.a63-Sidebar-menu-sub-button:active:not([data-active='true'])::after {
+  background-color: transparent;
 }
 
 /* Focus draws the ring around a nested row. */

@@ -37,7 +37,11 @@ async function draw(id: string): Promise<Drawn> {
   // both are forced at once.
   if (state === 'hover') await force([item, toggle], ['hover'])
   if (state === 'focus-visible') await force(toggle, ['focus', 'focus-visible'])
-  return { elements: { root, 'group-label': label, item, toggle, sub }, probes }
+  return {
+    elements: { root, 'group-label': label, item, toggle, sub },
+    probes,
+    pseudos: { 'item-plate': { element: item, pseudo: '::after' } },
+  }
 }
 
 describe('SidebarNavTree golden cells match Chromium', () => {

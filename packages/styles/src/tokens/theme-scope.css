@@ -349,6 +349,9 @@
     --a63-control-font-weight-scale: 1;
     --a63-control-ghost-hover-shadow: initial;
     --a63-control-gloss: none;
+    --a63-control-hover-plate-inset: 4px;
+    --a63-control-hover-plate-scale: 0.9;
+    --a63-control-hover-plate-scale-row: 0.97;
     --a63-control-icon-only-size-lg: 1.25rem;
     --a63-control-icon-only-size-md: 1.125rem;
     --a63-control-icon-only-size-sm: 1rem;
