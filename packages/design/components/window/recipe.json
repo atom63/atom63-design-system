@@ -18,7 +18,7 @@
   },
   "rules": [
     {
-      "description": "The window: the panel surface in primary text with the overlay edge, radius and gloss, lifted by the highest elevation.",
+      "description": "The window: the ground of its content in primary text with the overlay edge, radius and gloss, lifted by the highest elevation. A window has two grounds, one for what it shows and one for the way around it. Beside a full-height sidebar the bar stands over the content, so it lies on the content’s.",
       "when": {},
       "slots": {
         "radius": {
@@ -45,10 +45,7 @@
           "ref": "window.radius"
         },
         "background-color": {
-          "var": "--a63-window-background",
-          "fallback": {
-            "var": "--a63-surface-panel"
-          }
+          "var": "--a63-surface-document"
         },
         "background-image": {
           "list": [
@@ -79,6 +76,18 @@
         "color": {
           "var": "--a63-text-primary"
         }
+      }
+    },
+    {
+      "description": "Where the bars run over the sidebar too, they lie on its ground, plain as the sidebar’s, and only the content has the other, with the texture a theme draws on it.",
+      "when": {
+        "controlStyle": "caption"
+      },
+      "properties": {
+        "background-color": {
+          "var": "--a63-surface-sidebar"
+        },
+        "background-image": { "list": [{ "var": "--a63-overlay-gloss" }, { "keyword": "none" }] }
       }
     },
     {
@@ -434,19 +443,26 @@
       }
     },
     {
-      "description": "Under a toolbar the content starts with a hairline.",
+      "description": "The content starts with a hairline under the bars, in every window: the same line, in the same colour, as the one beside the sidebar.",
       "part": "content",
       "when": {},
       "properties": {
         "border-block-start-width": {
-          "var": "--a63-window-toolbar-border-width",
-          "fallback": {
-            "var": "--a63-control-border-width"
-          }
+          "var": "--a63-control-border-width"
         },
         "border-block-start-style": {
           "keyword": "solid"
         },
+        "border-block-start-color": {
+          "var": "--a63-border-subtle"
+        }
+      }
+    },
+    {
+      "description": "A theme that fills the title bar with a colour of its own has its edge there already, and takes the line out where nothing stands between the two.",
+      "part": "content-at-bar",
+      "when": {},
+      "properties": {
         "border-block-start-color": {
           "var": "--a63-window-toolbar-border-color",
           "fallback": {
@@ -456,7 +472,36 @@
       }
     },
     {
-      "description": "The sidebar: its own surface, then the hairline under the toolbar turned down the window. It is drawn on the window’s surface like that one, so the two meet in one colour.",
+      "description": "Behind another window that bar loses its fill, and the line is back.",
+      "part": "content-at-bar",
+      "when": {
+        "state": "inactive"
+      },
+      "properties": {
+        "border-block-start-color": {
+          "var": "--a63-border-subtle"
+        }
+      }
+    },
+    {
+      "description": "Under bars on the sidebar’s ground, the content brings its own. Its line lies on the window’s, as the sidebar’s does.",
+      "part": "content",
+      "when": {
+        "controlStyle": "caption"
+      },
+      "properties": {
+        "background-color": {
+          "var": "--a63-surface-document"
+        },
+        "background-image": { "var": "--a63-overlay-texture-image" },
+        "background-blend-mode": { "var": "--a63-overlay-texture-blend" },
+        "background-clip": {
+          "keyword": "padding-box"
+        }
+      }
+    },
+    {
+      "description": "The sidebar: its own ground, then the hairline under the bars turned down the window. It is drawn on the window’s surface like that one, so the two meet in one colour.",
       "part": "sidebar",
       "when": {},
       "properties": {
@@ -476,13 +521,56 @@
           "keyword": "solid"
         },
         "border-inline-end-color": {
+          "var": "--a63-border-subtle"
+        },
+        "background-clip": {
+          "keyword": "padding-box"
+        }
+      }
+    },
+    {
+      "description": "Under the bars the line runs on over the sidebar.",
+      "part": "sidebar",
+      "when": {
+        "controlStyle": "caption"
+      },
+      "properties": {
+        "border-block-start-width": {
+          "var": "--a63-control-border-width"
+        },
+        "border-block-start-style": {
+          "keyword": "solid"
+        },
+        "border-block-start-color": {
+          "var": "--a63-border-subtle"
+        }
+      }
+    },
+    {
+      "description": "As over the content, a filled title bar needs no line.",
+      "part": "sidebar-at-bar",
+      "when": {
+        "controlStyle": "caption"
+      },
+      "properties": {
+        "border-block-start-color": {
           "var": "--a63-window-toolbar-border-color",
           "fallback": {
             "var": "--a63-border-subtle"
           }
-        },
-        "background-clip": {
-          "keyword": "padding-box"
+        }
+      }
+    },
+    {
+      "description": "Until it loses its fill.",
+      "part": "sidebar-at-bar",
+      "when": {
+        "controlStyle": "caption",
+        "state": "inactive"
+      },
+      "properties": {
+        "border-block-start-color": {
+          "var": "--a63-border-subtle"
         }
       }
     },

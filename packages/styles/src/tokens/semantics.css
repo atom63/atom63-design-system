@@ -241,7 +241,7 @@
         max(l, 0.94) c h / 0.8
     );
     /* The sidebar surface (shadcn `sidebar`): the muted surface in light mode and
-       the page surface in dark mode. */
+       the panel surface in dark mode, a step off the page in both. */
     --a63-surface-sidebar: var(--a63-surface-muted);
     /* The selected and hovered row in a sidebar, on the sidebar surface. Light: the muted surface 0.025 darker in OKLab lightness, or 0.025 lighter where the muted surface is below 0.96 (a strong tint), so the row stays apart from the sidebar and its text keeps 4.5:1. Dark: the hover plate. */
     --a63-surface-sidebar-selected: oklab(
@@ -338,7 +338,7 @@
       var(--a63-text-primary) 6%,
       var(--a63-surface-muted)
     );
-    /* The control fill on the sidebar surface, which is the muted surface in light mode and the page surface in dark mode: the deep well in light, the normal one in dark. */
+    /* The control fill on the sidebar surface, which is the muted surface in light mode and the panel surface in dark mode: the deep well in light, the normal one in dark. */
     --a63-control-well-background-sidebar: var(--a63-control-well-background-deep);
     /* Outline controls (the outline Button and the button-group ConnectedPanel): the fill at rest. Dark mode tints it from the control border instead of the panel. */
     --a63-control-outline-background: var(--a63-surface-panel);
@@ -545,7 +545,7 @@
         )
         min(l, 0.32) c h / 0.8
     );
-    --a63-surface-sidebar: var(--a63-surface-page);
+    --a63-surface-sidebar: var(--a63-surface-panel);
     --a63-surface-sidebar-selected: oklch(
       from
         color-mix(
@@ -617,7 +617,7 @@
       var(--a63-surface-page) 75%,
       var(--a63-surface-muted)
     );
-    /* The control fill on the sidebar surface, which is the muted surface in light mode and the page surface in dark mode: the deep well in light, the normal one in dark. */
+    /* The control fill on the sidebar surface, which is the muted surface in light mode and the panel surface in dark mode: the deep well in light, the normal one in dark. */
     --a63-control-well-background-sidebar: var(--a63-surface-muted);
     --a63-control-outline-background: oklch(
       from var(--a63-border-control) min(l, 0.38) c h / calc(alpha * 0.32)
@@ -824,7 +824,7 @@
         )
       );
     --a63-surface-sidebar: var(--a63-if-light, var(--a63-surface-muted))
-      var(--a63-if-dark, var(--a63-surface-page));
+      var(--a63-if-dark, var(--a63-surface-panel));
     --a63-surface-sidebar-selected: var(
         --a63-if-light,
         oklab(

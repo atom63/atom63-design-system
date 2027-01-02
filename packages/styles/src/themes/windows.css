@@ -99,8 +99,6 @@
       'Segoe UI Emoji', 'Apple Color Emoji';
     --a63-window-title-font-weight: 400;
     --a63-window-radius: var(--radius-md);
-    /* A window lies on the ground that stands for Mica; its content brings the lighter layer. */
-    --a63-window-background: var(--a63-surface-sidebar);
     --a63-dialog-radius: var(--radius-md);
     /* The command row of a dialog lies on the window ground. */
     --a63-dialog-footer-background: var(--a63-surface-page);
@@ -1347,7 +1345,6 @@
     --a63-widget-shadow:
       0 2px 4px 0 color-mix(in oklch, black 6%, transparent),
       0 8px 16px 0 color-mix(in oklch, black 10%, transparent);
-    --a63-window-background: var(--a63-surface-sidebar);
     --a63-window-close-color: var(--a63-if-light, #fd6a60) var(--a63-if-dark, #f06e6a);
     --a63-window-inactive-shadow: var(
         --a63-if-light,

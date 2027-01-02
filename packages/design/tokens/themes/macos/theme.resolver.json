@@ -21,7 +21,10 @@
                 },
                 "inset": {
                   "$type": "dimension",
-                  "$value": { "value": 0, "unit": "px" }
+                  "$value": {
+                    "value": 0,
+                    "unit": "px"
+                  }
                 }
               },
               "shadow": {
@@ -4867,34 +4870,6 @@
                   }
                 }
               },
-              "toolbar": {
-                "border-color": {
-                  "$type": "color",
-                  "$value": "{surface.light.1}",
-                  "$extensions": {
-                    "io.atom63.derive": {
-                      "mix": {
-                        "space": "oklch",
-                        "stops": [
-                          {
-                            "color": {
-                              "keyword": "black"
-                            },
-                            "weight": {
-                              "dim": [6, "%"]
-                            }
-                          },
-                          {
-                            "color": {
-                              "keyword": "transparent"
-                            }
-                          }
-                        ]
-                      }
-                    }
-                  }
-                }
-              },
               "tool": {
                 "on-background": {
                   "$type": "color",
@@ -7629,34 +7604,6 @@
                           }
                         }
                       ]
-                    }
-                  }
-                }
-              },
-              "toolbar": {
-                "border-color": {
-                  "$type": "color",
-                  "$value": "{surface.light.1}",
-                  "$extensions": {
-                    "io.atom63.derive": {
-                      "mix": {
-                        "space": "oklch",
-                        "stops": [
-                          {
-                            "color": {
-                              "keyword": "white"
-                            },
-                            "weight": {
-                              "dim": [9, "%"]
-                            }
-                          },
-                          {
-                            "color": {
-                              "keyword": "transparent"
-                            }
-                          }
-                        ]
-                      }
                     }
                   }
                 }

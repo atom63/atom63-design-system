@@ -123,7 +123,7 @@ export const themeRegistry = [
       {
         lever: 'paint',
         note: 'Its own page and panel greys per mode, grey-white gel bars with the front tab in the brand’s gel, flat badges, solid brand menu rows and yellow tooltips.',
-        tokens: 88,
+        tokens: 89,
       },
       {
         lever: 'edge',
@@ -179,7 +179,7 @@ export const themeRegistry = [
       {
         lever: 'edge',
         note: 'Controls have no border; a field and a menu’s groups have one hairline.',
-        tokens: 26,
+        tokens: 25,
       },
       {
         lever: 'corner',
@@ -219,7 +219,7 @@ export const themeRegistry = [
       {
         lever: 'edge',
         note: 'Every edge is a bevel of one-pixel lines, light on the top and left. It is the one boundary, so controls and surfaces have no border.',
-        tokens: 45,
+        tokens: 46,
       },
       {
         lever: 'depth',
@@ -285,7 +285,7 @@ export const themeRegistry = [
       {
         lever: 'edge',
         note: 'Single lines in the brand colour, close to the text in strength.',
-        tokens: 17,
+        tokens: 18,
       },
       {
         lever: 'material',
@@ -341,7 +341,7 @@ export const themeRegistry = [
       {
         lever: 'paint',
         note: 'Cards and controls are a step lighter than the soft grey ground; the accent is a deep blue in light mode and a bright one with black text in dark.',
-        tokens: 85,
+        tokens: 84,
       },
       {
         lever: 'depth',

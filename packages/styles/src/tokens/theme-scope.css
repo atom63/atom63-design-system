@@ -786,7 +786,7 @@
       0 1px 2px color-mix(in oklch, black 6%, transparent),
       0 1px 1px color-mix(in oklch, black 4%, transparent);
     --a63-surface-sidebar: var(--a63-if-light, var(--a63-surface-muted))
-      var(--a63-if-dark, var(--a63-surface-page));
+      var(--a63-if-dark, var(--a63-surface-panel));
     --a63-surface-sidebar-selected: var(
         --a63-if-light,
         oklab(
@@ -927,7 +927,6 @@
     --a63-widget-rim-image: none;
     --a63-widget-rim-width: 4px;
     --a63-widget-shadow: none;
-    --a63-window-background: initial;
     --a63-window-close-color: initial;
     --a63-window-controls-gap: initial;
     --a63-window-field-background: initial;

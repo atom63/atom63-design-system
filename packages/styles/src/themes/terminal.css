@@ -190,6 +190,8 @@
     --a63-window-tools-background: var(--a63-surface-panel);
     /* On a phone the bar shows around each plate, wider than the room around the icon on it. */
     --a63-window-phone-tools-height: 32px;
+    /* The filled title bar is an edge of its own, so no line follows it. */
+    --a63-window-toolbar-border-color: transparent;
   }
 
   /* source: packages/design/tokens/themes/terminal/theme.resolver.json#/sets/02-data-a63-theme-terminal-is-root-light-data-a63-m */
