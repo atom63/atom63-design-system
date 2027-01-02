@@ -760,6 +760,8 @@
     --a63-overlay-shadow:
       0 0 0 1px color-mix(in oklch, white 18%, transparent),
       0 8px 18px -2px color-mix(in oklch, black 70%, transparent);
+    /* Aqua's dark panel and muted surfaces are one step apart, too close to part a well from the sidebar, so the well sinks below it. */
+    --a63-control-well-background-sidebar: var(--a63-control-well-background-deep);
     /* The top light is dim in dark mode; the light mode one draws a bright arc. */
     --a63-control-shadow:
       inset 0 1px 0 color-mix(in oklch, white 18%, transparent),
@@ -1095,6 +1097,12 @@
         inset 0 1px 0 color-mix(in oklch, white 10%, transparent),
         0 1px 2px color-mix(in oklch, black 40%, transparent)
       );
+    --a63-control-well-background-sidebar: var(
+        --a63-if-light,
+        var(--a63-if-light, var(--a63-control-well-background-deep))
+          var(--a63-if-dark, var(--a63-surface-muted))
+      )
+      var(--a63-if-dark, var(--a63-control-well-background-deep));
     --a63-dialog-action-pulse-background: color-mix(
       in oklab,
       var(--a63-action-primary-background) 50%,

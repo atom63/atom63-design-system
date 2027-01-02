@@ -944,7 +944,6 @@
     "--a63-widget-rim-image",
     "--a63-widget-rim-width",
     "--a63-widget-shadow",
-    "--a63-window-background",
     "--a63-window-close-color",
     "--a63-window-controls-gap",
     "--a63-window-field-background",
@@ -4899,9 +4898,6 @@
     "--a63-widget-shadow": {
       "tier": "public",
       "readOnly": true
-    },
-    "--a63-window-background": {
-      "tier": "internal"
     },
     "--a63-window-close-color": {
       "tier": "internal"

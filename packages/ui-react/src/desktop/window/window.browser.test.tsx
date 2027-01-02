@@ -3,7 +3,7 @@ import '@atom63/styles'
 import '../../styles/index.css'
 import '../styles.css'
 
-import { render, screen } from '@testing-library/react'
+import { cleanup, render, screen } from '@testing-library/react'
 import { useState } from 'react'
 import { describe, expect, it, vi } from 'vitest'
 import { userEvent } from 'vitest/browser'
@@ -67,7 +67,7 @@ describe('a window with a sidebar', () => {
   })
 
   it.each(['light', 'dark'] as const)(
-    'parts the sidebar from the body with the toolbar’s own hairline on macOS, %s',
+    'parts the sidebar from the body with the line that runs under the toolbar on macOS, %s',
     mode => {
       render(
         <UIProvider mode={mode} os="macos" theme="macos">
@@ -103,7 +103,8 @@ describe('a window with a sidebar', () => {
   it('keeps the sidebar under the title bar on Windows', () => {
     const { bar, body, close, places, sidebar, title, window } = boxes('windows')
     expect(sidebar.top).toBeCloseTo(bar.bottom, 0)
-    expect(places.top).toBeCloseTo(sidebar.top, 0)
+    // Under the line that runs from one side of the window to the other.
+    expect(places.top).toBeCloseTo(sidebar.top + 1, 0)
     expect(sidebar.bottom).toBeGreaterThanOrEqual(window.bottom - 1)
     expect(title.left).toBeLessThan(sidebar.right)
     expect(close.right).toBeGreaterThan(body.right - 2)
@@ -235,6 +236,90 @@ describe('a window with a sidebar', () => {
       { children: <button type="button">Share</button>, variant: 'title' }
     )
     expect(window.right - box(screen.getByRole('button', { name: 'Share' })).right).toBeLessThan(20)
+  })
+})
+
+describe('the grounds and lines of a window', () => {
+  const THEMES = ['modern', 'aqua', 'macos', 'windows', 'retro', 'terminal'] as const
+  const CASES = THEMES.flatMap(theme =>
+    (['light', 'dark'] as const).flatMap(mode =>
+      (['macos', 'windows'] as const).map(os => ({ mode, os, theme }))
+    )
+  )
+  const CLEAR = 'rgba(0, 0, 0, 0)'
+
+  function parts(
+    { mode, os, theme }: (typeof CASES)[number],
+    options: { isActive?: boolean; variant?: WindowTitleBarProps['variant'] } = {}
+  ) {
+    render(
+      <UIProvider mode={mode} os={os} theme={theme}>
+        <Window active={options.isActive ?? true} style={{ height: 300, width: 600 }}>
+          <WindowTitleBar
+            data-testid="bar"
+            onClose={noop}
+            title="Files"
+            variant={options.variant ?? 'title'}
+          />
+          <WindowSidebar data-testid="sidebar">Places</WindowSidebar>
+          <WindowBody data-testid="body">Body</WindowBody>
+        </Window>
+        <span data-testid="line" style={{ color: 'var(--a63-border-subtle)' }} />
+        <span data-testid="document" style={{ color: 'var(--a63-surface-document)' }} />
+        <span data-testid="around" style={{ color: 'var(--a63-surface-sidebar)' }} />
+      </UIProvider>
+    )
+    const style = (id: string) => getComputedStyle(screen.getByTestId(id))
+    return {
+      around: style('around').color,
+      body: style('body'),
+      document: style('document').color,
+      line: style('line').color,
+      sidebar: style('sidebar'),
+      window: getComputedStyle(screen.getByRole('region', { name: 'Files' })),
+    }
+  }
+
+  it.each(CASES)('has two grounds: $theme, $mode, $os', look => {
+    const { around, body, document, sidebar, window } = parts(look)
+    expect(sidebar.backgroundColor).toBe(around)
+    // On macOS the bar stands over the content, on Windows over the sidebar too.
+    expect(window.backgroundColor).toBe(look.os === 'macos' ? document : around)
+    expect([CLEAR, document]).toContain(body.backgroundColor)
+    if (look.os === 'windows') {
+      expect(body.backgroundColor).toBe(document)
+    }
+  })
+
+  it.each(CASES)('draws every seam with one line: $theme, $mode, $os', look => {
+    const isFilled = look.theme === 'retro' || look.theme === 'terminal'
+    for (const variant of ['title', 'toolbar'] as const) {
+      const { body, line, sidebar } = parts(look, { variant })
+      expect(sidebar.borderInlineEndWidth).toBe('1px')
+      expect(sidebar.borderInlineEndColor).toBe(line)
+      // A filled bar is its own edge.
+      const under = isFilled ? CLEAR : line
+      expect(body.borderBlockStartWidth).toBe('1px')
+      expect(body.borderBlockStartColor).toBe(under)
+      if (look.os === 'windows') {
+        expect(sidebar.borderBlockStartWidth).toBe('1px')
+        expect(sidebar.borderBlockStartColor).toBe(under)
+      }
+      cleanup()
+    }
+  })
+
+  it.each(['retro', 'terminal'] as const)(
+    'draws the line once the bar loses its fill: %s',
+    theme => {
+      const { body, line } = parts({ mode: 'light', os: 'macos', theme }, { isActive: false })
+      expect(body.borderBlockStartColor).toBe(line)
+    }
+  )
+
+  it.each(['modern', 'aqua'] as const)('parts the two grounds in dark mode too: %s', theme => {
+    const { around, document } = parts({ mode: 'dark', os: 'macos', theme })
+    expect(around).not.toBe(document)
   })
 })
 

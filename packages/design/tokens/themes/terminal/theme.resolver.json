@@ -21,7 +21,10 @@
                 },
                 "inset": {
                   "$type": "dimension",
-                  "$value": { "value": 0, "unit": "px" }
+                  "$value": {
+                    "value": 0,
+                    "unit": "px"
+                  }
                 }
               },
               "radius": {
@@ -1771,6 +1774,22 @@
                     "unit": "px"
                   },
                   "$description": "On a phone the bar shows around each plate, wider than the room around the icon on it."
+                }
+              },
+              "toolbar": {
+                "border-color": {
+                  "$type": "color",
+                  "$value": {
+                    "colorSpace": "srgb",
+                    "components": [0, 0, 0],
+                    "alpha": 0
+                  },
+                  "$extensions": {
+                    "io.atom63.derive": {
+                      "keyword": "transparent"
+                    }
+                  },
+                  "$description": "The filled title bar is an edge of its own, so no line follows it."
                 }
               }
             }

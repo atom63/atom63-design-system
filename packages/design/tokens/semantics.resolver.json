@@ -1196,7 +1196,7 @@
                 "sidebar": {
                   "$type": "color",
                   "$value": "{a63.surface.muted}",
-                  "$description": "The sidebar surface (shadcn `sidebar`): the muted surface in light mode and\nthe page surface in dark mode."
+                  "$description": "The sidebar surface (shadcn `sidebar`): the muted surface in light mode and\nthe panel surface in dark mode, a step off the page in both."
                 },
                 "sidebar-selected": {
                   "$type": "color",
@@ -1536,7 +1536,7 @@
                   "background-sidebar": {
                     "$type": "color",
                     "$value": "{a63.control.well.background-deep}",
-                    "$description": "The control fill on the sidebar surface, which is the muted surface in light mode and the page surface in dark mode: the deep well in light, the normal one in dark."
+                    "$description": "The control fill on the sidebar surface, which is the muted surface in light mode and the panel surface in dark mode: the deep well in light, the normal one in dark."
                   }
                 },
                 "outline": {
@@ -2608,7 +2608,7 @@
                 },
                 "sidebar": {
                   "$type": "color",
-                  "$value": "{a63.surface.page}"
+                  "$value": "{a63.surface.panel}"
                 },
                 "sidebar-selected": {
                   "$type": "color",
@@ -2911,7 +2911,7 @@
                   "background-sidebar": {
                     "$type": "color",
                     "$value": "{a63.surface.muted}",
-                    "$description": "The control fill on the sidebar surface, which is the muted surface in light mode and the page surface in dark mode: the deep well in light, the normal one in dark."
+                    "$description": "The control fill on the sidebar surface, which is the muted surface in light mode and the panel surface in dark mode: the deep well in light, the normal one in dark."
                   }
                 },
                 "outline": {

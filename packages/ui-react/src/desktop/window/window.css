@@ -219,18 +219,23 @@
 
 /* ── Recipe: packages/design/components/window/recipe.json ── */
 
-/* The window: the panel surface in primary text with the overlay edge, radius and gloss, lifted by the highest elevation. */
+/* The window: the ground of its content in primary text with the overlay edge, radius and gloss, lifted by the highest elevation. A window has two grounds, one for what it shows and one for the way around it. Beside a full-height sidebar the bar stands over the content, so it lies on the content’s. */
 .a63-Window {
   --window-radius: var(--a63-window-radius, var(--a63-overlay-radius, var(--radius-xl)));
   border-width: var(--a63-overlay-border-width);
   border-style: var(--a63-overlay-border-style);
   border-color: var(--a63-border-subtle);
   border-radius: var(--window-radius);
-  background-color: var(--a63-window-background, var(--a63-surface-panel));
+  background-color: var(--a63-surface-document);
   background-image: var(--a63-overlay-gloss), var(--a63-overlay-texture-image);
   background-blend-mode: normal, var(--a63-overlay-texture-blend);
   box-shadow: var(--a63-window-shadow, var(--a63-elevation-3));
   color: var(--a63-text-primary);
+}
+
+/* Where the bars run over the sidebar too, they lie on its ground, and only the content has the other. */
+.a63-Window[data-control-style='caption'] {
+  background-color: var(--a63-surface-sidebar);
 }
 
 /* Behind another window, it sits lower. */
@@ -346,21 +351,60 @@
   box-shadow: var(--a63-window-field-shadow, var(--input-shadow));
 }
 
-/* Under a toolbar the content starts with a hairline. */
-.a63-Window .a63-Window-title-bar[data-variant='toolbar'] ~ .a63-Window-body {
-  border-block-start-width: var(--a63-window-toolbar-border-width, var(--a63-control-border-width));
+/* The content starts with a hairline under the bars, in every window: the same line, in the same colour, as the one beside the sidebar. */
+.a63-Window .a63-Window-title-bar ~ .a63-Window-body {
+  border-block-start-width: var(--a63-control-border-width);
   border-block-start-style: solid;
+  border-block-start-color: var(--a63-border-subtle);
+}
+
+/* A theme that fills the title bar with a colour of its own has its edge there already, and takes the line out where nothing stands between the two. */
+.a63-Window
+  :is(.a63-Window-title-bar, .a63-Window-title-bar + .a63-Window-sidebar)
+  + .a63-Window-body {
   border-block-start-color: var(--a63-window-toolbar-border-color, var(--a63-border-subtle));
 }
 
-/* The sidebar: its own surface, then the hairline under the toolbar turned down the window. It is drawn on the window’s surface like that one, so the two meet in one colour. */
+/* Behind another window that bar loses its fill, and the line is back. */
+.a63-Window[data-inactive]
+  :is(.a63-Window-title-bar, .a63-Window-title-bar + .a63-Window-sidebar)
+  + .a63-Window-body {
+  border-block-start-color: var(--a63-border-subtle);
+}
+
+/* Under bars on the sidebar’s ground, the content brings its own. Its line lies on the window’s, as the sidebar’s does. */
+.a63-Window[data-control-style='caption'] .a63-Window-title-bar ~ .a63-Window-body {
+  background-color: var(--a63-surface-document);
+  background-clip: padding-box;
+}
+
+/* The sidebar: its own ground, then the hairline under the bars turned down the window. It is drawn on the window’s surface like that one, so the two meet in one colour. */
 .a63-Window .a63-Window-sidebar {
   width: var(--a63-window-sidebar-width, 15rem);
   background-color: var(--a63-surface-sidebar);
   border-inline-end-width: var(--a63-control-border-width);
   border-inline-end-style: solid;
-  border-inline-end-color: var(--a63-window-toolbar-border-color, var(--a63-border-subtle));
+  border-inline-end-color: var(--a63-border-subtle);
   background-clip: padding-box;
+}
+
+/* Under the bars the line runs on over the sidebar. */
+.a63-Window[data-control-style='caption'] .a63-Window-sidebar {
+  border-block-start-width: var(--a63-control-border-width);
+  border-block-start-style: solid;
+  border-block-start-color: var(--a63-border-subtle);
+}
+
+/* As over the content, a filled title bar needs no line. */
+.a63-Window[data-control-style='caption'] .a63-Window-title-bar + .a63-Window-sidebar {
+  border-block-start-color: var(--a63-window-toolbar-border-color, var(--a63-border-subtle));
+}
+
+/* Until it loses its fill. */
+.a63-Window[data-control-style='caption'][data-inactive]
+  .a63-Window-title-bar
+  + .a63-Window-sidebar {
+  border-block-start-color: var(--a63-border-subtle);
 }
 
 /* The bar of the app’s menus: half a step in from the start, so the first menu’s name lines up with the title. */

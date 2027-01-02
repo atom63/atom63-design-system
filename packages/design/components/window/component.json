@@ -115,7 +115,7 @@
       "presence": "optional"
     },
     "content": {
-      "role": "The body under a title bar with tools, which starts with a hairline.",
+      "role": "The body under a title bar, which starts with the window’s hairline.",
       "presence": "optional"
     },
     "body": {
