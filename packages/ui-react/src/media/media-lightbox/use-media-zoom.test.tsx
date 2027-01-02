@@ -14,7 +14,7 @@ function setup(options: Partial<Parameters<typeof useMediaZoom>[0]> = {}) {
   Object.assign(zoomRef, { current: zoom })
   Object.assign(trackRef, { current: track })
 
-  return renderHook(
+  const hook = renderHook(
     currentOptions =>
       useMediaZoom({
         enabled: true,
@@ -26,6 +26,7 @@ function setup(options: Partial<Parameters<typeof useMediaZoom>[0]> = {}) {
       }),
     { initialProps: options }
   )
+  return { ...hook, zoom }
 }
 
 describe('useMediaZoom configuration', () => {
@@ -61,6 +62,34 @@ describe('useMediaZoom configuration', () => {
     })
 
     expect(onZoomChange).toHaveBeenLastCalledWith(2)
+  })
+
+  it('reports the zoom when a larger frame lowers the ceiling', () => {
+    let width = 390
+    const frame = vi
+      .spyOn(HTMLElement.prototype, 'offsetWidth', 'get')
+      .mockImplementation(() => width)
+    const natural = vi
+      .spyOn(HTMLImageElement.prototype, 'naturalWidth', 'get')
+      .mockReturnValue(1560)
+    const onZoomChange = vi.fn()
+    const { result, zoom } = setup({ onZoomChange, zoomStep: 10 })
+    const image = document.createElement('img')
+    image.dataset.slot = 'media-lightbox-image'
+    zoom.append(image)
+
+    act(() => {
+      result.current.zoomIn()
+    })
+    expect(onZoomChange).toHaveBeenLastCalledWith(4)
+
+    width = 780
+    act(() => {
+      window.dispatchEvent(new Event('resize'))
+    })
+    expect(onZoomChange).toHaveBeenLastCalledWith(2)
+    frame.mockRestore()
+    natural.mockRestore()
   })
 
   it('reports the reset scale after a slide change', () => {

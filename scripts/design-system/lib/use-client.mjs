@@ -44,6 +44,7 @@ export const serverSafeByPackage = {
     'src/media/media-lightbox/velocity.ts',
     'src/media/media-lightbox/view-transition.ts',
     'src/media/media-lightbox/wheel-momentum.ts',
+    'src/media/media-lightbox/zoom-physics.ts',
     'src/media/video-manager-context.tsx',
     'src/media/video-modal.tsx',
     'src/media/video-thumbnail.tsx',

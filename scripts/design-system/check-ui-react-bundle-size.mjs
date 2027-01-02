@@ -234,7 +234,10 @@ const distDirectory = path.join(workspaceRoot, 'packages/ui-react/dist')
 // The system and the theme as two choices (Match system, the visitor's own system, and the saved looks
 // of earlier versions read as they were drawn) take it from 176.3 to 177.3, so it moves to 178. What an
 // app loads first stays inside its own budget below.
-const gzipBudgetBytes = 178 * 1024
+// A zoomed lightbox photo that moves as an object does (a flick that coasts, edges and a pinch that stretch
+// and spring back, two fingers that carry it, limits read from the layout) takes it from 177.6 to 179.8, so
+// it moves to 181. It lives on `./media`; the root does not import it.
+const gzipBudgetBytes = 181 * 1024
 const files = (await readdir(distDirectory, { recursive: true }))
   .filter(file => file.endsWith('.js'))
   .sort()
