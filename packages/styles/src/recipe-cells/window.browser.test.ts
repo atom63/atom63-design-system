@@ -60,7 +60,10 @@ async function draw(id: string): Promise<Drawn> {
   toolbar.append(tools, field)
   const content = element('div', 'body')
   const sidebar = element('div', 'sidebar')
-  root.append(bar, menuBar, toolbar, sidebar, content, probes.root)
+  // The same two with a title bar right over them, where a filled bar is the edge.
+  const contentAtBar = element('div', 'body')
+  const sidebarAtBar = element('div', 'sidebar')
+  root.append(bar, menuBar, sidebar, content, toolbar, sidebarAtBar, contentAtBar, probes.root)
   host.replaceChildren(root)
   // Close has fills of its own, so the plain control is Minimize.
   const pressed = [buttons.close, buttons.minimize]
@@ -82,7 +85,9 @@ async function draw(id: string): Promise<Drawn> {
       'tool-on': toolOn,
       field,
       content,
+      'content-at-bar': contentAtBar,
       sidebar,
+      'sidebar-at-bar': sidebarAtBar,
       title,
       controls,
       control: buttons.minimize,
