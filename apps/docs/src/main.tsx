@@ -2,11 +2,14 @@ import { installStaleChunkReload } from '@atom63/ui-react/inform/updates'
 import { RouterProvider } from '@tanstack/react-router'
 import { StrictMode } from 'react'
 import { createRoot, hydrateRoot } from 'react-dom/client'
+import { ignoreOptionalChunkErrors } from './lib/optional-chunk'
 import { router } from './router'
 import './styles/index.css'
 
 // A tab opened before a deploy asks for page chunks the new deploy no longer has:
 // reload once to pick up the new names, instead of showing the router's error page.
+// The homepage's 3D parts fall back on a picture, so they never cause that reload.
+ignoreOptionalChunkErrors()
 installStaleChunkReload()
 
 const rootElement = document.getElementById('root')

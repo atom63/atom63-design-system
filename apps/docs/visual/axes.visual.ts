@@ -68,6 +68,10 @@ const FIXED: Readonly<Record<string, Readonly<Record<string, Exception>>>> = {
       seenIn: 'Panels',
       why: 'shows what each radius option looks like',
     },
+    '.a63-Toast--inverse, .a63-Toast--inverse > [data-button]': {
+      seenIn: 'Components',
+      why: 'a pill by shape; 20px is half of one line, so a taller toast does not grow rounder',
+    },
   },
   'type-scale': {
     '.a63-Avatar-fallback': { seenIn: 'Components', why: 'initials are sized by the avatar' },

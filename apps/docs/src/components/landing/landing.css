@@ -1,0 +1,1085 @@
+/*
+ * The homepage: one window of the design system on a wallpaper, and the two controls that change it.
+ * What is drawn comes from the components and tokens; this file holds the layout, the wallpapers
+ * (artwork, one per look) and the movement of a change.
+ */
+
+.landing {
+  --landing-edge: 48px;
+  --landing-width: 1320px;
+
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+  color: var(--a63-text-primary);
+  font-family: var(--a63-font-app);
+}
+
+.landing-skip {
+  position: absolute;
+  inset-block-start: 8px;
+  inset-inline-start: 8px;
+  z-index: 10;
+  padding: 8px 12px;
+  border-radius: var(--radius-md);
+  background: var(--a63-action-primary);
+  color: var(--a63-action-primary-foreground);
+}
+.landing-skip:not(:focus) {
+  clip-path: inset(50%);
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  padding: 0;
+}
+
+/* Wallpapers. A look without one of its own gets Modern's. */
+.landing-wall {
+  background: #ff5b2e;
+}
+.landing-wall[data-look='macos'] {
+  background:
+    radial-gradient(120% 90% at 15% 110%, #ff9d6c 0, #e0557f 32%, transparent 62%),
+    radial-gradient(110% 100% at 95% 0, #5b8dff 0, #4a45c9 45%, #2a1d78 100%);
+}
+.landing-wall[data-look='aqua'] {
+  background:
+    radial-gradient(90% 60% at 70% 8%, #d5ecff 0, transparent 60%),
+    radial-gradient(140% 55% at 10% 78%, #9fd0fb 0, transparent 62%),
+    linear-gradient(#3f8fe0, #1b5fb9 55%, #5aa9ec);
+}
+.landing-wall[data-look='windows'] {
+  background:
+    radial-gradient(70% 90% at 50% 105%, #0a58d8 0, #3f97f5 35%, transparent 70%),
+    linear-gradient(#cfe3f5, #a9cdee);
+}
+.landing-wall[data-look='retro'] {
+  background: #008080;
+}
+.landing-wall[data-look='terminal'] {
+  background: #03130d repeating-linear-gradient(#0c3a2833 0 1px, transparent 1px 4px);
+}
+/* The nearest mode decides: a part of the page can be in its own. */
+.dark .landing-wall:not(.light) {
+  background: #8d2c12;
+}
+.dark .landing-wall:not(.light)[data-look='macos'] {
+  background:
+    radial-gradient(120% 90% at 15% 110%, #a4532f 0, #7d2647 32%, transparent 62%),
+    radial-gradient(110% 100% at 95% 0, #2c4fa8 0, #282580 45%, #150d45 100%);
+}
+.dark .landing-wall:not(.light)[data-look='aqua'] {
+  background:
+    radial-gradient(90% 60% at 70% 8%, #3a7fc4 0, transparent 60%),
+    linear-gradient(#0e3a73, #061c3e);
+}
+.dark .landing-wall:not(.light)[data-look='windows'] {
+  background:
+    radial-gradient(70% 90% at 50% 105%, #1b62d0 0, #123a86 40%, transparent 72%), #071226;
+}
+.dark .landing-wall:not(.light)[data-look='retro'] {
+  background: #003c3c;
+}
+.dark .landing-wall:not(.light)[data-look='terminal'] {
+  background: #03130d repeating-linear-gradient(#0c3a2833 0 1px, transparent 1px 4px);
+}
+
+/* The window on its desktop */
+.landing-top-bar,
+.landing-stage-bar {
+  flex: none;
+  padding: 2px 8px;
+  border-block-end: 1px solid var(--a63-border-subtle);
+  background: var(--a63-surface-panel);
+}
+.landing-desk {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  padding: 16px;
+}
+.landing-desk[data-maximized] {
+  padding: 0;
+}
+.landing-window {
+  flex: 1;
+}
+.landing-reopen {
+  margin: auto;
+}
+.landing-body {
+  outline: none;
+  overflow-x: clip;
+}
+
+/* The first screen */
+.landing-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.06fr) minmax(0, 1fr);
+  gap: 24px;
+  align-items: center;
+  /* The command and the provider line, the last of each column, stand on one line. */
+  align-items: last baseline;
+  max-width: var(--landing-width);
+  margin-inline: auto;
+  padding: 24px var(--landing-edge);
+}
+.landing-copy {
+  display: grid;
+  gap: 24px;
+  justify-items: start;
+  min-width: 0;
+}
+.landing h1 {
+  font-weight: 650;
+  font-size: clamp(28px, 3.7vw, 54px);
+  line-height: 1.04;
+  letter-spacing: -0.03em;
+  white-space: nowrap;
+}
+.landing:is([data-a63-theme='retro'], [data-a63-theme='terminal']) h1 {
+  font-weight: 700;
+  letter-spacing: -0.045em;
+}
+.landing[data-a63-theme='aqua'] h1 {
+  font-weight: 700;
+}
+/* Terminal is set in a monospaced face, which runs wider. */
+.landing[data-a63-theme='terminal'] h1 {
+  font-size: clamp(30px, 2.9vw, 46px);
+}
+.landing-lede {
+  max-width: 46ch;
+  color: var(--a63-text-secondary);
+  font-size: 17px;
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+.landing-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+.landing-install {
+  position: relative;
+  max-width: 100%;
+  padding-inline-end: 36px;
+  color: var(--a63-text-secondary);
+  font-size: 14px;
+  font-family: var(--font-mono);
+}
+/* Out of the flow, so the row's baseline is the command's. */
+.landing-install > :last-child {
+  position: absolute;
+  inset-block-start: calc(50% - 14px);
+  inset-inline-end: 0;
+}
+.landing-install code span {
+  white-space: nowrap;
+}
+.landing-deck {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px;
+  justify-items: center;
+  min-width: 0;
+}
+.landing-controls {
+  display: flex;
+  gap: clamp(20px, 3.6vw, 64px);
+  align-items: flex-end;
+  justify-content: center;
+  width: 100%;
+}
+.landing-provider {
+  color: var(--a63-text-secondary);
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 1.5;
+  font-family: var(--font-mono);
+  text-align: center;
+}
+.landing-provider span {
+  white-space: nowrap;
+}
+.landing-provider b {
+  color: var(--a63-text-primary);
+  font-weight: 600;
+}
+
+/* The two controls */
+.landing-control {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  min-width: 0;
+  text-align: center;
+}
+.landing-look {
+  --knob: clamp(210px, 21vw, 310px);
+
+  width: min(330px, 100%);
+}
+.landing-habits {
+  width: min(250px, 42%);
+}
+/* The square around the model has room for its shadow; the negative margin takes that back. */
+.landing-dial {
+  position: relative;
+  width: var(--knob);
+  height: var(--knob);
+  margin-block: calc(var(--knob) * -0.06) calc(var(--knob) * -0.05);
+  border-radius: 50%;
+  outline: none;
+  cursor: grab;
+  touch-action: none;
+}
+.landing-dial:active {
+  cursor: grabbing;
+}
+.landing-dial:focus-visible {
+  outline: 3px solid var(--a63-focus-ring);
+  outline-offset: calc(var(--knob) * -0.05);
+}
+.landing-throw {
+  position: relative;
+  aspect-ratio: 1 / 0.64;
+  width: 100%;
+  margin-block-end: 6px;
+  border-radius: 12px;
+  outline: none;
+  cursor: pointer;
+  touch-action: pan-y;
+}
+.landing-throw:focus-visible {
+  outline: 3px solid var(--a63-focus-ring);
+  outline-offset: -2px;
+}
+.landing-control canvas,
+.landing-poster {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  color: var(--a63-action-primary);
+}
+.landing-control canvas:not([data-drawn]) {
+  visibility: hidden;
+}
+.landing-poster {
+  background: var(--poster) center / 100% 100% no-repeat;
+}
+.landing-poster[data-stencil] {
+  background: currentColor;
+  mask: var(--poster) center / 100% 100% no-repeat;
+}
+
+/* Under each: its choices on a scale, with a mark at the one it points to */
+.landing-scale {
+  position: relative;
+  width: 100%;
+}
+.landing-scale::before,
+.landing-ends::before {
+  position: absolute;
+  inset-block-start: 0;
+  left: 50%;
+  z-index: 1;
+  width: 3px;
+  height: 9px;
+  margin-left: -1.5px;
+  background: var(--a63-action-primary);
+  content: '';
+}
+.landing-scale-names {
+  position: relative;
+  display: flex;
+  padding: 8px 50% 0;
+  border-block-start: 1px solid var(--a63-border-control);
+  mask: linear-gradient(90deg, transparent, #000 24% 76%, transparent);
+}
+/* Before the script runs, the first name still stands under the mark. */
+.landing-scale-names:not([data-placed]) {
+  scroll-snap-type: x mandatory;
+
+  & > * {
+    scroll-snap-align: center;
+  }
+}
+.landing-ends {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  width: 100%;
+  padding: 9px 14% 0;
+}
+.landing-ends::after {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 1px;
+  background: var(--a63-border-control);
+  content: '';
+  mask: linear-gradient(90deg, transparent, #000 24% 76%, transparent);
+}
+.landing-ends::before {
+  left: 32%;
+  transition: left 0.18s;
+}
+.landing-ends[data-on]::before {
+  left: 68%;
+}
+.landing-scale-names button,
+.landing-ends button {
+  flex: none;
+  min-height: 40px;
+  padding-inline: 13px;
+  color: var(--a63-text-secondary);
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.landing-ends button {
+  padding-inline: 0;
+}
+.landing-scale-names button[data-on],
+.landing-ends button[data-on] {
+  color: var(--a63-text-primary);
+  font-weight: 700;
+}
+.landing-control-label {
+  color: var(--a63-text-secondary);
+  font-size: 14px;
+}
+
+/* The small desktop */
+.landing-stage {
+  position: relative;
+}
+/* The page's edge, drawn on the page's own ground: over the wallpaper a see-through line takes its colour. */
+.landing-stage::before {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 4;
+  height: 1px;
+  background:
+    linear-gradient(var(--a63-border-subtle), var(--a63-border-subtle)), var(--a63-surface-panel);
+  content: '';
+}
+.landing-stage-bar {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 3;
+}
+.landing-stage-in {
+  position: relative;
+  height: 400px;
+  max-width: var(--landing-width);
+  margin: auto;
+  overflow: clip;
+}
+.landing-stage-in > * {
+  position: absolute;
+}
+.landing-notes {
+  inset-block-start: 56px;
+  inset-inline-start: var(--landing-edge);
+  width: min(720px, 60%);
+  height: 372px;
+}
+.landing-notes .landing-notes-side {
+  width: 200px;
+  padding: 8px;
+}
+.landing-notes-side button {
+  display: block;
+  overflow: hidden;
+  width: 100%;
+  padding: 8px;
+  border-radius: var(--radius-md);
+  font-size: 14px;
+  text-align: start;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.landing-notes-side button:focus-visible {
+  outline: 3px solid var(--a63-focus-ring);
+  outline-offset: -3px;
+}
+.landing-notes-side button[aria-current] {
+  background: var(--a63-action-primary);
+  color: var(--a63-action-primary-foreground);
+}
+.landing-notes-body {
+  padding: 16px;
+}
+.landing-notes-body h2 {
+  font-weight: 650;
+  font-size: 20px;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+.landing-notes-body p {
+  /* Clear of the dialog over the window's end, so no line of text is cut. */
+  max-width: 280px;
+  margin-block: 4px 16px;
+  color: var(--a63-text-secondary);
+  font-size: 14px;
+  line-height: 1.5;
+}
+.landing-notes-body label {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  min-height: 32px;
+  font-size: 14px;
+}
+/* A Checkbox keeps room around itself in some looks; its box starts where the heading does. */
+.landing-notes-body label > :first-child {
+  margin-inline-start: 0;
+}
+.landing-ask {
+  inset-block-start: 150px;
+  inset-inline-start: min(560px, 44%);
+  z-index: 2;
+  width: 336px;
+}
+.landing-ask-in {
+  padding: 8px 16px 16px;
+  font-size: 14px;
+  line-height: 1.45;
+}
+.landing-ask-in p + p {
+  margin-block-start: 4px;
+  color: var(--a63-text-secondary);
+}
+/* A dialog's footer turns into a stack on a phone; these small windows keep the row, where the order shows. */
+.landing :is(.landing-ask-in, .landing-print) > [data-slot='dialog-footer'] {
+  display: flex;
+  flex-direction: row;
+  gap: 8px;
+  justify-content: flex-end;
+  padding: 0;
+}
+.landing .landing-ask-in > [data-slot='dialog-footer'] {
+  margin-block: 16px 0;
+}
+.landing :is(.landing-ask-in, .landing-print) > [data-slot='dialog-footer'] > * {
+  flex: none;
+  width: auto;
+}
+.landing-calendar {
+  inset-block-start: 56px;
+  inset-inline-end: var(--landing-edge);
+}
+.landing-calendar-in {
+  display: grid;
+  justify-content: center;
+  padding: 4px 16px 16px;
+}
+
+/* The sections */
+.landing-section,
+.landing-head {
+  width: 100%;
+  max-width: var(--landing-width);
+  margin-inline: auto;
+  padding-inline: var(--landing-edge);
+}
+.landing-section {
+  display: grid;
+  gap: 64px;
+  align-items: start;
+  padding-block: 128px;
+}
+.landing :is(.landing-side, .landing-head, .landing-head > div, .landing-parts) > h2 {
+  font-weight: 650;
+  font-size: clamp(28px, 3.1vw, 46px);
+  line-height: 1.14;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+.landing :is(.landing-side, .landing-head, .landing-head > div) > p {
+  max-width: 46ch;
+  color: var(--a63-text-secondary);
+  font-size: 17px;
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+.landing :is(.landing-side, .landing-head) > p code {
+  color: var(--a63-text-primary);
+  font-weight: 500;
+  font-size: 0.94em;
+  font-family: var(--font-mono);
+}
+.landing-side {
+  display: grid;
+  gap: 16px;
+  justify-items: start;
+  min-width: 0;
+}
+.landing-side > :nth-child(n + 3) {
+  margin-block-start: 8px;
+}
+.landing-head {
+  display: grid;
+  gap: 16px;
+  justify-items: start;
+  padding-block-end: 40px;
+}
+.landing-head-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+}
+.landing-head-row > div {
+  display: grid;
+  gap: 16px;
+}
+
+.landing-ways {
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+}
+.landing-ways-table {
+  width: 100%;
+  font-size: 16px;
+  table-layout: fixed;
+}
+.landing-ways-table :is(td, th) {
+  height: 48px;
+  padding-inline: 16px;
+  vertical-align: middle;
+  white-space: normal;
+}
+.landing-ways-table :is(td, th):first-child {
+  width: 36%;
+  padding-inline-start: 0;
+}
+.landing-ways-table td:not(:first-child) {
+  color: var(--a63-text-secondary);
+}
+.landing
+  :is([data-os='macos'] :is(td, th):nth-child(2), [data-os='windows'] :is(td, th):nth-child(3)) {
+  color: var(--a63-text-primary);
+  font-weight: 600;
+}
+
+.landing-looks {
+  padding-block-end: 128px;
+}
+.landing-strip-viewport {
+  scroll-snap-type: x proximity;
+  scroll-padding-inline: max(var(--landing-edge), 50% - 612px);
+}
+.landing-strip {
+  display: flex;
+  gap: 24px;
+  width: max-content;
+  padding: 4px max(var(--landing-edge), 50vw - 612px) 24px;
+}
+.landing-card {
+  display: flex;
+  flex: 0 0 372px;
+  flex-direction: column;
+  gap: 12px;
+  scroll-snap-align: start;
+}
+.landing-card-wall {
+  display: grid;
+  flex: 1;
+  align-items: start;
+  padding: 32px 24px;
+  border-radius: var(--radius-2xl);
+}
+.landing-card-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 40px;
+  font-size: 16px;
+}
+.landing-card-foot h3 {
+  font-weight: 650;
+}
+.landing-card-foot span {
+  color: var(--a63-text-secondary);
+  font-size: 14px;
+}
+.landing-print {
+  display: grid;
+  gap: 16px;
+  padding: 16px;
+}
+.landing .landing-print > [data-slot='dialog-footer'] {
+  margin-block: 4px 0;
+}
+
+.landing-os63 {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.landing-tune {
+  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+}
+.landing-tune-set {
+  display: grid;
+  gap: 24px;
+  width: 100%;
+  max-width: 340px;
+}
+.landing-hues {
+  display: flex;
+  gap: 8px;
+}
+.landing-hue {
+  display: contents;
+}
+.landing-hue button {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--a63-action-primary);
+  cursor: pointer;
+}
+.landing-hue button[aria-pressed='true'] {
+  outline: 2px solid var(--a63-text-primary);
+  outline-offset: 3px;
+}
+.landing-hue button:focus-visible {
+  outline: 3px solid var(--a63-focus-ring);
+  outline-offset: 3px;
+}
+.landing-tune-view {
+  min-width: 0;
+}
+.landing-rain {
+  display: grid;
+  gap: 24px;
+  padding: 24px;
+}
+
+.landing-parts {
+  gap: 40px;
+  justify-items: start;
+  padding-block-start: 0;
+}
+.landing-parts-lists {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 40px 24px;
+  width: 100%;
+}
+.landing-parts h3 {
+  margin-block-end: 8px;
+  font-weight: 650;
+  font-size: 16px;
+}
+.landing-parts a:not([data-slot='button']) {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  color: var(--a63-text-secondary);
+  font-size: 16px;
+}
+.landing-parts a:not([data-slot='button']):hover {
+  color: var(--a63-text-primary);
+  text-decoration: underline;
+}
+.landing-parts a:not([data-slot='button']):focus-visible {
+  outline: 3px solid var(--a63-focus-ring);
+  outline-offset: 2px;
+}
+
+.landing-start {
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  padding-block-start: 0;
+}
+.landing-codes {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+}
+.landing-code {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  min-width: 0;
+  padding: 8px 8px 8px 16px;
+  border-radius: var(--radius-lg);
+  background: var(--a63-surface-muted);
+}
+.landing-code-scroll {
+  flex: 1;
+  min-width: 0;
+}
+/* As high as the first line, so the button's centre is on it at any size. */
+.landing-code-copy {
+  display: grid;
+  place-items: center;
+  height: calc(1.65em + 10px);
+  font-size: 14px;
+}
+.landing-code pre {
+  padding-block: 5px;
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 1.65;
+  font-family: var(--font-mono);
+}
+.landing-code b {
+  color: var(--a63-text-accent);
+  font-weight: 650;
+}
+
+.landing-foot {
+  width: calc(100% - 2 * var(--landing-edge));
+  max-width: calc(var(--landing-width) - 2 * var(--landing-edge));
+  margin-inline: auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 88px;
+  border-block-start: 1px solid var(--a63-border-subtle);
+  font-size: 14px;
+}
+.landing-foot span {
+  margin-inline-start: 8px;
+  color: var(--a63-text-secondary);
+}
+.landing-foot nav {
+  display: flex;
+  flex-wrap: wrap;
+  margin-inline: -10px;
+}
+.landing-foot a {
+  padding: 12px 10px;
+}
+.landing-foot a:hover {
+  text-decoration: underline;
+}
+.landing-foot a:focus-visible {
+  outline: 3px solid var(--a63-focus-ring);
+  outline-offset: -3px;
+}
+
+/* Narrower windows */
+@media (max-width: 1000px) {
+  .landing {
+    --landing-edge: 32px;
+  }
+  .landing-calendar {
+    display: none;
+  }
+  .landing-notes {
+    width: 74%;
+  }
+  /* Without it the dialog covers no words of the note. */
+  .landing .landing-notes .landing-notes-side {
+    display: none;
+  }
+  .landing-ask {
+    inset-inline: auto var(--landing-edge);
+  }
+  .landing-section {
+    gap: 40px;
+    padding-block: 96px;
+  }
+  .landing-section:not(.landing-parts) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .landing-parts,
+  .landing-start {
+    padding-block-start: 0;
+  }
+  .landing-looks {
+    padding-block-end: 96px;
+  }
+  .landing-parts-lists {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .landing-controls {
+    gap: 16px;
+  }
+  .landing-look {
+    --knob: 190px;
+
+    flex: 1.1;
+    width: 0;
+  }
+  .landing-controls .landing-habits {
+    flex: 1;
+    width: 0;
+  }
+  .landing-controls .landing-ends {
+    padding-inline: 10%;
+  }
+  .landing-controls .landing-ends::before {
+    left: 30%;
+  }
+  .landing-controls .landing-ends[data-on]::before {
+    left: 70%;
+  }
+  .landing-ends button {
+    font-size: 15px;
+  }
+  .landing[data-a63-theme='terminal'] :is(.landing-scale-names button, .landing-ends button) {
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 760px) {
+  .landing {
+    --landing-edge: 16px;
+  }
+  .landing-desk {
+    padding: 10px;
+  }
+  .landing-hero {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+    padding-block: 24px;
+  }
+  .landing-copy {
+    gap: 16px;
+  }
+  .landing h1 {
+    font-size: clamp(23px, 7.6vw, 44px);
+  }
+  .landing[data-a63-theme='terminal'] h1 {
+    font-size: clamp(22px, 6.3vw, 28px);
+  }
+  .landing-lede,
+  .landing :is(.landing-side, .landing-head, .landing-head > div) > p {
+    font-size: 16px;
+  }
+  .landing-look {
+    --knob: min(52vw, 230px);
+
+    flex: 1.2;
+  }
+  .landing-scale-names {
+    mask: linear-gradient(90deg, transparent, #000 14% 86%, transparent);
+  }
+  .landing-scale-names button {
+    padding-inline: 8px;
+  }
+  .landing-controls .landing-ends {
+    gap: 8px;
+    padding-inline: 0;
+  }
+  .landing-controls .landing-ends::before {
+    left: 25%;
+  }
+  .landing-controls .landing-ends[data-on]::before {
+    left: 75%;
+  }
+  .landing-stage-in {
+    height: 640px;
+  }
+  .landing-notes {
+    inset-block-start: 52px;
+    inset-inline: 12px;
+    width: auto;
+    height: 440px;
+  }
+  .landing-notes-body {
+    padding: 16px;
+  }
+  .landing-ask {
+    inset-block-start: 400px;
+    inset-inline: 32px;
+    width: auto;
+    max-width: 336px;
+    margin-inline: auto;
+  }
+  .landing-section {
+    gap: 32px;
+    padding-block: 80px;
+  }
+  .landing-parts,
+  .landing-start {
+    padding-block-start: 0;
+  }
+  .landing-looks {
+    padding-block-end: 80px;
+  }
+  .landing-head {
+    padding-block-end: 24px;
+  }
+  .landing-ways-table {
+    font-size: 14px;
+  }
+  .landing-ways-table :is(td, th) {
+    height: 48px;
+    padding-inline: 8px;
+    line-height: 1.3;
+  }
+  .landing-ways-table :is(td, th):first-child {
+    width: 34%;
+  }
+  .landing-strip {
+    gap: 12px;
+  }
+  .landing-card {
+    flex-basis: min(310px, 80vw);
+  }
+  .landing-card-wall {
+    padding: 24px 16px;
+  }
+  .landing-os63 {
+    aspect-ratio: 1 / 1.05;
+    object-fit: cover;
+    /* The Settings window whole. */
+    object-position: 100% 0;
+  }
+  .landing-tune-set {
+    max-width: none;
+  }
+  .landing-hues {
+    gap: 10px;
+    justify-content: space-between;
+  }
+  .landing-hue button {
+    width: min(44px, 100%);
+    height: auto;
+    aspect-ratio: 1;
+  }
+  .landing-rain {
+    padding: 16px;
+  }
+  .landing-parts-lists {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    gap: 32px 8px;
+  }
+  .landing-parts a:not([data-slot='button']) {
+    min-height: 44px;
+  }
+  .landing-scale-names button,
+  .landing-ends button {
+    min-height: 44px;
+  }
+  .landing-code pre,
+  .landing-code-copy {
+    font-size: 13px;
+  }
+  /* A long line fades where it runs on. */
+  .landing-code-scroll {
+    mask: linear-gradient(90deg, #000 calc(100% - 32px), transparent);
+  }
+  .landing-code pre {
+    width: max-content;
+    padding-inline-end: 32px;
+  }
+  .landing-foot {
+    padding-block: 16px;
+  }
+}
+
+/* A change of look spreads from the knob; a change of habits carries each part to its new place. */
+.landing-title {
+  display: inline-block;
+  overflow: hidden;
+  max-width: 100%;
+  text-overflow: ellipsis;
+  vertical-align: bottom;
+}
+html[data-turn]::view-transition {
+  pointer-events: none;
+}
+html[data-turn]::view-transition-group(*) {
+  animation-duration: 0.62s;
+  animation-timing-function: cubic-bezier(0.3, 1.25, 0.4, 1);
+}
+html[data-turn]::view-transition-image-pair(root) {
+  isolation: auto;
+}
+html[data-turn]::view-transition-old(root),
+html[data-turn]::view-transition-new(root) {
+  mix-blend-mode: normal;
+  animation: none;
+}
+html[data-turn='look']::view-transition-new(root) {
+  animation: landing-spread 0.78s cubic-bezier(0.55, 0, 0.25, 1) both;
+}
+html[data-turn='habits']::view-transition-old(root) {
+  display: none;
+}
+html[data-turn='habits']::view-transition-old(*),
+html[data-turn='habits']::view-transition-new(*) {
+  width: auto;
+  max-width: none;
+  height: auto;
+}
+html[data-turn='habits']::view-transition-old(root),
+html[data-turn='habits']::view-transition-new(root) {
+  width: 100%;
+  height: 100%;
+}
+/* The change is the movement: nothing else eases at the same time. */
+html[data-turn] .landing * {
+  transition: none !important;
+}
+@keyframes landing-spread {
+  from {
+    clip-path: circle(0 at var(--turn-x) var(--turn-y));
+  }
+  to {
+    clip-path: circle(150vmax at var(--turn-x) var(--turn-y));
+  }
+}
+
+html[data-turn='habits'] .landing-window > [data-slot='window-title-bar'] {
+  & [data-slot='window-controls'] {
+    view-transition-name: main-controls;
+  }
+  & .landing-title {
+    view-transition-name: main-title;
+  }
+}
+html[data-turn='habits'] .landing-main-menu > * {
+  view-transition-name: main-menu;
+}
+/* Named only while the small desktop is in view: a named part is drawn over the window's own bars. */
+html[data-turn='habits'][data-turn-stage] {
+  & .landing-stage-menu > * {
+    view-transition-name: stage-menu;
+  }
+  & .landing-notes [data-slot='window-controls'] {
+    view-transition-name: notes-controls;
+  }
+  & .landing-notes .landing-title {
+    view-transition-name: notes-title;
+  }
+  & .landing-ask [data-slot='window-controls'] {
+    view-transition-name: ask-controls;
+  }
+  & .landing-ask .landing-title {
+    view-transition-name: ask-title;
+  }
+  & .landing-calendar [data-slot='window-controls'] {
+    view-transition-name: calendar-controls;
+  }
+  & .landing-calendar .landing-title {
+    view-transition-name: calendar-title;
+  }
+  & .landing-save {
+    view-transition-name: save;
+  }
+  & .landing-cancel {
+    view-transition-name: cancel;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .landing-ends::before {
+    transition: none;
+  }
+}
