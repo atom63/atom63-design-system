@@ -162,6 +162,9 @@ describe('DatePicker', () => {
     expect(field).toHaveTextContent('Dec 20 – 25, 2026')
     expect(document.querySelector('input[name="trip"]')).toHaveValue('2026-12-20/2026-12-25')
 
+    // The popup unmounts after its exit transition, so both closes are awaited.
+    await waitFor(() => expect(screen.queryByRole('grid')).toBeNull())
+
     // Opened again, it starts over once more, and the same day twice is a range of one day.
     await user.click(field)
     await user.click(day(/December 22, 2026/))
@@ -170,7 +173,7 @@ describe('DatePicker', () => {
       from: new Date(2026, 11, 22),
       to: new Date(2026, 11, 22),
     })
-    expect(screen.queryByRole('grid')).toBeNull()
+    await waitFor(() => expect(screen.queryByRole('grid')).toBeNull())
   })
 
   it('starts a new range for a caller that keeps only whole ranges', async () => {
