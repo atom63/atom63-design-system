@@ -1,5 +1,7 @@
 import { render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
+import { useState } from 'react'
+import type { DateRange } from 'react-day-picker'
 import { describe, expect, it, vi } from 'vitest'
 
 import { DatePicker } from './date-picker'
@@ -137,5 +139,98 @@ describe('DatePicker', () => {
     // The calendar's dialog takes the field's label.
     await user.click(field)
     expect(screen.getByRole('dialog', { name: 'Due' })).toBeInTheDocument()
+  })
+
+  it('starts a new range on the first press, whatever was chosen before', async () => {
+    const user = userEvent.setup()
+    const onValueChange = vi.fn()
+    render(
+      <DatePicker
+        aria-label="Trip"
+        defaultValue={{ from: new Date(2026, 11, 1), to: new Date(2026, 11, 9) }}
+        locale="en-US"
+        mode="range"
+        name="trip"
+        onValueChange={onValueChange}
+      />
+    )
+    const field = screen.getByRole('button', { name: /^Trip/ })
+    await user.click(field)
+    await user.click(day(/December 20, 2026/))
+    expect(onValueChange).toHaveBeenLastCalledWith({ from: new Date(2026, 11, 20), to: undefined })
+    await user.click(day(/December 25, 2026/))
+    expect(field).toHaveTextContent('Dec 20 – 25, 2026')
+    expect(document.querySelector('input[name="trip"]')).toHaveValue('2026-12-20/2026-12-25')
+
+    // The popup unmounts after its exit transition, so both closes are awaited.
+    await waitFor(() => expect(screen.queryByRole('grid')).toBeNull())
+
+    // Opened again, it starts over once more, and the same day twice is a range of one day.
+    await user.click(field)
+    await user.click(day(/December 22, 2026/))
+    await user.click(day(/December 22, 2026/))
+    expect(onValueChange).toHaveBeenLastCalledWith({
+      from: new Date(2026, 11, 22),
+      to: new Date(2026, 11, 22),
+    })
+    await waitFor(() => expect(screen.queryByRole('grid')).toBeNull())
+  })
+
+  it('starts a new range for a caller that keeps only whole ranges', async () => {
+    const user = userEvent.setup()
+    function Trip() {
+      const [range, setRange] = useState<DateRange | null>({
+        from: new Date(2026, 11, 1),
+        to: new Date(2026, 11, 9),
+      })
+      return (
+        <DatePicker
+          aria-label="Trip"
+          locale="en-US"
+          mode="range"
+          onValueChange={next => next?.to && setRange(next)}
+          value={range}
+        />
+      )
+    }
+    render(<Trip />)
+    const field = screen.getByRole('button', { name: /^Trip/ })
+    await user.click(field)
+    await user.click(day(/December 20, 2026/))
+    await user.click(day(/December 25, 2026/))
+    expect(field).toHaveTextContent('Dec 20 – 25, 2026')
+  })
+
+  it('starts over after each range and each close when the caller controls open', async () => {
+    const user = userEvent.setup()
+    const onValueChange = vi.fn()
+    const picker = (open: boolean) => (
+      <DatePicker
+        aria-label="Trip"
+        defaultValue={{ from: new Date(2026, 11, 1), to: new Date(2026, 11, 9) }}
+        locale="en-US"
+        mode="range"
+        onValueChange={onValueChange}
+        open={open}
+      />
+    )
+    const { rerender } = render(picker(true))
+    await user.click(day(/December 20, 2026/))
+    await user.click(day(/December 25, 2026/))
+    // Held open, the calendar shows the whole range, and the next press starts another.
+    expect(day(/December 23, 2026/)).toHaveAccessibleName(/selected/)
+    await user.click(day(/December 28, 2026/))
+    expect(onValueChange).toHaveBeenLastCalledWith({ from: new Date(2026, 11, 28), to: undefined })
+
+    rerender(picker(false))
+    await waitFor(() => expect(screen.queryByRole('grid')).toBeNull())
+    rerender(picker(true))
+    await user.click(day(/December 15, 2026/))
+    expect(onValueChange).toHaveBeenLastCalledWith({ from: dec15, to: undefined })
+  })
+
+  it('submits an empty value while no range is chosen', () => {
+    render(<DatePicker aria-label="Trip" mode="range" name="trip" />)
+    expect(document.querySelector('input[name="trip"]')).toHaveValue('')
   })
 })
