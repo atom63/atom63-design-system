@@ -389,9 +389,8 @@
   width: min(720px, 60%);
   height: 372px;
 }
-.landing-notes-side {
-  --a63-window-sidebar-width: 200px;
-
+.landing-notes .landing-notes-side {
+  width: 200px;
   padding: 8px;
 }
 .landing-notes-side button {
