@@ -40,7 +40,13 @@ YZ: 「这个修复是否需要做成skill 避免再次方式？」 No skill: a 
 - A theme's texture belongs to the content's ground. Aqua's stripes first stayed on the Windows bars while the content went flat.
   An app pane that lies over others paints the ground and the texture; any other pane stays clear.
 
+## Shipped
+
+YZ chose 「发 beta，OS63 上线」 (2027-01-02). The beta (#1158: styles beta.65, ui-react beta.84, cli beta.53) is on npm, and OS63
+dropped its own grounds, tints and borders in atom63/os63#61, live on os.atom63.io the same day.
+
 ## Open
 
-- OS63 drops its own grounds and lines in a pull request of its own, which needs the next beta.
+- The `window` rule took the track of a classic scrollbar for a pane (#1170). OS63 lists the two findings in `WAITING` until it
+  takes the next `@atom63/cli`.
 - The address row of File Explorer touches the title bar in Retro and Terminal, as it did before.

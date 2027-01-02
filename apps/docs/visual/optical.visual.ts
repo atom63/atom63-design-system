@@ -241,6 +241,9 @@ test('leaves alone what is a choice', async ({ page }) => {
     'a chosen row as wide as its window': appWindow(
       '<ul style="list-style: none; padding: 0"><li style="height: 30px; background: #06c; border-bottom: 1px solid #999"></li></ul>'
     ),
+    'the track of a scrollbar as tall as its pane': appWindow(
+      '<div style="position: relative; height: 300px"><div data-slot="scroll-area-scrollbar" style="position: absolute; inset: 0 0 0 auto; width: 16px; background: #ccc"></div></div>'
+    ),
     'a centred empty state': `<main>${lines}<div style="text-align: center">No notes</div></main>`,
     'the plate of a chosen row, with its words on the edge': `<main>${lines}<button style="margin: 0 -8px; padding: 8px; background: #ddd; text-align: left">Desktop</button></main>`,
     'a list inside a list': `<main><ul style="list-style: none; padding: 0"><li>One</li><li>Two</li><li>Three<ul style="list-style: none; padding: 0 0 0 10px"><li>Four</li></ul></li></ul></main>`,

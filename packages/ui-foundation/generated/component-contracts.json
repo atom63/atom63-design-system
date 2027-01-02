@@ -583,6 +583,7 @@
             "destructive",
             "outline",
             "glass",
+            "overlay",
             "muted",
             "accent"
           ]
@@ -596,6 +597,7 @@
             "destructive",
             "outline",
             "glass",
+            "overlay",
             "muted",
             "accent",
             "error",
@@ -652,7 +654,10 @@
                 },
                 "extensions": {
                   "glass": {
-                    "description": "A translucent surface with a hairline, for badges over imagery."
+                    "description": "A translucent control surface with a hairline, for a badge over a tinted or blurred surface. It follows the mode, so over a picture use overlay."
+                  },
+                  "overlay": {
+                    "description": "For badges drawn over photos or video, on the on-media tokens: dark with white text in both modes."
                   },
                   "muted": { "description": "A quieter neutral on the muted surface." },
                   "accent": { "description": "A neutral on the control hover surface." },

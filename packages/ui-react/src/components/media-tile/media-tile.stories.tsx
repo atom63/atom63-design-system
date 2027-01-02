@@ -1,5 +1,5 @@
 import { mediaTileContract, themes } from '@atom63/ui-foundation'
-import { Button, MediaTile, UIProvider } from '@atom63/ui-react'
+import { Badge, Button, MediaTile, UIProvider } from '@atom63/ui-react'
 import '@atom63/ui-react/styles.css'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { Eye } from 'lucide-react'
@@ -203,16 +203,9 @@ export const PickPictures: Story = {
           <MediaTile
             aspectRatio="3 / 4"
             corner={
-              <span
-                style={{
-                  background: 'var(--a63-on-media-surface)',
-                  borderRadius: 'var(--radius-sm)',
-                  fontVariantNumeric: 'tabular-nums',
-                  paddingInline: 4,
-                }}
-              >
+              <Badge className="tabular-nums" size="sm" variant="overlay">
                 {take.length}
-              </span>
+              </Badge>
             }
             indicator="check"
             key={take.id}

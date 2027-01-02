@@ -1,4 +1,4 @@
-import { Button, MediaTile, type MediaTileProps } from '@atom63/ui-react'
+import { Badge, Button, MediaTile, type MediaTileProps } from '@atom63/ui-react'
 import { Ellipsis } from 'lucide-react'
 import type { ComponentFigures } from '../components/figures/figure-types'
 
@@ -38,7 +38,11 @@ export const figures: ComponentFigures = {
         </Button>
       }
       className="w-full max-w-56"
-      corner={<span className="text-on-media text-xs">0:14</span>}
+      corner={
+        <Badge size="sm" variant="overlay">
+          0:14
+        </Badge>
+      }
       defaultPressed
       description="Seed 14"
     />

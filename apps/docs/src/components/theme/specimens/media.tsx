@@ -33,7 +33,16 @@ function ImageSpecimen() {
 function TileSpecimen() {
   return (
     <div className="grid grid-cols-2 gap-item">
-      <MediaTile description="Seed 14" label="Dusk" media={<img alt="" src={PICTURE} />} />
+      <MediaTile
+        corner={
+          <Badge className="tabular-nums" size="sm" variant="overlay">
+            0:14
+          </Badge>
+        }
+        description="Seed 14"
+        label="Dusk"
+        media={<img alt="" src={PICTURE} />}
+      />
       <MediaTile defaultPressed label="Selected" media={<img alt="" src={PICTURE_MUTED} />} />
       <MediaTile
         caption="hidden"
