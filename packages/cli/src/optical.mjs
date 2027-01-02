@@ -21,6 +21,8 @@ export const opticalRules = {
   corner: 'A part is rounder than the box close around it.',
   leading: 'The lines of a heading or a paragraph stand too close to each other.',
   placed: 'A dialog is off the middle of the app window it belongs to.',
+  window:
+    'Part of an app window lies on a ground of its own, or meets the next part with no line, two lines or a line in another colour.',
   foreign: 'A menu, listbox or select that is not drawn by the design system.',
 }
 
@@ -819,6 +821,138 @@ export function measureOptical({ scope, margin, rules, ignore } = {}) {
     }
   }
 
+  // --- window -------------------------------------------------------------------------------
+
+  const PARTS = '.a63-Window-title-bar, .a63-Window-menu-bar, .a63-Window-sidebar, .a63-Window-body'
+  /** What lies in a pane, and may look as it likes: rows, controls, menus and dialogs. */
+  const CONTENT = `${CONTROL}, ${LAYER}, ${PICTURE}, li, tr, th, td, input, textarea, [role="option"], [role="row"], [role="gridcell"], [role="treeitem"], [role="listitem"]`
+  const canvas = document.createElement('canvas').getContext('2d', { willReadFrequently: true })
+  /** One colour reads the same however it is written. */
+  const paintOf = color => {
+    canvas.clearRect(0, 0, 1, 1)
+    canvas.fillStyle = color
+    canvas.fillRect(0, 0, 1, 1)
+    return [...canvas.getImageData(0, 0, 1, 1).data]
+  }
+  const isSamePaint = (a, b) => a.every((value, index) => Math.abs(value - b[index]) <= 2)
+
+  /**
+   * A window has two grounds and one line. A pane is what reaches from one side of a part to the
+   * other: it lies on one of the grounds, and one line stands where two grounds meet.
+   */
+  const checkWindow = frame => {
+    // A page that has slid to the side on a phone is there, and no one sees it.
+    const isOnScreen = element => {
+      const { left, right } = clip(read(element).box, element, document.documentElement)
+      return Math.min(right, innerWidth) - Math.max(left, 0) > 0
+    }
+    const probe = frame.appendChild(document.createElement('i'))
+    const resolve = token => {
+      probe.style.color = `var(${token})`
+      return paintOf(getComputedStyle(probe).color)
+    }
+    const content = resolve('--a63-surface-document')
+    const around = resolve('--a63-surface-sidebar')
+    const hairline = resolve('--a63-border-subtle')
+    probe.remove()
+
+    const lines = []
+    const panes = []
+    for (const part of frame.querySelectorAll(PARTS)) {
+      // A window drawn in a window is checked by itself.
+      if (part.closest('.a63-Window') !== frame || !isVisible(part)) continue
+      const { box: whole } = read(part)
+      for (const element of [part, ...part.querySelectorAll('*')]) {
+        if (isLeftOut(element) || !isVisible(element) || !isOnScreen(element)) continue
+        if (element !== part && element.closest(CONTENT) && part.contains(element.closest(CONTENT)))
+          continue
+        const { box, sides, style } = read(element)
+        const isAcross = box.left <= whole.left + 2 && box.right >= whole.right - 2
+        const isDown = box.top <= whole.top + 2 && box.bottom >= whole.bottom - 2
+        if (!isAcross && !isDown) continue
+        const width = box.right - box.left
+        const height = box.bottom - box.top
+        const fill = isClear(style.backgroundColor) ? undefined : paintOf(style.backgroundColor)
+        if (Math.min(width, height) <= 2) {
+          if (fill && Math.max(width, height) > 24)
+            lines.push({
+              element,
+              isLevel: width > height,
+              at: width > height ? box.top : box.left,
+              from: width > height ? box.left : box.top,
+              to: width > height ? box.right : box.bottom,
+              paint: fill,
+            })
+          continue
+        }
+        // All four sides are a box, such as a frame around the content.
+        if (sides.some(one => !one))
+          ['top', 'right', 'bottom', 'left'].forEach((side, index) => {
+            const isLevel = index % 2 === 0
+            if (!sides[index] || !(isLevel ? isAcross : isDown)) return
+            lines.push({
+              element,
+              isLevel,
+              at: side === 'top' || side === 'left' ? box[side] : box[side] - 1,
+              from: isLevel ? box.left : box.top,
+              to: isLevel ? box.right : box.bottom,
+              paint: paintOf(style.getPropertyValue(`border-${side}-color`)),
+            })
+          })
+        if (fill) panes.push({ element, part, box, fill, isAcross, isDown, whole })
+      }
+    }
+
+    for (const { element, paint } of lines)
+      if (!isSamePaint(paint, hairline))
+        report('window', element, 'draws a line that is not --a63-border-subtle')
+    lines.forEach((line, index) => {
+      const twin = lines
+        .slice(index + 1)
+        .find(
+          other =>
+            other.isLevel === line.isLevel &&
+            Math.abs(other.at - line.at) <= 3 &&
+            Math.min(other.to, line.to) - Math.max(other.from, line.from) > 24
+        )
+      if (twin) report('window', twin.element, 'draws a second line where a part already has one')
+    })
+    for (const { element, part, box, fill, isAcross, isDown, whole } of panes) {
+      // A theme may fill the bar itself with a colour.
+      if (element === part && part.matches('.a63-Window-title-bar')) continue
+      if (!isSamePaint(fill, content) && !isSamePaint(fill, around)) {
+        report('window', element, 'lies on a ground that is not the content’s or the sidebar’s')
+        continue
+      }
+      if (element === part || (isAcross && isDown)) continue
+      let under = element.parentElement
+      while (under !== frame && isClear(read(under).style.backgroundColor))
+        under = under.parentElement
+      if (isSamePaint(fill, paintOf(read(under).style.backgroundColor))) continue
+      const ends = isAcross
+        ? [
+            [box.top, whole.top],
+            [box.bottom, whole.bottom],
+          ]
+        : [
+            [box.left, whole.left],
+            [box.right, whole.right],
+          ]
+      for (const [end, edge] of ends)
+        if (
+          Math.abs(end - edge) > 2 &&
+          !lines.some(line => line.isLevel === isAcross && Math.abs(line.at - end) <= 2)
+        )
+          report('window', element, 'meets another ground with no line between them')
+    }
+  }
+  const checkWindows = root => {
+    const frames = [...document.querySelectorAll('.a63-Window')]
+    for (const frame of frames)
+      if ((root.contains(frame) || frame.contains(root)) && isVisible(frame) && !isLeftOut(frame))
+        checkWindow(frame)
+  }
+
   // --- foreign ------------------------------------------------------------------------------
 
   /** A slot of its own, or a part made for it right around it. One further up may be the whole app. */
@@ -869,6 +1003,7 @@ export function measureOptical({ scope, margin, rules, ignore } = {}) {
     if (isOn('corner')) checkCorners(root)
     if (isOn('leading')) checkLeading(root)
     if (isOn('placed')) checkPlaced(root)
+    if (isOn('window')) checkWindows(root)
     if (isOn('foreign')) checkForeign(root)
     if (isOn('label') || isOn('cut')) {
       const ink = inkIn(root)

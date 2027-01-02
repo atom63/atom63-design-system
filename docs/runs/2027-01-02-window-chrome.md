@@ -24,6 +24,15 @@ the toolbar's line was another colour than the apps' own.
 - macOS draws no line beside the sidebar (#1155 made that one ours) and often none under a plain title.
 - `--a63-surface-sidebar` in dark mode is the panel, as shadcn's dark sidebar is, so a `Sidebar` outside a window changes as well.
 
+## So that it does not come back
+
+YZ: 「这个修复是否需要做成skill 避免再次方式？」 No skill: a skill has to be remembered, a check fails by itself.
+
+- `window.browser.test.tsx` measures the grounds and lines of `Window` in every theme, mode and system.
+- The `window` rule of `atom63 optical` measures the apps. On OS63 before this work it found 140 misses in ten looks; on the
+  build that follows the rule it finds none in twenty. OS63 runs it in CI once it takes the next beta.
+- Agents read the rule as `window-grounds` (`atom63 rules`, `AGENTS.md`).
+
 ## Gotchas
 
 - The lines are found by adjacency (`title-bar + body`), so an empty element between the two puts the line back under a filled bar.
