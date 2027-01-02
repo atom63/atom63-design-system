@@ -96,6 +96,11 @@
   pointer-events: none;
 }
 
+/* The mark is centred without a CSS reset too, where an inline svg would sit on the text’s baseline. */
+.a63-Menu-item-indicator svg {
+  display: block;
+}
+
 /* ── Submenu trigger ───────────────────────────────────────────────────── */
 
 .a63-Menu-sub-icon {
