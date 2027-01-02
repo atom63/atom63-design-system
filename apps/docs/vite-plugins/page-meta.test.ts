@@ -21,8 +21,8 @@ const html = `<head>
     <meta property="og:description" content="old" />
     <meta name="twitter:title" content="old" />
     <meta name="twitter:description" content="old" />
-    <meta property="og:image" content="https://system.atom63.io/og.png" />
-    <meta name="twitter:image" content="https://system.atom63.io/og.png" />
+    <meta property="og:image" content="https://system.atom63.io/landing/share.png" />
+    <meta name="twitter:image" content="https://system.atom63.io/landing/share.png" />
   </head>`
 
 describe('page meta', () => {
@@ -65,7 +65,7 @@ describe('page meta', () => {
     expect(page).not.toContain('content="old"')
   })
 
-  it('points a docs page at its own social card and keeps the brand card on the landing page', () => {
+  it('points a docs page at its own social card and keeps the homepage picture on the landing page', () => {
     const page = pageHtml(html, '/themes', { description: 'd', title: 't' })
     expect(page).toContain(
       '<meta property="og:image" content="https://system.atom63.io/og/themes.png"'
@@ -73,7 +73,9 @@ describe('page meta', () => {
     expect(page).toContain(
       '<meta name="twitter:image" content="https://system.atom63.io/og/themes.png"'
     )
-    expect(pageHtml(html, '/', null)).toContain('content="https://system.atom63.io/og.png"')
+    expect(pageHtml(html, '/', null)).toContain(
+      'content="https://system.atom63.io/landing/share.png"'
+    )
     expect(areaLabel('/components/button')).toBe('Components')
     expect(areaLabel('/')).toBeUndefined()
   })

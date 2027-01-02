@@ -229,6 +229,16 @@
       "statusCode": 301
     },
     {
+      "source": "/architecture/decision-adr-0012-look-and-habits-positioning",
+      "destination": "/docs/adr-0012-look-and-habits-positioning",
+      "statusCode": 301
+    },
+    {
+      "source": "/architecture/decision-adr-0012-look-and-habits-positioning.md",
+      "destination": "/docs/adr-0012-look-and-habits-positioning.md",
+      "statusCode": 301
+    },
+    {
       "source": "/architecture/decision-adrs",
       "destination": "/docs/decisions",
       "statusCode": 301

@@ -1,78 +1,126 @@
-# Atom63 Design System
+[<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset=".github/readme/homepage-still.webp" />
+  <img src=".github/readme/homepage.webp" alt="The Atom63 homepage: a red knob turns, and the whole page changes from Modern to Aqua, macOS, Retro, Terminal and Windows" width="100%" />
+</picture>](https://system.atom63.io)
+
+# Atom63
 
 [![npm](https://img.shields.io/npm/v/@atom63/ui-react/beta?label=%40atom63%2Fui-react)](https://www.npmjs.com/package/@atom63/ui-react)
 [![CI](https://github.com/atom63/atom63-design-system/actions/workflows/ci.yml/badge.svg)](https://github.com/atom63/atom63-design-system/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](./LICENSE)
 
-One token architecture for React. Atom63 defines its design tokens once, as
-[DTCG](https://www.designtokens.org/tr/2025.10/format/) sources, and generates the CSS that its
-React components and your app read.
+**One React app. Any look. Mac or Windows habits.**
 
-**Documentation:** [system.atom63.io](https://system.atom63.io)
+Atom63 is a React design system where the look and the habits are two separate settings. It is in beta, MIT licensed,
+and it runs [OS63](https://os.atom63.io), a desktop in the browser.
 
-> Atom63 is built for ATOM63's own products. It is published on npm under the `beta` tag (npm's
-> `latest` tag points at the same versions), and its APIs change when those products need them.
+[Docs](https://system.atom63.io/docs) · [Components](https://system.atom63.io/components) · [Themes](https://system.atom63.io/themes) · [OS63](https://os.atom63.io)
 
-## Packages
-
-| Package                                          | Platform | What it provides                                                    |
-| ------------------------------------------------ | -------- | ------------------------------------------------------------------- |
-| [`@atom63/ui-react`](./packages/ui-react)        | Web      | React components, layout, media, theme controls, messages, widgets  |
-| [`@atom63/styles`](./packages/styles)            | Web      | CSS tokens, themes, contracts, and utilities                        |
-| [`@atom63/ui-foundation`](./packages/ui-foundation) | Any   | Platform-neutral TypeScript contracts and environment types         |
-| [`@atom63/mdx`](./packages/mdx)                  | Web      | MDX prose components and blocks                                     |
-| [`@atom63/agent`](./packages/agent)              | Web      | Headless agent (chat) runtime and React hooks                       |
-
-## Quick start: React
+## Quick start
 
 ```bash
 pnpm add @atom63/styles@beta @atom63/ui-react@beta react-hook-form
 ```
 
-`@atom63/ui-react` needs React 19, React DOM 19 and `react-hook-form` 7 as peer dependencies;
-`react-hook-form` is required even if the app has no forms, so `Form` and your own `useForm` share
-one copy. `@atom63/mdx` takes `@atom63/ui-react` as a peer dependency too, so install it
-beside it. Import the stylesheet once, wrap the app in `Atom63Theme`, and
-use components from the package root:
-
 ```tsx
 import '@atom63/ui-react/styles.css'
-import { Atom63Theme, Button, Card, CardContent, CardHeader, CardTitle } from '@atom63/ui-react'
+import { Button, UIProvider } from '@atom63/ui-react'
 
 export function App() {
   return (
-    <Atom63Theme mode="light" theme="modern">
-      <Card>
-        <CardHeader>
-          <CardTitle>Hello, Atom63</CardTitle>
-        </CardHeader>
-        <CardContent>
-          <Button type="button">Get started</Button>
-        </CardContent>
-      </Card>
-    </Atom63Theme>
+    <UIProvider theme="aqua" os="windows">
+      <Button type="button">Save</Button>
+    </UIProvider>
   )
 }
 ```
 
-Modes are `light` and `dark`; bundled themes are `modern`, `aqua`, `macos`, `retro`, `terminal`, and `windows`.
+It needs React 19.2 and React DOM 19.2. `react-hook-form` is a peer dependency, so your forms and `Form` share one copy.
+To start from a whole project, run `pnpm dlx @atom63/create@beta my-app`.
 
-## Examples
+## Two settings
 
+| Setting | Changes | Comes with |
+| --- | --- | --- |
+| `theme` | Colour, material, corners, type | `modern`, `aqua`, `macos`, `windows`, `retro`, `terminal` |
+| `os` | Window buttons, menus, shortcuts, selection, the order of dialog buttons | `macos`, `windows` |
 
-## Contributing
+The same window in every theme, with Mac habits in the first row and Windows habits in the second:
 
-Bug reports, accessibility reports, and proposals are welcome. Read
-[CONTRIBUTING.md](./CONTRIBUTING.md) to set up the repository, and report security issues as
-described in [SECURITY.md](./SECURITY.md). Everyone taking part follows the
-[Code of Conduct](./CODE_OF_CONDUCT.md).
+<p>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset=".github/readme/looks-dark.webp" />
+  <img src=".github/readme/looks-light.webp" alt="Six Print windows: Modern, Aqua and macOS with Mac habits, then Retro, Terminal and Windows with Windows habits" width="100%" />
+</picture>
+</p>
 
-## Acknowledgements
+One theme, with the habits changed from Mac to Windows:
 
-Atom63 builds on [Base UI](https://base-ui.com) for accessible primitives and
-[Tailwind CSS](https://tailwindcss.com) for utilities, and its component APIs follow conventions
-popularized by [shadcn/ui](https://ui.shadcn.com).
+<p>
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset=".github/readme/habits-still.webp" />
+  <img src=".github/readme/habits.webp" alt="An Aqua window changes from Mac to Windows habits: its buttons move from left to right, its menus move from the top of the screen into the window, and Command S becomes Control S" width="100%" />
+</picture>
+</p>
 
-## License
+Any theme goes with either system, and your components stay the same. Aqua can have its window buttons on the right, and
+Terminal can have a Mac menu bar. [Desktop](https://system.atom63.io/docs/desktop) lists what each system changes.
 
-[MIT](./LICENSE). Created by You Zhang.
+Mode, brand colour, density, radius, font and type size are settings of their own.
+[Try them](https://system.atom63.io/themes).
+
+## Make your own theme
+
+<p><img src=".github/readme/own-theme.webp" alt="The same billing card in three custom themes: square cards with a serif on cream, lime on dark green, and round corners on pink" width="100%" /></p>
+
+A theme is a block of CSS that sets public tokens. The three above set about a dozen each. This is the start of the green
+one:
+
+```css
+[data-a63-theme='moss'] {
+  --a63-font-app: 'Space Grotesk', sans-serif;
+  --a63-radius-default: 0.5;
+  --a63-surface-page: oklch(0.2 0.035 155);
+  --a63-surface-panel: oklch(0.25 0.04 155);
+  --a63-text-primary: oklch(0.95 0.03 130);
+  --a63-action-primary: oklch(0.87 0.2 125);
+  --a63-action-primary-foreground: oklch(0.22 0.05 150);
+}
+```
+
+```tsx
+<UIProvider data-a63-theme="moss" mode="dark">
+```
+
+[Extend Atom63](https://system.atom63.io/docs/extending) lists every public token.
+
+## Built with it: OS63
+
+[<img src="apps/docs/public/landing/os63.webp" alt="OS63, a desktop in the browser, with its file manager and settings open over a wallpaper" width="100%" />](https://os.atom63.io)
+
+[OS63](https://os.atom63.io) is a desktop in the browser. Its windows, menus, settings and controls come from Atom63, so
+it is where the system is tested hardest. The code is in [atom63/os63](https://github.com/atom63/os63).
+
+## What is in it
+
+- Everyday parts: forms, tables, menus, dialogs, date pickers, charts.
+- Desktop parts: windows, title bars, menu bars, file selection.
+- Chat and agent parts: messages, steps, approvals, a composer, and a headless runtime in
+  [`@atom63/agent`](./packages/agent).
+- Article parts for MDX, in [`@atom63/mdx`](./packages/mdx).
+- A command line tool and MCP server, [`@atom63/cli`](./packages/cli), so a coding agent can look up a component before
+  it writes one.
+
+## Before you use it
+
+Atom63 is a beta. Names and defaults still change between releases, and the
+[changelog](https://system.atom63.io/docs/changelog) says what did. Habits cover macOS and Windows only. There is no
+Linux, iOS or Android set.
+
+## More
+
+[Contributing](./CONTRIBUTING.md) · [Security](./SECURITY.md) · [Code of Conduct](./CODE_OF_CONDUCT.md) ·
+[License](./LICENSE) (MIT, [brand marks](./TRADEMARKS.md) excluded)
+
+Built on [Base UI](https://base-ui.com) and [Tailwind CSS](https://tailwindcss.com). API conventions follow
+[shadcn/ui](https://ui.shadcn.com).

@@ -66,6 +66,11 @@
   min-width: 0;
 }
 
+/* A control with a size of its own keeps it; beside the label it sits at the row's end edge. */
+.a63-PropertyRow-control > :is([data-slot='switch'], [data-slot='checkbox']) {
+  flex: none;
+}
+
 /* ── Recipe: packages/design/components/property-row/recipe.json ── */
 
 /* The md row: the header 8px above the control, the primary text at the md control size. */
@@ -148,4 +153,10 @@
 .a63-PropertyRow[data-orientation='horizontal'] .a63-PropertyRow-header {
   grid-column: 1;
   grid-row: 1;
+}
+
+.a63-PropertyRow[data-orientation='horizontal']
+  .a63-PropertyRow-control
+  > :is([data-slot='switch'], [data-slot='checkbox']) {
+  margin-inline: auto 0;
 }

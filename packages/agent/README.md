@@ -1,10 +1,11 @@
 # @atom63/agent
 
-The Atom63 headless agent runtime: a chat state machine over a streaming transport you provide,
-and React hooks to own it and drive chat chrome. It renders nothing.
+A headless chat and agent runtime: a state machine over a streaming transport you provide, with React hooks to own it
+and drive the chat around it. It renders nothing, so you bring the UI, or use the chat components in
+[`@atom63/ui-react`](https://www.npmjs.com/package/@atom63/ui-react).
 
 ```bash
-pnpm add @atom63/agent
+pnpm add @atom63/agent@beta
 ```
 
 - `@atom63/agent` — `createAgentRuntime`, `createAgentStore`, `getMessageText`,

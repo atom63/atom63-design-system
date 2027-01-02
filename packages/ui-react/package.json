@@ -1,7 +1,7 @@
 {
   "name": "@atom63/ui-react",
   "version": "0.2.0-beta.83",
-  "description": "React components, layout primitives, media, and theme controls for the Atom63 design system",
+  "description": "React components where the look and the habits, Mac or Windows, are two separate settings",
   "license": "MIT",
   "repository": {
     "type": "git",

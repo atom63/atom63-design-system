@@ -1,199 +1,359 @@
+import { Button, CopyButton } from '@atom63/ui-react'
 import {
-  Badge,
-  Button,
-  Card,
-  CardContent,
-  CardHeader,
-  CardTitle,
-  CopyButton,
-} from '@atom63/ui-react'
-import { Link } from '@tanstack/react-router'
-import { ArrowRight, Layers, SquareTerminal, SwatchBook } from 'lucide-react'
-import { useId, type ReactNode } from 'react'
+  type AppMenu,
+  AppMenubar,
+  useAppShortcuts,
+  Window,
+  WindowBody,
+  WindowMenubar,
+  WindowTitleBar,
+} from '@atom63/ui-react/desktop'
+import {
+  type OsSystem,
+  resolveOs,
+  resolveTheme,
+  THEME_OPTIONS,
+  type ThemeId,
+} from '@atom63/ui-react/theme'
+import { UIProvider } from '@atom63/ui-react'
+import { platformCommands } from '@atom63/ui-foundation'
+import { Link, useNavigate } from '@tanstack/react-router'
+import { Fragment, useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { DOC_AREA_IDS, DOC_AREA_LABELS } from '../../lib/doc-pages'
 import { pathForDoc, pathForSlug } from '../../lib/doc-routing'
-import { AgentTranscript } from './agent-transcript'
-import { ShowcaseCards } from './showcase-cards'
-import { ThemeCode } from './theme-code'
+import { site } from '../../lib/site-meta'
+import { MODE_STORAGE_KEY, useTheme } from '../../theme'
+import { useSiteAppearance } from '../appearance/site-appearance'
+import { DeskStage } from './desk-stage'
+import { HABITS } from './habits'
+import { HabitsSwitch } from './knob/habits-switch'
+import { LookKnob } from './knob/look-knob'
+import './landing.css'
+import { INSTALL_COMMAND, LINKS } from './links'
+import { NewTabLink } from './new-tab-link'
+import {
+  HabitsSection,
+  LooksSection,
+  Os63Section,
+  PackageSection,
+  StartSection,
+  TuneSection,
+} from './sections'
+import { prefersReducedMotion, trackPresses, turn } from './turn'
 
-const installCommand = 'pnpm add @atom63/styles@beta @atom63/ui-react@beta react-hook-form'
+interface Shown {
+  look: ThemeId
+  mode: 'dark' | 'light'
+  os: OsSystem
+}
 
-/**
- * The site's front page: what Atom63 is, a live composition of its
- * components under every bundled theme, and the ways in.
- */
+/** What every visitor is served, before the browser says who they are. */
+const SERVED: Shown = { look: 'modern', mode: 'dark', os: 'macos' }
+
+/** The look and habits on screen, a way to change them, and the way back. They are the whole site's. */
+function useShown() {
+  const { controller, hydrated, isFirstVisit, preview } = useSiteAppearance()
+  const { isDark, setTheme } = useTheme()
+  const { state, update } = controller
+  const shown: Shown = hydrated
+    ? { look: resolveTheme(state), mode: isDark ? 'dark' : 'light', os: resolveOs(state.os) }
+    : SERVED
+  const latest = useRef(shown)
+  latest.current = shown
+  const [history, setHistory] = useState<{ future: Shown[]; past: Shown[] }>({
+    future: [],
+    past: [],
+  })
+
+  const show = useCallback(
+    (next: Shown) =>
+      turn(next.os === latest.current.os ? 'look' : 'habits', () =>
+        // The look is saved by its own name: as `system` it would change with the habits.
+        update({ mode: next.mode, os: next.os, theme: next.look })
+      ),
+    [update]
+  )
+
+  const set = useCallback(
+    (next: Partial<Shown>) => {
+      const from = latest.current
+      setHistory(({ past }) => ({ future: [], past: [...past, from] }))
+      show({ ...from, ...next })
+    },
+    [show]
+  )
+
+  const undo = () => {
+    const back = history.past.at(-1)
+    if (!back) return
+    setHistory({ future: [shown, ...history.future], past: history.past.slice(0, -1) })
+    show(back)
+  }
+  const redo = () => {
+    const [next, ...future] = history.future
+    if (!next) return
+    setHistory({ future, past: [...history.past, shown] })
+    show(next)
+  }
+
+  // A first visit opens by turning both controls once, which says what they do. Nothing is saved,
+  // and the first press or key stops it.
+  useEffect(() => {
+    if (!hydrated || !isFirstVisit || prefersReducedMotion()) return
+    if (typeof document.startViewTransition !== 'function') return
+    const turns = [
+      setTimeout(() => turn('look', () => preview({ theme: 'aqua' })), 1100),
+      setTimeout(
+        () =>
+          turn('habits', () =>
+            preview({ os: latest.current.os === 'macos' ? 'windows' : 'macos' })
+          ),
+        2600
+      ),
+    ]
+    const stop = () => turns.forEach(clearTimeout)
+    window.addEventListener('pointerdown', stop, true)
+    window.addEventListener('keydown', stop, true)
+    return () => {
+      stop()
+      window.removeEventListener('pointerdown', stop, true)
+      window.removeEventListener('keydown', stop, true)
+    }
+  }, [hydrated, isFirstVisit, preview])
+
+  // Without a saved mode the homepage is light, unless the visitor's system is dark. index.html
+  // paints the same before this runs.
+  useEffect(() => {
+    try {
+      if (
+        window.localStorage.getItem(MODE_STORAGE_KEY) === null &&
+        !window.matchMedia('(prefers-color-scheme: dark)').matches
+      )
+        setTheme('light')
+    } catch {
+      // No storage: the site's own default stands.
+    }
+  }, [setTheme])
+
+  return {
+    canRedo: history.future.length > 0,
+    canUndo: history.past.length > 0,
+    redo,
+    set,
+    shown,
+    undo,
+  }
+}
+
+const openPage = (url: string) => () => {
+  window.open(url, '_blank', 'noopener')
+}
+
+function useMenus({
+  canRedo,
+  canUndo,
+  redo,
+  set,
+  shown: { look, mode, os },
+  undo,
+}: ReturnType<typeof useShown>): AppMenu[] {
+  const navigate = useNavigate()
+  return [
+    {
+      id: 'atom63',
+      items: [
+        ...DOC_AREA_IDS.map(area => ({
+          id: area,
+          label: DOC_AREA_LABELS[area],
+          run: () => void navigate({ to: pathForDoc(area) }),
+        })),
+        'separator',
+        { id: 'os63', label: 'Open OS63', run: openPage(LINKS.os63) },
+        { id: 'github', label: 'GitHub', run: openPage(site.repository) },
+        { id: 'npm', label: 'npm', run: openPage(LINKS.npm) },
+      ],
+      label: 'Atom63',
+      title: <b>Atom63</b>,
+    },
+    {
+      id: 'edit',
+      items: [
+        { disabled: !canUndo, id: 'undo', keys: platformCommands.undo, label: 'Undo', run: undo },
+        { disabled: !canRedo, id: 'redo', keys: platformCommands.redo, label: 'Redo', run: redo },
+      ],
+      label: 'Edit',
+    },
+    {
+      id: 'look',
+      items: [
+        ...THEME_OPTIONS.map(({ id, name }) => ({
+          checked: id === look,
+          id,
+          label: name,
+          run: () => set({ look: id }),
+        })),
+        'separator',
+        {
+          checked: mode === 'dark',
+          id: 'dark',
+          label: 'Dark mode',
+          run: () => set({ mode: mode === 'dark' ? 'light' : 'dark' }),
+        },
+      ],
+      label: 'Look',
+    },
+    {
+      id: 'habits',
+      items: HABITS.map(({ id, name }) => ({
+        checked: id === os,
+        id: `habits-${id}`,
+        label: name,
+        run: () => set({ os: id }),
+      })),
+      label: 'Habits',
+    },
+  ]
+}
+
+/** Closing the window takes the focused button with it, so the one that opens it again gets focus. */
+const focusOnArrival = (button: HTMLElement | null) => button?.focus()
+
+/** The homepage: the page is a window of the design system, and its two knobs are the product. */
 export function LandingPage() {
-  return (
-    <div className="landing mx-auto flex w-full max-w-6xl flex-col gap-24 px-4 pt-16 pb-24 md:px-8 md:pt-24">
-      <Hero />
-      <Showcase />
-      <AgentTranscript />
-      <Pillars />
-      <ClosingCallToAction />
-    </div>
-  )
-}
+  const view = useShown()
+  const menus = useMenus(view)
+  const { set, shown } = view
+  const { look, mode, os } = shown
+  const [isOpen, setOpen] = useState(true)
+  const [isMaximized, setMaximized] = useState(false)
+  useAppShortcuts(menus)
+  useEffect(trackPresses, [])
 
-function Hero() {
+  const setLook = useCallback((next: ThemeId) => set({ look: next }), [set])
+  const setOs = useCallback((next: OsSystem) => set({ os: next }), [set])
+  const appearance = useMemo(() => `${look} ${mode}`, [look, mode])
+
   return (
-    <header className="grid items-center gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,26rem)] lg:gap-12">
-      <div className="flex min-w-0 flex-col items-center gap-6 text-center lg:items-start lg:text-start">
-        <Badge variant="outline">Public beta</Badge>
-        <h1 className="max-w-4xl text-display-large text-balance text-foreground md:text-display-hero">
-          The design system your agents can read
-        </h1>
-        <p className="max-w-2xl text-lg text-balance text-muted-foreground">
-          Tokens, components and patterns for chat, agents and everything around them, in React.
-          Built for people, and for the coding agents that write UI with them.
-        </p>
-        <div className="flex flex-wrap items-center justify-center gap-3 lg:justify-start">
+    <UIProvider className="landing landing-wall" data-look={look} os={os} theme={look}>
+      <a className="landing-skip" href="#design-system-main">
+        Skip to content
+      </a>
+      {os === 'macos' && (
+        <header className="landing-top-bar landing-main-menu">
+          <AppMenubar aria-label="Atom63" menus={menus} />
+        </header>
+      )}
+      <main className="landing-desk" data-maximized={isMaximized || undefined}>
+        {isOpen ? (
+          <Window className="landing-window" maximized={isMaximized}>
+            <WindowTitleBar
+              onClose={() => setOpen(false)}
+              onMaximize={() => setMaximized(current => !current)}
+              onMinimize={() => setOpen(false)}
+              title={<span className="landing-title">Atom63 design system</span>}
+            />
+            <WindowMenubar aria-label="Atom63" className="landing-main-menu" menus={menus} />
+            <WindowBody className="landing-body" id="design-system-main" tabIndex={-1}>
+              <header className="landing-hero">
+                <div className="landing-copy">
+                  <h1>
+                    One React app.
+                    <br />
+                    Any look.
+                    <br />
+                    Mac or Windows habits.
+                  </h1>
+                  <p className="landing-lede">
+                    Atom63 is a React design system that keeps how an app looks apart from how it
+                    behaves. Turn the knob or flip the switch, and this page changes.
+                  </p>
+                  <div className="landing-actions">
+                    <Button
+                      nativeButton={false}
+                      render={<Link to={pathForSlug('start-installation')} />}
+                      size="lg"
+                      variant="primary"
+                    >
+                      Get started
+                    </Button>
+                    <Button
+                      nativeButton={false}
+                      render={<NewTabLink href={LINKS.os63} />}
+                      size="lg"
+                      variant="outline"
+                    >
+                      Open OS63
+                    </Button>
+                  </div>
+                  <div className="landing-install">
+                    <code>
+                      {INSTALL_COMMAND.split(' ').map((word, index) => (
+                        <Fragment key={word}>
+                          {index > 0 ? ' ' : null}
+                          <span>{word}</span>
+                        </Fragment>
+                      ))}
+                    </code>
+                    <CopyButton
+                      label="Copy the install command"
+                      size="icon-sm"
+                      value={INSTALL_COMMAND}
+                      variant="ghost"
+                    />
+                  </div>
+                </div>
+                <div className="landing-deck">
+                  <div className="landing-controls">
+                    <LookKnob appearance={appearance} look={look} onChange={setLook} />
+                    <HabitsSwitch appearance={appearance} look={look} onChange={setOs} os={os} />
+                  </div>
+                  <code className="landing-provider">
+                    {'<UIProvider '}
+                    <span>
+                      theme=<b>"{look}"</b>
+                    </span>{' '}
+                    <span>
+                      os=<b>"{os}"</b>
+                    </span>
+                    {'>'}
+                  </code>
+                </div>
+              </header>
+              <DeskStage look={look} os={os} />
+              <HabitsSection onChange={setOs} os={os} />
+              <LooksSection look={look} mode={mode} onChange={setLook} os={os} />
+              <Os63Section />
+              <TuneSection look={look} mode={mode} os={os} />
+              <PackageSection />
+              <StartSection look={look} os={os} />
+              <footer className="landing-foot">
+                <p>
+                  <b>Atom63</b> <span>MIT license. Public beta.</span>
+                </p>
+                <nav aria-label="Site">
+                  {DOC_AREA_IDS.map(area => (
+                    <Link key={area} to={pathForDoc(area)}>
+                      {DOC_AREA_LABELS[area]}
+                    </Link>
+                  ))}
+                  <a href={site.repository}>GitHub</a>
+                  <a href={LINKS.npm}>npm</a>
+                  <a href={LINKS.os63}>OS63</a>
+                </nav>
+              </footer>
+            </WindowBody>
+          </Window>
+        ) : (
           <Button
-            nativeButton={false}
-            render={<Link to={pathForSlug('start-installation')} />}
+            className="landing-reopen"
+            onClick={() => setOpen(true)}
+            ref={focusOnArrival}
             size="lg"
           >
-            Get started
-            <ArrowRight aria-hidden />
+            Open Atom63 again
           </Button>
-          <Button
-            nativeButton={false}
-            render={<Link to={pathForDoc('components')} />}
-            size="lg"
-            variant="outline"
-          >
-            Browse components
-          </Button>
-        </div>
-        <div className="flex max-w-full items-center gap-2 rounded-lg bg-muted py-1 ps-4 pe-1 font-mono text-sm text-muted-foreground">
-          <code className="truncate">{installCommand}</code>
-          <CopyButton aria-label="Copy the install command" value={installCommand} />
-        </div>
-      </div>
-      <ThemeCode />
-    </header>
-  )
-}
-
-function Showcase() {
-  const titleId = useId()
-
-  return (
-    <section aria-labelledby={titleId} className="flex flex-col items-center gap-6">
-      <div className="flex flex-col items-center gap-2 text-center">
-        <h2 className="text-title-1 text-foreground" id={titleId}>
-          One system, six themes
-        </h2>
-        <p className="max-w-xl text-balance text-muted-foreground">
-          These are the real components, on the same attributes as the code above. Change the theme
-          there: every color, radius and material follows, and nothing in the components changes.
-        </p>
-      </div>
-      <div className="landing-showcase w-full rounded-2xl bg-muted p-3 md:p-6">
-        <ShowcaseCards />
-      </div>
-      <Button
-        nativeButton={false}
-        render={<Link to={pathForDoc('themes', 'theme-builder')} />}
-        variant="outline"
-      >
-        Build your own theme
-        <ArrowRight aria-hidden />
-      </Button>
-    </section>
-  )
-}
-
-function Pillars() {
-  const titleId = useId()
-  return (
-    <section aria-labelledby={titleId} className="flex flex-col gap-8">
-      <h2 className="text-center text-title-1 text-foreground" id={titleId}>
-        Why Atom63
-      </h2>
-      <div className="grid gap-4 md:grid-cols-3">
-        <Pillar
-          icon={<SquareTerminal aria-hidden />}
-          link={{ label: 'Set up an agent', to: pathForSlug('start-ai-agents') }}
-          title="Agents ask before they write"
-        >
-          The <code>atom63</code> CLI and MCP server answer which template, component, props and
-          tokens to use, from the same index the packages ship. Agents compose reviewed parts
-          instead of guessing.
-        </Pillar>
-        <Pillar
-          icon={<Layers aria-hidden />}
-          link={{ label: 'See the architecture', to: pathForSlug('architecture-overview') }}
-          title="One source for every component"
-        >
-          DTCG tokens and one component contract drive every React component. A decision made once
-          reaches every screen without being restated.
-        </Pillar>
-        <Pillar
-          icon={<SwatchBook aria-hidden />}
-          link={{ label: 'Explore themes', to: pathForSlug('theme-overview') }}
-          title="Themes are axes, not forks"
-        >
-          Theme, brand, mode and density are independent axes. Change one and every component
-          follows, so a product can look like itself without new component variants.
-        </Pillar>
-      </div>
-    </section>
-  )
-}
-
-function Pillar({
-  children,
-  icon,
-  link,
-  title,
-}: {
-  children: ReactNode
-  icon: ReactNode
-  link: { label: string; to: string }
-  title: string
-}) {
-  return (
-    <Card variant="filled">
-      <CardHeader className="flex-col items-start gap-3">
-        <span className="flex size-9 items-center justify-center rounded-md bg-background text-foreground [&_svg]:size-5">
-          {icon}
-        </span>
-        <h3>
-          <CardTitle>{title}</CardTitle>
-        </h3>
-      </CardHeader>
-      <CardContent className="flex flex-1 flex-col gap-4">
-        <p className="text-muted-foreground">{children}</p>
-        <Link
-          className="mt-auto inline-flex items-center gap-1 text-sm font-medium text-foreground underline-offset-4 hover:underline focus-visible:rounded-xs focus-visible:outline-2 focus-visible:outline-ring"
-          to={link.to}
-        >
-          {link.label}
-          <ArrowRight aria-hidden className="size-4" />
-        </Link>
-      </CardContent>
-    </Card>
-  )
-}
-
-function ClosingCallToAction() {
-  const titleId = useId()
-  return (
-    <section aria-labelledby={titleId} className="flex flex-col items-center gap-4 text-center">
-      <h2 className="text-title-1 text-foreground" id={titleId}>
-        Start building
-      </h2>
-      <p className="max-w-xl text-balance text-muted-foreground">
-        Install the beta, wrap your app in <code>Atom63Theme</code>, and render your first component
-        in a few minutes.
-      </p>
-      <Button
-        nativeButton={false}
-        render={<Link to={pathForSlug('start-installation')} />}
-        size="lg"
-      >
-        Read the installation guide
-        <ArrowRight aria-hidden />
-      </Button>
-    </section>
+        )}
+      </main>
+    </UIProvider>
   )
 }
