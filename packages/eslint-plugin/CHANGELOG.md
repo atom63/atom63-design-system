@@ -1,5 +1,11 @@
 # @atom63/eslint-plugin
 
+## 0.1.0-beta.34
+
+### Patch Changes
+
+- [#1150](https://github.com/atom63/atom63-design-system/pull/1150) [`66eebc6`](https://github.com/atom63/atom63-design-system/commit/66eebc6738908b7d51136db19e88453f07fcba49) Thanks [@atom63](https://github.com/atom63)! - The CLI's index and the lint rules know `MediaFrame`, `AccordionActions`, `Empty variant="plain"` and the hover plate tokens.
+
 ## 0.1.0-beta.33
 
 ### Patch Changes
