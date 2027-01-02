@@ -298,6 +298,48 @@ describe('MediaLightbox zoom gestures', () => {
     expect(callbacks.onIndexChange).not.toHaveBeenCalled()
   })
 
+  it('is not left zoomed when the gallery turns while a pinch springs back', async () => {
+    const { rerender } = render(<MediaLightbox index={0} items={items} open {...callbacks} />)
+    const dialog = screen.getByRole('dialog')
+    zoomTo(0.6)
+    expect(dialog).toHaveAttribute('data-zoomed', 'true')
+    rerender(<MediaLightbox index={1} items={items} open {...callbacks} />)
+    await waitFor(() => {
+      expect(dialog).toHaveAttribute('data-zoomed', 'false')
+    })
+    expect(drawn()).toEqual({ scale: 1, x: 0, y: 0 })
+  })
+
+  it('keeps a zoom made with the other hand in the middle of a drag', () => {
+    const dialog = openLightbox()
+    zoomTo(2)
+    touch('pointerdown', 1, 200, CENTRE.y)
+    touch('pointermove', 1, 180, CENTRE.y)
+    act(() => {
+      dialog.dispatchEvent(new KeyboardEvent('keydown', { bubbles: true, key: '+' }))
+    })
+    const { scale, x } = drawn()
+    expect(scale).toBe(4)
+    touch('pointermove', 1, 170, CENTRE.y)
+    expect(drawn().scale).toBe(4)
+    expect(drawn().x).toBeCloseTo(x - 10)
+  })
+
+  it('springs back a photo that two fingers moved without zooming', async () => {
+    openLightbox()
+    touch('pointerdown', 1, CENTRE.x - 50, CENTRE.y)
+    touch('pointerdown', 2, CENTRE.x + 50, CENTRE.y)
+    touch('pointermove', 1, CENTRE.x - 50, CENTRE.y + 80)
+    touch('pointermove', 2, CENTRE.x + 50, CENTRE.y + 80)
+    expect(drawn()).toEqual({ scale: 1, x: 0, y: 80 })
+    touch('pointerup', 1, CENTRE.x - 50, CENTRE.y + 80)
+    touch('pointerup', 2, CENTRE.x + 50, CENTRE.y + 80)
+    expect(drawn().y).toBeGreaterThan(40)
+    await waitFor(() => {
+      expect(drawn()).toEqual({ scale: 1, x: 0, y: 0 })
+    })
+  })
+
   it('lands every release at once under reduced motion', () => {
     reduced = true
     const dialog = openLightbox()

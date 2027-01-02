@@ -114,6 +114,7 @@ export function useMediaZoom({
 }: MediaZoomOptions): MediaZoomResult {
   const [isZoomed, setIsZoomed] = useState(false)
   const transformRef = useRef<Transform>(IDENTITY)
+  const reportedRef = useRef(IDENTITY.scale)
   const applyRef = useRef<(next: Transform, animated?: boolean) => void>(() => {})
   const keyRef = useRef<(key: string) => boolean>(() => false)
   const zoomInRef = useRef<() => void>(() => {})
@@ -159,7 +160,11 @@ export function useMediaZoom({
     /** Untransformed centre in the viewport; pan is added on top. */
     let originX = 0
     let originY = 0
-    let zoomed = previousTransform.scale > resolvedMinZoom + ZOOM_EPSILON
+    /**
+     * Starts as zoomed so the reset below always reaches the chrome. The last
+     * transform cannot say: a settle moves it to fit before the chrome follows.
+     */
+    let zoomed = true
     let gestureRaf = 0
     let wheelMul = 1
     let wheelX = 0
@@ -174,6 +179,18 @@ export function useMediaZoom({
     let motion: { stop: () => void }[] = []
     let coasting = false
     /**
+     * Where the fingers were when the current set of them took hold. `from` is
+     * filled in by the first move, so a press that never moves leaves a running
+     * zoom step alone.
+     */
+    let anchor: {
+      centre: { x: number; y: number }
+      from: { drawn: Transform; scale: number; x: number; y: number } | null
+      spread: number
+    } | null = null
+    /** The last point between the fingers, which a settling scale holds in place. */
+    let focus = { x: 0, y: 0 }
+    /**
      * What is currently on screen, which during a step is behind what the
      * transform *is*. Interrupting a step picks up from here so the media does
      * not jump to the last target before starting for the new one.
@@ -186,7 +203,8 @@ export function useMediaZoom({
       const ceiling = maxScale()
       // A pinch stretched past a limit is still, to the caller, at the limit.
       const reported = clamp(next.scale, resolvedMinZoom, ceiling)
-      if (clamp(drawn.scale, resolvedMinZoom, ceiling) !== reported) {
+      if (reportedRef.current !== reported) {
+        reportedRef.current = reported
         zoomChangeRef.current?.(reported)
       }
       const progress =
@@ -327,8 +345,13 @@ export function useMediaZoom({
       // on the transform, so a second press re-aims from where it currently is
       // rather than fighting for the same property.
       stopMotion()
-      if (!animated || reducedMotion) {
+      // Under a moving hand it lands at once, and the hand takes hold of it there.
+      const held = anchor !== null && anchor.from !== null
+      if (!animated || reducedMotion || held) {
         paint(bounded)
+        if (anchor !== null) {
+          anchor = { centre: focus, from: null, spread: spread() }
+        }
         return
       }
       glide(bounded)
@@ -407,6 +430,10 @@ export function useMediaZoom({
       }
       wheelTime = event.timeStamp
       if (!zooms) {
+        if (motion.length > 0 && !coasting) {
+          // A zoom step is still on its way; panning now would cut it short.
+          return
+        }
         const unit = event.deltaMode === WheelEvent.DOM_DELTA_LINE ? WHEEL_LINE_PX : 1
         const current = transformRef.current
         // The trackpad's own momentum carries this, and a wheel has no release
@@ -437,20 +464,8 @@ export function useMediaZoom({
     const points = new Map<number, { x: number; y: number }>()
     /** What the fingers on the media are doing to it. */
     let gesture: 'pan' | 'pinch' | null = null
-    /**
-     * Where the fingers were when the current set of them took hold. `from` is
-     * filled in by the first move, so a press that never moves leaves a running
-     * zoom step alone.
-     */
-    let anchor: {
-      centre: { x: number; y: number }
-      from: { drawn: Transform; scale: number; x: number; y: number } | null
-      spread: number
-    } | null = null
     /** The fingers moved or caught the media, so letting go has something to settle. */
     let handled = false
-    /** The last point between the fingers, which a settling scale holds in place. */
-    let focus = { x: 0, y: 0 }
     const velocityX = createVelocityTracker()
     const velocityY = createVelocityTracker()
 
@@ -533,7 +548,8 @@ export function useMediaZoom({
         syncChrome(staysZoomed)
         return
       }
-      if (target.scale !== drawn.scale) {
+      const offPlace = target.x !== drawn.x || target.y !== drawn.y
+      if (target.scale !== drawn.scale || (!staysZoomed && offPlace)) {
         // Back to fit, the frame clips again and the gallery takes its gestures
         // back only once the media has arrived.
         glide(target, () => {
