@@ -964,6 +964,7 @@
     "--a63-window-sidebar-border-width",
     "--a63-window-title-font-size",
     "--a63-window-title-font-weight",
+    "--a63-window-tool-icon-size",
     "--a63-window-tool-on-background",
     "--a63-window-tool-radius",
     "--a63-window-toolbar-border-color",
@@ -4958,6 +4959,9 @@
       "tier": "internal"
     },
     "--a63-window-title-font-weight": {
+      "tier": "internal"
+    },
+    "--a63-window-tool-icon-size": {
       "tier": "internal"
     },
     "--a63-window-tool-on-background": {

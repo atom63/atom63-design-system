@@ -17,6 +17,144 @@
   "windows/blue/dark"
  ],
  "tokens": {
+  "--a63-command-field-font-size": {
+   "source": "dtcg",
+   "trees": [
+    null,
+    null,
+    null,
+    null,
+    {
+     "fn": "min",
+     "args": [
+      {
+       "op": "*",
+       "args": [
+        {
+         "ref": "a63.control.font-size.md"
+        },
+        1.7
+       ]
+      },
+      {
+       "dim": [
+        1.5,
+        "rem"
+       ]
+      },
+      {
+       "dim": [
+        4.75,
+        "vw"
+       ]
+      }
+     ]
+    },
+    {
+     "fn": "min",
+     "args": [
+      {
+       "op": "*",
+       "args": [
+        {
+         "ref": "a63.control.font-size.md"
+        },
+        1.7
+       ]
+      },
+      {
+       "dim": [
+        1.5,
+        "rem"
+       ]
+      },
+      {
+       "dim": [
+        4.75,
+        "vw"
+       ]
+      }
+     ]
+    },
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ]
+  },
+  "--a63-command-field-icon-size": {
+   "source": "dtcg",
+   "trees": [
+    null,
+    null,
+    null,
+    null,
+    {
+     "fn": "min",
+     "args": [
+      {
+       "op": "*",
+       "args": [
+        {
+         "ref": "a63.control.font-size.md"
+        },
+        1.7
+       ]
+      },
+      {
+       "dim": [
+        1.5,
+        "rem"
+       ]
+      },
+      {
+       "dim": [
+        4.75,
+        "vw"
+       ]
+      }
+     ]
+    },
+    {
+     "fn": "min",
+     "args": [
+      {
+       "op": "*",
+       "args": [
+        {
+         "ref": "a63.control.font-size.md"
+        },
+        1.7
+       ]
+      },
+      {
+       "dim": [
+        1.5,
+        "rem"
+       ]
+      },
+      {
+       "dim": [
+        4.75,
+        "vw"
+       ]
+      }
+     ]
+    },
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ]
+  },
   "--a63-overlay-backdrop": {
    "source": "native-css",
    "trees": [
@@ -495,6 +633,22 @@
   }
  },
  "values": {
+  "--a63-control-font-size-md": [
+   "14px",
+   "14px",
+   "14px",
+   "14px",
+   "13px",
+   "13px",
+   "14px",
+   "14px",
+   "14px",
+   "14px",
+   "14px",
+   "14px",
+   "14px",
+   "14px"
+  ],
   "--blur-xs": [
    "4px",
    "4px",

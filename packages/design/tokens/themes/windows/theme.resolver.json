@@ -1377,24 +1377,7 @@
                       "stops": [
                         {
                           "color": {
-                            "mix": {
-                              "space": "oklab",
-                              "stops": [
-                                {
-                                  "color": {
-                                    "ref": "surface.light.4"
-                                  },
-                                  "weight": {
-                                    "dim": [30, "%"]
-                                  }
-                                },
-                                {
-                                  "color": {
-                                    "ref": "surface.light.3"
-                                  }
-                                }
-                              ]
-                            }
+                            "ref": "surface.light.4"
                           },
                           "weight": {
                             "calc": {
@@ -1421,7 +1404,8 @@
                       ]
                     }
                   }
-                }
+                },
+                "$description": "A step below the window ground, which is grey itself: a shade nearer and a chip or a selected tab vanishes on the page."
               },
               "sidebar-selected": {
                 "$type": "color",
@@ -7204,18 +7188,26 @@
                       "calc": {
                         "op": "+",
                         "args": [
-                          { "ref": "typography.xs.font-size" },
+                          {
+                            "ref": "typography.xs.font-size"
+                          },
                           {
                             "op": "*",
                             "args": [
                               {
                                 "op": "-",
                                 "args": [
-                                  { "ref": "typography.sm.font-size" },
-                                  { "ref": "typography.xs.font-size" }
+                                  {
+                                    "ref": "typography.sm.font-size"
+                                  },
+                                  {
+                                    "ref": "typography.xs.font-size"
+                                  }
                                 ]
                               },
-                              { "ref": "a63.environment.phone" }
+                              {
+                                "ref": "a63.environment.phone"
+                              }
                             ]
                           }
                         ]

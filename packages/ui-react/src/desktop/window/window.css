@@ -128,6 +128,11 @@
   --window-tool-inset: max(0px, calc((var(--window-plate-height) - var(--window-tool-size)) / 2));
 }
 
+/* A theme whose plates are taller than its buttons sizes the glyph for the plate. */
+.a63-Window .a63-Window-title-bar[data-variant='toolbar'] .a63-Toolbar-button[data-size='icon'] {
+  --button-icon-size: var(--a63-window-tool-icon-size, var(--a63-control-icon-only-size-md));
+}
+
 .a63-Window .a63-Window-title-bar[data-variant='toolbar'] .a63-Toolbar-group > .a63-Toolbar-button {
   height: var(--window-tool-size);
   min-height: var(--window-tool-size);

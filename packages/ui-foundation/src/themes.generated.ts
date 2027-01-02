@@ -55,7 +55,7 @@ export const themeLevers = [
     id: 'size',
     name: 'Size',
     description:
-      'How tall controls and rows are and how large their text is, before the density and type-scale axes scale them.',
+      'How tall controls and rows are and how large their text and lone icons are, before the density and type-scale axes scale them.',
   },
 ] as const
 
@@ -194,7 +194,7 @@ export const themeRegistry = [
       {
         lever: 'size',
         note: 'Controls and menu rows are 24px tall with 13px text at the default density; sidebar rows stay at 32px.',
-        tokens: 29,
+        tokens: 35,
       },
       {
         lever: 'focus',
