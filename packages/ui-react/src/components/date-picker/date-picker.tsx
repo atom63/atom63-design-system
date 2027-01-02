@@ -153,7 +153,9 @@ export function DatePicker(props: DatePickerProps): React.ReactElement {
         : ''
   const formValue =
     props.mode === 'range'
-      ? [range?.from, range?.to].map(date => (date ? isoDate(date) : '')).join('/')
+      ? range?.from || range?.to
+        ? [range.from, range.to].map(date => (date ? isoDate(date) : '')).join('/')
+        : ''
       : single
         ? isoDate(single)
         : ''
@@ -171,10 +173,12 @@ export function DatePicker(props: DatePickerProps): React.ReactElement {
   const popupRef = React.useRef<HTMLDivElement>(null)
   const focusDay = () =>
     popupRef.current?.querySelector<HTMLElement>('.a63-Calendar-day-button[tabindex="0"]') ?? true
-  // Range mode: the first press after opening starts the range, the second ends it and closes.
-  const rangeStarted = React.useRef(false)
+  // Range mode: the first press after opening starts a new range, whatever was chosen before, and
+  // the second ends it and closes. The start is kept here as well as reported, so a caller that
+  // ignores a range with one end still gets the new one.
+  const [rangeStart, setRangeStart] = React.useState<Date | null>(null)
   const openChange = (next: boolean) => {
-    if (next) rangeStarted.current = false
+    if (next) setRangeStart(null)
     setOpen(next)
   }
 
@@ -186,12 +190,13 @@ export function DatePicker(props: DatePickerProps): React.ReactElement {
         data-slot="date-picker-calendar"
         defaultMonth={month}
         mode="range"
-        onSelect={next => {
-          setRange(next ?? null)
-          if (rangeStarted.current) openChange(false)
-          else rangeStarted.current = true
+        onSelect={(next, day) => {
+          const chosen = rangeStart ? next : { from: day, to: undefined }
+          setRange(chosen ?? null)
+          if (chosen?.from && chosen.to) openChange(false)
+          else setRangeStart(chosen?.from ?? null)
         }}
-        selected={range ?? undefined}
+        selected={rangeStart ? { from: rangeStart, to: undefined } : (range ?? undefined)}
       />
     ) : (
       <Calendar

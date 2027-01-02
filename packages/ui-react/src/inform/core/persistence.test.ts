@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 import {
   INFORM_DISMISSAL_STORAGE_KEY,
@@ -119,6 +119,38 @@ describe('createWebDismissalStore', () => {
 
     store.clear('alpha:1')
 
+    expect(store.read()).toEqual({ 'beta:1': 2000 })
+  })
+})
+
+describe('createWebDismissalStore with blocked storage', () => {
+  // A browser with site data turned off throws on the property itself, not on getItem.
+  const block = (name: 'localStorage' | 'sessionStorage') =>
+    vi.spyOn(window, name, 'get').mockImplementation(() => {
+      throw new DOMException('Access is denied for this document.', 'SecurityError')
+    })
+
+  afterEach(() => {
+    vi.restoreAllMocks()
+  })
+
+  it('reads nothing dismissed, and takes a write and a clear', () => {
+    block('localStorage')
+    block('sessionStorage')
+    const store = createWebDismissalStore()
+
+    store.write('alpha:1', 'persistent', 1000)
+    store.write('beta:1', 'session', 1000)
+    store.clear('alpha:1')
+    store.clear()
+    expect(store.read()).toEqual({})
+  })
+
+  it('keeps using the storage that is not blocked', () => {
+    block('localStorage')
+    const store = createWebDismissalStore()
+
+    store.write('beta:1', 'session', 2000)
     expect(store.read()).toEqual({ 'beta:1': 2000 })
   })
 })
