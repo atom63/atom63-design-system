@@ -236,6 +236,29 @@ describe('Chart', () => {
     )
     expect(container.querySelector('[data-slot="chart-table"]')).toHaveAttribute('data-visible')
   })
+
+  it.each(chartContract.types)('drops the category being read when the %s data shrinks', type => {
+    const chart = (count: number) => (
+      <Chart
+        categories={['Jan', 'Feb', 'Mar', 'Apr', 'May'].slice(0, count)}
+        label="Revenue"
+        series={[{ label: 'New', values: [1, 2, 3, 4, 5].slice(0, count) }]}
+        type={type}
+      />
+    )
+    const { container, rerender } = render(chart(5))
+    const tooltip = () => container.querySelector('[data-slot="chart-tooltip"]')
+    fireEvent.keyDown(screen.getByRole('group', { name: 'Plot' }), { key: 'End' })
+    expect(tooltip()).toHaveTextContent('May')
+
+    rerender(chart(3))
+    expect(tooltip()).toBeNull()
+    expect(container.querySelector('[aria-live]')).toBeEmptyDOMElement()
+
+    // It does not come back by itself when the data grows again.
+    rerender(chart(5))
+    expect(tooltip()).toBeNull()
+  })
 })
 
 describe('chartTicks', () => {

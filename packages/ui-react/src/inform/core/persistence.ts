@@ -36,7 +36,9 @@ export type StorageScope = {
   sessionStorage: Storage
 }
 
-function readStorage(storage: Storage): DismissalRecord {
+function readStorage(storage: Storage | undefined): DismissalRecord {
+  if (storage === undefined) return {}
+
   try {
     const raw = storage.getItem(INFORM_DISMISSAL_STORAGE_KEY)
     if (raw === null) return {}
@@ -56,7 +58,9 @@ function readStorage(storage: Storage): DismissalRecord {
   }
 }
 
-function writeStorage(storage: Storage, next: DismissalRecord): void {
+function writeStorage(storage: Storage | undefined, next: DismissalRecord): void {
+  if (storage === undefined) return
+
   try {
     storage.setItem(INFORM_DISMISSAL_STORAGE_KEY, JSON.stringify(next))
   } catch {
@@ -64,11 +68,26 @@ function writeStorage(storage: Storage, next: DismissalRecord): void {
   }
 }
 
-function resolveScope(scope: StorageScope | undefined): StorageScope | undefined {
+/**
+ * One of the window's storages, or nothing where the browser blocks it: with site data turned off,
+ * reading `window.localStorage` itself throws a SecurityError, before any item is read.
+ */
+function windowStorage(name: keyof StorageScope): Storage | undefined {
+  try {
+    return window[name] ?? undefined
+  } catch {
+    return undefined
+  }
+}
+
+function resolveScope(scope: StorageScope | undefined): Partial<StorageScope> | undefined {
   if (scope !== undefined) return scope
   if (typeof window === 'undefined') return undefined
 
-  return { localStorage: window.localStorage, sessionStorage: window.sessionStorage }
+  return {
+    localStorage: windowStorage('localStorage'),
+    sessionStorage: windowStorage('sessionStorage'),
+  }
 }
 
 export function createWebDismissalStore(scope?: StorageScope): DismissalStore {
