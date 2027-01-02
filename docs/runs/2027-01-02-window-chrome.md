@@ -28,8 +28,8 @@ the toolbar's line was another colour than the apps' own.
 
 - The lines are found by adjacency (`title-bar + body`), so an empty element between the two puts the line back under a filled bar.
 - Aqua's dark panel and muted surfaces are a step apart, so a search field on the sidebar vanished; it takes the deep well there.
-- Aqua's stripes are drawn on the window. An app pane that paints the document ground again covers them with a flat patch: leave
-  panes clear.
+- A theme's texture belongs to the content's ground. Aqua's stripes first stayed on the Windows bars while the content went flat.
+  An app pane that lies over others paints the ground and the texture; any other pane stays clear.
 
 ## Open
 

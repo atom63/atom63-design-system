@@ -233,9 +233,10 @@
   color: var(--a63-text-primary);
 }
 
-/* Where the bars run over the sidebar too, they lie on its ground, and only the content has the other. */
+/* Where the bars run over the sidebar too, they lie on its ground, plain as the sidebar’s, and only the content has the other, with the texture a theme draws on it. */
 .a63-Window[data-control-style='caption'] {
   background-color: var(--a63-surface-sidebar);
+  background-image: var(--a63-overlay-gloss), none;
 }
 
 /* Behind another window, it sits lower. */
@@ -375,6 +376,8 @@
 /* Under bars on the sidebar’s ground, the content brings its own. Its line lies on the window’s, as the sidebar’s does. */
 .a63-Window[data-control-style='caption'] .a63-Window-title-bar ~ .a63-Window-body {
   background-color: var(--a63-surface-document);
+  background-image: var(--a63-overlay-texture-image);
+  background-blend-mode: var(--a63-overlay-texture-blend);
   background-clip: padding-box;
 }
 

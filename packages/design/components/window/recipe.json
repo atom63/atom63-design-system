@@ -79,14 +79,15 @@
       }
     },
     {
-      "description": "Where the bars run over the sidebar too, they lie on its ground, and only the content has the other.",
+      "description": "Where the bars run over the sidebar too, they lie on its ground, plain as the sidebar’s, and only the content has the other, with the texture a theme draws on it.",
       "when": {
         "controlStyle": "caption"
       },
       "properties": {
         "background-color": {
           "var": "--a63-surface-sidebar"
-        }
+        },
+        "background-image": { "list": [{ "var": "--a63-overlay-gloss" }, { "keyword": "none" }] }
       }
     },
     {
@@ -492,6 +493,8 @@
         "background-color": {
           "var": "--a63-surface-document"
         },
+        "background-image": { "var": "--a63-overlay-texture-image" },
+        "background-blend-mode": { "var": "--a63-overlay-texture-blend" },
         "background-clip": {
           "keyword": "padding-box"
         }

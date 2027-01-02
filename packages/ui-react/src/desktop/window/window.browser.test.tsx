@@ -291,6 +291,17 @@ describe('the grounds and lines of a window', () => {
     }
   })
 
+  it.each(['macos', 'windows'] as const)(
+    'draws Aqua’s stripes on the content’s ground only: %s',
+    os => {
+      const { body, sidebar, window } = parts({ mode: 'light', os, theme: 'aqua' })
+      const content = os === 'macos' ? window : body
+      expect(content.backgroundImage).toContain('gradient')
+      expect(sidebar.backgroundImage).toBe('none')
+      if (os === 'windows') expect(window.backgroundImage).not.toContain('gradient')
+    }
+  )
+
   it.each(CASES)('draws every seam with one line: $theme, $mode, $os', look => {
     const isFilled = look.theme === 'retro' || look.theme === 'terminal'
     for (const variant of ['title', 'toolbar'] as const) {
