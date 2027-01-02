@@ -47,17 +47,21 @@ To start from a whole project, run `pnpm dlx @atom63/create@beta my-app`.
 
 The same window in every theme, with Mac habits in the first row and Windows habits in the second:
 
+<p>
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset=".github/readme/looks-dark.webp" />
   <img src=".github/readme/looks-light.webp" alt="Six Print windows: Modern, Aqua and macOS with Mac habits, then Retro, Terminal and Windows with Windows habits" width="100%" />
 </picture>
+</p>
 
 One theme, with the habits changed from Mac to Windows:
 
+<p>
 <picture>
   <source media="(prefers-reduced-motion: reduce)" srcset=".github/readme/habits-still.webp" />
   <img src=".github/readme/habits.webp" alt="An Aqua window changes from Mac to Windows habits: its buttons move from left to right, its menus move from the top of the screen into the window, and Command S becomes Control S" width="100%" />
 </picture>
+</p>
 
 Any theme goes with either system, and your components stay the same. Aqua can have its window buttons on the right, and
 Terminal can have a Mac menu bar. [Desktop](https://system.atom63.io/docs/desktop) lists what each system changes.
@@ -67,7 +71,7 @@ Mode, brand colour, density, radius, font and type size are settings of their ow
 
 ## Make your own theme
 
-<img src=".github/readme/own-theme.webp" alt="The same billing card in three custom themes: square cards with a serif on cream, lime on dark green, and round corners on pink" width="100%" />
+<p><img src=".github/readme/own-theme.webp" alt="The same billing card in three custom themes: square cards with a serif on cream, lime on dark green, and round corners on pink" width="100%" /></p>
 
 A theme is a block of CSS that sets public tokens. The three above set about a dozen each. This is the start of the green
 one:
