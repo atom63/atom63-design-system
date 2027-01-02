@@ -72,7 +72,7 @@
 /* The plate covers the edge a theme draws inside a hovered face, so it draws that edge again. A
    pressed button has its fill and edge on itself: a second copy would darken it. */
 .a63-Button[data-variant='ghost']:hover:not(:active, [data-pressed])::after {
-  box-shadow: inherit;
+  box-shadow: var(--a63-control-ghost-hover-shadow, none);
 }
 
 /* Interaction floor without inflating the rendered box — the same pattern
