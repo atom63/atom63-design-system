@@ -115,7 +115,15 @@
       "presence": "optional"
     },
     "content": {
-      "role": "The body under a title bar with tools, which starts with a hairline.",
+      "role": "The body under a title bar, which starts with the window’s hairline.",
+      "presence": "optional"
+    },
+    "content-at-bar": {
+      "role": "The body where nothing stands between it and the title bar: a filled bar is the edge, so the hairline goes.",
+      "presence": "optional"
+    },
+    "sidebar-at-bar": {
+      "role": "The sidebar right under the title bar, on Windows: the same.",
       "presence": "optional"
     },
     "body": {
