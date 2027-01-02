@@ -348,13 +348,14 @@
   border-block-start-color: var(--a63-window-toolbar-border-color, var(--a63-border-subtle));
 }
 
-/* The sidebar: its own surface, with a hairline before the content. */
+/* The sidebar: its own surface, then the hairline under the toolbar turned down the window. It is drawn on the window’s surface like that one, so the two meet in one colour. */
 .a63-Window .a63-Window-sidebar {
   width: var(--a63-window-sidebar-width, 15rem);
   background-color: var(--a63-surface-sidebar);
-  border-inline-end-width: var(--a63-window-sidebar-border-width, var(--a63-control-border-width));
+  border-inline-end-width: var(--a63-control-border-width);
   border-inline-end-style: solid;
-  border-inline-end-color: var(--a63-border-subtle);
+  border-inline-end-color: var(--a63-window-toolbar-border-color, var(--a63-border-subtle));
+  background-clip: padding-box;
 }
 
 /* The bar of the app’s menus: half a step in from the start, so the first menu’s name lines up with the title. */
@@ -647,11 +648,11 @@
   /* The bar's own inset: as its padding it would hold the sidebar's column open. */
   margin-inline-start: var(--a63-space-3);
 }
-/* The sidebar's own tool ends the sidebar's half of the bar, as far from its edge as the last tools are from the window's. */
+/* The sidebar's own tool ends the sidebar's half of the bar, as far from its hairline as the last tools are from the window's. */
 .a63-Window[data-sidebar='full-height']:has(> .a63-Window-sidebar)
   > .a63-Window-title-bar
   .a63-Window-sidebar-tool {
-  margin-inline: auto var(--a63-space-2);
+  margin-inline: auto calc(var(--a63-space-2) + var(--a63-control-border-width));
   padding-inline-start: var(--a63-spacing-item);
 }
 .a63-Window[data-sidebar='full-height']:has(> .a63-Window-sidebar)

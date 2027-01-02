@@ -961,7 +961,6 @@
     "--a63-window-phone-tools-height",
     "--a63-window-radius",
     "--a63-window-shadow",
-    "--a63-window-sidebar-border-width",
     "--a63-window-title-font-size",
     "--a63-window-title-font-weight",
     "--a63-window-tool-icon-size",
@@ -4950,9 +4949,6 @@
       "tier": "internal"
     },
     "--a63-window-shadow": {
-      "tier": "internal"
-    },
-    "--a63-window-sidebar-border-width": {
       "tier": "internal"
     },
     "--a63-window-title-font-size": {

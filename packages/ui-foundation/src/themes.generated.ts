@@ -179,7 +179,7 @@ export const themeRegistry = [
       {
         lever: 'edge',
         note: 'Controls have no border; a field and a menu’s groups have one hairline.',
-        tokens: 27,
+        tokens: 26,
       },
       {
         lever: 'corner',

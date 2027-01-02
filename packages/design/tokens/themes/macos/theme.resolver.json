@@ -1664,16 +1664,6 @@
                     "unit": "px"
                   }
                 }
-              },
-              "sidebar": {
-                "border-width": {
-                  "$type": "dimension",
-                  "$value": {
-                    "value": 0,
-                    "unit": "px"
-                  },
-                  "$description": "The sidebar’s grey is edge enough."
-                }
               }
             },
             "dialog": {
