@@ -1,12 +1,10 @@
 # @atom63/create
 
-Create a new project on the Atom63 design system. The plans and their decisions are in
-[`docs/design-system/starter-plan.md`](../../docs/design-system/starter-plan.md) and, for the
-`app` kind, [`starter-app-plan.md`](../../docs/design-system/starter-app-plan.md).
+Start a site, docs, portfolio or product app on the Atom63 design system.
 
 ```bash
-pnpm create @atom63 my-site     # once published
-pnpm create:app my-site         # in this repo, today
+pnpm dlx @atom63/create@beta my-site
+pnpm dlx @atom63/create@beta my-app --kind app
 ```
 
 The generated app:
@@ -23,7 +21,7 @@ The generated app:
   helper and `class-variance-authority`, so `npx shadcn add <component>` works and the component
   takes the system's colors, radius and modes.
 - **Agents:** `AGENTS.md` with the rules from the `atom63` rule table. It points agents at the
-  published docs (`llms.txt` and the per-page Markdown), because the CLI is not published yet.
+  `atom63` CLI, which the app installs, and at the published docs.
 
 ## Kinds
 
@@ -38,7 +36,7 @@ Each kind is a folder in `starter/`, layered over shared layers: `starter/base` 
 shares (the entry, the theme, TypeScript and shadcn setup), `starter/content` adds MDX and the
 site header and footer to `site`, `docs` and `portfolio`, and `starter/app` is the app kind's
 router, layout and config. Choose a kind with `--kind`, for example
-`pnpm create:app my-docs --kind docs`.
+`pnpm dlx @atom63/create@beta my-docs --kind docs`. In this repository, `pnpm create:app` runs the same command.
 
 ## How it works
 
@@ -64,4 +62,6 @@ they use from the agent index (`@atom63/cli/agent-index.json`) into `src/templat
    again with every optional module on and open their routes too;
 6. with `--shadcn`, add a shadcn button to the first kind's app and build again.
 
-The generated app installs from npm only after `@atom63/mdx` has been published.
+The decisions behind it are in
+[`starter-plan.md`](https://github.com/atom63/atom63-design-system/blob/main/docs/design-system/starter-plan.md) and
+[`starter-app-plan.md`](https://github.com/atom63/atom63-design-system/blob/main/docs/design-system/starter-app-plan.md).

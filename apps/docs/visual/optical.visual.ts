@@ -133,6 +133,11 @@ const CASES: Record<keyof typeof opticalRules, Case[]> = {
       bad: `<main><div class="row" style="gap: 8px">${ICON}<span style="padding-top: 8px">Desktop</span></div></main>`,
       good: `<main><div class="row" style="gap: 8px">${ICON}<span>Desktop</span></div></main>`,
     },
+    {
+      name: 'a label above the middle of the icon after it',
+      bad: `<main><div class="row" style="gap: 8px"><span style="padding-bottom: 8px">Saved</span>${ICON}</div></main>`,
+      good: `<main><div class="row" style="gap: 8px"><span>Saved</span>${ICON}</div></main>`,
+    },
   ],
   grid: [
     {

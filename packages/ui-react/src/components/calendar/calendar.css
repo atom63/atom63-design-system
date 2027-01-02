@@ -402,11 +402,11 @@
   background-color: var(--a63-calendar-today-mark, var(--a63-action-primary));
 }
 
-/* On a selected end the dot turns to the page colour, to show on the primary fill. */
+/* On a selected end the dot takes the colour of the number, to show on the primary fill. */
 .a63-Calendar
   .a63-Calendar-day[data-selected]:where(:not(.range-middle)):where(.a63-Calendar-today)
   > .a63-Calendar-day-button::after {
-  background-color: var(--a63-surface-page);
+  background-color: var(--a63-action-primary-foreground);
 }
 
 /* On a disabled date the dot fades. */

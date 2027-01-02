@@ -1,5 +1,13 @@
 # @atom63/create
 
+## 0.1.0-beta.45
+
+### Patch Changes
+
+- [#1156](https://github.com/atom63/atom63-design-system/pull/1156) [`58f1e42`](https://github.com/atom63/atom63-design-system/commit/58f1e42516c0b55c63ea9b00c822e7d110ef6181) Thanks [@atom63](https://github.com/atom63)! - The npm descriptions and the top of each README say what the package is for, how to install it and how to use it.
+- Updated dependencies [[`57a810a`](https://github.com/atom63/atom63-design-system/commit/57a810aa3edabd021656a8dd02c4fe5895d3ef28), [`58f1e42`](https://github.com/atom63/atom63-design-system/commit/58f1e42516c0b55c63ea9b00c822e7d110ef6181), [`d7826e2`](https://github.com/atom63/atom63-design-system/commit/d7826e2c69179b4107ac50fde98b6bd8396ce269), [`93b5e58`](https://github.com/atom63/atom63-design-system/commit/93b5e5877bec1e61a5855497f9ef5592946a760b), [`40c63f8`](https://github.com/atom63/atom63-design-system/commit/40c63f825f88b6b2eaa43e923f9e657d80d24b41)]:
+  - @atom63/cli@0.1.0-beta.53
+
 ## 0.1.0-beta.44
 
 ### Patch Changes

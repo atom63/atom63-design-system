@@ -3,6 +3,7 @@ import { useAppUpdate } from '@atom63/ui-react/inform/react'
 import { createRootRoute, Outlet, useLocation } from '@tanstack/react-router'
 import { useMemo } from 'react'
 import pageMeta from 'virtual:atom63-page-meta'
+import { SiteAppearanceProvider } from '../components/appearance/site-appearance'
 import { DocProviders } from '../components/doc-providers'
 import { Layout } from '../components/layout'
 import { usePageMeta } from '../hooks/use-page-meta'
@@ -44,14 +45,20 @@ function RootRoute() {
     <ThemeProvider>
       <DocDevHooks />
       <DocProviders>
-        <Layout
-          activeArea={activeTarget.area}
-          activeSection={activeTarget.slug}
-          hideSidebar={location.pathname === '/' || SIDEBARLESS_AREAS.has(activeTarget.area)}
-          isLanding={location.pathname === '/'}
-        >
-          <Outlet />
-        </Layout>
+        <SiteAppearanceProvider>
+          {location.pathname === '/' ? (
+            // The homepage is a window of its own, with its menus for navigation.
+            <Outlet />
+          ) : (
+            <Layout
+              activeArea={activeTarget.area}
+              activeSection={activeTarget.slug}
+              hideSidebar={SIDEBARLESS_AREAS.has(activeTarget.area)}
+            >
+              <Outlet />
+            </Layout>
+          )}
+        </SiteAppearanceProvider>
       </DocProviders>
       <Toaster closeButton={false} position="bottom-right" />
     </ThemeProvider>

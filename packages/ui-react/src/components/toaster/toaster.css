@@ -90,9 +90,88 @@
   order: -1;
 }
 
-/* The last button has no fill at rest: its words, not its box, keep the pill's inline padding. */
-.a63-Toaster .a63-Toast--inverse > [data-button]:last-child {
-  margin-inline-end: calc(var(--a63-space-2) * -1) !important;
+/* One line is 40px tall, and a button in it 32, so the button lies 4px from the end, the top and
+   the bottom, in a concentric corner. The toast has an edge (clear here; forced colours
+   show it), which counts in those 4. The padding is on the toast's inline style, hence
+   !important. */
+.a63-Toaster .a63-Toast--inverse[data-styled='true'] {
+  min-height: calc(var(--a63-space-5) * 2);
+  border-width: var(--a63-overlay-border-width) !important;
+  padding-block: calc(var(--a63-space-1) - var(--a63-overlay-border-width)) !important;
+  padding-inline-start: calc(var(--a63-space-4) - var(--a63-overlay-border-width)) !important;
+}
+
+.a63-Toaster .a63-Toast--inverse[data-styled='true']:has(> [data-icon]) {
+  padding-inline-end: calc(var(--a63-space-3) - var(--a63-overlay-border-width)) !important;
+}
+
+.a63-Toaster .a63-Toast--inverse[data-styled='true']:has(> [data-button]) {
+  padding-inline-end: calc(var(--a63-space-1) - var(--a63-overlay-border-width)) !important;
+}
+
+.a63-Toaster .a63-Toast--inverse[data-styled='true']:has(> [data-button]):has([data-description]) {
+  padding-inline-end: calc(var(--a63-space-3) - var(--a63-overlay-border-width)) !important;
+}
+
+/* The ink is centred, not the line: a font's ascent and descent round to whole pixels, which set
+   the message up to 2px above the icon beside it. Trimmed to the capitals, the text needs its own
+   space above and below. */
+.a63-Toast--inverse [data-content] {
+  padding-block: var(--a63-space-1);
+}
+
+@supports (text-box: trim-both cap alphabetic) {
+  .a63-Toast--inverse [data-content] {
+    gap: var(--a63-space-2_5) !important;
+    padding-block: var(--a63-space-2);
+  }
+
+  .a63-Toast--inverse :is([data-title], [data-description]) {
+    text-box: trim-both cap alphabetic;
+  }
+
+  /* Trimming works on a block of text, and Sonner's button is a flex box. One with an icon in its
+     label stays one. */
+  .a63-Toaster .a63-Toast--inverse > [data-button]:not(:has(*)) {
+    display: block !important;
+    text-box: trim-both cap alphabetic;
+  }
+}
+
+.a63-Toaster .a63-Toast.a63-Toast--inverse > [data-button] {
+  height: calc(var(--a63-space-4) * 2) !important;
+  margin-inline: var(--a63-space-1) 0 !important;
+  padding-inline: var(--a63-space-3) !important;
+}
+
+.a63-Toaster .a63-Toast.a63-Toast--inverse > [data-cancel] + [data-button] {
+  margin-inline-start: calc(var(--a63-space-1) * -1) !important;
+}
+
+/* A pointer drags the toast away. Sonner gives the drag up as soon as the page has a selection,
+   and a mouse that starts on the words selects them. */
+.a63-Toast--inverse {
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+/* So the close button is there for the keyboard and a screen reader: it shows while it has the
+   focus. */
+.a63-Toaster .a63-Toast--inverse > [data-close-button]:not(:focus-visible) {
+  opacity: 0 !important;
+  pointer-events: none;
+}
+
+/* Sonner draws it, doing nothing, on a toast that cannot be dismissed. */
+.a63-Toaster .a63-Toast--inverse[data-dismissible='false'] > [data-close-button] {
+  display: none !important;
+}
+
+/* Forced colours paint the action and the toast in one colour. */
+@media (forced-colors: active) {
+  .a63-Toaster .a63-Toast.a63-Toast--inverse > [data-button] {
+    border: var(--a63-control-border-width) solid ButtonText !important;
+  }
 }
 
 /* Keyboard focus: an outline on the toast and its buttons. Sonner draws its ring
@@ -209,12 +288,12 @@
   --toaster-radius: var(--a63-overlay-radius, var(--radius-lg));
 }
 
-/* inverse: a compact pill in the inverse colours (the neutral action and its foreground, no edge, the pill radius) at the subhead size, a tight step around and between. */
+/* inverse: a compact capsule in the inverse colours (the neutral action and its foreground, no edge) at the subhead size. Its corner is half the height of one line, so a toast of one line is a capsule and one with a description keeps the same corner. The space above and below stands on the message (toaster.native.css), so a button can lie closer to the edge. */
 .a63-Toaster .a63-Toast.a63-Toast--inverse {
   --toaster-background: var(--a63-action-neutral);
   --toaster-border: transparent;
   --toaster-foreground: var(--a63-action-neutral-foreground);
-  --toaster-radius: var(--radius-pill);
+  --toaster-radius: min(var(--radius-pill), var(--a63-space-5));
 }
 
 /* A default error toast’s icon: the danger status colour (3:1 or more on the overlay surface). */
@@ -398,17 +477,21 @@
   ) !important;
 }
 
-/* An inverse toast’s action is words, not a second solid: no fill, the pill’s own text at the message’s size and line, so the two share a baseline, a step heavier, so it stays under the page’s main action. Its plate under the pointer takes the pill’s corner. */
+/* An inverse toast’s action is a small capsule in the capsule: a faint fill of the toast’s own text, so it reads as a button and stays under the page’s main action, and the message’s size and weight. */
 .a63-Toaster .a63-Toast.a63-Toast--inverse [data-button] {
-  background-color: transparent !important;
+  background-color: color-mix(
+    in oklab,
+    var(--toaster-foreground) var(--a63-mix-tone-fill),
+    var(--toaster-background)
+  ) !important;
   border-radius: var(--toaster-radius) !important;
   color: var(--toaster-foreground) !important;
   font-size: var(--a63-type-subhead-font-size) !important;
-  font-weight: var(--font-weight-semibold) !important;
+  font-weight: var(--font-weight-medium) !important;
   line-height: 1.5 !important;
 }
 
-/* An inverse toast’s cancel: like the action, in the softened text. */
+/* An inverse toast’s cancel: the action’s shape with no fill at rest, in the softened text. */
 .a63-Toaster .a63-Toast.a63-Toast--inverse [data-cancel] {
   background-color: transparent !important;
   color: color-mix(
@@ -418,7 +501,7 @@
   ) !important;
 }
 
-/* An inverse toast’s close button sits on the pill’s own fill, its edge mixed from the pill’s text. */
+/* An inverse toast’s close button sits on the pill’s own fill, its edge mixed from the pill’s text, while the keyboard is on it (toaster.native.css). */
 .a63-Toaster .a63-Toast.a63-Toast--inverse [data-close-button] {
   background-color: var(--toaster-background) !important;
   border-color: color-mix(
@@ -443,10 +526,18 @@
   }
 }
 
-/* An inverse toast's buttons answer with the pill's text mixed into its fill. A tap leaves :hover
-   behind, so the hover needs a real pointer; the press shows on both. */
+/* An inverse toast's buttons answer with more of its text mixed into their fill. A tap leaves
+   :hover behind, so the hover needs a real pointer; the press shows on both. */
 @media (hover: hover) {
-  .a63-Toaster .a63-Toast.a63-Toast--inverse :is([data-button], [data-close-button]):hover {
+  .a63-Toaster .a63-Toast.a63-Toast--inverse [data-button]:hover {
+    background: color-mix(
+      in oklab,
+      var(--toaster-foreground) var(--a63-mix-tone-fill-hover),
+      var(--toaster-background)
+    ) !important;
+  }
+
+  .a63-Toaster .a63-Toast.a63-Toast--inverse [data-cancel]:hover {
     background: color-mix(
       in oklab,
       var(--toaster-foreground) var(--a63-mix-tone-fill),
@@ -455,7 +546,15 @@
   }
 }
 
-.a63-Toaster .a63-Toast.a63-Toast--inverse :is([data-button], [data-close-button]):active {
+.a63-Toaster .a63-Toast.a63-Toast--inverse [data-button]:active {
+  background: color-mix(
+    in oklab,
+    var(--toaster-foreground) var(--a63-mix-tone-edge),
+    var(--toaster-background)
+  ) !important;
+}
+
+.a63-Toaster .a63-Toast.a63-Toast--inverse [data-cancel]:active {
   background: color-mix(
     in oklab,
     var(--toaster-foreground) var(--a63-mix-tone-fill-hover),

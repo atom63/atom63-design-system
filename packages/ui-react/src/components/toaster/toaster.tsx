@@ -22,6 +22,7 @@ export interface ToasterProps extends SonnerToasterProps {
    * `default` draws a card on the overlay surface. `inverse` draws a compact
    * pill in the inverse colours (dark on a light app, light on a dark one) with
    * the icon after the message, for a short status such as "Scheduling message…".
+   * A pointer drags it away; its close button shows only with keyboard focus.
    */
   variant?: ToasterVariant
   /**
@@ -117,6 +118,7 @@ const defaultMobileOffset = safeAreaOffset('var(--a63-space-4)')
  */
 export function Toaster({
   className,
+  closeButton,
   dir,
   mobileOffset = defaultMobileOffset,
   offset = defaultOffset,
@@ -139,6 +141,15 @@ export function Toaster({
     return () => observer.disconnect()
   }, [section])
 
+  // Sonner ignores a drag while the page has a selection, and a press on an inverse toast, whose words
+  // cannot be selected, would leave one made elsewhere in place.
+  React.useEffect(() => {
+    if (!section || !inverse) return
+    const clearSelection = () => section.ownerDocument.getSelection()?.removeAllRanges()
+    section.addEventListener('pointerdown', clearSelection)
+    return () => section.removeEventListener('pointerdown', clearSelection)
+  }, [inverse, section])
+
   // The host portals on the client only, so the server and the hydrating client
   // both render nothing and the portal mounts after hydration.
   const mounted = React.useSyncExternalStore(
@@ -149,6 +160,9 @@ export function Toaster({
   const container = mounted ? (portalContainer ?? document.body) : null
   const toaster = (
     <Sonner
+      // An inverse toast is dragged away, so its close button is for the keyboard: toaster.css
+      // shows it only with keyboard focus.
+      closeButton={closeButton ?? inverse}
       className={cn('a63-Toaster toaster group', inverse && 'a63-Toaster--inverse', className)}
       data-slot={toasterContract.slots[0]}
       dir={dir ?? (container ? directionOf(container) : undefined)}

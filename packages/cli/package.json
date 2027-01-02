@@ -1,7 +1,7 @@
 {
   "name": "@atom63/cli",
-  "version": "0.1.0-beta.52",
-  "description": "Query the Atom63 design system from the command line or an MCP host: components, contracts, tokens, examples and docs",
+  "version": "0.1.0-beta.53",
+  "description": "Look up Atom63 components, tokens and examples from the command line, or let a coding agent do it over MCP",
   "license": "MIT",
   "repository": {
     "type": "git",

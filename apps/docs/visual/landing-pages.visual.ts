@@ -25,6 +25,13 @@ for (const [name, route] of Object.entries(PAGES)) {
       await page.locator('h1').first().waitFor()
       // A string, because this config is type-checked without the DOM library.
       await page.evaluate('document.fonts.ready.then(() => true)')
+      // Its knob and switch are drawn after the page loads, over a picture of the same. A runner
+      // draws them without a graphics card, which took over 5s on a busy one.
+      if (name === 'landing') {
+        await expect(page.locator('.landing-deck canvas[data-drawn]')).toHaveCount(2, {
+          timeout: 20_000,
+        })
+      }
       // The first screen: where a broken layout shows, and what stays stable
       // while the content further down changes.
       await expect(page).toHaveScreenshot(`${name}-${width}.png`)

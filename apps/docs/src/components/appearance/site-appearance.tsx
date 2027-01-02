@@ -17,8 +17,11 @@ import {
 import { useTheme } from '../../theme'
 
 const STORAGE_KEY = 'ds-appearance'
-/** Saved beside the state. Without it, a stored `default` radius was only the old first value. */
-const STORED_VERSION = 1
+/**
+ * Saved beside the state. Without it, a stored `default` radius was only the old first value; before
+ * 2 the site had no System control, so a saved system was only the old default.
+ */
+const STORED_VERSION = 2
 
 /** Non-mode personalization axes owned here (mode lives in the theme context). */
 export type SiteAppearance = Omit<PersonalizationState, 'mode'>
@@ -53,8 +56,7 @@ export function readStoredAppearance(): SiteAppearance {
     const named = withColorNames({
       ...DEFAULT_SITE_APPEARANCE,
       ...axes,
-      // The site offers no System control, so a saved system was only the old default.
-      os: DEFAULT_SITE_APPEARANCE.os,
+      ...((version ?? 0) < 2 && { os: DEFAULT_SITE_APPEARANCE.os }),
     })
     const appearance = { ...named, theme: themeChoice(named) }
     // The docs site has no wallpaper, so it does not offer the Auto primary; an
@@ -71,9 +73,24 @@ type SiteAppearanceValue = {
   controller: PersonalizationController
   /** True once the stored appearance has been read, after hydration. */
   hydrated: boolean
+  /** True when nothing was saved before this visit: the person has not been here yet. */
+  isFirstVisit: boolean
+  /**
+   * Shows a look or system without saving it, until the next real choice, which keeps what is on
+   * screen. The homepage's opening uses it.
+   */
+  preview: (next: Partial<SiteAppearance> | null) => void
 }
 
 const SiteAppearanceContext = createContext<SiteAppearanceValue | null>(null)
+
+function hasStoredAppearance(): boolean {
+  try {
+    return typeof window !== 'undefined' && window.localStorage.getItem(STORAGE_KEY) !== null
+  } catch {
+    return false
+  }
+}
 
 /**
  * The docs site's own appearance: one state that the header's Appearance menu
@@ -81,10 +98,17 @@ const SiteAppearanceContext = createContext<SiteAppearanceValue | null>(null)
  */
 export function SiteAppearanceProvider({ children }: { children: ReactNode }) {
   const { setTheme, theme: mode } = useTheme()
-  const [appearance, setAppearance] = useState(readStoredAppearance)
+  const [isFirstVisit] = useState(() => !hasStoredAppearance())
+  const [{ appearance, previewed }, setAppearance] = useState<{
+    appearance: SiteAppearance
+    previewed: Partial<SiteAppearance> | null
+  }>(() => ({ appearance: readStoredAppearance(), previewed: null }))
   const [hydrated, setHydrated] = useState(false)
 
-  const state = useMemo<PersonalizationState>(() => ({ ...appearance, mode }), [appearance, mode])
+  const state = useMemo<PersonalizationState>(
+    () => ({ ...appearance, ...previewed, mode }),
+    [appearance, mode, previewed]
+  )
 
   useEffect(() => {
     setHydrated(true)
@@ -103,7 +127,17 @@ export function SiteAppearanceProvider({ children }: { children: ReactNode }) {
   }, [appearance, state])
 
   const patch = useCallback((next: Partial<SiteAppearance>) => {
-    setAppearance(current => ({ ...current, ...next }))
+    setAppearance(current => ({
+      appearance: { ...current.appearance, ...current.previewed, ...next },
+      previewed: null,
+    }))
+  }, [])
+
+  const preview = useCallback((next: Partial<SiteAppearance> | null) => {
+    setAppearance(current => ({
+      ...current,
+      previewed: next && { ...current.previewed, ...next },
+    }))
   }, [])
 
   const controller = useMemo<PersonalizationController>(
@@ -128,12 +162,15 @@ export function SiteAppearanceProvider({ children }: { children: ReactNode }) {
         }
         patch(rest)
       },
-      reset: () => setAppearance(DEFAULT_SITE_APPEARANCE),
+      reset: () => setAppearance({ appearance: DEFAULT_SITE_APPEARANCE, previewed: null }),
     }),
     [patch, setTheme, state]
   )
 
-  const value = useMemo(() => ({ controller, hydrated }), [controller, hydrated])
+  const value = useMemo(
+    () => ({ controller, hydrated, isFirstVisit, preview }),
+    [controller, hydrated, isFirstVisit, preview]
+  )
 
   return <SiteAppearanceContext.Provider value={value}>{children}</SiteAppearanceContext.Provider>
 }

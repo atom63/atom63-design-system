@@ -114,6 +114,27 @@ function measureDeadScroll(tolerance) {
 }
 
 /**
+ * Runs in the page. Waits until every animation that ends has ended, for at
+ * most 3 s. axe reads a text halfway through its fade as low contrast, and on
+ * a busy runner the table of contents trigger can still be swapping its label
+ * when the fixed delay is over.
+ */
+async function settleAnimations() {
+  const deadline = performance.now() + 3000
+  const running = () =>
+    document
+      .getAnimations()
+      .some(
+        animation =>
+          animation.playState === 'running' &&
+          Number.isFinite(animation.effect?.getComputedTiming().endTime)
+      )
+  while (running() && performance.now() < deadline) {
+    await new Promise(resolve => setTimeout(resolve, 50))
+  }
+}
+
+/**
  * Opens one route in `page` and returns its problems: the h1 count, a page
  * wider than the viewport, empty scroll past the content, a collapsed <main>,
  * axe violations and console errors.
@@ -150,6 +171,7 @@ async function checkPage({
     )
     .catch(() => {})
   await page.waitForTimeout(300)
+  await page.evaluate(settleAnimations)
 
   const { headings, mainWidth, overflow } = await page.evaluate(
     excluded => ({

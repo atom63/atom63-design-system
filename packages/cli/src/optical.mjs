@@ -580,18 +580,21 @@ export function measureOptical({ scope, margin, rules, ignore } = {}) {
     for (const one of ink) {
       const { box } = one
       if (!(one.isIcon || (one.isText && one.isOnly))) continue
+      // The words after it. An icon can also follow its words.
+      const gapTo = other => Math.max(other.box.left - box.right, box.left - other.box.right)
       const next = ink
         .filter(
           other =>
             other !== one &&
             other.isText &&
             other.isOnly &&
-            other.box.left >= box.right &&
-            other.box.left - box.right <= 16 &&
+            (one.isIcon || other.box.left >= box.right) &&
+            gapTo(other) >= 0 &&
+            gapTo(other) <= 16 &&
             isBeside(box, other.box) &&
             isInRow(one.element, other)
         )
-        .sort((a, b) => a.box.left - b.box.left)[0]
+        .sort((a, b) => gapTo(a) - gapTo(b))[0]
       if (!next) continue
       // Words of one sentence share a baseline, whatever their size.
       if (one.isText && read(one.element).style.fontSize !== read(next.element).style.fontSize)
