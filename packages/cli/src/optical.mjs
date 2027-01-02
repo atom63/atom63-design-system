@@ -827,8 +827,8 @@ export function measureOptical({ scope, margin, rules, ignore } = {}) {
   // --- window -------------------------------------------------------------------------------
 
   const PARTS = '.a63-Window-title-bar, .a63-Window-menu-bar, .a63-Window-sidebar, .a63-Window-body'
-  /** What lies in a pane, and may look as it likes: rows, controls, menus and dialogs. */
-  const CONTENT = `${CONTROL}, ${LAYER}, ${PICTURE}, li, tr, th, td, input, textarea, [role="option"], [role="row"], [role="gridcell"], [role="treeitem"], [role="listitem"]`
+  /** What lies in a pane, and may look as it likes: rows, controls, scrollbars, menus and dialogs. */
+  const CONTENT = `${CONTROL}, ${LAYER}, ${PICTURE}, li, tr, th, td, input, textarea, [role="option"], [role="row"], [role="gridcell"], [role="treeitem"], [role="listitem"], [role="scrollbar"], [data-slot$="scrollbar"]`
   const canvas = document.createElement('canvas').getContext('2d', { willReadFrequently: true })
   /** One colour reads the same however it is written. */
   const paintOf = color => {
