@@ -13,12 +13,28 @@
   },
   "axes": {
     "variant": "data-variant",
-    "tone": { "part": "item", "attribute": "data-tone" }
+    "tone": {
+      "part": "item",
+      "attribute": "data-tone"
+    }
   },
   "states": {
-    "hover": { "part": "item", "selectors": [":where(:not([data-disabled])):hover"] },
-    "selected": { "part": "item", "selectors": ["[data-pressed]"] },
-    "focus-visible": { "part": "item", "selectors": [":focus-visible"] },
-    "disabled": { "part": "item", "selectors": ["[data-disabled]"] }
+    "hover": {
+      "part": "item",
+      "selectors": [":where(:not([data-disabled])):hover"],
+      "press": true
+    },
+    "selected": {
+      "part": "item",
+      "selectors": ["[data-pressed]"]
+    },
+    "focus-visible": {
+      "part": "item",
+      "selectors": [":focus-visible"]
+    },
+    "disabled": {
+      "part": "item",
+      "selectors": ["[data-disabled]"]
+    }
   }
 }

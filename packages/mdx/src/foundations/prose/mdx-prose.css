@@ -202,12 +202,14 @@
 }
 
 /* Under a pointer the underline strengthens. */
-.mdx-link:hover {
-  text-decoration-color: color-mix(
-    in oklab,
-    var(--a63-text-primary) var(--a63-mix-ink-soft),
-    transparent
-  );
+@media (hover: hover) {
+  .mdx-link:hover {
+    text-decoration-color: color-mix(
+      in oklab,
+      var(--a63-text-primary) var(--a63-mix-ink-soft),
+      transparent
+    );
+  }
 }
 
 /* Any link in a paragraph or a list is underlined at a 4px offset, a raw one too. */
@@ -664,12 +666,14 @@
 }
 
 /* Under a pointer a row takes a faint veil of the muted fill. */
-.mdx-tr:hover {
-  background-color: color-mix(
-    in oklab,
-    var(--a63-surface-muted) var(--a63-mix-veil-faint),
-    transparent
-  );
+@media (hover: hover) {
+  .mdx-tr:hover {
+    background-color: color-mix(
+      in oklab,
+      var(--a63-surface-muted) var(--a63-mix-veil-faint),
+      transparent
+    );
+  }
 }
 
 /* A head cell: nine units tall, space-3 inline, start-aligned and centred on the row, semibold primary. */

@@ -170,9 +170,13 @@
   transition: background-color var(--a63-control-feedback-duration) var(--a63-control-feedback-ease);
 }
 
-.a63-AppView-resize-handle:hover::after,
 .a63-AppView-resize-handle:active::after {
   background-color: var(--a63-border-input);
+}
+@media (hover: hover) {
+  .a63-AppView-resize-handle:hover::after {
+    background-color: var(--a63-border-input);
+  }
 }
 
 .a63-AppView-resize-handle:focus-visible {

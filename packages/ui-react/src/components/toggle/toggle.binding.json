@@ -16,7 +16,10 @@
   "states": {
     "off": [":where(:not([data-pressed]))"],
     "on": ["[data-pressed]"],
-    "hover": [":where(:not([data-disabled])):hover"],
+    "hover": {
+      "selectors": [":where(:not([data-disabled])):hover"],
+      "press": true
+    },
     "pressed": [":where(:not([data-disabled])):active"],
     "focus-visible": [":focus-visible"],
     "disabled": ["[data-disabled]"]

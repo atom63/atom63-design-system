@@ -837,8 +837,10 @@
 }
 
 /* A link in the description turns to the accent text colour under the pointer. */
-.a63-Item .a63-ItemDescription a:hover {
-  color: var(--a63-text-accent);
+@media (hover: hover) {
+  .a63-Item .a63-ItemDescription a:hover {
+    color: var(--a63-text-accent);
+  }
 }
 
 /* Actions: two units apart. */

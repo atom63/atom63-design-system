@@ -165,8 +165,10 @@
 }
 
 /* Hover: the trigger's label turns to the primary text. */
-.a63-ChatSteps .a63-ChatSteps-trigger:hover {
-  color: var(--a63-text-primary);
+@media (hover: hover) {
+  .a63-ChatSteps .a63-ChatSteps-trigger:hover {
+    color: var(--a63-text-primary);
+  }
 }
 
 /* Focus: the control focus ring, one ring width outside the trigger. */

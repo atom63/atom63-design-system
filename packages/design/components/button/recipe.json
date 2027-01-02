@@ -95,8 +95,12 @@
         "icon-size": {
           "fn": "min",
           "args": [
-            { "ref": "a63.control.icon.size.md" },
-            { "ref": "a63.control.icon.only.size.md" }
+            {
+              "ref": "a63.control.icon.size.md"
+            },
+            {
+              "ref": "a63.control.icon.only.size.md"
+            }
           ]
         },
         "motion-press": {
@@ -1341,7 +1345,19 @@
       "when": {
         "variant": "ghost",
         "tone": "muted",
-        "state": ["hover", "focus-visible", "pressed", "expanded"]
+        "state": "hover"
+      },
+      "slots": {
+        "foreground": {
+          "ref": "a63.text.primary"
+        }
+      }
+    },
+    {
+      "when": {
+        "variant": "ghost",
+        "tone": "muted",
+        "state": ["focus-visible", "pressed", "expanded"]
       },
       "slots": {
         "foreground": {
@@ -1412,7 +1428,18 @@
     {
       "when": {
         "variant": "link",
-        "state": ["hover", "pressed"]
+        "state": "hover"
+      },
+      "properties": {
+        "text-decoration": {
+          "keyword": "underline"
+        }
+      }
+    },
+    {
+      "when": {
+        "variant": "link",
+        "state": "pressed"
       },
       "properties": {
         "text-decoration": {
@@ -1718,8 +1745,12 @@
         "icon-size": {
           "fn": "min",
           "args": [
-            { "ref": "a63.control.icon.size.xs" },
-            { "ref": "a63.control.icon.only.size.xs" }
+            {
+              "ref": "a63.control.icon.size.xs"
+            },
+            {
+              "ref": "a63.control.icon.only.size.xs"
+            }
           ]
         },
         "gap": {
@@ -1792,8 +1823,12 @@
         "icon-size": {
           "fn": "min",
           "args": [
-            { "ref": "a63.control.icon.size.sm" },
-            { "ref": "a63.control.icon.only.size.sm" }
+            {
+              "ref": "a63.control.icon.size.sm"
+            },
+            {
+              "ref": "a63.control.icon.only.size.sm"
+            }
           ]
         },
         "gap": {
@@ -1869,8 +1904,12 @@
         "icon-size": {
           "fn": "min",
           "args": [
-            { "ref": "a63.control.icon.size.lg" },
-            { "ref": "a63.control.icon.only.size.lg" }
+            {
+              "ref": "a63.control.icon.size.lg"
+            },
+            {
+              "ref": "a63.control.icon.only.size.lg"
+            }
           ]
         }
       },
@@ -1931,8 +1970,12 @@
         "icon-size": {
           "fn": "min",
           "args": [
-            { "ref": "a63.control.icon.size.xl" },
-            { "ref": "a63.control.icon.only.size.xl" }
+            {
+              "ref": "a63.control.icon.size.xl"
+            },
+            {
+              "ref": "a63.control.icon.only.size.xl"
+            }
           ]
         }
       },

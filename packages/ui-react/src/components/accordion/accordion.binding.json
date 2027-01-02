@@ -28,7 +28,8 @@
   "states": {
     "hover": {
       "part": "trigger",
-      "selectors": [":hover"]
+      "selectors": [":hover"],
+      "media": null
     },
     "open": {
       "part": "trigger",

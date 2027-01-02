@@ -1,8 +1,8 @@
 {
   "$schema": "../../schema/recipe.schema.json",
   "component": "media-tile",
-  "description": "How MediaTile looks: the toggle archetype with a picture. A muted fill and no border (one boundary per element) at the md radius, an item step of padding, in the small control type; a pointer lifts the fill one step. The pressed tile takes a single neutral edge, an inset outline that survives forced colours and never changes its size, and its check, a ring on a light on-media shade over the picture's top-start corner, fills (a dark on-media plate, or the selection accent in the accent tone). The picture's corners follow the tile's, inset by half the padding. A small tile tightens the padding, radius, type and check. A tile with its caption hidden is the picture alone: no padding, its corners the tile's, with the hover shade and a wider pressed edge drawn over the picture, since there is no fill around it to hold them. A muted tile fades its picture; a disabled one fades whole. The web renderer prints it as the rules of media-tile.css; media-tile.native.css holds the layout (the grid, the button over the tile, the picture covering its aspect, the caption leaving room for the actions, the corners, the muted picture's grey, and the transitions).",
-  "axes": ["size", "caption", "tone"],
+  "description": "How MediaTile looks: the toggle archetype with a picture. A muted fill and no border (one boundary per element) at the md radius, an item step of padding, in the small control type; a pointer lifts the fill one step. The pressed tile takes a single neutral edge, an inset outline that survives forced colours and never changes its size, and its check, a ring on a light on-media shade over the picture's top-start corner, fills (a dark on-media plate, or the selection accent in the accent tone). The picture's corners follow the tile's, inset by half the padding. A small tile tightens the padding, radius, type and check. A tile with its caption hidden is the picture alone: no padding, its corners the tile's, with the hover shade and a wider pressed edge drawn over the picture, since there is no fill around it to hold them. A plain tile is the picture with its caption under it and nothing around the two: no fill, no padding, its hover and pressed edge on the picture as where the caption is hidden. A muted tile fades its picture; a disabled one fades whole. The web renderer prints it as the rules of media-tile.css; media-tile.native.css holds the layout (the grid, the button over the tile, the picture covering its aspect, the caption leaving room for the actions, the corners, the muted picture's grey, and the transitions).",
+  "axes": ["variant", "size", "caption", "tone"],
   "rules": [
     {
       "description": "The tile: the muted fill at the md radius, in the primary text at the small control size; an item step of padding.",
@@ -65,6 +65,22 @@
       }
     },
     {
+      "description": "A plain tile is the picture with its caption under it, on the page: no fill and no padding, so picture and words share the page’s edge. The step between them stays the default tile’s.",
+      "when": {
+        "variant": "plain"
+      },
+      "slots": {
+        "padding": {
+          "dim": [0, "px"]
+        }
+      },
+      "properties": {
+        "background-color": {
+          "keyword": "transparent"
+        }
+      }
+    },
+    {
       "description": "The accent tone: the pressed edge takes the selection accent.",
       "when": {
         "tone": "accent"
@@ -86,6 +102,18 @@
       "properties": {
         "background-color": {
           "var": "--a63-surface-control-hover"
+        }
+      }
+    },
+    {
+      "description": "Under a pointer a plain tile stays clear; its picture takes the shade.",
+      "when": {
+        "variant": "plain",
+        "state": "hover"
+      },
+      "properties": {
+        "background-color": {
+          "keyword": "transparent"
         }
       }
     },
@@ -118,6 +146,18 @@
       }
     },
     {
+      "description": "A pressed plain tile has its edge on the picture, not around the words.",
+      "when": {
+        "variant": "plain",
+        "state": "pressed"
+      },
+      "properties": {
+        "outline-style": {
+          "keyword": "none"
+        }
+      }
+    },
+    {
       "description": "The button covers the tile, its media and caption the padding apart and inside it.",
       "part": "button",
       "when": {},
@@ -127,6 +167,31 @@
         },
         "padding": {
           "ref": "media-tile.padding"
+        }
+      }
+    },
+    {
+      "description": "A plain tile keeps an item step between its picture and its caption.",
+      "part": "button",
+      "when": {
+        "variant": "plain"
+      },
+      "properties": {
+        "gap": {
+          "var": "--a63-space-2"
+        }
+      }
+    },
+    {
+      "description": "A small plain tile keeps the small tile’s step and a half.",
+      "part": "button",
+      "when": {
+        "variant": "plain",
+        "size": "sm"
+      },
+      "properties": {
+        "gap": {
+          "var": "--a63-space-1_5"
         }
       }
     },
@@ -148,6 +213,19 @@
         },
         "outline-offset": {
           "dim": [2, "px"]
+        }
+      }
+    },
+    {
+      "description": "Around a plain tile, whose words start at its edge, the focus ring stands four pixels out.",
+      "part": "button",
+      "when": {
+        "variant": "plain",
+        "state": "focus-visible"
+      },
+      "properties": {
+        "outline-offset": {
+          "dim": [4, "px"]
         }
       }
     },
@@ -218,10 +296,45 @@
       }
     },
     {
+      "description": "A pointer over a plain tile shades its picture too.",
+      "part": "overlay",
+      "when": {
+        "variant": "plain",
+        "state": "hover"
+      },
+      "properties": {
+        "background-color": {
+          "var": "--a63-on-media-veil"
+        }
+      }
+    },
+    {
       "description": "Pressed with its caption hidden, the edge lies over the picture: two pixels, inside it.",
       "part": "overlay",
       "when": {
         "caption": "hidden",
+        "state": "pressed"
+      },
+      "properties": {
+        "outline-width": {
+          "dim": [2, "px"]
+        },
+        "outline-style": {
+          "keyword": "solid"
+        },
+        "outline-color": {
+          "ref": "media-tile.pressed-edge"
+        },
+        "outline-offset": {
+          "dim": [-2, "px"]
+        }
+      }
+    },
+    {
+      "description": "Pressed, a plain tile’s edge lies over its picture in the same way.",
+      "part": "overlay",
+      "when": {
+        "variant": "plain",
         "state": "pressed"
       },
       "properties": {
@@ -396,6 +509,37 @@
       "part": "corner",
       "when": {
         "caption": "hidden",
+        "size": "sm"
+      },
+      "properties": {
+        "inset-block-start": {
+          "var": "--a63-space-1"
+        },
+        "inset-inline-end": {
+          "var": "--a63-space-1"
+        }
+      }
+    },
+    {
+      "description": "So does a plain tile’s, whose picture has no padding around it.",
+      "part": "corner",
+      "when": {
+        "variant": "plain"
+      },
+      "properties": {
+        "inset-block-start": {
+          "var": "--a63-space-1_5"
+        },
+        "inset-inline-end": {
+          "var": "--a63-space-1_5"
+        }
+      }
+    },
+    {
+      "description": "A small plain tile’s corner mark keeps in line with its smaller check.",
+      "part": "corner",
+      "when": {
+        "variant": "plain",
         "size": "sm"
       },
       "properties": {

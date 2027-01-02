@@ -13,7 +13,7 @@
   },
   "axes": {},
   "states": {
-    "hover": ["[data-overflowing]:hover"],
+    "hover": { "selectors": ["[data-overflowing]:hover"], "media": null },
     "focus-within": ["[data-overflowing]:focus-within"],
     "autoplay": ["[data-overflowing][data-autoplay]"],
     "reduced-motion": [

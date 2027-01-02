@@ -92,8 +92,10 @@
 :where(.a63-Table-footer) .a63-Table-row {
   border-bottom: 1px solid var(--a63-border-subtle);
 }
-:where(.a63-Table-header, .a63-Table-footer) .a63-Table-row:hover {
-  background: var(--table-row-hover);
+@media (hover: hover) {
+  :where(.a63-Table-header, .a63-Table-footer) .a63-Table-row:hover {
+    background: var(--table-row-hover);
+  }
 }
 .a63-Table-row {
   transition: background-color var(--a63-control-feedback-duration) var(--a63-control-feedback-ease);
@@ -168,8 +170,10 @@
 .a63-Table-cell[data-sticky='end']::after {
   inset-inline-start: 0;
 }
-.a63-Table-row:hover > [data-sticky] {
-  background-image: linear-gradient(var(--table-row-hover), var(--table-row-hover));
+@media (hover: hover) {
+  .a63-Table-row:hover > [data-sticky] {
+    background-image: linear-gradient(var(--table-row-hover), var(--table-row-hover));
+  }
 }
 .a63-Table-row[data-state='selected'] > [data-sticky] {
   background-image: linear-gradient(
@@ -195,8 +199,10 @@
 [data-slot='frame'] .a63-Table-header .a63-Table-row {
   border-bottom: 0;
 }
-[data-slot='frame'] .a63-Table-header .a63-Table-row:hover {
-  background: transparent;
+@media (hover: hover) {
+  [data-slot='frame'] .a63-Table-header .a63-Table-row:hover {
+    background: transparent;
+  }
 }
 
 [data-slot='frame'] .a63-Table-body {
@@ -206,8 +212,10 @@
 [data-slot='frame'] .a63-Table-body .a63-Table-row {
   border-bottom: 0;
 }
-[data-slot='frame'] .a63-Table-body .a63-Table-row:hover {
-  background: transparent;
+@media (hover: hover) {
+  [data-slot='frame'] .a63-Table-body .a63-Table-row:hover {
+    background: transparent;
+  }
 }
 [data-slot='frame'] .a63-Table-body .a63-Table-row[data-state='selected'] {
   background: transparent;
@@ -251,8 +259,10 @@
   border-top: 0;
   background: transparent;
 }
-[data-slot='frame'] .a63-Table-footer .a63-Table-row:hover {
-  background: transparent;
+@media (hover: hover) {
+  [data-slot='frame'] .a63-Table-footer .a63-Table-row:hover {
+    background: transparent;
+  }
 }
 
 [data-slot='frame'] .a63-Table-caption {

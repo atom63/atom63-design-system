@@ -3113,7 +3113,8 @@
         { "name": "captions", "values": ["visible", "hidden"], "default": "visible" },
         { "name": "indicators", "values": ["none", "check"], "default": "none" },
         { "name": "tones", "values": ["neutral", "accent"], "default": "neutral" },
-        { "name": "captionLines", "values": ["1", "2", "3"], "default": "1" }
+        { "name": "captionLines", "values": ["1", "2", "3"], "default": "1" },
+        { "name": "variants", "values": ["default", "plain"], "default": "default" }
       ],
       "slots": [
         "media-tile",

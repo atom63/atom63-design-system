@@ -3,7 +3,7 @@ import '@atom63/styles'
 import './index.css'
 
 import { render } from '@testing-library/react'
-import { commands, userEvent } from 'vitest/browser'
+import { cdp, commands, server, userEvent } from 'vitest/browser'
 
 import {
   Accordion,
@@ -103,6 +103,58 @@ describe('hover plate', () => {
       expect(element.getBoundingClientRect().toJSON()).toEqual(box.toJSON())
     }
   )
+
+  // A touchscreen keeps :hover on what was tapped last; only Chromium can be told it has one.
+  it.runIf(server.browser === 'chromium').each(Object.entries(rows))(
+    '%s: keeps nothing of the hover after a tap on a touchscreen',
+    async (_, row) => {
+      const touch = (enabled: boolean) =>
+        cdp().send('Emulation.setTouchEmulationEnabled', { enabled })
+      const { getByTestId } = render(
+        <UIProvider mode="light" theme="retro">
+          <style>{'@layer base { button { background: none } }'}</style>
+          {row}
+        </UIProvider>
+      )
+      const element = getByTestId('row')
+      const look = () => {
+        const { backgroundColor, boxShadow, color } = getComputedStyle(element)
+        return { backgroundColor, boxShadow, color }
+      }
+      const rest = look()
+      await touch(true)
+      try {
+        expect(matchMedia('(hover: none)').matches).toBe(true)
+        await userEvent.hover(element)
+        await settled(element)
+        expect(element.matches(':hover')).toBe(true)
+        expect(plate(element).opacity).toBe('0')
+        expect(look()).toEqual(rest)
+      } finally {
+        await touch(false)
+      }
+      await settled(element)
+      expect(plate(element).opacity).toBe('1')
+    }
+  )
+
+  it('gives an app row the fill of an accordion row', async () => {
+    const fills = []
+    for (const row of [rows.app, rows['accordion row']]) {
+      const { getByTestId, unmount } = render(
+        <UIProvider mode="light" theme="modern">
+          {row}
+        </UIProvider>
+      )
+      const element = getByTestId('row')
+      await userEvent.hover(element)
+      await settled(element)
+      fills.push(plate(element).backgroundColor)
+      await userEvent.unhover(element)
+      unmount()
+    }
+    expect(fills[0]).toBe(fills[1])
+  })
 
   it('only fades under reduced motion and in a theme that keeps its hover still', async () => {
     const { getByTestId, rerender } = render(

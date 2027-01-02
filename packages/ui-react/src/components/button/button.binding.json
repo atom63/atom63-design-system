@@ -18,7 +18,10 @@
     "edge": "data-edge"
   },
   "states": {
-    "hover": [":where(:not(:disabled, [data-disabled])):hover"],
+    "hover": {
+      "selectors": [":where(:not(:disabled, [data-disabled])):hover"],
+      "media": "(hover: hover)"
+    },
     "pressed": [":active", "[data-pressed]"],
     "focus-visible": [":focus-visible"],
     "disabled": [":disabled", "[data-disabled]"],

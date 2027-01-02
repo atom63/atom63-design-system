@@ -4,6 +4,9 @@
  * size; the content stays still. One box and one motion for every part that has it; each part's
  * recipe gives its fill, and its native stylesheet an inset or a corner of its own.
  *
+ * On a touchscreen a tap leaves :hover on what it touched, so there the plate shows only under the
+ * finger and fades when it lifts.
+ *
  * `hover-plate` gives an app's own row or link the same plate. Shape it through its ::after:
  * `after:-inset-x-2 after:rounded-md`.
  *
@@ -36,6 +39,7 @@
       scale: var(--a63-control-hover-plate-scale);
       transition:
         background-color var(--a63-control-feedback-duration) var(--a63-control-feedback-ease),
+        opacity var(--a63-control-feedback-duration) var(--a63-control-feedback-ease),
         scale var(--a63-control-feedback-duration) var(--a63-control-feedback-ease);
     }
   }
@@ -69,11 +73,26 @@
   }
 
   :where(.hover-plate:hover)::after {
-    background-color: color-mix(
-      in oklab,
-      var(--a63-selected-background) var(--a63-mix-state-hover),
-      transparent
-    );
+    background-color: var(--a63-surface-control-hover);
+  }
+
+  /* The parts' recipes fill the plate on :hover. Hiding it here covers every part at once, whatever
+     the weight of the rule that fills it. */
+  @media (hover: none) {
+    :where(
+        .hover-plate,
+        .a63-Accordion-trigger,
+        .a63-Button[data-variant='ghost'],
+        .a63-Item,
+        .a63-PageTitle-back,
+        .a63-Sidebar-group-action,
+        .a63-Sidebar-menu-action,
+        .a63-Sidebar-menu-button:not([data-active='true']),
+        .a63-Sidebar-menu-sub-button:not([data-active='true']),
+        .a63-SidebarNavTree-row
+      ):not(:active)::after {
+      opacity: 0;
+    }
   }
 
   /* Reduced motion keeps the fade and drops the growth. */

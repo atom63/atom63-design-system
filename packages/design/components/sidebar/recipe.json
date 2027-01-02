@@ -1240,10 +1240,21 @@
       }
     },
     {
+      "part": "row-badge",
+      "when": {
+        "state": "hover"
+      },
+      "properties": {
+        "color": {
+          "var": "--sidebar-accent-fg"
+        }
+      }
+    },
+    {
       "description": "Beside a current or hovered row, the badge takes the plate text.",
       "part": "row-badge",
       "when": {
-        "state": ["current", "hover"]
+        "state": "current"
       },
       "properties": {
         "color": {

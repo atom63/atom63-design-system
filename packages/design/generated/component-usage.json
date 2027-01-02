@@ -1914,7 +1914,8 @@
     ],
     "guidance": [
       "Name every tile, also where its caption is hidden.",
-      "Where titles are long and tiles narrow, as in two columns on a phone, give labelLines or descriptionLines 2 or 3 so more of the text shows."
+      "Where titles are long and tiles narrow, as in two columns on a phone, give labelLines or descriptionLines 2 or 3 so more of the text shows.",
+      "On a page of pictures, such as a gallery or a portfolio, use variant=\"plain\": the title stands under the picture with no fill around them."
     ],
     "related": ["toggle", "card", "panel-setting-button"]
   },

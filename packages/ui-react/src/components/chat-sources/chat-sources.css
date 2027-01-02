@@ -153,8 +153,10 @@ a.a63-ChatSource-link::before {
 }
 
 /* Under a pointer the trigger turns to the primary text. */
-.a63-ChatSources .a63-ChatSources-trigger:hover {
-  color: var(--a63-text-primary);
+@media (hover: hover) {
+  .a63-ChatSources .a63-ChatSources-trigger:hover {
+    color: var(--a63-text-primary);
+  }
 }
 
 /* A focused trigger takes the focus ring, a ring's width outside it. */
@@ -198,8 +200,10 @@ a.a63-ChatSource-link::before {
 }
 
 /* Under a pointer a linked source's title turns to the primary text. */
-.a63-ChatSource-link:is(a):hover .a63-ChatSource-title {
-  color: var(--a63-text-primary);
+@media (hover: hover) {
+  .a63-ChatSource-link:is(a):hover .a63-ChatSource-title {
+    color: var(--a63-text-primary);
+  }
 }
 
 /* The host reads one type step down. */

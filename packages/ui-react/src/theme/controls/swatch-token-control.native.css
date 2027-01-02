@@ -55,7 +55,7 @@
 /* @recipe: the generated recipe rules go here. */
 
 /* Under reduced motion a swatch does not grow. */
-@media (prefers-reduced-motion: reduce) {
+@media (hover: hover) and (prefers-reduced-motion: reduce) {
   .a63-SwatchTokenControl-input:hover + .a63-SwatchTokenControl-swatch {
     scale: none;
   }

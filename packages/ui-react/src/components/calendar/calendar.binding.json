@@ -29,11 +29,13 @@
     "hover": [
       {
         "part": "day-button",
-        "selectors": [":hover"]
+        "selectors": [":hover"],
+        "press": true
       },
       {
         "part": "nav-button",
-        "selectors": [":where(:not(:disabled)):hover"]
+        "selectors": [":where(:not(:disabled)):hover"],
+        "press": true
       }
     ],
     "focus-visible": [

@@ -34,7 +34,8 @@
     "hover": [
       {
         "part": "item",
-        "selectors": [":hover"]
+        "selectors": [":hover"],
+        "media": "(hover: hover)"
       },
       {
         "part": "toggle",
