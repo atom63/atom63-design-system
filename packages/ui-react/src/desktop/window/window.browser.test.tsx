@@ -66,6 +66,40 @@ describe('a window with a sidebar', () => {
     expect(hit?.closest('button')).toBe(screen.getByRole('button', { name: 'Close' }))
   })
 
+  it.each(['light', 'dark'] as const)(
+    'parts the sidebar from the body with the toolbar’s own hairline on macOS, %s',
+    mode => {
+      render(
+        <UIProvider mode={mode} os="macos" theme="macos">
+          <Window style={{ height: 300, width: 600 }}>
+            <WindowTitleBar
+              data-testid="bar"
+              onClose={noop}
+              sidebarTool={<span data-testid="tool">Hide</span>}
+              title="Files"
+              variant="toolbar"
+            />
+            <WindowSidebar data-testid="sidebar" style={{ width: 200 }}>
+              <div data-testid="places">Places</div>
+            </WindowSidebar>
+            <WindowBody data-testid="body">Body</WindowBody>
+          </Window>
+        </UIProvider>
+      )
+      const sidebar = getComputedStyle(screen.getByTestId('sidebar'))
+      const body = getComputedStyle(screen.getByTestId('body'))
+      expect(sidebar.borderInlineEndWidth).toBe('1px')
+      expect(sidebar.borderInlineEndWidth).toBe(body.borderBlockStartWidth)
+      expect(sidebar.borderInlineEndColor).toBe(body.borderBlockStartColor)
+      // Both lie on the window's surface, so a see-through line has one colour down and across.
+      expect(sidebar.backgroundClip).toBe('padding-box')
+      // The sidebar's tool keeps its distance from the line, not from the body behind it.
+      const places = screen.getByTestId('places').getBoundingClientRect()
+      const tool = screen.getByTestId('tool').getBoundingClientRect()
+      expect(places.right - tool.right).toBeCloseTo(8, 0)
+    }
+  )
+
   it('keeps the sidebar under the title bar on Windows', () => {
     const { bar, body, close, places, sidebar, title, window } = boxes('windows')
     expect(sidebar.top).toBeCloseTo(bar.bottom, 0)
@@ -161,7 +195,8 @@ describe('a window with a sidebar', () => {
     it('sits at the end of an open sidebar, and before the other tools once it is closed', async () => {
       render(<Files os="macos" />)
       const open = parts()
-      expect(open.body.left - open.tool.right).toBeCloseTo(8, 0)
+      // 8px to the sidebar's hairline, which is 1px itself.
+      expect(open.body.left - open.tool.right).toBeCloseTo(9, 0)
       expect(open.tool.left).toBeGreaterThan(open.minimize.right)
 
       const tool = screen.getByRole('button', { name: 'Sidebar' })

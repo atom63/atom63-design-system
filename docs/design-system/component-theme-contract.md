@@ -473,7 +473,6 @@ The frame and chrome slots consume these public variables:
 | `--theme-window-field-border-color` | Toolbar field border color. |
 | `--theme-window-sidebar-background` | Sidebar rail/panel background. |
 | `--theme-window-sidebar-border-color` | Sidebar separator color. |
-| `--theme-window-sidebar-border-width` | Visible sidebar inline separator width. |
 | `--theme-window-sidebar-section-border-color` | Sidebar section separator color. |
 | `--theme-window-sidebar-section-border-width` | Sidebar section bottom separator width. |
 | `--theme-window-sidebar-shadow` | Overlay sidebar panel elevation. |

@@ -180,3 +180,8 @@
   width: 0.875em;
   height: 0.875em;
 }
+
+/* The trigger’s arrow is centred without a CSS reset too, where an inline svg would sit on the text’s baseline. */
+[data-slot='combobox-icon'] > svg {
+  display: block;
+}

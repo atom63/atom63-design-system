@@ -456,7 +456,7 @@
       }
     },
     {
-      "description": "The sidebar: its own surface, with a hairline before the content.",
+      "description": "The sidebar: its own surface, then the hairline under the toolbar turned down the window. It is drawn on the window’s surface like that one, so the two meet in one colour.",
       "part": "sidebar",
       "when": {},
       "properties": {
@@ -470,16 +470,19 @@
           "var": "--a63-surface-sidebar"
         },
         "border-inline-end-width": {
-          "var": "--a63-window-sidebar-border-width",
-          "fallback": {
-            "var": "--a63-control-border-width"
-          }
+          "var": "--a63-control-border-width"
         },
         "border-inline-end-style": {
           "keyword": "solid"
         },
         "border-inline-end-color": {
-          "var": "--a63-border-subtle"
+          "var": "--a63-window-toolbar-border-color",
+          "fallback": {
+            "var": "--a63-border-subtle"
+          }
+        },
+        "background-clip": {
+          "keyword": "padding-box"
         }
       }
     },

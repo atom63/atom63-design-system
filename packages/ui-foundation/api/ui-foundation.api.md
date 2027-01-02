@@ -3760,7 +3760,7 @@ export const themeRegistry: readonly [{
     }, {
         readonly lever: "edge";
         readonly note: "Controls have no border; a field and a menu’s groups have one hairline.";
-        readonly tokens: 27;
+        readonly tokens: 26;
     }, {
         readonly lever: "corner";
         readonly note: "Small corners on controls, rounder ones on menus and rounder still on windows; a selected cell fills its bar.";
