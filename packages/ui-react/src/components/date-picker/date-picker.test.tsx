@@ -201,6 +201,34 @@ describe('DatePicker', () => {
     expect(field).toHaveTextContent('Dec 20 – 25, 2026')
   })
 
+  it('starts over after each range and each close when the caller controls open', async () => {
+    const user = userEvent.setup()
+    const onValueChange = vi.fn()
+    const picker = (open: boolean) => (
+      <DatePicker
+        aria-label="Trip"
+        defaultValue={{ from: new Date(2026, 11, 1), to: new Date(2026, 11, 9) }}
+        locale="en-US"
+        mode="range"
+        onValueChange={onValueChange}
+        open={open}
+      />
+    )
+    const { rerender } = render(picker(true))
+    await user.click(day(/December 20, 2026/))
+    await user.click(day(/December 25, 2026/))
+    // Held open, the calendar shows the whole range, and the next press starts another.
+    expect(day(/December 23, 2026/)).toHaveAccessibleName(/selected/)
+    await user.click(day(/December 28, 2026/))
+    expect(onValueChange).toHaveBeenLastCalledWith({ from: new Date(2026, 11, 28), to: undefined })
+
+    rerender(picker(false))
+    await waitFor(() => expect(screen.queryByRole('grid')).toBeNull())
+    rerender(picker(true))
+    await user.click(day(/December 15, 2026/))
+    expect(onValueChange).toHaveBeenLastCalledWith({ from: dec15, to: undefined })
+  })
+
   it('submits an empty value while no range is chosen', () => {
     render(<DatePicker aria-label="Trip" mode="range" name="trip" />)
     expect(document.querySelector('input[name="trip"]')).toHaveValue('')

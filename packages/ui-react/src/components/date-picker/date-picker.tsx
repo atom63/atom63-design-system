@@ -177,10 +177,8 @@ export function DatePicker(props: DatePickerProps): React.ReactElement {
   // the second ends it and closes. The start is kept here as well as reported, so a caller that
   // ignores a range with one end still gets the new one.
   const [rangeStart, setRangeStart] = React.useState<Date | null>(null)
-  const openChange = (next: boolean) => {
-    if (next) setRangeStart(null)
-    setOpen(next)
-  }
+  // A range left half done is dropped on every close, also one the caller makes through `open`.
+  if (!open && rangeStart) setRangeStart(null)
 
   const calendar =
     props.mode === 'range' ? (
@@ -193,8 +191,9 @@ export function DatePicker(props: DatePickerProps): React.ReactElement {
         onSelect={(next, day) => {
           const chosen = rangeStart ? next : { from: day, to: undefined }
           setRange(chosen ?? null)
-          if (chosen?.from && chosen.to) openChange(false)
-          else setRangeStart(chosen?.from ?? null)
+          const done = Boolean(chosen?.from && chosen.to)
+          setRangeStart(done ? null : (chosen?.from ?? null))
+          if (done) setOpen(false)
         }}
         selected={rangeStart ? { from: rangeStart, to: undefined } : (range ?? undefined)}
       />
@@ -207,14 +206,14 @@ export function DatePicker(props: DatePickerProps): React.ReactElement {
         mode="single"
         onSelect={next => {
           setSingle(next ?? null)
-          openChange(false)
+          setOpen(false)
         }}
         selected={single ?? undefined}
       />
     )
 
   return (
-    <Popover onOpenChange={openChange} open={open}>
+    <Popover onOpenChange={setOpen} open={open}>
       <PopoverTrigger
         aria-invalid={isInvalid ? true : undefined}
         aria-labelledby={labelIds ? `${labelIds} ${valueId}` : undefined}
