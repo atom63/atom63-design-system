@@ -10,7 +10,6 @@ import { BrandSymbol } from './brand-symbol'
 import { useDocScrollRestoration } from '../lib/use-doc-scroll-restoration'
 import { useTheme } from '../theme'
 import { DesignSystemAppearanceMenu } from './appearance/design-system-appearance-menu'
-import { SiteAppearanceProvider } from './appearance/site-appearance'
 import { DocsSearch } from './docs-search'
 import { NavSidebar } from './nav-sidebar'
 import { clsx } from 'clsx'
@@ -19,10 +18,8 @@ type LayoutProps = {
   activeArea: DocAreaId
   children: ReactNode
   activeSection?: string
-  /** Leave out the docs navigation, for a full-width page such as the landing page. */
+  /** Leave out the docs navigation, for a full-width page such as Blocks. */
   hideSidebar?: boolean
-  /** The landing page, which belongs to no area. */
-  isLanding?: boolean
   sidebar?: ReactNode
 }
 
@@ -31,7 +28,6 @@ export function Layout({
   children,
   activeSection,
   hideSidebar = false,
-  isLanding = false,
   sidebar,
 }: LayoutProps) {
   const { isDark, toggle } = useTheme()
@@ -40,121 +36,117 @@ export function Layout({
   useDocScrollRestoration(scrollKey)
 
   return (
-    <SiteAppearanceProvider>
-      <div className="docs-shell h-dvh overflow-hidden bg-background text-foreground [--header-height:calc(--spacing(14))]">
-        <SidebarProvider className="flex h-full overflow-hidden" defaultOpen>
-          <a
-            className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-100 focus:rounded-md focus:bg-primary focus:px-3 focus:py-2 focus:text-sm focus:text-primary-foreground"
-            href="#design-system-main"
-          >
-            Skip to content
-          </a>
-          <Container className="docs-frame h-full flex-1 gap-0" maxWidth="fluid" padding="none">
-            <header className="docs-header h-(--header-height) shrink-0">
+    <div className="docs-shell h-dvh overflow-hidden bg-background text-foreground [--header-height:calc(--spacing(14))]">
+      <SidebarProvider className="flex h-full overflow-hidden" defaultOpen>
+        <a
+          className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-100 focus:rounded-md focus:bg-primary focus:px-3 focus:py-2 focus:text-sm focus:text-primary-foreground"
+          href="#design-system-main"
+        >
+          Skip to content
+        </a>
+        <Container className="docs-frame h-full flex-1 gap-0" maxWidth="fluid" padding="none">
+          <header className="docs-header h-(--header-height) shrink-0">
+            <Container
+              className="docs-header-frame h-full flex-row items-center gap-0 ps-1.5 pe-0.5 md:px-2"
+              maxWidth="wider"
+              padding="none"
+            >
+              <Link
+                aria-label="Atom63 design system home"
+                className="group flex size-11 shrink-0 items-center justify-center rounded-sm transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none lg:size-9"
+                to="/"
+              >
+                <BrandSymbol className="size-6 overflow-visible text-foreground transition-opacity duration-150 group-hover:opacity-80 motion-reduce:transition-none" />
+              </Link>
+
+              <nav
+                aria-label="Documentation sections"
+                className="ml-1 hidden scrollbar-none items-center gap-1 overflow-x-auto md:flex"
+              >
+                {DOC_AREA_IDS.map(areaId => (
+                  <HeaderNavLink
+                    isActive={activeArea === areaId}
+                    key={areaId}
+                    to={pathForDoc(areaId)}
+                  >
+                    {DOC_AREA_LABELS[areaId]}
+                  </HeaderNavLink>
+                ))}
+              </nav>
+
+              <div className="min-w-0 flex-1" />
+
+              <div className="flex shrink-0 items-center gap-[var(--a63-space-1)]">
+                <DocsSearch />
+                <Button
+                  className="size-11 lg:size-9"
+                  nativeButton={false}
+                  render={
+                    <a
+                      aria-label="Atom63 on GitHub"
+                      href={site.repository}
+                      rel="noopener"
+                      target="_blank"
+                    />
+                  }
+                  size="icon-sm"
+                  tone="muted"
+                  variant="ghost"
+                >
+                  <GitHubMark />
+                </Button>
+                <Button
+                  aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
+                  className="size-11 lg:size-9"
+                  onClick={toggle}
+                  size="icon-sm"
+                  type="button"
+                  variant="ghost"
+                >
+                  {isDark ? <Sun aria-hidden /> : <Moon aria-hidden />}
+                </Button>
+                <DocsSidebarToggle />
+              </div>
+            </Container>
+          </header>
+
+          <div className="docs-body flex min-h-0 min-w-0 flex-1 overflow-hidden">
+            <ScrollArea
+              className="docs-body-scroll min-h-0 min-w-0 flex-1"
+              showScrollbarOnHover
+              viewportClassName="docs-body-scroll-viewport overflow-x-hidden overscroll-contain"
+              viewportProps={{
+                'data-mdx-scroll-root': '',
+                'data-scroll-restoration-id': 'docs-body',
+              }}
+            >
               <Container
-                className="docs-header-frame h-full flex-row items-center gap-0 ps-1.5 pe-0.5 md:px-2"
+                className={clsx(
+                  'docs-workspace relative min-h-full gap-0',
+                  hideSidebar && 'docs-workspace-full'
+                )}
                 maxWidth="wider"
                 padding="none"
               >
-                <Link
-                  aria-label="Atom63 design system home"
-                  className="group flex size-11 shrink-0 items-center justify-center rounded-sm transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none lg:size-9"
-                  to="/"
+                {hideSidebar ? (
+                  <MobileAreaNavSidebar activeArea={activeArea} />
+                ) : (
+                  (sidebar ?? <NavSidebar activeArea={activeArea} activeSection={activeSection} />)
+                )}
+                <SidebarInset
+                  className="docs-reading-canvas min-h-full min-w-0 overflow-visible"
+                  id="design-system-main"
+                  tabIndex={-1}
                 >
-                  <BrandSymbol className="size-6 overflow-visible text-foreground transition-opacity duration-150 group-hover:opacity-80 motion-reduce:transition-none" />
-                </Link>
-
-                <nav
-                  aria-label="Documentation sections"
-                  className="ml-1 hidden scrollbar-none items-center gap-1 overflow-x-auto md:flex"
-                >
-                  {DOC_AREA_IDS.map(areaId => (
-                    <HeaderNavLink
-                      isActive={!isLanding && activeArea === areaId}
-                      key={areaId}
-                      to={pathForDoc(areaId)}
-                    >
-                      {DOC_AREA_LABELS[areaId]}
-                    </HeaderNavLink>
-                  ))}
-                </nav>
-
-                <div className="min-w-0 flex-1" />
-
-                <div className="flex shrink-0 items-center gap-[var(--a63-space-1)]">
-                  <DocsSearch />
-                  <Button
-                    className="size-11 lg:size-9"
-                    nativeButton={false}
-                    render={
-                      <a
-                        aria-label="Atom63 on GitHub"
-                        href={site.repository}
-                        rel="noopener"
-                        target="_blank"
-                      />
-                    }
-                    size="icon-sm"
-                    tone="muted"
-                    variant="ghost"
-                  >
-                    <GitHubMark />
-                  </Button>
-                  <Button
-                    aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
-                    className="size-11 lg:size-9"
-                    onClick={toggle}
-                    size="icon-sm"
-                    type="button"
-                    variant="ghost"
-                  >
-                    {isDark ? <Sun aria-hidden /> : <Moon aria-hidden />}
-                  </Button>
-                  <DocsSidebarToggle />
-                </div>
+                  {children}
+                </SidebarInset>
               </Container>
-            </header>
-
-            <div className="docs-body flex min-h-0 min-w-0 flex-1 overflow-hidden">
-              <ScrollArea
-                className="docs-body-scroll min-h-0 min-w-0 flex-1"
-                showScrollbarOnHover
-                viewportClassName="docs-body-scroll-viewport overflow-x-hidden overscroll-contain"
-                viewportProps={{
-                  'data-mdx-scroll-root': '',
-                  'data-scroll-restoration-id': 'docs-body',
-                }}
-              >
-                <Container
-                  className={clsx(
-                    'docs-workspace relative min-h-full gap-0',
-                    hideSidebar && 'docs-workspace-full'
-                  )}
-                  maxWidth="wider"
-                  padding="none"
-                >
-                  {hideSidebar ? (
-                    <MobileAreaNavSidebar activeArea={isLanding ? undefined : activeArea} />
-                  ) : (
-                    (sidebar ?? (
-                      <NavSidebar activeArea={activeArea} activeSection={activeSection} />
-                    ))
-                  )}
-                  <SidebarInset
-                    className="docs-reading-canvas min-h-full min-w-0 overflow-visible"
-                    id="design-system-main"
-                    tabIndex={-1}
-                  >
-                    {children}
-                  </SidebarInset>
-                </Container>
-              </ScrollArea>
-            </div>
-          </Container>
-          <DesignSystemAppearanceMenu />
-        </SidebarProvider>
-      </div>
-    </SiteAppearanceProvider>
+            </ScrollArea>
+          </div>
+        </Container>
+        <DesignSystemAppearanceMenu />
+      </SidebarProvider>
+    </div>
   )
 }
 

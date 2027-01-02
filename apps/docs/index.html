@@ -46,6 +46,17 @@
     <meta name="twitter:image" content="https://system.atom63.io/og.png" />
   </head>
   <body>
+    <script>
+      // The mode before the first paint: the saved one; without one, the homepage is light unless the
+      // visitor's system is dark, and every other page is dark (src/theme.ts, landing-page.tsx).
+      try {
+        var mode = localStorage.getItem('ds-theme')
+        var systemDark = matchMedia('(prefers-color-scheme: dark)').matches
+        if (mode === 'system' || (!mode && location.pathname === '/'))
+          mode = systemDark ? 'dark' : 'light'
+        if (mode === 'light') document.documentElement.className = 'light'
+      } catch (error) {}
+    </script>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
