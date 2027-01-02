@@ -8,6 +8,8 @@ and phone width.
 
 - Here: the macOS and Windows quiet fills step off the page, the chosen segmented card is lighter than its tray in macOS dark, and
   the macOS Command field fits a phone.
+- YZ, on the pictures: 「icon size要优化吗」. The macOS look drew its controls at three quarters of the web's height and kept the web's
+  glyphs in icon-only ones, 18px in a 24px button. They keep the system's own 0.56 of the box now, 14px.
 - atom63.io (atom63-vite, a pull request of its own): the header has one pill and two quiet icons, its shortcut is plain text
   instead of a key cap in a pill, and the home page's own cards take the widget radius of the theme.
 

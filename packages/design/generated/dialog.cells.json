@@ -8,7 +8,7 @@
     "--a63-control-focus-ring-width": ["3px","3px","4px","4px","4px","4px","3px","3px","2px","2px","3px","3px","2px","2px"],
     "--a63-control-font-size-md": ["14px","14px","14px","14px","13px","13px","14px","14px","14px","14px","14px","14px","14px","14px"],
     "--a63-control-height-sm": "28px",
-    "--a63-control-icon-only-size-sm": "16px",
+    "--a63-control-icon-only-size-sm": ["16px","16px","16px","16px","12px","12px","16px","16px","16px","16px","16px","16px","16px","16px"],
     "--a63-control-min-size": ["24px","24px","24px","24px","16px","16px","24px","24px","24px","24px","24px","24px","24px","24px"],
     "--a63-control-radius": ["10px","10px","8px","8px","6px","6px","10px","10px","0px","0px","0px","0px","4px","4px"],
     "--a63-density-scale": ["1","1","1","1","0.75","0.75","1","1","1","1","1","1","1","1"],
@@ -74,8 +74,8 @@
         "property:color": ["oklch(0.4513 0 none)","oklch(0.7699 0 none)","oklch(0.4513 0 none)","oklch(0.7699 0 none)","oklch(0.4513 0 none)","oklch(0.7699 0 none)","oklch(0.5551 0 none)","oklch(0.7101 0 none)","oklch(0.2435 0 none)","oklch(0.9491 0 none)","oklch(0.9823 0.0114 213.1)","oklch(0.1505 0.028 264.05)","oklch(0.4253 0 none)","oklch(0.8255 0 none)"]
       },
       "close-button-glyph": {
-        "property:height": "16px",
-        "property:width": "16px"
+        "property:height": ["16px","16px","16px","16px","12px","12px","16px","16px","16px","16px","16px","16px","16px","16px"],
+        "property:width": ["16px","16px","16px","16px","12px","12px","16px","16px","16px","16px","16px","16px","16px","16px"]
       },
       "header": {
         "property:gap": "8px",

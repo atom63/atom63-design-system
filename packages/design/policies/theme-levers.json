@@ -67,12 +67,13 @@
     {
       "id": "size",
       "name": "Size",
-      "description": "How tall controls and rows are and how large their text is, before the density and type-scale axes scale them.",
+      "description": "How tall controls and rows are and how large their text and lone icons are, before the density and type-scale axes scale them.",
       "match": [
         "(density|row)-scale$",
         "thumb-(size|aspect)$",
         "switch-travel$",
         "min-(size|width)(-lg|-xl)?$",
+        "icon-only-size-(xs|sm|md|lg|xl)$",
         "font-size",
         "font-weight(-scale)?$",
         "-gap$",

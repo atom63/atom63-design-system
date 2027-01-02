@@ -8383,6 +8383,203 @@
               "min-size-xl": {
                 "$type": "dimension",
                 "$value": "{a63.control.min.size}"
+              },
+              "icon": {
+                "only": {
+                  "size": {
+                    "xs": {
+                      "$type": "dimension",
+                      "$value": {
+                        "value": 0.875,
+                        "unit": "rem"
+                      },
+                      "$extensions": {
+                        "io.atom63.derive": {
+                          "calc": {
+                            "op": "-",
+                            "args": [
+                              {
+                                "dim": [0.875, "rem"]
+                              },
+                              {
+                                "op": "*",
+                                "args": [
+                                  {
+                                    "op": "-",
+                                    "args": [
+                                      {
+                                        "dim": [0.875, "rem"]
+                                      },
+                                      {
+                                        "dim": [0.625, "rem"]
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "ref": "a63.environment.desktop"
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        }
+                      },
+                      "$description": "The glyph of an icon-only control keeps its 0.56 of the box on a Mac’s shorter ones (18/10, 21/12, 24/14, 27/15, 30/17). A phone keeps its own sizes."
+                    },
+                    "sm": {
+                      "$type": "dimension",
+                      "$value": {
+                        "value": 1,
+                        "unit": "rem"
+                      },
+                      "$extensions": {
+                        "io.atom63.derive": {
+                          "calc": {
+                            "op": "-",
+                            "args": [
+                              {
+                                "dim": [1, "rem"]
+                              },
+                              {
+                                "op": "*",
+                                "args": [
+                                  {
+                                    "op": "-",
+                                    "args": [
+                                      {
+                                        "dim": [1, "rem"]
+                                      },
+                                      {
+                                        "dim": [0.75, "rem"]
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "ref": "a63.environment.desktop"
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        }
+                      }
+                    },
+                    "md": {
+                      "$type": "dimension",
+                      "$value": {
+                        "value": 1.125,
+                        "unit": "rem"
+                      },
+                      "$extensions": {
+                        "io.atom63.derive": {
+                          "calc": {
+                            "op": "-",
+                            "args": [
+                              {
+                                "dim": [1.125, "rem"]
+                              },
+                              {
+                                "op": "*",
+                                "args": [
+                                  {
+                                    "op": "-",
+                                    "args": [
+                                      {
+                                        "dim": [1.125, "rem"]
+                                      },
+                                      {
+                                        "dim": [0.875, "rem"]
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "ref": "a63.environment.desktop"
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        }
+                      }
+                    },
+                    "lg": {
+                      "$type": "dimension",
+                      "$value": {
+                        "value": 1.25,
+                        "unit": "rem"
+                      },
+                      "$extensions": {
+                        "io.atom63.derive": {
+                          "calc": {
+                            "op": "-",
+                            "args": [
+                              {
+                                "dim": [1.25, "rem"]
+                              },
+                              {
+                                "op": "*",
+                                "args": [
+                                  {
+                                    "op": "-",
+                                    "args": [
+                                      {
+                                        "dim": [1.25, "rem"]
+                                      },
+                                      {
+                                        "dim": [0.9375, "rem"]
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "ref": "a63.environment.desktop"
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        }
+                      }
+                    },
+                    "xl": {
+                      "$type": "dimension",
+                      "$value": {
+                        "value": 1.375,
+                        "unit": "rem"
+                      },
+                      "$extensions": {
+                        "io.atom63.derive": {
+                          "calc": {
+                            "op": "-",
+                            "args": [
+                              {
+                                "dim": [1.375, "rem"]
+                              },
+                              {
+                                "op": "*",
+                                "args": [
+                                  {
+                                    "op": "-",
+                                    "args": [
+                                      {
+                                        "dim": [1.375, "rem"]
+                                      },
+                                      {
+                                        "dim": [1.0625, "rem"]
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "ref": "a63.environment.desktop"
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
               }
             },
             "switch": {
@@ -9727,6 +9924,47 @@
               "min-size-xl": {
                 "$type": "dimension",
                 "$value": "{a63.control.min.size}"
+              },
+              "icon": {
+                "only": {
+                  "size": {
+                    "xs": {
+                      "$type": "dimension",
+                      "$value": {
+                        "value": 0.875,
+                        "unit": "rem"
+                      }
+                    },
+                    "sm": {
+                      "$type": "dimension",
+                      "$value": {
+                        "value": 1,
+                        "unit": "rem"
+                      }
+                    },
+                    "md": {
+                      "$type": "dimension",
+                      "$value": {
+                        "value": 1.125,
+                        "unit": "rem"
+                      }
+                    },
+                    "lg": {
+                      "$type": "dimension",
+                      "$value": {
+                        "value": 1.25,
+                        "unit": "rem"
+                      }
+                    },
+                    "xl": {
+                      "$type": "dimension",
+                      "$value": {
+                        "value": 1.375,
+                        "unit": "rem"
+                      }
+                    }
+                  }
+                }
               }
             },
             "menu": {

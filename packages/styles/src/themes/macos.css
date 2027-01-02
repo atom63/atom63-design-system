@@ -1435,6 +1435,20 @@
     );
     --a63-control-min-size-lg: var(--a63-control-min-size);
     --a63-control-min-size-xl: var(--a63-control-min-size);
+    /* The glyph of an icon-only control keeps its 0.56 of the box on a Mac’s shorter ones (18/10, 21/12, 24/14, 27/15, 30/17). A phone keeps its own sizes. */
+    --a63-control-icon-only-size-xs: calc(
+      0.875rem - (0.875rem - 0.625rem) * var(--a63-environment-desktop)
+    );
+    --a63-control-icon-only-size-sm: calc(1rem - (1rem - 0.75rem) * var(--a63-environment-desktop));
+    --a63-control-icon-only-size-md: calc(
+      1.125rem - (1.125rem - 0.875rem) * var(--a63-environment-desktop)
+    );
+    --a63-control-icon-only-size-lg: calc(
+      1.25rem - (1.25rem - 0.9375rem) * var(--a63-environment-desktop)
+    );
+    --a63-control-icon-only-size-xl: calc(
+      1.375rem - (1.375rem - 1.0625rem) * var(--a63-environment-desktop)
+    );
     /* A wide knob in a 54 by 24px track. */
     --a63-switch-thumb-size: calc(22px - (22px - 20px) * var(--a63-environment-desktop));
     --a63-switch-thumb-inset: calc(2px - (2px - 1px) * var(--a63-environment-desktop));
@@ -1920,6 +1934,11 @@
     );
     --a63-control-min-size-lg: var(--a63-control-min-size);
     --a63-control-min-size-xl: var(--a63-control-min-size);
+    --a63-control-icon-only-size-xs: 0.875rem;
+    --a63-control-icon-only-size-sm: 1rem;
+    --a63-control-icon-only-size-md: 1.125rem;
+    --a63-control-icon-only-size-lg: 1.25rem;
+    --a63-control-icon-only-size-xl: 1.375rem;
     --a63-menu-item-font-size: var(--a63-control-font-size-md);
     --a63-switch-thumb-size: calc(1.375rem - (1.375rem - 1rem) * var(--a63-environment-desktop));
     --a63-switch-thumb-inset: calc(2px - (2px - 0px) * var(--a63-environment-desktop));
