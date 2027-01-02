@@ -135,10 +135,10 @@
   --a63-control-shadow: 0 0 #0000;
   --a63-control-shadow-active: 0 0 #0000;
   --a63-control-shadow-flat: 0 0 #0000;
-  --a63-control-gloss: none;
   --a63-control-hover-plate-scale: 0.9;
   --a63-control-hover-plate-scale-row: 0.97;
   --a63-control-hover-plate-inset: 4px;
+  --a63-control-gloss: none;
   --a63-control-highlight: transparent;
   --a63-surface-shadow: 0 0 #0000;
   --a63-track-shadow: 0 0 #0000;

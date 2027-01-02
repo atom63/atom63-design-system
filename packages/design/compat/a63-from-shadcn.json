@@ -253,6 +253,15 @@
             "--a63-control-shadow-flat": {
               "from": "foundation"
             },
+            "--a63-control-hover-plate-scale": {
+              "from": "foundation"
+            },
+            "--a63-control-hover-plate-scale-row": {
+              "from": "foundation"
+            },
+            "--a63-control-hover-plate-inset": {
+              "from": "foundation"
+            },
             "--a63-control-gloss": {
               "from": "foundation"
             },
