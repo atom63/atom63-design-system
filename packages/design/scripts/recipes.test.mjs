@@ -397,7 +397,7 @@ test('Toaster prints !important where Sonner paints, and its toast at rest as an
   assert.doesNotMatch(toaster.css, /\.a63-Toast\.a63-Toast--inverse \{[^}]*padding-inline/)
   assert.match(
     toaster.css,
-    /\.a63-Toast\.a63-Toast--inverse \{[^}]*--toaster-radius: var\(--radius-pill\)/
+    /\.a63-Toast\.a63-Toast--inverse \{[^}]*--toaster-radius: min\(var\(--radius-pill\), /
   )
   assert.match(toaster.inline.output, /toaster\/toaster-style\.ts$/)
   assert.match(toaster.inline.ts, /"inverse": \{[^}]*"paddingInline": "var\(--a63-space-4\)"/)
