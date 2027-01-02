@@ -1,5 +1,11 @@
 # @atom63/agent
 
+## 0.3.0-beta.5
+
+### Patch Changes
+
+- [#1156](https://github.com/atom63/atom63-design-system/pull/1156) [`58f1e42`](https://github.com/atom63/atom63-design-system/commit/58f1e42516c0b55c63ea9b00c822e7d110ef6181) Thanks [@atom63](https://github.com/atom63)! - The npm descriptions and the top of each README say what the package is for, how to install it and how to use it.
+
 ## 0.3.0-beta.4
 
 ### Minor Changes

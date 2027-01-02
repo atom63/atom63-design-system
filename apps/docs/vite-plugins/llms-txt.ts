@@ -37,7 +37,7 @@ import { readRepoDocRoutes, repoDocPathFromSource, rewriteRepoDocMarkdown } from
 
 const SITE_TITLE = 'ATOM63 Design System'
 const SITE_SUMMARY =
-  'Atom63 Design System — an opinionated, open-source design system for building AI products, with one token architecture rendered in React: tokens, themes, component contracts, and components.'
+  'Atom63 is an open-source React design system where the look (`theme`) and the habits (`os`, macOS or Windows) are two separate settings: components, themes, tokens and contracts, for people and coding agents.'
 
 export type DocEntry = {
   area: DocAreaId

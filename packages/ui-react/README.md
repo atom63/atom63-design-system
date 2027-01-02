@@ -1,10 +1,20 @@
 # @atom63/ui-react
 
-## What this package is
+React components where the look and the habits are two separate settings. `theme` picks the look, and `os`
+picks Mac or Windows habits: window buttons, menus, shortcuts, selection and the order of dialog buttons.
 
-The primary React renderer for Atom63. It provides accessible components,
-layout primitives, media, and theme controls backed by `@atom63/ui-foundation`
-contracts and `@atom63/styles` tokens.
+```tsx
+import '@atom63/ui-react/styles.css'
+import { Button, UIProvider } from '@atom63/ui-react'
+
+export function App() {
+  return (
+    <UIProvider theme="aqua" os="windows">
+      <Button type="button">Save</Button>
+    </UIProvider>
+  )
+}
+```
 
 ## Install
 

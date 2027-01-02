@@ -13,7 +13,7 @@ Read this section first; the Chinese sections below are the 2026-10 plan and its
 Figma or iOS, the bullets here win.
 
 - **Goal (YZ, 2026-12-09, replacing "React-first" from 2026-12-07):** an opinionated, open-source design system
-  for building AI products (ADR 0009), **platform-agnostic**: one code source of truth holds the design point of
+  (positioned by ADR 0012 since 2027-01-02, by ADR 0009 before), **platform-agnostic**: one code source of truth holds the design point of
   view (strategy, UX, visuals, motion), and every renderer is a projection of it (ADR 0010). The work is to
   enforce that point of view and to allow no slop. React (`ui-react`) is today's product renderer and Rune a
   conformance renderer, neither of them a source. The AI product patterns (agent, inform, widgets, mdx), the

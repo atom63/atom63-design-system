@@ -12,7 +12,7 @@
     <title>Design System | ATOM63</title>
     <meta
       name="description"
-      content="ATOM63 Design System — an opinionated, open-source design system for building AI products: tokens, components, and patterns for people and coding agents."
+      content="One React app. Any look. Mac or Windows habits. A React design system where the look and the habits are two separate settings."
     />
     <meta
       name="keywords"
@@ -27,12 +27,15 @@
     <meta property="og:title" content="Design System | ATOM63" />
     <meta
       property="og:description"
-      content="ATOM63 Design System — an opinionated, open-source design system for building AI products: tokens, components, and patterns for people and coding agents."
+      content="One React app. Any look. Mac or Windows habits. A React design system where the look and the habits are two separate settings."
     />
-    <meta property="og:image" content="https://system.atom63.io/og.png" />
+    <meta property="og:image" content="https://system.atom63.io/landing/share.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Design System | ATOM63" />
+    <meta
+      property="og:image:alt"
+      content="One React app. Any look. Mac or Windows habits. A knob for the look and a switch for the habits."
+    />
     <meta property="og:site_name" content="ATOM63" />
     <meta property="og:locale" content="en_US" />
 
@@ -41,11 +44,22 @@
     <meta name="twitter:title" content="Design System | ATOM63" />
     <meta
       name="twitter:description"
-      content="ATOM63 Design System — an opinionated, open-source design system for building AI products: tokens, components, and patterns for people and coding agents."
+      content="One React app. Any look. Mac or Windows habits. A React design system where the look and the habits are two separate settings."
     />
-    <meta name="twitter:image" content="https://system.atom63.io/og.png" />
+    <meta name="twitter:image" content="https://system.atom63.io/landing/share.png" />
   </head>
   <body>
+    <script>
+      // The mode before the first paint: the saved one; without one, the homepage is light unless the
+      // visitor's system is dark, and every other page is dark (src/theme.ts, landing-page.tsx).
+      try {
+        var mode = localStorage.getItem('ds-theme')
+        var systemDark = matchMedia('(prefers-color-scheme: dark)').matches
+        if (mode === 'system' || (!mode && location.pathname === '/'))
+          mode = systemDark ? 'dark' : 'light'
+        if (mode === 'light') document.documentElement.className = 'light'
+      } catch (error) {}
+    </script>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

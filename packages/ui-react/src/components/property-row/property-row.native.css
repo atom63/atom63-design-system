@@ -61,6 +61,11 @@
   min-width: 0;
 }
 
+/* A control with a size of its own keeps it; beside the label it sits at the row's end edge. */
+.a63-PropertyRow-control > :is([data-slot='switch'], [data-slot='checkbox']) {
+  flex: none;
+}
+
 /* @recipe: the generated recipe rules go here. */
 
 /* Horizontal: label, then the control, then value and actions, on one line. */
@@ -77,4 +82,10 @@
 .a63-PropertyRow[data-orientation='horizontal'] .a63-PropertyRow-header {
   grid-column: 1;
   grid-row: 1;
+}
+
+.a63-PropertyRow[data-orientation='horizontal']
+  .a63-PropertyRow-control
+  > :is([data-slot='switch'], [data-slot='checkbox']) {
+  margin-inline: auto 0;
 }
