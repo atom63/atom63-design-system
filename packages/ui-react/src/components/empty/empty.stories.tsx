@@ -95,9 +95,9 @@ function expectToggleContrast(canvasElement: HTMLElement) {
 
 /* The canonical empty state: an icon chip, title, description + a primary CTA. */
 export const Playground: Story = {
-  render: () => (
+  render: ({ variant }) => (
     <div style={{ maxWidth: 420 }}>
-      <Empty>
+      <Empty variant={variant}>
         <EmptyHeader>
           <EmptyMedia variant="icon">
             <Inbox aria-hidden />

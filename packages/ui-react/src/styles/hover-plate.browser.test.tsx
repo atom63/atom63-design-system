@@ -264,4 +264,26 @@ describe('hover plate', () => {
       1
     )
   })
+
+  it('stays inside the edge of an outlined row, and covers the clear edge of a plain one', () => {
+    const { getByTestId } = render(
+      <UIProvider mode="light" theme="modern">
+        <Item data-testid="outline" render={<button type="button" />} variant="outline" />
+        <Item data-testid="plain" render={<button type="button" />} />
+      </UIProvider>
+    )
+    expect(plate(getByTestId('outline')).insetInlineStart).toBe('0px')
+    expect(Number.parseFloat(plate(getByTestId('plain')).insetInlineStart)).toBeLessThan(0)
+  })
+
+  it('does not draw the shadow of a pressed ghost Button a second time', () => {
+    const { getByTestId } = render(
+      <UIProvider mode="light" theme="aqua">
+        <Button data-pressed="" data-testid="on" type="button" variant="ghost">
+          On
+        </Button>
+      </UIProvider>
+    )
+    expect(plate(getByTestId('on')).boxShadow).toBe('none')
+  })
 })

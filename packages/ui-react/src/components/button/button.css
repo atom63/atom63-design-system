@@ -69,10 +69,14 @@
 }
 
 /* A ghost button has no gloss: its ::after is the hover plate (@atom63/styles/utils/hover-plate).
-   It covers the transparent edge too, and repeats the button's shadow, which a theme may draw
-   inside the face. */
+   It covers the transparent edge too. */
 .a63-Button[data-variant='ghost']::after {
   inset: calc(var(--button-border-width) * -1);
+}
+
+/* The plate covers the edge a theme draws inside a hovered face, so it draws that edge again. A
+   pressed button has its fill and edge on itself: a second copy would darken it. */
+.a63-Button[data-variant='ghost']:hover:not(:active, [data-pressed])::after {
   box-shadow: inherit;
 }
 

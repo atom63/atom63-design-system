@@ -201,6 +201,12 @@
   inset: calc(var(--a63-control-border-width) * -1);
 }
 
+/* An outlined row shows its edge, so the plate stays inside it. */
+.a63-Item[data-variant='outline']::after {
+  inset: 0;
+  border-radius: max(0px, calc(var(--radius-lg) - var(--a63-control-border-width)));
+}
+
 /* Interaction belongs to the rendered semantic element, never to a static row.
    Interactive rows floor at --a63-row-min-size: 44px on a touchscreen. */
 :where(a, button, [role='button'], [role='link']).a63-Item {
