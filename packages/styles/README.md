@@ -1,6 +1,6 @@
 # @atom63/styles
 
-The CSS of the Atom63 design system: tokens, six themes, and light and dark modes, as plain custom properties. It works
+The CSS of the Atom63 design system: tokens, themes, and light and dark modes, as plain custom properties. It works
 without React, and Tailwind CSS and shadcn/ui are optional adapters. For components, use
 [`@atom63/ui-react`](https://www.npmjs.com/package/@atom63/ui-react).
 

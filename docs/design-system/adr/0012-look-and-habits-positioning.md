@@ -25,8 +25,8 @@ ADR 0009 stand.
 3. **Agents are the second layer.** The chat components, the agent runtime, the CLI and the MCP server stay in scope and
    in the docs. They do not open the README or the site.
 4. **The homepage may promote.** It shows the system at work instead of only linking to the docs.
-5. **Claims stay checkable.** Six looks and two sets of habits. Do not say "any operating system", "only" or "first":
-   there are no Linux, iOS or Android habits, and
+5. **Claims stay checkable.** Two sets of habits. The looks may grow, so give no number of them. Do not say
+   "any operating system", "only" or "first": there are no Linux, iOS or Android habits, and
    [react-ui-os](https://saschb2b.github.io/react-ui-os/themes/overview/) also ships operating system themes.
 
 ## Options considered

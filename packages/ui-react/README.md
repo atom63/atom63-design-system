@@ -1,6 +1,6 @@
 # @atom63/ui-react
 
-React components where the look and the habits are two separate settings. `theme` picks one of six looks, and `os`
+React components where the look and the habits are two separate settings. `theme` picks the look, and `os`
 picks Mac or Windows habits: window buttons, menus, shortcuts, selection and the order of dialog buttons.
 
 ```tsx
