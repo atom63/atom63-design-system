@@ -44,7 +44,7 @@ export const figures: ComponentFigures = {
     />
   ),
   base: <Tile />,
-  // Drawn only where the caption is hidden, so not on this tile.
+  // Drawn only on a plain tile or one with its caption hidden, so not on this tile.
   parts: { overlay: null },
   states: {
     disabled: <Tile disabled />,

@@ -936,13 +936,17 @@
 }
 
 /* A hovered row takes the plate text. */
-.a63-Sidebar-menu-button:hover {
-  color: var(--sidebar-accent-fg);
+@media (hover: hover) {
+  .a63-Sidebar-menu-button:hover {
+    color: var(--sidebar-accent-fg);
+  }
 }
 
 /* The plate behind a hovered row. */
-.a63-Sidebar-menu-button:hover:not([data-active='true'])::after {
-  background-color: var(--sidebar-accent);
+@media (hover: hover) {
+  .a63-Sidebar-menu-button:hover:not([data-active='true'])::after {
+    background-color: var(--sidebar-accent);
+  }
 }
 
 /* A pressed or open row takes the sidebar plate. */
@@ -1042,8 +1046,10 @@
 }
 
 /* A hovered outline row draws its hairline in the plate colour. */
-.a63-Sidebar-menu-button[data-variant='outline']:hover {
-  box-shadow: 0 0 0 1px var(--sidebar-accent);
+@media (hover: hover) {
+  .a63-Sidebar-menu-button[data-variant='outline']:hover {
+    box-shadow: 0 0 0 1px var(--sidebar-accent);
+  }
 }
 
 /* A row action is a square icon button in the primary text. */
@@ -1082,9 +1088,14 @@
   font-size: var(--a63-control-font-size-xs);
 }
 
+@media (hover: hover) {
+  .a63-Sidebar-menu-button:hover ~ .a63-Sidebar-menu-badge {
+    color: var(--sidebar-accent-fg);
+  }
+}
+
 /* Beside a current or hovered row, the badge takes the plate text. */
-.a63-Sidebar-menu-button[data-active='true'] ~ .a63-Sidebar-menu-badge,
-.a63-Sidebar-menu-button:hover ~ .a63-Sidebar-menu-badge {
+.a63-Sidebar-menu-button[data-active='true'] ~ .a63-Sidebar-menu-badge {
   color: var(--sidebar-accent-fg);
 }
 
@@ -1118,13 +1129,17 @@
 }
 
 /* A hovered nested row takes the plate text. */
-.a63-Sidebar-menu-sub-button:hover {
-  color: var(--sidebar-accent-fg);
+@media (hover: hover) {
+  .a63-Sidebar-menu-sub-button:hover {
+    color: var(--sidebar-accent-fg);
+  }
 }
 
 /* The plate behind a hovered nested row. */
-.a63-Sidebar-menu-sub-button:hover:not([data-active='true'])::after {
-  background-color: var(--sidebar-accent);
+@media (hover: hover) {
+  .a63-Sidebar-menu-sub-button:hover:not([data-active='true'])::after {
+    background-color: var(--sidebar-accent);
+  }
 }
 
 /* A pressed nested row takes the sidebar plate. */

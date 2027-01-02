@@ -897,3 +897,37 @@ export const Inverse: Story = {
     }
   },
 }
+
+function RaiseActionOnMount() {
+  useEffect(() => {
+    toast.success('Moved to third', {
+      action: { label: 'Undo', onClick: () => {} },
+      duration: Number.POSITIVE_INFINITY,
+      id: 'inverse-action-story',
+    })
+    return () => {
+      toast.dismiss('inverse-action-story')
+    }
+  }, [])
+  return null
+}
+
+/** The action of an inverse toast is words in the pill's own text, so the page's main button stays the loudest. */
+export const InverseAction: Story = {
+  args: { position: 'bottom-center', variant: 'inverse' },
+  render: args => (
+    <div>
+      <Button variant="primary">Publish</Button>
+      <RaiseActionOnMount />
+      <Toaster {...args} />
+    </div>
+  ),
+  play: async () => {
+    const pill = await findInverseToast()
+    const action = pill.querySelector<HTMLElement>('[data-button]')
+    if (!action) throw new Error('Expected an action')
+    if (getComputedStyle(action).backgroundColor !== 'rgba(0, 0, 0, 0)') {
+      throw new Error('Expected an action with no fill')
+    }
+  },
+}

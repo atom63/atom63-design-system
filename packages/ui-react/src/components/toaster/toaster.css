@@ -80,9 +80,19 @@
   }
 }
 
-/* The status icon (a spinner, a check) follows the message. */
+/* The status icon (a spinner, a check) follows the message. Both go ahead of what the caller adds
+   after them: a button, or an element of its own as the action. */
+.a63-Toast--inverse [data-content] {
+  order: -2;
+}
+
 .a63-Toast--inverse [data-icon] {
-  order: 1;
+  order: -1;
+}
+
+/* The last button has no fill at rest: its words, not its box, keep the pill's inline padding. */
+.a63-Toaster .a63-Toast--inverse > [data-button]:last-child {
+  margin-inline-end: calc(var(--a63-space-2) * -1) !important;
 }
 
 /* Keyboard focus: an outline on the toast and its buttons. Sonner draws its ring
@@ -110,6 +120,7 @@
 .a63-Toaster [data-sonner-toast] [data-button] {
   position: relative;
   padding-inline: var(--a63-space-2) !important;
+  font-family: inherit;
   font-size: var(--a63-control-font-size-xs) !important;
 }
 
@@ -378,6 +389,46 @@
   ) !important;
 }
 
+/* An inverse toast’s description: the pill’s own text, softened. */
+.a63-Toaster .a63-Toast.a63-Toast--inverse [data-description] {
+  color: color-mix(
+    in oklab,
+    var(--toaster-foreground) var(--a63-mix-ink-soft),
+    var(--toaster-background)
+  ) !important;
+}
+
+/* An inverse toast’s action is words, not a second solid: no fill, the pill’s own text at the message’s size and line, so the two share a baseline, a step heavier, so it stays under the page’s main action. Its plate under the pointer takes the pill’s corner. */
+.a63-Toaster .a63-Toast.a63-Toast--inverse [data-button] {
+  background-color: transparent !important;
+  border-radius: var(--toaster-radius) !important;
+  color: var(--toaster-foreground) !important;
+  font-size: var(--a63-type-subhead-font-size) !important;
+  font-weight: var(--font-weight-semibold) !important;
+  line-height: 1.5 !important;
+}
+
+/* An inverse toast’s cancel: like the action, in the softened text. */
+.a63-Toaster .a63-Toast.a63-Toast--inverse [data-cancel] {
+  background-color: transparent !important;
+  color: color-mix(
+    in oklab,
+    var(--toaster-foreground) var(--a63-mix-ink-soft),
+    var(--toaster-background)
+  ) !important;
+}
+
+/* An inverse toast’s close button sits on the pill’s own fill, its edge mixed from the pill’s text. */
+.a63-Toaster .a63-Toast.a63-Toast--inverse [data-close-button] {
+  background-color: var(--toaster-background) !important;
+  border-color: color-mix(
+    in oklab,
+    var(--toaster-foreground) var(--a63-mix-edge-faint),
+    var(--toaster-background)
+  ) !important;
+  color: var(--toaster-foreground) !important;
+}
+
 /* The status glyph: 16px square, the icon size of a dense row. */
 .a63-Toaster .a63-Toast [data-icon] svg {
   width: 1rem;
@@ -388,6 +439,26 @@
    pointer. Sonner's sheet is unlayered, hence !important. */
 .a63-Toaster [data-sonner-toast]:not(.a63-Toast--inverse) [data-close-button]:hover {
   background: var(--a63-surface-control-hover) !important;
+}
+
+/* An inverse toast's buttons answer with the pill's text mixed into its fill. A tap leaves :hover
+   behind, so the hover needs a real pointer; the press shows on both. */
+@media (hover: hover) {
+  .a63-Toaster .a63-Toast.a63-Toast--inverse :is([data-button], [data-close-button]):hover {
+    background: color-mix(
+      in oklab,
+      var(--toaster-foreground) var(--a63-mix-tone-fill),
+      var(--toaster-background)
+    ) !important;
+  }
+}
+
+.a63-Toaster .a63-Toast.a63-Toast--inverse :is([data-button], [data-close-button]):active {
+  background: color-mix(
+    in oklab,
+    var(--toaster-foreground) var(--a63-mix-tone-fill-hover),
+    var(--toaster-background)
+  ) !important;
 }
 
 .a63-Toast-status {

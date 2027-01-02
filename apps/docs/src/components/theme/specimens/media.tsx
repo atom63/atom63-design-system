@@ -42,6 +42,13 @@ function TileSpecimen() {
         label="Picture only"
         media={<img alt="" src={PICTURE} />}
       />
+      <MediaTile
+        defaultPressed
+        description="Seed 21"
+        label="Plain"
+        media={<img alt="" src={PICTURE} />}
+        variant="plain"
+      />
     </div>
   )
 }

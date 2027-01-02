@@ -21,13 +21,14 @@
     ],
     "guidance": [
       "Name every tile, also where its caption is hidden.",
-      "Where titles are long and tiles narrow, as in two columns on a phone, give labelLines or descriptionLines 2 or 3 so more of the text shows."
+      "Where titles are long and tiles narrow, as in two columns on a phone, give labelLines or descriptionLines 2 or 3 so more of the text shows.",
+      "On a page of pictures, such as a gallery or a portfolio, use variant=\"plain\": the title stands under the picture with no fill around them."
     ],
     "related": ["toggle", "card", "panel-setting-button"]
   },
   "anatomy": {
     "root": {
-      "role": "The tile: it sets the aspect, radius and muted fill.",
+      "role": "The tile: it sets the aspect and radius, and the muted fill unless the tile is plain.",
       "presence": "always"
     },
     "button": {
@@ -43,7 +44,7 @@
       "presence": "always"
     },
     "overlay": {
-      "role": "The hover shade and the pressed edge over the picture, where the caption is hidden and no fill surrounds it.",
+      "role": "The hover shade and the pressed edge over the picture, where no fill surrounds it: a plain tile, or one with its caption hidden.",
       "presence": "optional"
     },
     "check": {
@@ -80,7 +81,7 @@
         "required": true
       },
       "hover": {
-        "description": "A pointer is over the tile: its fill lifts one step.",
+        "description": "A pointer is over the tile: its fill lifts one step, or its picture takes a shade where the tile has no fill.",
         "drawn": "recipe"
       },
       "focus-visible": {
@@ -112,7 +113,8 @@
         "keeps-its-name-without-a-caption",
         "reports-presses",
         "keeps-actions-apart",
-        "wraps-its-caption"
+        "wraps-its-caption",
+        "stands-without-a-fill"
       ],
       "transitions": [
         {
@@ -218,6 +220,17 @@
           "name": "draws no check by default and marks muted and accent tiles"
         }
       ]
+    },
+    "stands-without-a-fill": {
+      "kind": "shared",
+      "description": "A plain tile shows its caption with no fill and no padding: the picture and the words share the tile’s edge, and the hover shade and the pressed edge stay on the picture.",
+      "tests": [
+        {
+          "renderer": "react",
+          "file": "packages/ui-react/src/components/media-tile/media-tile.browser.test.tsx",
+          "name": "draws a plain tile with no fill around its picture and caption"
+        }
+      ]
     }
   },
   "motion": {
@@ -237,6 +250,7 @@
   "contract": {
     "maturity": "preview",
     "lists": {
+      "variants": ["default", "plain"],
       "sizes": ["sm", "md"],
       "captions": ["visible", "hidden"],
       "indicators": ["none", "check"],
@@ -257,6 +271,7 @@
       "visualArchetypes": ["toggle"]
     },
     "contract": {
+      "defaultVariant": "default",
       "defaultSize": "md",
       "defaultCaption": "visible",
       "defaultIndicator": "none",
@@ -285,6 +300,9 @@
       },
       "captionLines": {
         "$ref": "#/lists/captionLines"
+      },
+      "variants": {
+        "$ref": "#/lists/variants"
       }
     }
   }

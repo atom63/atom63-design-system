@@ -22,7 +22,7 @@
   },
   "states": {
     "open": ["[data-open]"],
-    "hover": { "part": "trigger", "selectors": [":hover"] },
+    "hover": { "part": "trigger", "selectors": [":hover"], "media": "(hover: hover)" },
     "focus-visible": { "part": "trigger", "selectors": [":focus-visible"] },
     "disabled": { "part": "trigger", "selectors": [":disabled", "[data-disabled]"] }
   }

@@ -26,17 +26,21 @@
 }
 
 /* Under the pointer a row keeps the Sidebar's text. */
-.a63-SidebarNavTree-item:hover {
-  color: var(--sidebar-fg);
+@media (hover: hover) {
+  .a63-SidebarNavTree-item:hover {
+    color: var(--sidebar-fg);
+  }
 }
 
 /* Under the pointer a row takes half the Sidebar's selected plate, on the plate behind its label. */
-.a63-SidebarNavTree-item:hover:not([data-active='true'])::after {
-  background-color: color-mix(
-    in oklab,
-    var(--sidebar-accent) var(--a63-mix-state-hover),
-    transparent
-  );
+@media (hover: hover) {
+  .a63-SidebarNavTree-item:hover:not([data-active='true'])::after {
+    background-color: color-mix(
+      in oklab,
+      var(--sidebar-accent) var(--a63-mix-state-hover),
+      transparent
+    );
+  }
 }
 
 /* The current page's row takes the full plate, hovered or not. */
@@ -181,9 +185,9 @@
   transition: background-color var(--a63-control-feedback-duration) var(--a63-control-feedback-ease);
 }
 /* Under the pointer the fill is the row's hover plate (@atom63/styles/utils/hover-plate); with the
-   focus inside, it is the row's own, so it arrives with the focus. */
+   keyboard focus inside, it is the row's own, so it arrives with the focus. */
 .a63-SidebarNavTree-row:hover::after,
-.a63-SidebarNavTree-row:focus-within:not(:hover) {
+.a63-SidebarNavTree-row:has(:focus-visible):not(:hover) {
   background-color: color-mix(
     in oklab,
     var(--sidebar-accent) var(--a63-mix-state-hover),

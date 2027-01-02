@@ -212,6 +212,7 @@ export type {
   MediaTileIndicator,
   MediaTileSize,
   MediaTileTone,
+  MediaTileVariant,
 } from './components/media-tile/media-tile-contract'
 export { menuContract } from './components/menu/menu-contract'
 export type { MenuTone } from './components/menu/menu-contract'

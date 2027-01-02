@@ -106,9 +106,9 @@
   transition: background-color var(--a63-control-feedback-duration) var(--a63-control-feedback-ease);
 }
 /* Under the pointer the fill is the row's hover plate (@atom63/styles/utils/hover-plate); with the
-   focus inside, it is the row's own, so it arrives with the focus. */
+   keyboard focus inside, it is the row's own, so it arrives with the focus. */
 .a63-SidebarNavTree-row:hover::after,
-.a63-SidebarNavTree-row:focus-within:not(:hover) {
+.a63-SidebarNavTree-row:has(:focus-visible):not(:hover) {
   background-color: color-mix(
     in oklab,
     var(--sidebar-accent) var(--a63-mix-state-hover),

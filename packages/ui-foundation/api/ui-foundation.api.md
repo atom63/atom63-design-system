@@ -2321,6 +2321,7 @@ export type MediaTileCaptionLine = (typeof mediaTileCaptionLines)[number];
 
 // @public (undocumented)
 export const mediaTileContract: {
+    defaultVariant: "default";
     defaultSize: "md";
     defaultCaption: "visible";
     defaultIndicator: "none";
@@ -2334,6 +2335,7 @@ export const mediaTileContract: {
     indicators: readonly ["none", "check"];
     tones: readonly ["neutral", "accent"];
     captionLines: readonly [1, 2, 3];
+    variants: readonly ["default", "plain"];
 };
 
 // Warning: (ae-forgotten-export) The symbol "mediaTileIndicators" needs to be exported by the entry point index.d.ts
@@ -2350,6 +2352,11 @@ export type MediaTileSize = (typeof mediaTileSizes)[number];
 //
 // @public (undocumented)
 export type MediaTileTone = (typeof mediaTileTones)[number];
+
+// Warning: (ae-forgotten-export) The symbol "mediaTileVariants" needs to be exported by the entry point index.d.ts
+//
+// @public (undocumented)
+export type MediaTileVariant = (typeof mediaTileVariants)[number];
 
 // @public (undocumented)
 export const menubarContract: {

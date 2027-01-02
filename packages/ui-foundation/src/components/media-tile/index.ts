@@ -8,6 +8,7 @@ export {
   mediaTileSlots,
   mediaTileStates,
   mediaTileTones,
+  mediaTileVariants,
   mediaTileVisualArchetypes,
 } from './media-tile-contract'
 export type {
@@ -19,5 +20,6 @@ export type {
   MediaTileSlot,
   MediaTileState,
   MediaTileTone,
+  MediaTileVariant,
   MediaTileVisualArchetype,
 } from './media-tile-contract'

@@ -27,8 +27,9 @@ const meta = {
   component: MediaTile,
   argTypes: {
     size: { control: 'inline-radio', options: mediaTileContract.sizes },
+    variant: { control: 'inline-radio', options: mediaTileContract.variants },
   },
-  args: { label: 'Forest', media: <Swatch hue="green" />, size: 'md' },
+  args: { label: 'Forest', media: <Swatch hue="green" />, size: 'md', variant: 'default' },
 } satisfies Meta<typeof MediaTile>
 
 export default meta
@@ -69,6 +70,39 @@ export const Presets: Story = {
       </div>
     )
   },
+}
+
+/** A gallery: `variant="plain"` stands each title under its picture, with no fill around them. */
+export const Plain: Story = {
+  render: () => (
+    <div
+      style={{
+        display: 'grid',
+        gap: 'var(--a63-spacing-group)',
+        gridTemplateColumns: 'repeat(2, minmax(0, 1fr))',
+        inlineSize: '22rem',
+        maxInlineSize: '100%',
+      }}
+    >
+      <MediaTile
+        aspectRatio="4 / 5"
+        description="12 pictures"
+        label="Morning walks along the river"
+        labelLines={2}
+        media={<Swatch cover hue="green" />}
+        variant="plain"
+      />
+      <MediaTile
+        aspectRatio="4 / 5"
+        defaultPressed
+        description="Chosen"
+        label="Light"
+        labelLines={2}
+        media={<Swatch cover hue="amber" />}
+        variant="plain"
+      />
+    </div>
+  ),
 }
 
 /** Action tiles: `onActivate` makes each tile a plain button that applies a swatch, with no chosen state. */
