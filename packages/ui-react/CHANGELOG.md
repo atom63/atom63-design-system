@@ -1,5 +1,11 @@
 # @atom63/ui-react
 
+## 0.2.0-beta.83
+
+### Patch Changes
+
+- [#1153](https://github.com/atom63/atom63-design-system/pull/1153) [`87e6e43`](https://github.com/atom63/atom63-design-system/commit/87e6e43fa6c0d7c38a4d9ef9aee18d8affbbdcd8) Thanks [@atom63](https://github.com/atom63)! - `MediaLightbox`: a zoomed photo now moves under the fingers as an object does. A flick coasts, an edge stretches and springs back, a pinch can go a little below fit and returns, two fingers carry the photo while they zoom it, and the finger left after a pinch keeps panning. On a trackpad, scrolling with two fingers pans a zoomed photo. A double-tap on a photo whose largest zoom is below 2.5x lands on the spot that was tapped, and the pan limits follow the photo as it is fitted now. Reduced motion lands every release at once.
+
 ## 0.2.0-beta.82
 
 ### Minor Changes
