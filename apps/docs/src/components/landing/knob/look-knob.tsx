@@ -2,7 +2,7 @@ import type { ThemeId } from '@atom63/ui-react/theme'
 import { type KeyboardEvent, type PointerEvent, useEffect, useRef } from 'react'
 import { prefersReducedMotion } from '../turn'
 import { ControlPicture, useControlCanvas } from './control-canvas'
-import { KNOB_MATERIALS, KNOB_STEP, knobAngle, LOOKS, knobPoster } from './looks'
+import { KNOB_STEP, knobAngle, LOOKS, knobPoster } from './looks'
 import { useSpring } from './spring'
 
 const SPRING = { damping: 30, rest: { distance: 0.05, speed: 1 }, stiffness: 620 }
@@ -168,7 +168,6 @@ export function LookKnob({
         </div>
       </div>
       <p className="landing-control-label">Look</p>
-      <p className="landing-control-note">{KNOB_MATERIALS[look]}. Nothing moves.</p>
     </div>
   )
 }

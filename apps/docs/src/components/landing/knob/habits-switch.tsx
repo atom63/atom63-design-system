@@ -15,17 +15,12 @@ const SPRING = {
 /** The homepage's Habits control: slide it, press it, or use the arrow keys. */
 export function HabitsSwitch({
   appearance,
-  label,
   look,
-  note,
   onChange,
   os,
 }: {
   appearance: string
-  /** Shown under it. Without one the name is for a screen reader only. */
-  label?: string
   look: ThemeId
-  note: string
   onChange: (os: OsSystem) => void
   os: OsSystem
 }) {
@@ -121,8 +116,7 @@ export function HabitsSwitch({
           </button>
         ))}
       </div>
-      {label && <p className="landing-control-label">{label}</p>}
-      <p className="landing-control-note">{note}</p>
+      <p className="landing-control-label">Habits</p>
     </div>
   )
 }

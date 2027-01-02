@@ -71,9 +71,3 @@ export const HABIT_ROWS: readonly HabitRow[] = [
     on: { macos: keysOf(keys, 'macos'), windows: keysOf(keys, 'windows') },
   })),
 ]
-
-/** The line under the switch on the first screen. */
-export const HABIT_NOTES: Record<OsSystem, string> = {
-  macos: 'Close left, Save last.',
-  windows: 'Close right, Save first.',
-}

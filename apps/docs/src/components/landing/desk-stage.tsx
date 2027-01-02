@@ -11,7 +11,7 @@ import {
 } from '@atom63/ui-react/desktop'
 import type { OsSystem, ThemeId } from '@atom63/ui-react/theme'
 import { platformCommands } from '@atom63/ui-foundation'
-import { type ReactNode, useId, useState } from 'react'
+import { type ReactNode, useId, useState, useSyncExternalStore } from 'react'
 
 interface Note {
   id: string
@@ -56,6 +56,16 @@ const NOTES: readonly Note[] = [
 
 const noop = () => {}
 
+/** Where landing.css leaves the sidebar out. The window then has to know, or its title makes room for one. */
+const NARROW = '(max-width: 1000px)'
+const onNarrowChange = (listener: () => void) => {
+  const query = window.matchMedia(NARROW)
+  query.addEventListener('change', listener)
+  return () => query.removeEventListener('change', listener)
+}
+const isNarrowNow = () => window.matchMedia(NARROW).matches
+const isNarrowServed = () => false
+
 /** Every example has its own day, so the page is the same at build time and in the browser. */
 const TODAY = new Date(2027, 0, 8)
 
@@ -67,6 +77,7 @@ export function DeskStage({ look, os }: { look: ThemeId; os: OsSystem }) {
   const [day, setDay] = useState(TODAY)
   const note = NOTES.find(({ id }) => id === openId) ?? LISBON
   const questionId = useId()
+  const isNarrow = useSyncExternalStore(onNarrowChange, isNarrowNow, isNarrowServed)
 
   const menus: AppMenu[] = [
     {
@@ -124,7 +135,7 @@ export function DeskStage({ look, os }: { look: ThemeId; os: OsSystem }) {
             onClose={() => setAsking(true)}
             onMaximize={noop}
             onMinimize={noop}
-            title={<Title>{note.title}</Title>}
+            title={<Title>Notes</Title>}
           />
           <WindowMenubar
             active={false}
@@ -132,18 +143,20 @@ export function DeskStage({ look, os }: { look: ThemeId; os: OsSystem }) {
             className="landing-stage-menu"
             menus={menus}
           />
-          <WindowSidebar className="landing-notes-side">
-            {NOTES.map(({ id, title }) => (
-              <button
-                aria-current={id === note.id || undefined}
-                key={id}
-                onClick={() => setOpenId(id)}
-                type="button"
-              >
-                {title}
-              </button>
-            ))}
-          </WindowSidebar>
+          {!isNarrow && (
+            <WindowSidebar className="landing-notes-side">
+              {NOTES.map(({ id, title }) => (
+                <button
+                  aria-current={id === note.id || undefined}
+                  key={id}
+                  onClick={() => setOpenId(id)}
+                  type="button"
+                >
+                  {title}
+                </button>
+              ))}
+            </WindowSidebar>
+          )}
           <WindowBody className="landing-notes-body">
             <h2>{note.title}</h2>
             <p>{note.text}</p>

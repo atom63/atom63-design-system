@@ -2,15 +2,17 @@
 export interface PackagePart {
   label: string
   export: string
+  /** The slug of the docs page that shows it. */
+  page: string
 }
 
 const part = (
   label: string,
-  name = label.replaceAll(/ (\w)/g, (_, letter: string) => letter.toUpperCase())
-) => ({
-  export: name,
-  label,
-})
+  name = label.replaceAll(/ (\w)/g, (_, letter: string) => letter.toUpperCase()),
+  page = `component-${label.toLowerCase().replaceAll(' ', '-')}`
+): PackagePart => ({ export: name, label, page })
+
+const DESKTOP = 'pattern-desktop'
 
 export const PACKAGE_PARTS: readonly { name: string; parts: readonly PackagePart[] }[] = [
   {
@@ -21,7 +23,7 @@ export const PACKAGE_PARTS: readonly { name: string; parts: readonly PackagePart
       part('Combobox'),
       part('Input'),
       part('Number field'),
-      part('Radio group'),
+      part('Radio group', 'RadioGroup', 'component-radio'),
       part('Rating'),
       part('Segmented control'),
       part('Select'),
@@ -48,12 +50,12 @@ export const PACKAGE_PARTS: readonly { name: string; parts: readonly PackagePart
   {
     name: 'Desktop',
     parts: [
-      part('App menu bar', 'AppMenubar'),
-      part('App shortcuts', 'useAppShortcuts'),
-      part('List selection', 'useListSelection'),
-      part('Selection box'),
-      part('Window'),
-      part('Window sidebar'),
+      part('App menu bar', 'AppMenubar', DESKTOP),
+      part('App shortcuts', 'useAppShortcuts', DESKTOP),
+      part('List selection', 'useListSelection', DESKTOP),
+      part('Selection box', 'SelectionBox', DESKTOP),
+      part('Window', 'Window', DESKTOP),
+      part('Window sidebar', 'WindowSidebar', DESKTOP),
     ],
   },
   {
@@ -73,7 +75,7 @@ export const PACKAGE_PARTS: readonly { name: string; parts: readonly PackagePart
     name: 'Media',
     parts: [
       part('Carousel'),
-      part('Lightbox', 'MediaLightbox'),
+      part('Lightbox', 'MediaLightbox', 'pattern-media'),
       part('Marquee'),
       part('Media frame'),
       part('Media tile'),

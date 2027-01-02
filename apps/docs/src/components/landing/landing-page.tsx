@@ -25,7 +25,7 @@ import { site } from '../../lib/site-meta'
 import { MODE_STORAGE_KEY, useTheme } from '../../theme'
 import { useSiteAppearance } from '../appearance/site-appearance'
 import { DeskStage } from './desk-stage'
-import { HABIT_NOTES, HABITS } from './habits'
+import { HABITS } from './habits'
 import { HabitsSwitch } from './knob/habits-switch'
 import { LookKnob } from './knob/look-knob'
 import './landing.css'
@@ -215,10 +215,10 @@ function useMenus({
   ]
 }
 
-/** The homepage: the page is a window of the design system, and its two knobs are the product. */
 /** Closing the window takes the focused button with it, so the one that opens it again gets focus. */
 const focusOnArrival = (button: HTMLElement | null) => button?.focus()
 
+/** The homepage: the page is a window of the design system, and its two knobs are the product. */
 export function LandingPage() {
   const view = useShown()
   const menus = useMenus(view)
@@ -239,11 +239,11 @@ export function LandingPage() {
         Skip to content
       </a>
       {os === 'macos' && (
-        <div className="landing-top-bar landing-main-menu">
+        <header className="landing-top-bar landing-main-menu">
           <AppMenubar aria-label="Atom63" menus={menus} />
-        </div>
+        </header>
       )}
-      <div className="landing-desk" data-maximized={isMaximized || undefined}>
+      <main className="landing-desk" data-maximized={isMaximized || undefined}>
         {isOpen ? (
           <Window className="landing-window" maximized={isMaximized}>
             <WindowTitleBar
@@ -254,87 +254,78 @@ export function LandingPage() {
             />
             <WindowMenubar aria-label="Atom63" className="landing-main-menu" menus={menus} />
             <WindowBody className="landing-body" id="design-system-main" tabIndex={-1}>
-              <main>
-                <header className="landing-hero">
-                  <div className="landing-copy">
-                    <h1>
-                      One React app.
-                      <br />
-                      Any look.
-                      <br />
-                      Mac or Windows habits.
-                    </h1>
-                    <p className="landing-lede">
-                      Atom63 is a React design system that keeps how an app looks apart from how it
-                      behaves. Turn the knob, throw the switch: this page is built with it.
-                    </p>
-                    <div className="landing-actions">
-                      <Button
-                        nativeButton={false}
-                        render={<Link to={pathForSlug('start-installation')} />}
-                        size="lg"
-                        variant="primary"
-                      >
-                        Get started
-                      </Button>
-                      <Button
-                        nativeButton={false}
-                        render={<NewTabLink href={LINKS.os63} />}
-                        size="lg"
-                        variant="outline"
-                      >
-                        Open OS63
-                      </Button>
-                    </div>
-                    <div className="landing-install">
-                      <code>
-                        {INSTALL_COMMAND.split(' ').map((word, index) => (
-                          <Fragment key={word}>
-                            {index > 0 ? ' ' : null}
-                            <span>{word}</span>
-                          </Fragment>
-                        ))}
-                      </code>
-                      <CopyButton
-                        label="Copy the install command"
-                        size="icon-sm"
-                        value={INSTALL_COMMAND}
-                        variant="ghost"
-                      />
-                    </div>
+              <header className="landing-hero">
+                <div className="landing-copy">
+                  <h1>
+                    One React app.
+                    <br />
+                    Any look.
+                    <br />
+                    Mac or Windows habits.
+                  </h1>
+                  <p className="landing-lede">
+                    Atom63 is a React design system that keeps how an app looks apart from how it
+                    behaves. Turn the knob or flip the switch, and this page changes.
+                  </p>
+                  <div className="landing-actions">
+                    <Button
+                      nativeButton={false}
+                      render={<Link to={pathForSlug('start-installation')} />}
+                      size="lg"
+                      variant="primary"
+                    >
+                      Get started
+                    </Button>
+                    <Button
+                      nativeButton={false}
+                      render={<NewTabLink href={LINKS.os63} />}
+                      size="lg"
+                      variant="outline"
+                    >
+                      Open OS63
+                    </Button>
                   </div>
-                  <div className="landing-deck">
-                    <div className="landing-controls">
-                      <LookKnob appearance={appearance} look={look} onChange={setLook} />
-                      <HabitsSwitch
-                        appearance={appearance}
-                        label="Habits"
-                        look={look}
-                        note={HABIT_NOTES[os]}
-                        onChange={setOs}
-                        os={os}
-                      />
-                    </div>
-                    <code className="landing-provider">
-                      {'<UIProvider '}
-                      <span>
-                        theme=<b>"{look}"</b>
-                      </span>{' '}
-                      <span>
-                        os=<b>"{os}"</b>
-                      </span>
-                      {'>'}
+                  <div className="landing-install">
+                    <code>
+                      {INSTALL_COMMAND.split(' ').map((word, index) => (
+                        <Fragment key={word}>
+                          {index > 0 ? ' ' : null}
+                          <span>{word}</span>
+                        </Fragment>
+                      ))}
                     </code>
+                    <CopyButton
+                      label="Copy the install command"
+                      size="icon-sm"
+                      value={INSTALL_COMMAND}
+                      variant="ghost"
+                    />
                   </div>
-                </header>
-                <DeskStage look={look} os={os} />
-                <HabitsSection appearance={appearance} look={look} onChange={setOs} os={os} />
-                <LooksSection look={look} mode={mode} onChange={setLook} os={os} />
-                <Os63Section />
-                <TuneSection look={look} mode={mode} os={os} />
-                <PackageSection />
-                <StartSection look={look} os={os} />
-              </main>
+                </div>
+                <div className="landing-deck">
+                  <div className="landing-controls">
+                    <LookKnob appearance={appearance} look={look} onChange={setLook} />
+                    <HabitsSwitch appearance={appearance} look={look} onChange={setOs} os={os} />
+                  </div>
+                  <code className="landing-provider">
+                    {'<UIProvider '}
+                    <span>
+                      theme=<b>"{look}"</b>
+                    </span>{' '}
+                    <span>
+                      os=<b>"{os}"</b>
+                    </span>
+                    {'>'}
+                  </code>
+                </div>
+              </header>
+              <DeskStage look={look} os={os} />
+              <HabitsSection onChange={setOs} os={os} />
+              <LooksSection look={look} mode={mode} onChange={setLook} os={os} />
+              <Os63Section />
+              <TuneSection look={look} mode={mode} os={os} />
+              <PackageSection />
+              <StartSection look={look} os={os} />
               <footer className="landing-foot">
                 <p>
                   <b>Atom63</b> <span>MIT license. Public beta.</span>
@@ -362,7 +353,7 @@ export function LandingPage() {
             Open Atom63 again
           </Button>
         )}
-      </div>
+      </main>
     </UIProvider>
   )
 }

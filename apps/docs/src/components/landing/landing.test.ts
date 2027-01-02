@@ -5,8 +5,9 @@ import * as desktop from '@atom63/ui-react/desktop'
 import * as media from '@atom63/ui-react/media'
 import { describe, expect, it } from 'vitest'
 
+import { PAGES } from '../../lib/doc-pages'
 import { HABIT_ROWS } from './habits'
-import { KNOB_MATERIALS, knobPoster, LOOKS, switchPoster } from './knob/looks'
+import { knobPoster, LOOKS, switchPoster } from './knob/looks'
 import { PACKAGE_PARTS } from './package-parts'
 
 const pictures = new Set(
@@ -17,8 +18,7 @@ const pictures = new Set(
 
 describe('the homepage', () => {
   // The pictures stand in until the model is drawn. `node scripts/landing-posters.mjs` makes them.
-  it.each(LOOKS.map(({ id }) => id))('has a material and every picture for %s', look => {
-    expect(KNOB_MATERIALS[look]).toBeTruthy()
+  it.each(LOOKS.map(({ id }) => id))('has every picture for %s', look => {
     for (const url of [knobPoster(look), switchPoster(look, false), switchPoster(look, true)]) {
       expect(pictures).toContain(url)
     }
@@ -32,6 +32,11 @@ describe('the homepage', () => {
       part => !exported.has(part.export)
     )
     expect(missing).toEqual([])
+  })
+
+  it('links every part to a page of the docs', () => {
+    const slugs = PACKAGE_PARTS.flatMap(({ parts }) => parts).map(part => part.page)
+    expect(slugs.filter(slug => !(slug in PAGES))).toEqual([])
   })
 
   it('compares only habits that differ', () => {

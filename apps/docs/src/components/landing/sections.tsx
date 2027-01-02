@@ -31,13 +31,14 @@ import { Link } from '@tanstack/react-router'
 import { useId, useState } from 'react'
 import { pathForDoc, pathForSlug } from '../../lib/doc-routing'
 import { site } from '../../lib/site-meta'
-import { HABIT_ROWS, type HabitRow } from './habits'
-import { HabitsSwitch } from './knob/habits-switch'
+import { HABIT_ROWS, HABITS, type HabitRow } from './habits'
 import { INSTALL_COMMAND, LINKS } from './links'
 import { NewTabLink } from './new-tab-link'
 import { PACKAGE_PARTS } from './package-parts'
 
 const noop = () => {}
+const HABIT_ITEMS = HABITS.map(({ id, name }) => ({ label: name, value: id }))
+
 type Mode = 'dark' | 'light'
 type Density = 'comfortable' | 'compact'
 
@@ -47,30 +48,25 @@ function scopeClass(mode: Mode, className: string): string {
 }
 
 export function HabitsSection({
-  appearance,
-  look,
   onChange,
   os,
 }: {
-  appearance: string
-  look: ThemeId
   onChange: (os: OsSystem) => void
   os: OsSystem
 }) {
   return (
     <section className="landing-section landing-ways">
       <div className="landing-side">
-        <h2>Habits go past the close button.</h2>
+        <h2>What changes between Mac and Windows</h2>
         <p>
-          Set <code>os</code> once. Windows, menus, dialogs, lists and shortcuts all follow it, in
-          any look.
+          Set <code>os</code> once. Windows, menus, dialogs, lists and shortcuts follow it, in any
+          look.
         </p>
-        <HabitsSwitch
-          appearance={appearance}
-          look={look}
-          note="Watch the top of this window."
-          onChange={onChange}
-          os={os}
+        <SegmentedControl
+          aria-label="Habits"
+          items={HABIT_ITEMS}
+          onValueChange={next => onChange(next as OsSystem)}
+          value={os}
         />
       </div>
       <Table className="landing-ways-table" data-os={os}>
@@ -144,10 +140,9 @@ export function LooksSection({
   return (
     <section className="landing-looks">
       <div className="landing-head">
-        <h2>A look reaches every part.</h2>
+        <h2>The same window in every look</h2>
         <p>
-          The same window in each look. Only <code>theme</code> is different. Change one and they
-          all change.
+          Only <code>theme</code> is different.
         </p>
       </div>
       <ScrollArea
@@ -166,7 +161,7 @@ export function LooksSection({
                 os={os}
                 theme={id}
               >
-                <Window active>
+                <Window active role="group">
                   <WindowTitleBar
                     onClose={noop}
                     onMaximize={noop}
@@ -183,9 +178,11 @@ export function LooksSection({
                 ) : (
                   <Button
                     aria-label={`Use ${name} for this page`}
+                    edge="end"
                     onClick={() => onChange(id)}
                     size="sm"
-                    variant="outline"
+                    tone="muted"
+                    variant="ghost"
                   >
                     Use this look
                   </Button>
@@ -236,7 +233,7 @@ function PrintForm({
           value={value.copies}
         />
       </PropertyRow>
-      <PropertyRow label="White border" labelFor={id} orientation="horizontal">
+      <PropertyRow label="Border" labelFor={id} orientation="horizontal">
         <Switch checked={value.border} id={id} onCheckedChange={border => onChange({ border })} />
       </PropertyRow>
       <DialogFooter variant="bare">
@@ -250,9 +247,11 @@ function PrintForm({
 export function Os63Section() {
   return (
     <section>
-      <div className="landing-head">
-        <h2>OS63 is a whole desktop built on it.</h2>
-        <p>A file browser, windows, a menu bar and a dock, all running in the browser.</p>
+      <div className="landing-head landing-head-row">
+        <div>
+          <h2>OS63, a desktop built with Atom63</h2>
+          <p>It runs in the browser.</p>
+        </div>
         <Button nativeButton={false} render={<NewTabLink href={LINKS.os63} />} variant="outline">
           Open OS63
         </Button>
@@ -279,8 +278,10 @@ const MODES = [
   { label: 'Dark', value: 'dark' },
 ]
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun']
-const NORTH = [82, 64, 71, 48, 39, 22]
-const SOUTH = [61, 70, 52, 57, 31, 28]
+const ROOFS = [
+  { label: 'North roof', values: [82, 64, 71, 48, 39, 22] },
+  { label: 'South roof', values: [61, 70, 52, 57, 31, 28] },
+]
 
 export function TuneSection({ look, mode, os }: { look: ThemeId; mode: Mode; os: OsSystem }) {
   const [tune, setTune] = useState<{ brand: BrandId; density: Density; mode?: Mode }>({
@@ -293,10 +294,10 @@ export function TuneSection({ look, mode, os }: { look: ThemeId; mode: Mode; os:
   return (
     <section className="landing-section landing-tune">
       <div className="landing-side">
-        <h2>Then make it yours.</h2>
-        <p>Brand color, density and dark mode are props too. They work in every look.</p>
+        <h2>Set the brand color, density and mode</h2>
+        <p>Three more props. They work in every look.</p>
         <div className="landing-tune-set">
-          <PropertyRow label="brand">
+          <PropertyRow label="Brand color">
             <div aria-label="Brand color" className="landing-hues" role="group">
               {BRANDS.map(({ id, name }) => (
                 <UIProvider
@@ -316,7 +317,7 @@ export function TuneSection({ look, mode, os }: { look: ThemeId; mode: Mode; os:
               ))}
             </div>
           </PropertyRow>
-          <PropertyRow label="density">
+          <PropertyRow label="Density">
             <SegmentedControl
               aria-label="Density"
               fullWidth
@@ -327,7 +328,7 @@ export function TuneSection({ look, mode, os }: { look: ThemeId; mode: Mode; os:
               value={tune.density}
             />
           </PropertyRow>
-          <PropertyRow label="mode">
+          <PropertyRow label="Mode">
             <SegmentedControl
               aria-label="Mode"
               fullWidth
@@ -355,30 +356,27 @@ export function TuneSection({ look, mode, os }: { look: ThemeId; mode: Mode; os:
               formatTick={String}
               formatValue={value => `${value} mm`}
               label="Rainfall by month, sample data"
-              series={[
-                { label: 'North roof', values: NORTH },
-                { label: 'South roof', values: SOUTH },
-              ]}
+              series={ROOFS}
               type="bar"
             />
             <Table>
               <TableHeader>
                 <TableRow>
-                  <TableHead>Month</TableHead>
-                  <TableHead align="end">North roof</TableHead>
-                  <TableHead align="end">South roof</TableHead>
+                  <TableHead>Roof</TableHead>
+                  <TableHead align="end">Total</TableHead>
+                  <TableHead align="end">Wettest</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
-                {MONTHS.map((month, index) => ({ index, month }))
-                  .slice(3)
-                  .map(({ index, month }) => (
-                    <TableRow key={month}>
-                      <TableCell>{month}</TableCell>
-                      <TableCell align="end">{NORTH[index]} mm</TableCell>
-                      <TableCell align="end">{SOUTH[index]} mm</TableCell>
-                    </TableRow>
-                  ))}
+                {ROOFS.map(({ label, values }) => (
+                  <TableRow key={label}>
+                    <TableCell>{label}</TableCell>
+                    <TableCell align="end">
+                      {values.reduce((sum, value) => sum + value, 0)} mm
+                    </TableCell>
+                    <TableCell align="end">{MONTHS[values.indexOf(Math.max(...values))]}</TableCell>
+                  </TableRow>
+                ))}
               </TableBody>
             </Table>
           </WindowBody>
@@ -391,15 +389,21 @@ export function TuneSection({ look, mode, os }: { look: ThemeId; mode: Mode; os:
 export function PackageSection() {
   return (
     <section className="landing-section landing-parts">
-      <h2>What is in the package.</h2>
-      <dl>
+      <h2>What is in the package</h2>
+      <div className="landing-parts-lists">
         {PACKAGE_PARTS.map(({ name, parts }) => (
           <div key={name}>
-            <dt>{name}</dt>
-            <dd>{parts.map(part => part.label).join(', ')}</dd>
+            <h3>{name}</h3>
+            <ul>
+              {parts.map(({ label, page }) => (
+                <li key={label}>
+                  <Link to={pathForSlug(page)}>{label}</Link>
+                </li>
+              ))}
+            </ul>
           </div>
         ))}
-      </dl>
+      </div>
       <Button
         nativeButton={false}
         render={<Link to={pathForDoc('components')} />}
@@ -427,8 +431,8 @@ export function App() {
   return (
     <section className="landing-section landing-start">
       <div className="landing-side">
-        <h2>Start with one provider.</h2>
-        <p>Needs React 19. It is a public beta, so APIs still change.</p>
+        <h2>Start with one provider</h2>
+        <p>Needs React 19.2. It is a public beta, so APIs still change.</p>
         <div className="landing-actions">
           <Button
             nativeButton={false}
