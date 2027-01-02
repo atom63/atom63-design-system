@@ -69,7 +69,13 @@ type ComponentDefinition = Pick<ComponentCatalogItem, 'additionalValueExports' |
 
 const componentDefinitions: Record<string, ComponentDefinition> = {
   accordion: {
-    usageExports: ['Accordion', 'AccordionItem', 'AccordionTrigger', 'AccordionActions', 'AccordionContent'],
+    usageExports: [
+      'Accordion',
+      'AccordionItem',
+      'AccordionTrigger',
+      'AccordionActions',
+      'AccordionContent',
+    ],
   },
   'agent-region': { usageExports: ['AgentRegion'] },
   alert: { usageExports: ['Alert', 'AlertTitle', 'AlertDescription'] },

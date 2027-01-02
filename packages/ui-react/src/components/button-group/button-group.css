@@ -526,3 +526,8 @@
   ) {
   border-block-start-width: 0;
 }
+
+/* A member draws its fills on the segment itself, so it has no hover plate. */
+.a63-ButtonGroup > :is([data-button], [data-slot='button'])[data-variant='ghost']::after {
+  display: none;
+}

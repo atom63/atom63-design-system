@@ -66,6 +66,10 @@
   white-space: nowrap;
   text-overflow: ellipsis;
 }
+/* A pressed row fills itself (Sidebar's press), so the plate steps aside. */
+.a63-SidebarNavTree-item:not([data-active='true']):active::after {
+  background-color: transparent;
+}
 /* Under the pointer an accent current row takes the hover plate and keeps its accent text. */
 .a63-SidebarNavTree-item[data-active='true'][data-tone='accent']:hover {
   background-color: color-mix(

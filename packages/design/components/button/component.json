@@ -63,9 +63,9 @@
       "presence": "always"
     },
     "plate": {
-      "role": "The hover and press fill of a ghost button, behind its label, which grows from just under its size.",
+      "role": "The hover fill of a ghost button, behind its label, which grows from just under its size.",
       "presence": "state",
-      "states": ["hover", "pressed"]
+      "states": ["hover"]
     },
     "label": {
       "role": "The content the caller passes, text and icons in one row; its text truncates with an ellipsis when the button is narrower than it.",
@@ -289,7 +289,7 @@
     },
     "hover-plate": {
       "description": "The plate fades in and grows to its full size under the pointer, and goes back the same way; the content stays still. Under reduced motion it only fades.",
-      "states": ["hover", "pressed"],
+      "states": ["hover"],
       "duration": {
         "ref": "a63.motion.control.feedback.duration"
       },

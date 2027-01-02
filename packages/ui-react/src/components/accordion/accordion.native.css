@@ -31,6 +31,9 @@
   text-align: start;
   cursor: pointer;
   outline: none;
+  /* The plate and the hit area reach past the trigger. Layout containment makes them ink, which a
+     scrolling container does not count, so it never scrolls sideways for them. */
+  contain: layout;
   transition:
     background-color var(--a63-trigger-feedback-duration) var(--a63-trigger-feedback-ease),
     box-shadow var(--a63-trigger-feedback-duration) var(--a63-trigger-feedback-ease),
@@ -53,20 +56,14 @@
 }
 
 /* The hover plate (@atom63/styles/utils/hover-plate) reaches past the label and the indicator at
-   both ends and keeps clear of the hairlines. It takes that box only while it shows: a box past
-   the item's edge, even a clear one, lets a scrolling container without padding scroll sideways. */
+   both ends and keeps clear of the hairlines. */
 .a63-Accordion-trigger::after {
   inset-block: 2px;
+  inset-inline: calc(var(--a63-spacing-item) * -1);
   border-radius: var(--radius-md);
   transition:
     background-color var(--a63-trigger-feedback-duration) var(--a63-trigger-feedback-ease),
-    scale var(--a63-trigger-feedback-duration) var(--a63-trigger-feedback-ease),
-    inset 0s var(--a63-trigger-feedback-duration);
-}
-
-.a63-Accordion-trigger:hover::after {
-  inset-inline: calc(var(--a63-spacing-item) * -1);
-  transition-delay: 0s;
+    scale var(--a63-trigger-feedback-duration) var(--a63-trigger-feedback-ease);
 }
 
 /* ── Actions ───────────────────────────────────────────────────────────── */

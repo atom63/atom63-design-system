@@ -71,7 +71,7 @@
       "presence": "always"
     },
     "menu-button-plate": {
-      "role": "The row's hover fill, behind its content.",
+      "role": "The row's hover fill, behind its content, which grows from just under its size.",
       "presence": "state",
       "states": ["hover"]
     },
@@ -80,7 +80,7 @@
       "presence": "optional"
     },
     "menu-sub-button-plate": {
-      "role": "The nested row's hover fill, behind its content.",
+      "role": "The nested row's hover fill, behind its content, which grows from just under its size.",
       "presence": "state",
       "states": ["hover"]
     },
@@ -89,7 +89,7 @@
       "presence": "optional"
     },
     "menu-action-plate": {
-      "role": "The row action's hover fill, behind its content.",
+      "role": "The row action's hover fill, behind its content, which grows from just under its size.",
       "presence": "state",
       "states": ["hover"]
     },
@@ -135,7 +135,7 @@
       "presence": "optional"
     },
     "group-action-plate": {
-      "role": "The group action's hover fill, behind its content.",
+      "role": "The group action's hover fill, behind its content, which grows from just under its size.",
       "presence": "state",
       "states": ["hover"]
     },
@@ -364,18 +364,6 @@
       },
       "easing": {
         "ref": "a63.motion.ease.standard"
-      },
-      "direction": "none",
-      "reducedMotion": "static"
-    },
-    "hover-plate": {
-      "description": "The plate fades in and grows to its full size under the pointer, and goes back the same way; the content stays still. Under reduced motion it only fades.",
-      "states": ["hover"],
-      "duration": {
-        "ref": "a63.motion.control.feedback.duration"
-      },
-      "easing": {
-        "ref": "a63.control.feedback.ease"
       },
       "direction": "none",
       "reducedMotion": "static"

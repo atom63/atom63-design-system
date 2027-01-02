@@ -652,22 +652,18 @@
   --button-shadow: var(--a63-control-ghost-hover-shadow, 0 0 #0000);
 }
 
-/* A ghost button draws its hover and press on the plate behind its label, so the fill can grow into place. */
-.a63-Button[data-variant='ghost']:where(:not(:disabled, [data-disabled])):hover,
-.a63-Button[data-variant='ghost']:active,
-.a63-Button[data-variant='ghost'][data-pressed] {
+/* A ghost button draws its hover on the plate behind its label, so the fill can grow into place. Pressed, it takes the press fill itself, which a toolbar or a group may set. */
+.a63-Button[data-variant='ghost']:where(:not(:disabled, [data-disabled])):hover:where(
+    :not(:active, [data-pressed])
+  ) {
   background-color: transparent;
 }
 
 /* The plate of a ghost button: the hover fill under the pointer. */
-.a63-Button[data-variant='ghost']:where(:not(:disabled, [data-disabled])):hover::after {
+.a63-Button[data-variant='ghost']:where(:not(:disabled, [data-disabled])):hover:where(
+    :not(:active, [data-pressed])
+  )::after {
   background-color: var(--button-state-hover-background);
-}
-
-/* Pressed, the plate takes the press fill. */
-.a63-Button[data-variant='ghost']:active::after,
-.a63-Button[data-variant='ghost'][data-pressed]::after {
-  background-color: var(--button-state-active-background);
 }
 
 /* Muted tone: a quiet secondary action (toolbar, row and card-header actions). The glyph and label rest in the secondary text colour and go to full contrast under the pointer, on keyboard focus, while pressed and while its menu is open. Only ghost reads the tone. */

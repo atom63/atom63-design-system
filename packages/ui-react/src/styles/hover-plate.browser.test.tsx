@@ -12,6 +12,7 @@ import {
   AccordionItem,
   AccordionTrigger,
   Button,
+  ButtonGroup,
   Item,
   ItemContent,
   ItemGroup,
@@ -147,6 +148,70 @@ describe('hover plate', () => {
     expect(Number.parseFloat(style.borderTopLeftRadius)).toBe(
       Number.parseFloat(getComputedStyle(getByRole('list')).borderTopLeftRadius) - gap
     )
+  })
+
+  it('leaves the fill of a pressed or grouped button in view', async () => {
+    const { getByTestId } = render(
+      <UIProvider mode="light" theme="macos">
+        <Button data-pressed="" data-testid="pressed" type="button" variant="ghost">
+          On
+        </Button>
+        <ButtonGroup>
+          <Button aria-pressed data-testid="member" type="button" variant="ghost">
+            Day
+          </Button>
+          <Button type="button" variant="ghost">
+            Week
+          </Button>
+        </ButtonGroup>
+      </UIProvider>
+    )
+    for (const id of ['pressed', 'member']) {
+      const button = getByTestId(id)
+      const rest = getComputedStyle(button).backgroundColor
+      expect(rest).not.toBe(CLEAR)
+      await userEvent.hover(button)
+      await settled(button)
+      expect(getComputedStyle(button).backgroundColor).toBe(rest)
+      const { backgroundColor, display } = plate(button)
+      expect(display === 'none' || backgroundColor === CLEAR).toBe(true)
+    }
+  })
+
+  it('leaves an open sidebar row its one fill', async () => {
+    const { getByTestId } = render(
+      <UIProvider mode="light" theme="macos">
+        <SidebarProvider>
+          <SidebarMenu>
+            <SidebarMenuItem>
+              <SidebarMenuButton data-open="" data-testid="row">
+                Row
+              </SidebarMenuButton>
+            </SidebarMenuItem>
+          </SidebarMenu>
+        </SidebarProvider>
+      </UIProvider>
+    )
+    const row = getByTestId('row')
+    await userEvent.hover(row)
+    await settled(row)
+    expect(plate(row).backgroundColor).toBe(CLEAR)
+  })
+
+  it('keeps a scrolling container from scrolling sideways under an accordion row', async () => {
+    const { getByTestId } = render(
+      <UIProvider mode="light" theme="modern">
+        <div data-testid="scroller" style={{ inlineSize: 300, overflow: 'auto' }}>
+          {rows['accordion row']}
+        </div>
+      </UIProvider>
+    )
+    const row = getByTestId('row')
+    await userEvent.hover(row)
+    await settled(row)
+    expect(Number.parseFloat(plate(row).insetInlineEnd)).toBe(-8)
+    const scroller = getByTestId('scroller')
+    expect(scroller.scrollWidth).toBe(scroller.clientWidth)
   })
 
   it('fills the joined row, square, in a theme that gives the plate no inset', () => {

@@ -794,6 +794,18 @@
       }
     },
     {
+      "description": "It fills the row itself, so the plate steps aside.",
+      "part": "menu-button-plate",
+      "when": {
+        "state": ["pressed", "open"]
+      },
+      "properties": {
+        "background-color": {
+          "keyword": "transparent"
+        }
+      }
+    },
+    {
       "description": "Focus draws the ring around a row.",
       "part": "menu-button",
       "when": {
@@ -1363,6 +1375,18 @@
         },
         "color": {
           "var": "--sidebar-accent-fg"
+        }
+      }
+    },
+    {
+      "description": "It fills the row itself, so the plate steps aside.",
+      "part": "menu-sub-button-plate",
+      "when": {
+        "state": "pressed"
+      },
+      "properties": {
+        "background-color": {
+          "keyword": "transparent"
         }
       }
     },

@@ -175,12 +175,21 @@
       },
       "menu-sub-button": {
         "property:background-color": ["oklch(0.9801 0 none)","oklch(0.32 0 none / 0.8)","oklch(0.9817 0.0145 259.35)","oklch(0.32 0 none / 0.8)","oklch(0.2435 0 none / 0.055)","oklch(0.9491 0 none / 0.11)","oklch(0.945 0 none)","oklch(0.32 0 none / 0.8)","oklch(0.9067 0 none)","oklch(0.4017 0 none)","oklch(0.9355 0.0396 227.62)","oklch(0.2768 0.0454 255.03)","oklch(0.2435 0 none / 0.05)","oklch(0.9491 0 none / 0.07)"]
+      },
+      "menu-button-plate": {
+        "property:background-color": "oklch(0 0 none / 0)"
+      },
+      "menu-sub-button-plate": {
+        "property:background-color": "oklch(0 0 none / 0)"
       }
     },
     "sidebar/left/document/sidebar/default/md/neutral/md/md/neutral/open": {
       "menu-button": {
         "property:background-color": ["oklch(0.9801 0 none)","oklch(0.32 0 none / 0.8)","oklch(0.9817 0.0145 259.35)","oklch(0.32 0 none / 0.8)","oklch(0.2435 0 none / 0.055)","oklch(0.9491 0 none / 0.11)","oklch(0.945 0 none)","oklch(0.32 0 none / 0.8)","oklch(0.9067 0 none)","oklch(0.4017 0 none)","oklch(0.9355 0.0396 227.62)","oklch(0.2768 0.0454 255.03)","oklch(0.2435 0 none / 0.05)","oklch(0.9491 0 none / 0.07)"],
         "property:color": ["oklch(0.2435 0 none)","oklch(0.9491 0 none)","oklch(0.2435 0 none)","oklch(0.9491 0 none)","oklch(0.1827 0 none)","oklch(0.9695 0 none)","oklch(0.1461 0 none)","oklch(0.9847 0 none)","oklch(0.2435 0 none)","oklch(0.9491 0 none)","oklch(0.2016 0.0896 261.44)","oklch(0.9308 0.0424 229.08)","oklch(0.2046 0 none)","oklch(0.9949 0 none)"]
+      },
+      "menu-button-plate": {
+        "property:background-color": "oklch(0 0 none / 0)"
       }
     },
     "sidebar/left/document/sidebar/default/md/neutral/md/md/neutral/current": {
@@ -285,12 +294,21 @@
       },
       "menu-sub-button": {
         "property:background-color": ["oklch(0.9801 0 none)","oklch(0.32 0 none / 0.8)","oklch(0.9817 0.0145 259.35)","oklch(0.32 0 none / 0.8)","oklch(0.2435 0 none / 0.055)","oklch(0.9491 0 none / 0.11)","oklch(0.945 0 none)","oklch(0.32 0 none / 0.8)","oklch(0.9067 0 none)","oklch(0.4017 0 none)","oklch(0.9355 0.0396 227.62)","oklch(0.2768 0.0454 255.03)","oklch(0.2435 0 none / 0.05)","oklch(0.9491 0 none / 0.07)"]
+      },
+      "menu-button-plate": {
+        "property:background-color": "oklch(0 0 none / 0)"
+      },
+      "menu-sub-button-plate": {
+        "property:background-color": "oklch(0 0 none / 0)"
       }
     },
     "floating/left/document/sidebar/default/md/neutral/md/md/neutral/open": {
       "menu-button": {
         "property:background-color": ["oklch(0.9801 0 none)","oklch(0.32 0 none / 0.8)","oklch(0.9817 0.0145 259.35)","oklch(0.32 0 none / 0.8)","oklch(0.2435 0 none / 0.055)","oklch(0.9491 0 none / 0.11)","oklch(0.945 0 none)","oklch(0.32 0 none / 0.8)","oklch(0.9067 0 none)","oklch(0.4017 0 none)","oklch(0.9355 0.0396 227.62)","oklch(0.2768 0.0454 255.03)","oklch(0.2435 0 none / 0.05)","oklch(0.9491 0 none / 0.07)"],
         "property:color": ["oklch(0.2435 0 none)","oklch(0.9491 0 none)","oklch(0.2435 0 none)","oklch(0.9491 0 none)","oklch(0.1827 0 none)","oklch(0.9695 0 none)","oklch(0.1461 0 none)","oklch(0.9847 0 none)","oklch(0.2435 0 none)","oklch(0.9491 0 none)","oklch(0.2016 0.0896 261.44)","oklch(0.9308 0.0424 229.08)","oklch(0.2046 0 none)","oklch(0.9949 0 none)"]
+      },
+      "menu-button-plate": {
+        "property:background-color": "oklch(0 0 none / 0)"
       }
     },
     "floating/left/document/sidebar/default/md/neutral/md/md/neutral/current": {
@@ -388,12 +406,21 @@
       },
       "menu-sub-button": {
         "property:background-color": ["oklch(0.9801 0 none)","oklch(0.32 0 none / 0.8)","oklch(0.9817 0.0145 259.35)","oklch(0.32 0 none / 0.8)","oklch(0.2435 0 none / 0.055)","oklch(0.9491 0 none / 0.11)","oklch(0.945 0 none)","oklch(0.32 0 none / 0.8)","oklch(0.9067 0 none)","oklch(0.4017 0 none)","oklch(0.9355 0.0396 227.62)","oklch(0.2768 0.0454 255.03)","oklch(0.2435 0 none / 0.05)","oklch(0.9491 0 none / 0.07)"]
+      },
+      "menu-button-plate": {
+        "property:background-color": "oklch(0 0 none / 0)"
+      },
+      "menu-sub-button-plate": {
+        "property:background-color": "oklch(0 0 none / 0)"
       }
     },
     "inset/left/document/sidebar/default/md/neutral/md/md/neutral/open": {
       "menu-button": {
         "property:background-color": ["oklch(0.9801 0 none)","oklch(0.32 0 none / 0.8)","oklch(0.9817 0.0145 259.35)","oklch(0.32 0 none / 0.8)","oklch(0.2435 0 none / 0.055)","oklch(0.9491 0 none / 0.11)","oklch(0.945 0 none)","oklch(0.32 0 none / 0.8)","oklch(0.9067 0 none)","oklch(0.4017 0 none)","oklch(0.9355 0.0396 227.62)","oklch(0.2768 0.0454 255.03)","oklch(0.2435 0 none / 0.05)","oklch(0.9491 0 none / 0.07)"],
         "property:color": ["oklch(0.2435 0 none)","oklch(0.9491 0 none)","oklch(0.2435 0 none)","oklch(0.9491 0 none)","oklch(0.1827 0 none)","oklch(0.9695 0 none)","oklch(0.1461 0 none)","oklch(0.9847 0 none)","oklch(0.2435 0 none)","oklch(0.9491 0 none)","oklch(0.2016 0.0896 261.44)","oklch(0.9308 0.0424 229.08)","oklch(0.2046 0 none)","oklch(0.9949 0 none)"]
+      },
+      "menu-button-plate": {
+        "property:background-color": "oklch(0 0 none / 0)"
       }
     },
     "inset/left/document/sidebar/default/md/neutral/md/md/neutral/current": {
@@ -494,12 +521,21 @@
       },
       "menu-sub-button": {
         "property:background-color": ["oklch(0.9801 0 none)","oklch(0.32 0 none / 0.8)","oklch(0.9817 0.0145 259.35)","oklch(0.32 0 none / 0.8)","oklch(0.2435 0 none / 0.055)","oklch(0.9491 0 none / 0.11)","oklch(0.945 0 none)","oklch(0.32 0 none / 0.8)","oklch(0.9067 0 none)","oklch(0.4017 0 none)","oklch(0.9355 0.0396 227.62)","oklch(0.2768 0.0454 255.03)","oklch(0.2435 0 none / 0.05)","oklch(0.9491 0 none / 0.07)"]
+      },
+      "menu-button-plate": {
+        "property:background-color": "oklch(0 0 none / 0)"
+      },
+      "menu-sub-button-plate": {
+        "property:background-color": "oklch(0 0 none / 0)"
       }
     },
     "plain/left/document/sidebar/default/md/neutral/md/md/neutral/open": {
       "menu-button": {
         "property:background-color": ["oklch(0.9801 0 none)","oklch(0.32 0 none / 0.8)","oklch(0.9817 0.0145 259.35)","oklch(0.32 0 none / 0.8)","oklch(0.2435 0 none / 0.055)","oklch(0.9491 0 none / 0.11)","oklch(0.945 0 none)","oklch(0.32 0 none / 0.8)","oklch(0.9067 0 none)","oklch(0.4017 0 none)","oklch(0.9355 0.0396 227.62)","oklch(0.2768 0.0454 255.03)","oklch(0.2435 0 none / 0.05)","oklch(0.9491 0 none / 0.07)"],
         "property:color": ["oklch(0.2435 0 none)","oklch(0.9491 0 none)","oklch(0.2435 0 none)","oklch(0.9491 0 none)","oklch(0.1827 0 none)","oklch(0.9695 0 none)","oklch(0.1461 0 none)","oklch(0.9847 0 none)","oklch(0.2435 0 none)","oklch(0.9491 0 none)","oklch(0.2016 0.0896 261.44)","oklch(0.9308 0.0424 229.08)","oklch(0.2046 0 none)","oklch(0.9949 0 none)"]
+      },
+      "menu-button-plate": {
+        "property:background-color": "oklch(0 0 none / 0)"
       }
     },
     "plain/left/document/sidebar/default/md/neutral/md/md/neutral/current": {
@@ -594,12 +630,21 @@
       },
       "menu-sub-button": {
         "property:background-color": ["oklch(0.9801 0 none)","oklch(0.32 0 none / 0.8)","oklch(0.9817 0.0145 259.35)","oklch(0.32 0 none / 0.8)","oklch(0.2435 0 none / 0.055)","oklch(0.9491 0 none / 0.11)","oklch(0.945 0 none)","oklch(0.32 0 none / 0.8)","oklch(0.9067 0 none)","oklch(0.4017 0 none)","oklch(0.9355 0.0396 227.62)","oklch(0.2768 0.0454 255.03)","oklch(0.2435 0 none / 0.05)","oklch(0.9491 0 none / 0.07)"]
+      },
+      "menu-button-plate": {
+        "property:background-color": "oklch(0 0 none / 0)"
+      },
+      "menu-sub-button-plate": {
+        "property:background-color": "oklch(0 0 none / 0)"
       }
     },
     "sidebar/right/document/sidebar/default/md/neutral/md/md/neutral/open": {
       "menu-button": {
         "property:background-color": ["oklch(0.9801 0 none)","oklch(0.32 0 none / 0.8)","oklch(0.9817 0.0145 259.35)","oklch(0.32 0 none / 0.8)","oklch(0.2435 0 none / 0.055)","oklch(0.9491 0 none / 0.11)","oklch(0.945 0 none)","oklch(0.32 0 none / 0.8)","oklch(0.9067 0 none)","oklch(0.4017 0 none)","oklch(0.9355 0.0396 227.62)","oklch(0.2768 0.0454 255.03)","oklch(0.2435 0 none / 0.05)","oklch(0.9491 0 none / 0.07)"],
         "property:color": ["oklch(0.2435 0 none)","oklch(0.9491 0 none)","oklch(0.2435 0 none)","oklch(0.9491 0 none)","oklch(0.1827 0 none)","oklch(0.9695 0 none)","oklch(0.1461 0 none)","oklch(0.9847 0 none)","oklch(0.2435 0 none)","oklch(0.9491 0 none)","oklch(0.2016 0.0896 261.44)","oklch(0.9308 0.0424 229.08)","oklch(0.2046 0 none)","oklch(0.9949 0 none)"]
+      },
+      "menu-button-plate": {
+        "property:background-color": "oklch(0 0 none / 0)"
       }
     },
     "sidebar/right/document/sidebar/default/md/neutral/md/md/neutral/current": {
@@ -716,12 +761,21 @@
       },
       "menu-sub-button": {
         "property:background-color": ["oklch(0.9801 0 none)","oklch(0.32 0 none / 0.8)","oklch(0.9817 0.0145 259.35)","oklch(0.32 0 none / 0.8)","oklch(0.2435 0 none / 0.055)","oklch(0.9491 0 none / 0.11)","oklch(0.945 0 none)","oklch(0.32 0 none / 0.8)","oklch(0.9067 0 none)","oklch(0.4017 0 none)","oklch(0.9355 0.0396 227.62)","oklch(0.2768 0.0454 255.03)","oklch(0.2435 0 none / 0.05)","oklch(0.9491 0 none / 0.07)"]
+      },
+      "menu-button-plate": {
+        "property:background-color": "oklch(0 0 none / 0)"
+      },
+      "menu-sub-button-plate": {
+        "property:background-color": "oklch(0 0 none / 0)"
       }
     },
     "sidebar/left/document/sidebar/outline/md/neutral/md/md/neutral/open": {
       "menu-button": {
         "property:background-color": ["oklch(0.9801 0 none)","oklch(0.32 0 none / 0.8)","oklch(0.9817 0.0145 259.35)","oklch(0.32 0 none / 0.8)","oklch(0.2435 0 none / 0.055)","oklch(0.9491 0 none / 0.11)","oklch(0.945 0 none)","oklch(0.32 0 none / 0.8)","oklch(0.9067 0 none)","oklch(0.4017 0 none)","oklch(0.9355 0.0396 227.62)","oklch(0.2768 0.0454 255.03)","oklch(0.2435 0 none / 0.05)","oklch(0.9491 0 none / 0.07)"],
         "property:color": ["oklch(0.2435 0 none)","oklch(0.9491 0 none)","oklch(0.2435 0 none)","oklch(0.9491 0 none)","oklch(0.1827 0 none)","oklch(0.9695 0 none)","oklch(0.1461 0 none)","oklch(0.9847 0 none)","oklch(0.2435 0 none)","oklch(0.9491 0 none)","oklch(0.2016 0.0896 261.44)","oklch(0.9308 0.0424 229.08)","oklch(0.2046 0 none)","oklch(0.9949 0 none)"]
+      },
+      "menu-button-plate": {
+        "property:background-color": "oklch(0 0 none / 0)"
       }
     },
     "sidebar/left/document/sidebar/outline/md/neutral/md/md/neutral/current": {
@@ -818,12 +872,21 @@
       },
       "menu-sub-button": {
         "property:background-color": ["oklch(0.9801 0 none)","oklch(0.32 0 none / 0.8)","oklch(0.9817 0.0145 259.35)","oklch(0.32 0 none / 0.8)","oklch(0.2435 0 none / 0.055)","oklch(0.9491 0 none / 0.11)","oklch(0.945 0 none)","oklch(0.32 0 none / 0.8)","oklch(0.9067 0 none)","oklch(0.4017 0 none)","oklch(0.9355 0.0396 227.62)","oklch(0.2768 0.0454 255.03)","oklch(0.2435 0 none / 0.05)","oklch(0.9491 0 none / 0.07)"]
+      },
+      "menu-button-plate": {
+        "property:background-color": "oklch(0 0 none / 0)"
+      },
+      "menu-sub-button-plate": {
+        "property:background-color": "oklch(0 0 none / 0)"
       }
     },
     "sidebar/left/document/sidebar/default/md/accent/md/md/neutral/open": {
       "menu-button": {
         "property:background-color": ["oklch(0.9801 0 none)","oklch(0.32 0 none / 0.8)","oklch(0.9817 0.0145 259.35)","oklch(0.32 0 none / 0.8)","oklch(0.2435 0 none / 0.055)","oklch(0.9491 0 none / 0.11)","oklch(0.945 0 none)","oklch(0.32 0 none / 0.8)","oklch(0.9067 0 none)","oklch(0.4017 0 none)","oklch(0.9355 0.0396 227.62)","oklch(0.2768 0.0454 255.03)","oklch(0.2435 0 none / 0.05)","oklch(0.9491 0 none / 0.07)"],
         "property:color": ["oklch(0.2435 0 none)","oklch(0.9491 0 none)","oklch(0.2435 0 none)","oklch(0.9491 0 none)","oklch(0.1827 0 none)","oklch(0.9695 0 none)","oklch(0.1461 0 none)","oklch(0.9847 0 none)","oklch(0.2435 0 none)","oklch(0.9491 0 none)","oklch(0.2016 0.0896 261.44)","oklch(0.9308 0.0424 229.08)","oklch(0.2046 0 none)","oklch(0.9949 0 none)"]
+      },
+      "menu-button-plate": {
+        "property:background-color": "oklch(0 0 none / 0)"
       }
     },
     "sidebar/left/document/sidebar/default/md/accent/md/md/neutral/current": {
@@ -926,12 +989,21 @@
       },
       "menu-sub-button": {
         "property:background-color": ["oklch(0.9801 0 none)","oklch(0.32 0 none / 0.8)","oklch(0.9817 0.0145 259.35)","oklch(0.32 0 none / 0.8)","oklch(0.2435 0 none / 0.055)","oklch(0.9491 0 none / 0.11)","oklch(0.945 0 none)","oklch(0.32 0 none / 0.8)","oklch(0.9067 0 none)","oklch(0.4017 0 none)","oklch(0.9355 0.0396 227.62)","oklch(0.2768 0.0454 255.03)","oklch(0.2435 0 none / 0.05)","oklch(0.9491 0 none / 0.07)"]
+      },
+      "menu-button-plate": {
+        "property:background-color": "oklch(0 0 none / 0)"
+      },
+      "menu-sub-button-plate": {
+        "property:background-color": "oklch(0 0 none / 0)"
       }
     },
     "sidebar/left/document/sidebar/default/md/neutral/md/md/accent/open": {
       "menu-button": {
         "property:background-color": ["oklch(0.9801 0 none)","oklch(0.32 0 none / 0.8)","oklch(0.9817 0.0145 259.35)","oklch(0.32 0 none / 0.8)","oklch(0.2435 0 none / 0.055)","oklch(0.9491 0 none / 0.11)","oklch(0.945 0 none)","oklch(0.32 0 none / 0.8)","oklch(0.9067 0 none)","oklch(0.4017 0 none)","oklch(0.9355 0.0396 227.62)","oklch(0.2768 0.0454 255.03)","oklch(0.2435 0 none / 0.05)","oklch(0.9491 0 none / 0.07)"],
         "property:color": ["oklch(0.2435 0 none)","oklch(0.9491 0 none)","oklch(0.2435 0 none)","oklch(0.9491 0 none)","oklch(0.1827 0 none)","oklch(0.9695 0 none)","oklch(0.1461 0 none)","oklch(0.9847 0 none)","oklch(0.2435 0 none)","oklch(0.9491 0 none)","oklch(0.2016 0.0896 261.44)","oklch(0.9308 0.0424 229.08)","oklch(0.2046 0 none)","oklch(0.9949 0 none)"]
+      },
+      "menu-button-plate": {
+        "property:background-color": "oklch(0 0 none / 0)"
       }
     },
     "sidebar/left/document/sidebar/default/md/neutral/md/md/accent/current": {
@@ -1053,6 +1125,12 @@
         "property:margin-block-start": "8px",
         "property:margin-inline-end": "8px",
         "property:margin-inline-start": "0"
+      },
+      "menu-button-plate": {
+        "property:background-color": "oklch(0 0 none / 0)"
+      },
+      "menu-sub-button-plate": {
+        "property:background-color": "oklch(0 0 none / 0)"
       }
     },
     "sidebar/left/document/sidebar/default/md/neutral/md/md/neutral/open@md": {
@@ -1067,6 +1145,9 @@
         "property:margin-block-start": "8px",
         "property:margin-inline-end": "8px",
         "property:margin-inline-start": "0"
+      },
+      "menu-button-plate": {
+        "property:background-color": "oklch(0 0 none / 0)"
       }
     },
     "sidebar/left/document/sidebar/default/md/neutral/md/md/neutral/current@md": {
@@ -1219,6 +1300,12 @@
         "property:margin-block-start": "8px",
         "property:margin-inline-end": "8px",
         "property:margin-inline-start": "0"
+      },
+      "menu-button-plate": {
+        "property:background-color": "oklch(0 0 none / 0)"
+      },
+      "menu-sub-button-plate": {
+        "property:background-color": "oklch(0 0 none / 0)"
       }
     },
     "floating/left/document/sidebar/default/md/neutral/md/md/neutral/open@md": {
@@ -1233,6 +1320,9 @@
         "property:margin-block-start": "8px",
         "property:margin-inline-end": "8px",
         "property:margin-inline-start": "0"
+      },
+      "menu-button-plate": {
+        "property:background-color": "oklch(0 0 none / 0)"
       }
     },
     "floating/left/document/sidebar/default/md/neutral/md/md/neutral/current@md": {
@@ -1385,6 +1475,12 @@
         "property:margin-block-start": "8px",
         "property:margin-inline-end": "8px",
         "property:margin-inline-start": "0"
+      },
+      "menu-button-plate": {
+        "property:background-color": "oklch(0 0 none / 0)"
+      },
+      "menu-sub-button-plate": {
+        "property:background-color": "oklch(0 0 none / 0)"
       }
     },
     "inset/left/document/sidebar/default/md/neutral/md/md/neutral/open@md": {
@@ -1399,6 +1495,9 @@
         "property:margin-block-start": "8px",
         "property:margin-inline-end": "8px",
         "property:margin-inline-start": "0"
+      },
+      "menu-button-plate": {
+        "property:background-color": "oklch(0 0 none / 0)"
       }
     },
     "inset/left/document/sidebar/default/md/neutral/md/md/neutral/current@md": {
@@ -1551,6 +1650,12 @@
         "property:margin-block-start": "8px",
         "property:margin-inline-end": "8px",
         "property:margin-inline-start": "0"
+      },
+      "menu-button-plate": {
+        "property:background-color": "oklch(0 0 none / 0)"
+      },
+      "menu-sub-button-plate": {
+        "property:background-color": "oklch(0 0 none / 0)"
       }
     },
     "plain/left/document/sidebar/default/md/neutral/md/md/neutral/open@md": {
@@ -1565,6 +1670,9 @@
         "property:margin-block-start": "8px",
         "property:margin-inline-end": "8px",
         "property:margin-inline-start": "0"
+      },
+      "menu-button-plate": {
+        "property:background-color": "oklch(0 0 none / 0)"
       }
     },
     "plain/left/document/sidebar/default/md/neutral/md/md/neutral/current@md": {
@@ -1717,6 +1825,12 @@
         "property:margin-block-start": "8px",
         "property:margin-inline-end": "8px",
         "property:margin-inline-start": "0"
+      },
+      "menu-button-plate": {
+        "property:background-color": "oklch(0 0 none / 0)"
+      },
+      "menu-sub-button-plate": {
+        "property:background-color": "oklch(0 0 none / 0)"
       }
     },
     "sidebar/right/document/sidebar/default/md/neutral/md/md/neutral/open@md": {
@@ -1731,6 +1845,9 @@
         "property:margin-block-start": "8px",
         "property:margin-inline-end": "8px",
         "property:margin-inline-start": "0"
+      },
+      "menu-button-plate": {
+        "property:background-color": "oklch(0 0 none / 0)"
       }
     },
     "sidebar/right/document/sidebar/default/md/neutral/md/md/neutral/current@md": {
@@ -1927,6 +2044,12 @@
         "property:margin-block-start": "8px",
         "property:margin-inline-end": "8px",
         "property:margin-inline-start": "0"
+      },
+      "menu-button-plate": {
+        "property:background-color": "oklch(0 0 none / 0)"
+      },
+      "menu-sub-button-plate": {
+        "property:background-color": "oklch(0 0 none / 0)"
       }
     },
     "sidebar/left/document/sidebar/outline/md/neutral/md/md/neutral/open@md": {
@@ -1941,6 +2064,9 @@
         "property:margin-block-start": "8px",
         "property:margin-inline-end": "8px",
         "property:margin-inline-start": "0"
+      },
+      "menu-button-plate": {
+        "property:background-color": "oklch(0 0 none / 0)"
       }
     },
     "sidebar/left/document/sidebar/outline/md/neutral/md/md/neutral/current@md": {
@@ -2113,6 +2239,12 @@
         "property:margin-block-start": "8px",
         "property:margin-inline-end": "8px",
         "property:margin-inline-start": "0"
+      },
+      "menu-button-plate": {
+        "property:background-color": "oklch(0 0 none / 0)"
+      },
+      "menu-sub-button-plate": {
+        "property:background-color": "oklch(0 0 none / 0)"
       }
     },
     "sidebar/left/document/sidebar/default/md/accent/md/md/neutral/open@md": {
@@ -2127,6 +2259,9 @@
         "property:margin-block-start": "8px",
         "property:margin-inline-end": "8px",
         "property:margin-inline-start": "0"
+      },
+      "menu-button-plate": {
+        "property:background-color": "oklch(0 0 none / 0)"
       }
     },
     "sidebar/left/document/sidebar/default/md/accent/md/md/neutral/current@md": {
@@ -2310,6 +2445,12 @@
         "property:margin-block-start": "8px",
         "property:margin-inline-end": "8px",
         "property:margin-inline-start": "0"
+      },
+      "menu-button-plate": {
+        "property:background-color": "oklch(0 0 none / 0)"
+      },
+      "menu-sub-button-plate": {
+        "property:background-color": "oklch(0 0 none / 0)"
       }
     },
     "sidebar/left/document/sidebar/default/md/neutral/md/md/accent/open@md": {
@@ -2324,6 +2465,9 @@
         "property:margin-block-start": "8px",
         "property:margin-inline-end": "8px",
         "property:margin-inline-start": "0"
+      },
+      "menu-button-plate": {
+        "property:background-color": "oklch(0 0 none / 0)"
       }
     },
     "sidebar/left/document/sidebar/default/md/neutral/md/md/accent/current@md": {

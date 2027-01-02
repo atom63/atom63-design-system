@@ -5,6 +5,7 @@ import '../../styles/index.css'
 import { render } from '@testing-library/react'
 
 import { Image } from '../../media/image'
+import { Video } from '../../media/video'
 import { MediaFrame } from './media-frame'
 
 function mount(element: React.ReactElement, width = 600, height = 400) {
@@ -20,22 +21,21 @@ describe('MediaFrame', () => {
   it('has its size before the file has loaded', () => {
     const { box, unmount } = mount(
       <MediaFrame maxHeight="100cqh" ratio={0.8}>
-        <video />
+        <video muted />
       </MediaFrame>
     )
     expect([box.width, box.height]).toEqual([320, 400])
     unmount()
   })
 
-  it.each([
-    { maxHeight: 400, ratio: 1.78, width: 300 },
-    { maxHeight: 400, ratio: 0.56, width: 600 },
-    { maxHeight: 150, ratio: 4, width: 900 },
-    { maxHeight: 700, ratio: 0.25, width: 200 },
-    { maxHeight: 333, ratio: 1, width: 333 },
-  ])(
-    'keeps the ratio within the width and the largest height ($ratio in $width by $maxHeight)',
-    ({ maxHeight, ratio, width }) => {
+  it('keeps the ratio within both limits', () => {
+    for (const { maxHeight, ratio, width } of [
+      { maxHeight: 400, ratio: 1.78, width: 300 },
+      { maxHeight: 400, ratio: 0.56, width: 600 },
+      { maxHeight: 150, ratio: 4, width: 900 },
+      { maxHeight: 700, ratio: 0.25, width: 200 },
+      { maxHeight: 333, ratio: 1, width: 333 },
+    ]) {
       const { box, frame, unmount } = mount(
         <MediaFrame maxHeight={maxHeight} ratio={ratio} />,
         width
@@ -49,7 +49,28 @@ describe('MediaFrame', () => {
       expect(Math.abs(box.width / ratio - box.height)).toBeLessThan(0.5)
       expect(box.left + box.width / 2).toBeCloseTo((place?.left ?? 0) + width / 2, 0)
     }
-  )
+  })
+
+  it('keeps its ratio in a row that stretches its children', () => {
+    const { container } = render(
+      <div style={{ blockSize: 500, display: 'flex', inlineSize: 600 }}>
+        <MediaFrame maxHeight={200} ratio={2} />
+      </div>
+    )
+    const box = container.querySelector('[data-slot="media-frame"]')?.getBoundingClientRect()
+    expect([box?.width, box?.height]).toEqual([400, 200])
+  })
+
+  it('holds a Video of any ratio to the box', () => {
+    const { frame, unmount } = mount(
+      <MediaFrame maxHeight={200} ratio={2}>
+        <Video controls sources={[]} />
+      </MediaFrame>
+    )
+    const video = frame.querySelector('video')?.getBoundingClientRect()
+    expect(video?.toJSON()).toEqual(frame.getBoundingClientRect().toJSON())
+    unmount()
+  })
 
   it('does not widen a grid column that sizes to its content', () => {
     const { container } = render(

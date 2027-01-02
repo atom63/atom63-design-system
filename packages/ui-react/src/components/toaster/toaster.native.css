@@ -63,12 +63,10 @@
    hence !important; the sides are screen edges. */
 @media (max-width: 600px) {
   .a63-Toaster--inverse {
-    left: var(
-      --mobile-offset-left
-    ) !important; /* craft-allow: physical-properties — Sonner's offsets are screen edges */
-    right: var(
-      --mobile-offset-right
-    ) !important; /* craft-allow: physical-properties — Sonner's offsets are screen edges */
+    /* craft-allow: physical-properties — Sonner's offsets are screen edges */
+    left: var(--mobile-offset-left) !important;
+    /* craft-allow: physical-properties — Sonner's offsets are screen edges */
+    right: var(--mobile-offset-right) !important;
     width: auto !important;
   }
 

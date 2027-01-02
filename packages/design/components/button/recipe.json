@@ -1291,10 +1291,13 @@
       }
     },
     {
-      "description": "A ghost button draws its hover and press on the plate behind its label, so the fill can grow into place.",
+      "description": "A ghost button draws its hover on the plate behind its label, so the fill can grow into place. Pressed, it takes the press fill itself, which a toolbar or a group may set.",
       "when": {
         "variant": "ghost",
-        "state": ["hover", "pressed"]
+        "state": "hover",
+        "except": {
+          "state": "pressed"
+        }
       },
       "properties": {
         "background-color": {
@@ -1307,24 +1310,14 @@
       "part": "plate",
       "when": {
         "variant": "ghost",
-        "state": "hover"
+        "state": "hover",
+        "except": {
+          "state": "pressed"
+        }
       },
       "properties": {
         "background-color": {
           "ref": "button.state-hover-background"
-        }
-      }
-    },
-    {
-      "description": "Pressed, the plate takes the press fill.",
-      "part": "plate",
-      "when": {
-        "variant": "ghost",
-        "state": "pressed"
-      },
-      "properties": {
-        "background-color": {
-          "ref": "button.state-active-background"
         }
       }
     },

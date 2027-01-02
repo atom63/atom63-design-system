@@ -72,7 +72,7 @@
         {
           "renderer": "react",
           "file": "packages/ui-react/src/components/media-frame/media-frame.browser.test.tsx",
-          "name": "keeps the ratio within the width and the largest height"
+          "name": "keeps the ratio within both limits"
         }
       ]
     }
