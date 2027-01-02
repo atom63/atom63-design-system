@@ -114,10 +114,19 @@
 }
 
 /* Hover on a segmented cell that is not selected: the text goes to the segment hover foreground; the fill stays the segment background, with no hover plate. */
-.a63-ToggleGroup[data-variant='segmented']
-  .a63-Toggle:where(:not([data-disabled])):hover:where(:not([data-pressed])) {
-  background-color: var(--a63-segment-background, var(--a63-control-well-background));
-  color: var(--a63-segment-hover-foreground, var(--a63-text-primary));
+@media (hover: hover) {
+  .a63-ToggleGroup[data-variant='segmented']
+    .a63-Toggle:where(:not([data-disabled])):hover:where(:not([data-pressed])) {
+    background-color: var(--a63-segment-background, var(--a63-control-well-background));
+    color: var(--a63-segment-hover-foreground, var(--a63-text-primary));
+  }
+}
+@media (hover: none) {
+  .a63-ToggleGroup[data-variant='segmented']
+    .a63-Toggle:where(:not([data-disabled])):active:where(:not([data-pressed])) {
+    background-color: var(--a63-segment-background, var(--a63-control-well-background));
+    color: var(--a63-segment-hover-foreground, var(--a63-text-primary));
+  }
 }
 
 /* A selected neutral cell: the selected plate, with its gloss and shadow. */
@@ -160,9 +169,17 @@
 }
 
 /* Hover on a pill that is not selected: the control hover surface. */
-.a63-ToggleGroup[data-variant='pills']
-  .a63-Toggle:where(:not([data-disabled])):hover:where(:not([data-pressed])) {
-  background-color: var(--a63-segment-pill-hover-background, var(--a63-surface-control-hover));
+@media (hover: hover) {
+  .a63-ToggleGroup[data-variant='pills']
+    .a63-Toggle:where(:not([data-disabled])):hover:where(:not([data-pressed])) {
+    background-color: var(--a63-segment-pill-hover-background, var(--a63-surface-control-hover));
+  }
+}
+@media (hover: none) {
+  .a63-ToggleGroup[data-variant='pills']
+    .a63-Toggle:where(:not([data-disabled])):active:where(:not([data-pressed])) {
+    background-color: var(--a63-segment-pill-hover-background, var(--a63-surface-control-hover));
+  }
 }
 
 /* A selected neutral pill: the high-emphasis neutral solid, with the theme’s selected segment shadow. */
@@ -206,10 +223,19 @@
 }
 
 /* Hover on a ghost item that is not selected: the control hover surface, in primary text. */
-.a63-ToggleGroup[data-variant='ghost']
-  .a63-Toggle:where(:not([data-disabled])):hover:where(:not([data-pressed])) {
-  background-color: var(--a63-surface-control-hover);
-  color: var(--a63-text-primary);
+@media (hover: hover) {
+  .a63-ToggleGroup[data-variant='ghost']
+    .a63-Toggle:where(:not([data-disabled])):hover:where(:not([data-pressed])) {
+    background-color: var(--a63-surface-control-hover);
+    color: var(--a63-text-primary);
+  }
+}
+@media (hover: none) {
+  .a63-ToggleGroup[data-variant='ghost']
+    .a63-Toggle:where(:not([data-disabled])):active:where(:not([data-pressed])) {
+    background-color: var(--a63-surface-control-hover);
+    color: var(--a63-text-primary);
+  }
 }
 
 /* A selected neutral ghost item: the soft selection fill. */

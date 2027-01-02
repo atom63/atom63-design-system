@@ -54,6 +54,47 @@ describe('MediaTile caption', () => {
     }
   })
 
+  it('draws a plain tile with no fill around its picture and caption', () => {
+    for (const size of mediaTileContract.sizes) {
+      const { container, unmount } = render(
+        <div style={{ inlineSize: 180 }}>
+          {tile({ defaultPressed: true, size, variant: 'plain' })}
+        </div>
+      )
+      const root = container.querySelector<HTMLElement>('[data-slot="media-tile"]')
+      if (!root) throw new Error('no tile')
+      expect(getComputedStyle(root).backgroundColor).toBe('rgba(0, 0, 0, 0)')
+      expect(getComputedStyle(root).outlineStyle).toBe('none')
+      const [media] = part(container, 'media')
+      expect(getComputedStyle(media, '::after').outlineStyle, 'the edge is on the picture').toBe(
+        'solid'
+      )
+      const edge = root.getBoundingClientRect()
+      const [label] = part(container, 'label')
+      for (const box of [media, label].map(node => node.getBoundingClientRect())) {
+        expect([box.left, box.right]).toEqual([edge.left, edge.right])
+      }
+      expect(label.getBoundingClientRect().top).toBeGreaterThan(
+        media.getBoundingClientRect().bottom
+      )
+      unmount()
+    }
+  })
+
+  it('shows no fill under a picture alone beside a taller tile', () => {
+    const { container } = render(
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 180px)' }}>
+        {tile({ caption: 'hidden' })}
+        {tile({ variant: 'plain' })}
+      </div>
+    )
+    const [alone, taller] = [
+      ...container.querySelectorAll<HTMLElement>('[data-slot="media-tile"]'),
+    ].map(node => node.getBoundingClientRect())
+    expect(taller.height).toBeGreaterThan(alone.height)
+    expect(alone.height).toBe(part(container, 'media')[0].getBoundingClientRect().height)
+  })
+
   it('keeps pictures and actions level across a row with labels of different lengths', () => {
     const action = <Button aria-label="View" size="icon-xs" variant="ghost" />
     const { container } = render(

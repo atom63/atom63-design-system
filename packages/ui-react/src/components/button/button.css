@@ -406,9 +406,11 @@
 }
 
 /* Disabled buttons keep their resting look under the pointer. `:where()` keeps the specificity of a plain `:hover`, so the rules that override it still do. */
-.a63-Button:where(:not(:disabled, [data-disabled])):hover {
-  background-color: var(--button-state-hover-background);
-  border-color: var(--button-state-hover-border-color);
+@media (hover: hover) {
+  .a63-Button:where(:not(:disabled, [data-disabled])):hover {
+    background-color: var(--button-state-hover-background);
+    border-color: var(--button-state-hover-border-color);
+  }
 }
 
 .a63-Button:active,
@@ -652,22 +654,28 @@
 }
 
 /* A theme may give a ghost button an edge under the pointer, as a flat toolbar button has. */
-.a63-Button[data-variant='ghost']:where(:not(:disabled, [data-disabled])):hover {
-  --button-shadow: var(--a63-control-ghost-hover-shadow, 0 0 #0000);
+@media (hover: hover) {
+  .a63-Button[data-variant='ghost']:where(:not(:disabled, [data-disabled])):hover {
+    --button-shadow: var(--a63-control-ghost-hover-shadow, 0 0 #0000);
+  }
 }
 
 /* A ghost button draws its hover on the plate behind its label, so the fill can grow into place. Pressed, it takes the press fill itself, which a toolbar or a group may set. */
-.a63-Button[data-variant='ghost']:where(:not(:disabled, [data-disabled])):hover:where(
-    :not(:active, [data-pressed])
-  ) {
-  background-color: transparent;
+@media (hover: hover) {
+  .a63-Button[data-variant='ghost']:where(:not(:disabled, [data-disabled])):hover:where(
+      :not(:active, [data-pressed])
+    ) {
+    background-color: transparent;
+  }
 }
 
 /* The plate of a ghost button: the hover fill under the pointer. */
-.a63-Button[data-variant='ghost']:where(:not(:disabled, [data-disabled])):hover:where(
-    :not(:active, [data-pressed])
-  )::after {
-  background-color: var(--button-state-hover-background);
+@media (hover: hover) {
+  .a63-Button[data-variant='ghost']:where(:not(:disabled, [data-disabled])):hover:where(
+      :not(:active, [data-pressed])
+    )::after {
+    background-color: var(--button-state-hover-background);
+  }
 }
 
 /* Muted tone: a quiet secondary action (toolbar, row and card-header actions). The glyph and label rest in the secondary text colour and go to full contrast under the pointer, on keyboard focus, while pressed and while its menu is open. Only ghost reads the tone. */
@@ -675,7 +683,14 @@
   --button-foreground: var(--a63-text-secondary);
 }
 
-.a63-Button[data-variant='ghost'][data-tone='muted']:where(:not(:disabled, [data-disabled])):hover,
+@media (hover: hover) {
+  .a63-Button[data-variant='ghost'][data-tone='muted']:where(
+      :not(:disabled, [data-disabled])
+    ):hover {
+    --button-foreground: var(--a63-text-primary);
+  }
+}
+
 .a63-Button[data-variant='ghost'][data-tone='muted']:focus-visible,
 .a63-Button[data-variant='ghost'][data-tone='muted']:active,
 .a63-Button[data-variant='ghost'][data-tone='muted'][data-pressed],
@@ -699,7 +714,12 @@
   text-underline-offset: 4px;
 }
 
-.a63-Button[data-variant='link']:where(:not(:disabled, [data-disabled])):hover,
+@media (hover: hover) {
+  .a63-Button[data-variant='link']:where(:not(:disabled, [data-disabled])):hover {
+    text-decoration: underline;
+  }
+}
+
 .a63-Button[data-variant='link']:active,
 .a63-Button[data-variant='link'][data-pressed] {
   text-decoration: underline;

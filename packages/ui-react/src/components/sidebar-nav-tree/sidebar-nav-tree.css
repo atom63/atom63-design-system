@@ -26,17 +26,21 @@
 }
 
 /* Under the pointer a row keeps the Sidebar's text. */
-.a63-SidebarNavTree-item:hover {
-  color: var(--sidebar-fg);
+@media (hover: hover) {
+  .a63-SidebarNavTree-item:hover {
+    color: var(--sidebar-fg);
+  }
 }
 
 /* Under the pointer a row takes half the Sidebar's selected plate, on the plate behind its label. */
-.a63-SidebarNavTree-item:hover:not([data-active='true'])::after {
-  background-color: color-mix(
-    in oklab,
-    var(--sidebar-accent) var(--a63-mix-state-hover),
-    transparent
-  );
+@media (hover: hover) {
+  .a63-SidebarNavTree-item:hover:not([data-active='true'])::after {
+    background-color: color-mix(
+      in oklab,
+      var(--sidebar-accent) var(--a63-mix-state-hover),
+      transparent
+    );
+  }
 }
 
 /* The current page's row takes the full plate, hovered or not. */
@@ -107,8 +111,10 @@
   cursor: pointer;
   text-align: start;
 }
-.a63-SidebarNavTree-group-trigger:hover {
-  color: var(--sidebar-fg);
+@media (hover: hover) {
+  .a63-SidebarNavTree-group-trigger:hover {
+    color: var(--sidebar-fg);
+  }
 }
 .a63-SidebarNavTree-group-trigger[data-panel-open] .a63-SidebarNavTree-chevron {
   rotate: 180deg;
@@ -146,13 +152,15 @@
   background-color: transparent;
 }
 /* Under the pointer an accent current row takes the hover plate and keeps its accent text. */
-.a63-SidebarNavTree-item[data-active='true'][data-tone='accent']:hover {
-  background-color: color-mix(
-    in oklab,
-    var(--sidebar-accent) var(--a63-mix-state-hover),
-    transparent
-  );
-  color: var(--a63-text-accent);
+@media (hover: hover) {
+  .a63-SidebarNavTree-item[data-active='true'][data-tone='accent']:hover {
+    background-color: color-mix(
+      in oklab,
+      var(--sidebar-accent) var(--a63-mix-state-hover),
+      transparent
+    );
+    color: var(--a63-text-accent);
+  }
 }
 .a63-SidebarNavTree-item > span {
   min-width: 0;
@@ -181,9 +189,9 @@
   transition: background-color var(--a63-control-feedback-duration) var(--a63-control-feedback-ease);
 }
 /* Under the pointer the fill is the row's hover plate (@atom63/styles/utils/hover-plate); with the
-   focus inside, it is the row's own, so it arrives with the focus. */
+   keyboard focus inside, it is the row's own, so it arrives with the focus. */
 .a63-SidebarNavTree-row:hover::after,
-.a63-SidebarNavTree-row:focus-within:not(:hover) {
+.a63-SidebarNavTree-row:has(:focus-visible):not(:hover) {
   background-color: color-mix(
     in oklab,
     var(--sidebar-accent) var(--a63-mix-state-hover),
@@ -200,9 +208,12 @@
 .a63-SidebarNavTree-row-item:not([data-active='true']):hover::after {
   background-color: transparent;
 }
-.a63-SidebarNavTree-row:hover .a63-SidebarNavTree-row-item {
-  color: var(--sidebar-fg);
+@media (hover: hover) {
+  .a63-SidebarNavTree-row:hover .a63-SidebarNavTree-row-item {
+    color: var(--sidebar-fg);
+  }
 }
+/* On a touchscreen too: the recipe's current row keeps its fill under :hover, and this outweighs it. */
 .a63-SidebarNavTree-row-item[data-active='true'],
 .a63-SidebarNavTree-row-item[data-active='true']:hover {
   background-color: transparent;
@@ -218,11 +229,16 @@
   ):hover::after {
   background-color: transparent;
 }
-.a63-SidebarNavTree-row:hover .a63-SidebarNavTree-row-item[data-active='true'] {
-  color: var(--sidebar-fg);
+@media (hover: hover) {
+  .a63-SidebarNavTree-row:hover .a63-SidebarNavTree-row-item[data-active='true'] {
+    color: var(--sidebar-fg);
+  }
 }
-.a63-SidebarNavTree-row:hover .a63-SidebarNavTree-row-item[data-active='true'][data-tone='accent'] {
-  color: var(--a63-text-accent);
+@media (hover: hover) {
+  .a63-SidebarNavTree-row:hover
+    .a63-SidebarNavTree-row-item[data-active='true'][data-tone='accent'] {
+    color: var(--a63-text-accent);
+  }
 }
 
 /* Trigger-only row: the section has no page, so the whole row is one control. */

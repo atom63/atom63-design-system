@@ -118,17 +118,20 @@
     "hover": [
       {
         "part": "control",
-        "selectors": [":hover"]
+        "selectors": [":hover"],
+        "press": true
       },
       {
         "part": "capsule-button",
         "selectors": [":hover"],
-        "media": "(hover: hover)"
+        "media": "(hover: hover)",
+        "press": true
       },
       {
         "part": "thumb",
         "selectors": [":hover"],
-        "media": "(hover: hover)"
+        "media": "(hover: hover)",
+        "press": true
       }
     ],
     "paging": ["[data-paging]"],

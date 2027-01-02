@@ -74,7 +74,8 @@
         "selectors": [
           ":where(a, button, [role='button'], [role='link']):where(:not(:disabled, [aria-disabled='true'], [data-disabled])):hover",
           ":has(:where(.a63-ItemTitle:is(a, button))):hover"
-        ]
+        ],
+        "media": null
       },
       {
         "part": "description-link",

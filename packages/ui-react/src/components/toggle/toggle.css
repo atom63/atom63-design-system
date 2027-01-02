@@ -133,9 +133,17 @@
 }
 
 /* Hover while off: the hover plate of the segment contract. */
-.a63-Toggle:where(:not([data-disabled])):hover:where(:not([data-pressed])) {
-  background-color: var(--toggle-hover-background);
-  color: var(--a63-segment-hover-foreground, var(--a63-text-primary));
+@media (hover: hover) {
+  .a63-Toggle:where(:not([data-disabled])):hover:where(:not([data-pressed])) {
+    background-color: var(--toggle-hover-background);
+    color: var(--a63-segment-hover-foreground, var(--a63-text-primary));
+  }
+}
+@media (hover: none) {
+  .a63-Toggle:where(:not([data-disabled])):active:where(:not([data-pressed])) {
+    background-color: var(--toggle-hover-background);
+    color: var(--a63-segment-hover-foreground, var(--a63-text-primary));
+  }
 }
 
 /* Focus: an outline, not an extra shadow layer; a pressed toggle's theme shadow is `none` where a theme has none, which cannot join a shadow list. */

@@ -7,6 +7,8 @@
     "--a63-border-subtle": ["oklch(0.931 0 none)","oklch(0.3485 0 none)","oklch(0.8693 0.0124 259.35)","oklch(0.3647 0.0124 259.35)","oklch(0.922 0 none)","oklch(1 0 none / 0.1)","oklch(0.922 0 none)","oklch(1 0 none / 0.1)","oklch(0.5797 0 none)","oklch(0.0871 0 none)","oklch(0.7801 0.0638 256.38)","oklch(0.3526 0.0561 252.34)","oklch(0.2435 0 none / 0.09)","oklch(1 0 none / 0.08)"],
     "--a63-control-radius": ["10px","10px","8px","8px","6px","6px","10px","10px","0px","0px","0px","0px","4px","4px"],
     "--a63-font-app": ["Geist, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\"","Geist, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\"","\"Lucida Grande\", Go, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\"","\"Lucida Grande\", Go, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\"","system-ui, ui-sans-serif, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\"","system-ui, ui-sans-serif, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\"","Geist, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\"","Geist, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\"","Tahoma, Verdana, Geist, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\"","Tahoma, Verdana, Geist, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\"","\"Geist Mono\", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, \"Liberation Mono\", \"Courier New\", \"PingFang SC\", \"Microsoft YaHei\", \"Noto Sans Mono CJK SC\", \"WenQuanYi Zen Hei Mono\", monospace","\"Geist Mono\", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, \"Liberation Mono\", \"Courier New\", \"PingFang SC\", \"Microsoft YaHei\", \"Noto Sans Mono CJK SC\", \"WenQuanYi Zen Hei Mono\", monospace","\"Segoe UI Variable Text\", \"Segoe UI Variable\", \"Segoe UI\", system-ui, sans-serif, \"Segoe UI Emoji\", \"Apple Color Emoji\"","\"Segoe UI Variable Text\", \"Segoe UI Variable\", \"Segoe UI\", system-ui, sans-serif, \"Segoe UI Emoji\", \"Apple Color Emoji\""],
+    "--a63-mix-edge-faint": "20%",
+    "--a63-mix-ink-soft": "70%",
     "--a63-overlay-border-style": "solid",
     "--a63-overlay-border-width": ["1px","1px","0px","0px","0px","0px","1px","1px","0px","0px","0px","0px","0px","0px"],
     "--a63-overlay-gloss": "none",
@@ -30,6 +32,7 @@
     "--a63-type-subhead-font-size": "13px",
     "--font-family-sans": "Geist, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\"",
     "--font-weight-medium": "500",
+    "--font-weight-semibold": "600",
     "--radius-lg": ["10px","10px","10px","10px","10px","10px","10px","10px","0px","0px","0px","0px","10px","10px"],
     "--radius-pill": "9999px"
   },
@@ -97,8 +100,15 @@
         "property:color": null
       },
       "cancel": {
-        "property:background-color": null,
+        "property:background-color": "oklch(0 0 none / 0)",
         "property:color": null
+      },
+      "action": {
+        "property:background-color": "oklch(0 0 none / 0)",
+        "property:border-radius": null,
+        "property:font-size": "13px",
+        "property:font-weight": "600",
+        "property:line-height": "1.5"
       }
     },
     "inverse/neutral/none/visible": {},
@@ -143,6 +153,13 @@
     "default/neutral/status/reduced-motion": {}
   },
   "unevaluable": {
+    "action property:border-radius": "slot radius is not set",
+    "action property:color": "slot foreground is not set",
+    "cancel property:color": "slot foreground is not set",
+    "close-button property:background-color": "slot background is not set",
+    "close-button property:border-color": "slot foreground is not set",
+    "close-button property:color": "slot foreground is not set",
+    "description property:color": "slot foreground is not set",
     "toast property:backdrop-filter": "--a63-overlay-backdrop is set only in native CSS",
     "toast property:background-blend-mode": "--a63-overlay-texture-blend is set only in native CSS",
     "toast property:background-image": "a list that is neither shadows nor gradients",

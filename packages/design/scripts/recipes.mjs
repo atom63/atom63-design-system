@@ -214,8 +214,23 @@ export function recipeProblems(recipe, file) {
  * `{ part, selectors, media }`; or a list of those, one per part, for a state that shows on
  * several elements (a Dialog's popup and its backdrop both enter). From a list, a rule takes the
  * entry of its own part, else of the nearest part it sits in, else the root's.
+ *
+ * On a touchscreen a tap leaves `:hover` on what it touched. So a state that is `:hover` in every
+ * selector holds only where a pointer can hover, unless its entry names a `media` of its own;
+ * `"media": null` keeps it on a touchscreen too (a hover plate, which hides itself there).
+ * `"press": true` draws the same look under the finger there (`:active`), for a control with no
+ * pressed state of its own.
  */
 export function stateEntry(state, rulePart, binding) {
+  const entry = stateEntryOf(state, rulePart, binding)
+  if (entry.media !== undefined || !entry.selectors.every(isHover)) return entry
+  return { ...entry, media: HOVER_MEDIA }
+}
+
+const HOVER_MEDIA = '(hover: hover)'
+const isHover = selector => selector.replaceAll(':not(:hover)', '').includes(':hover')
+
+function stateEntryOf(state, rulePart, binding) {
   const entry = binding.states[state]
   if (!entry) throw new Error(`${binding.file}: no selector for state "${state}"`)
   if (!Array.isArray(entry)) return { part: 'root', ...entry }
@@ -389,12 +404,20 @@ function ruleCss(rule, recipe, binding) {
   }
   if (lines.length === 0) return ''
   const head = rule.description ? comment(rule.description) : ''
-  const css = `${selectorOf(rule, binding)} {\n${lines.join('\n')}\n}\n`
+  const selector = selectorOf(rule, binding)
+  const css = `${selector} {\n${lines.join('\n')}\n}\n`
   const container = containerSteps.find(step => step.id === rule.when.container)?.query
   const contained = container ? `@container ${container} {\n${indent(css)}}\n` : css
   const media = mediaOf(rule, binding)
   if (!media) return `${head}${contained}`
-  return `${head}@media ${media} {\n${indent(contained)}}\n`
+  const pressed = asList(rule.when.state).some(
+    state => stateEntry(state, rule.part ?? 'root', binding).press
+  )
+    ? `@media ${media.replace(HOVER_MEDIA, '(hover: none)')} {\n${indent(
+        contained.replace(selector, selector.replaceAll(':hover', ':active'))
+      )}}\n`
+    : ''
+  return `${head}@media ${media} {\n${indent(contained)}}\n${pressed}`
 }
 
 /**
@@ -405,7 +428,9 @@ function ruleCss(rule, recipe, binding) {
  */
 export function mediaOf(rule, binding) {
   const queries = new Set(
-    asList(rule.when.state).map(state => stateEntry(state, rule.part ?? 'root', binding).media)
+    asList(rule.when.state).map(
+      state => stateEntry(state, rule.part ?? 'root', binding).media ?? undefined
+    )
   )
   if (queries.size > 1)
     throw new Error(`${binding.file}: the states of one rule are drawn under different media`)

@@ -6,6 +6,7 @@ import {
   type MediaTileIndicator,
   type MediaTileSize,
   type MediaTileTone,
+  type MediaTileVariant,
   mediaTileContract,
 } from '@atom63/ui-foundation'
 import { Toggle as TogglePrimitive } from '@base-ui/react/toggle'
@@ -17,6 +18,11 @@ import { cn } from '../../lib/cn'
 export type MediaTileProps = Omit<React.ComponentProps<'div'>, 'children' | 'onChange'> & {
   /** The picture: an `<img>`, a canvas, a swatch, any visual. Give an image its own `alt`. */
   media: React.ReactNode
+  /**
+   * `default` is a tile: a muted fill around the picture and its caption. `plain` is the picture with
+   * its caption under it and nothing around them, for a page of pictures such as a gallery.
+   */
+  variant?: MediaTileVariant
   /** The tile's name, under the picture. It names the button. */
   label: React.ReactNode
   /**
@@ -80,6 +86,7 @@ export type MediaTileProps = Omit<React.ComponentProps<'div'>, 'children' | 'onC
  * caption are one toggle button (aria-pressed); actions sit beside the caption
  * outside it, so each stays its own control. The tile has a muted fill and no
  * border; the chosen one gets a single neutral edge, not an accent.
+ * `variant="plain"` drops the fill and its padding, and draws the edge on the picture.
  * `indicator="check"` adds an on-media check for multi-select grids,
  * `caption="hidden"` leaves the picture alone with its label still the name, and
  * `muted` dims a tile that was set aside without disabling it. With
@@ -101,6 +108,7 @@ export function MediaTile({
   indicator = mediaTileContract.defaultIndicator,
   checkIcon,
   tone = mediaTileContract.defaultTone,
+  variant = mediaTileContract.defaultVariant,
   muted = false,
   aspectRatio = 1,
   size = mediaTileContract.defaultSize,
@@ -147,6 +155,7 @@ export function MediaTile({
       data-muted={muted || undefined}
       data-size={size}
       data-tone={tone === 'neutral' ? undefined : tone}
+      data-variant={variant === 'default' ? undefined : variant}
       data-slot="media-tile"
       style={{ '--media-tile-aspect': String(aspectRatio), ...style } as React.CSSProperties}
       {...props}

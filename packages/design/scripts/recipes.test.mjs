@@ -438,6 +438,26 @@ test('a rule that names a container step prints inside that container query', ()
   )
 })
 
+test('a hover holds only where a pointer can hover, unless its entry says otherwise', () => {
+  const binding = {
+    file: 'x',
+    states: {
+      hover: [':hover'],
+      plate: { selectors: [':hover'], media: null },
+      fine: { selectors: [':hover'], media: '(pointer: fine)' },
+      paused: [':hover', ':focus-within'],
+      rest: [':not(:hover)'],
+    },
+  }
+  const under = state => mediaOf({ when: { state } }, binding)
+  assert.equal(under('hover'), '(hover: hover)')
+  assert.equal(under('plate'), undefined)
+  assert.equal(under('fine'), '(pointer: fine)')
+  assert.equal(under('paused'), undefined)
+  assert.equal(under('rest'), undefined)
+  assert.throws(() => under(['hover', 'paused']), /different media/)
+})
+
 /*
  * Chromium drops the hue of a colour this close to grey when it mixes in oklch, even with
  * transparent, so a tinted neutral at 50% turns pink (Aqua's Sheet footer, 2026-12-24). oklab has

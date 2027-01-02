@@ -121,6 +121,7 @@ import { MediaTileCaptionLine } from '@atom63/ui-foundation';
 import { MediaTileIndicator } from '@atom63/ui-foundation';
 import { MediaTileSize } from '@atom63/ui-foundation';
 import { MediaTileTone } from '@atom63/ui-foundation';
+import { MediaTileVariant } from '@atom63/ui-foundation';
 import { Menu } from '@base-ui/react/menu';
 import { Menubar as Menubar_2 } from '@base-ui/react/menubar';
 import { MenubarVariant } from '@atom63/ui-foundation';
@@ -2297,6 +2298,7 @@ export function MediaTile(input: MediaTileProps): React$1.ReactElement;
 // @public (undocumented)
 export type MediaTileProps = Omit<React$1.ComponentProps<'div'>, 'children' | 'onChange'> & {
     media: React$1.ReactNode;
+    variant?: MediaTileVariant;
     label: React$1.ReactNode;
     caption?: MediaTileCaption;
     description?: React$1.ReactNode;

@@ -134,11 +134,13 @@
     "hover": [
       {
         "part": "menu-button",
-        "selectors": [":hover"]
+        "selectors": [":hover"],
+        "media": "(hover: hover)"
       },
       {
         "part": "menu-sub-button",
-        "selectors": [":hover"]
+        "selectors": [":hover"],
+        "media": "(hover: hover)"
       },
       {
         "part": "group-action",

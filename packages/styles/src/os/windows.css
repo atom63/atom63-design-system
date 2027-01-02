@@ -89,10 +89,12 @@
   order: 3;
 }
 
-[data-a63-os='windows'] [data-slot='window-action-button']:hover {
-  background: var(--a63-os-caption-hover-background);
-  box-shadow: var(--a63-os-caption-hover-shadow);
-  color: var(--a63-os-caption-hover-foreground);
+@media (hover: hover) {
+  [data-a63-os='windows'] [data-slot='window-action-button']:hover {
+    background: var(--a63-os-caption-hover-background);
+    box-shadow: var(--a63-os-caption-hover-shadow);
+    color: var(--a63-os-caption-hover-foreground);
+  }
 }
 
 [data-a63-os='windows'] [data-slot='window-action-button']:active {
@@ -100,10 +102,12 @@
   box-shadow: var(--a63-os-caption-pressed-shadow);
 }
 
-[data-a63-os='windows'] [data-slot='window-action-button'][data-window-action='close']:hover {
-  background: var(--a63-os-caption-close-hover-background);
-  box-shadow: var(--a63-os-caption-close-hover-shadow);
-  color: var(--a63-os-caption-close-foreground);
+@media (hover: hover) {
+  [data-a63-os='windows'] [data-slot='window-action-button'][data-window-action='close']:hover {
+    background: var(--a63-os-caption-close-hover-background);
+    box-shadow: var(--a63-os-caption-close-hover-shadow);
+    color: var(--a63-os-caption-close-foreground);
+  }
 }
 
 [data-a63-os='windows'] [data-slot='window-action-button'][data-window-action='close']:active {
@@ -177,17 +181,27 @@
 
 [data-a63-os='windows']
   [data-slot='os-launcher'][data-launcher-variant='taskbar']
-  [data-slot='os-launcher-item']:is(:hover, :focus-visible),
+  [data-slot='os-launcher-item']:focus-visible,
 [data-a63-os='windows']
-  [data-slot='os-app-center-trigger'][data-app-center-variant='start-menu']:is(
-    :hover,
-    :focus-visible
-  ),
-[data-a63-os='windows'] [data-slot='os-launcher-task-view']:is(:hover, :focus-visible),
-[data-a63-os='windows'] [data-slot='os-launcher-widgets']:is(:hover, :focus-visible),
-[data-a63-os='windows'] [data-slot='os-launcher-quick-settings']:is(:hover, :focus-visible),
-[data-a63-os='windows'] [data-slot='os-launcher-clock']:is(:hover, :focus-visible) {
+  [data-slot='os-app-center-trigger'][data-app-center-variant='start-menu']:focus-visible,
+[data-a63-os='windows'] [data-slot='os-launcher-task-view']:focus-visible,
+[data-a63-os='windows'] [data-slot='os-launcher-widgets']:focus-visible,
+[data-a63-os='windows'] [data-slot='os-launcher-quick-settings']:focus-visible,
+[data-a63-os='windows'] [data-slot='os-launcher-clock']:focus-visible {
   background-color: var(--a63-os-launcher-item-hover-background);
+}
+@media (hover: hover) {
+  [data-a63-os='windows']
+    [data-slot='os-launcher'][data-launcher-variant='taskbar']
+    [data-slot='os-launcher-item']:hover,
+  [data-a63-os='windows']
+    [data-slot='os-app-center-trigger'][data-app-center-variant='start-menu']:hover,
+  [data-a63-os='windows'] [data-slot='os-launcher-task-view']:hover,
+  [data-a63-os='windows'] [data-slot='os-launcher-widgets']:hover,
+  [data-a63-os='windows'] [data-slot='os-launcher-quick-settings']:hover,
+  [data-a63-os='windows'] [data-slot='os-launcher-clock']:hover {
+    background-color: var(--a63-os-launcher-item-hover-background);
+  }
 }
 
 [data-a63-os='windows']
