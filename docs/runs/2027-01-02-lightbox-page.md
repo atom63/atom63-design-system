@@ -19,6 +19,9 @@ The step after the promotion work (`2027-01-02-ds-promotion.md`): the viewer was
 - The sidebar row's `::after` is the hover plate on every row but the current one: a rule on all rows takes the hover fill away.
 - A view transition hands over the closing thumbnail in the commit that unmounts `Lightbox.Content`, so Content never renders
   with it. Root keeps it and Content reads it in its cleanup. A test with only the `flip` transition misses this.
+- `docs (1/2)` failed on a page this work does not touch: axe read the phone table of contents trigger while it swapped its label.
+  `settleAnimations` in `route-check.mjs` counted elapsed time as quiet, and one long task on a busy runner passes any period. It
+  counts looks now, and DOM changes too. To reproduce such a race, throttle the page's CPU 12 times over CDP.
 
 ## Open
 
