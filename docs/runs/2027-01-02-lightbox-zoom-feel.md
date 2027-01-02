@@ -10,7 +10,7 @@ One pull request, in `use-media-zoom.ts` with its arithmetic in `zoom-physics.ts
 
 | Gesture | Before | Ramka | Now |
 | --- | --- | --- | --- |
-| Flick a zoomed photo | stops dead | runs on 123px | runs on about 110px |
+| Flick a zoomed photo | stops dead | runs on 123px | runs on 110 to 150px |
 | Drag past an edge | hard stop | stretches 24px, springs back | stretches, springs back |
 | Pinch below fit | nothing | 87%, springs back | 80%, springs back |
 | Two fingers slide 60px while pinched | 0 | 60px | 60px |
