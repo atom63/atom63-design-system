@@ -1,17 +1,8 @@
 # @atom63/styles
 
-## What this package is
-
-The executable style foundation of the Atom63 design system, a platform-agnostic system whose one
-source of truth is the design point of view (ADR 0010). Plain CSS
-custom properties — **no Tailwind dependency in the core**. Tailwind and shadcn
-are opt-in adapters, never required.
-
-This is the canonical executable style layer used by `@atom63/ui-react` and the
-Atom63 apps. See `docs/design-system/react-first-executable-design-system.md`
-for the architecture that established it (history now; ADR 0010 supersedes its purpose).
-
-Built by You Zhang through Hermes Agent
+The CSS of the Atom63 design system: tokens, six themes, and light and dark modes, as plain custom properties. It works
+without React, and Tailwind CSS and shadcn/ui are optional adapters. For components, use
+[`@atom63/ui-react`](https://www.npmjs.com/package/@atom63/ui-react).
 
 ## Quickstart
 

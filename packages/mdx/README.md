@@ -1,6 +1,25 @@
 # @atom63/mdx
 
-Single source of truth for MDX documentation and article content across atom63 apps.
+Article and documentation styles and blocks for MDX in React: prose, callouts, figures, video, code and captions.
+
+```sh
+pnpm add @atom63/mdx@beta @atom63/ui-react@beta @atom63/styles@beta react-hook-form
+```
+
+```tsx
+import { MDXContentProvider } from '@atom63/mdx'
+import Post from './post.mdx'
+
+export function Article() {
+  return (
+    <MDXContentProvider>
+      <Post />
+    </MDXContentProvider>
+  )
+}
+```
+
+[App setup](#app-setup-tailwind-v4) has the stylesheets to import.
 
 ## Public contract
 

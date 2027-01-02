@@ -1,7 +1,7 @@
 {
   "name": "@atom63/agent",
   "version": "0.3.0-beta.4",
-  "description": "The Atom63 headless agent runtime: a chat state machine over a pluggable streaming transport, with React hooks to own it and drive chat chrome",
+  "description": "A headless chat and agent runtime with React hooks. Bring your own transport and UI",
   "license": "MIT",
   "repository": {
     "type": "git",

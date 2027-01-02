@@ -1,33 +1,13 @@
 # @atom63/cli
 
-Query the Atom63 design system from the command line or an MCP host: components, their contracts
-(including their behavior contracts), tokens with their values, story
-examples, docs pages and the rules for building UI with the system. The plan and its decisions
-are in [`docs/design-system/agent-interface-plan.md`](../../docs/design-system/agent-interface-plan.md).
+Look up Atom63 components, tokens, examples and docs from the command line, or let a coding agent do it over MCP. The
+answers ship in the package, so it needs no network.
 
-Released on the `beta` tag with the other packages, starting at `0.1.0-beta.0`. Status by step:
-
-1. **Agent index and query core.** `generated/agent-index.json` holds every answer, so queries
-   need no repo, network or build. `src/core.mjs` exposes `search`, `component`, `example`,
-   `token`, `docsPage` and `rules`. Each returns `{ type, data }` or throws an `AtomError` with a
-   stable `code`.
-2. **The `atom63` command.** See below.
-3. **`atom63 mcp`**, an MCP server over stdio. See below.
-4. **`atom63 agents`**, the AGENTS.md section generated from `src/rules.mjs` (itself generated from
-   `packages/design/rules/agent-rules.json` in this repository). It covers how to query the system
-   and the rules with their reasons, and sits between `atom63:agents` markers so it can be kept in
-   sync. Paste it into a consuming project's AGENTS.md. This repo's own
-   `AGENTS.md` embeds it, and `pnpm check:agents-md` fails when it is stale.
-5. **Templates.** The index holds every page and block in `@atom63/templates`, with its source
-   files and the components and blocks it uses (derived from its imports). `atom63 template`
-   lists or shows them (a shown template carries its blocks' files too, since templates are
-   copy-only and ship in no package), `atom63 copy` writes one and the blocks it uses into a
-   project, and
-   `atom63 build <idea>` returns a kit: the closest pages and blocks, the components they use,
-   the foundation and the rules. `search` finds templates too.
-6. **Public API.** The index lists the exports of every published JavaScript entry point, each
-   mapped to a docs page. `atom63 api <name>` answers an export or a whole entry point, and
-   `search` finds them by name. The index build fails on an entry point with no docs page.
+```bash
+pnpm add -D @atom63/cli@beta
+pnpm exec atom63 build billing settings page
+pnpm exec atom63 component dialog
+```
 
 ## Usage
 
@@ -155,3 +135,31 @@ component by another word, add it to `synonyms` in `src/synonyms.mjs` and to the
 When it should find a token, docs page, story example or template that no component name leads to
 (`gradient`, `price cents`, `bottom sheet`), add a `topics` entry there instead; its entries
 rank first, in order, with a note that says what to use, and the topic golden list pins them.
+
+## What is in the package
+
+Released on the `beta` tag with the other packages, starting at `0.1.0-beta.0`. Status by step:
+
+1. **Agent index and query core.** `generated/agent-index.json` holds every answer, so queries
+   need no repo, network or build. `src/core.mjs` exposes `search`, `component`, `example`,
+   `token`, `docsPage` and `rules`. Each returns `{ type, data }` or throws an `AtomError` with a
+   stable `code`.
+2. **The `atom63` command.** See above.
+3. **`atom63 mcp`**, an MCP server over stdio. See above.
+4. **`atom63 agents`**, the AGENTS.md section generated from `src/rules.mjs` (itself generated from
+   `packages/design/rules/agent-rules.json` in this repository). It covers how to query the system
+   and the rules with their reasons, and sits between `atom63:agents` markers so it can be kept in
+   sync. Paste it into a consuming project's AGENTS.md. This repo's own
+   `AGENTS.md` embeds it, and `pnpm check:agents-md` fails when it is stale.
+5. **Templates.** The index holds every page and block in `@atom63/templates`, with its source
+   files and the components and blocks it uses (derived from its imports). `atom63 template`
+   lists or shows them (a shown template carries its blocks' files too, since templates are
+   copy-only and ship in no package), `atom63 copy` writes one and the blocks it uses into a
+   project, and
+   `atom63 build <idea>` returns a kit: the closest pages and blocks, the components they use,
+   the foundation and the rules. `search` finds templates too.
+6. **Public API.** The index lists the exports of every published JavaScript entry point, each
+   mapped to a docs page. `atom63 api <name>` answers an export or a whole entry point, and
+   `search` finds them by name. The index build fails on an entry point with no docs page.
+
+The plan and its decisions are in [`docs/design-system/agent-interface-plan.md`](https://github.com/atom63/atom63-design-system/blob/main/docs/design-system/agent-interface-plan.md).

@@ -1,78 +1,71 @@
-# Atom63 Design System
+# Atom63
 
 [![npm](https://img.shields.io/npm/v/@atom63/ui-react/beta?label=%40atom63%2Fui-react)](https://www.npmjs.com/package/@atom63/ui-react)
 [![CI](https://github.com/atom63/atom63-design-system/actions/workflows/ci.yml/badge.svg)](https://github.com/atom63/atom63-design-system/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](./LICENSE)
 
-One token architecture for React. Atom63 defines its design tokens once, as
-[DTCG](https://www.designtokens.org/tr/2025.10/format/) sources, and generates the CSS that its
-React components and your app read.
+**One React app. Any look. Mac or Windows habits.**
 
-**Documentation:** [system.atom63.io](https://system.atom63.io)
+Atom63 is a React design system where the look and the habits are two separate settings. It is in beta, MIT licensed,
+and it runs [OS63](https://os.atom63.io), a desktop in the browser.
 
-> Atom63 is built for ATOM63's own products. It is published on npm under the `beta` tag (npm's
-> `latest` tag points at the same versions), and its APIs change when those products need them.
+[Docs](https://system.atom63.io/docs) · [Components](https://system.atom63.io/components) · [Themes](https://system.atom63.io/themes) · [OS63](https://os.atom63.io)
 
-## Packages
-
-| Package                                          | Platform | What it provides                                                    |
-| ------------------------------------------------ | -------- | ------------------------------------------------------------------- |
-| [`@atom63/ui-react`](./packages/ui-react)        | Web      | React components, layout, media, theme controls, messages, widgets  |
-| [`@atom63/styles`](./packages/styles)            | Web      | CSS tokens, themes, contracts, and utilities                        |
-| [`@atom63/ui-foundation`](./packages/ui-foundation) | Any   | Platform-neutral TypeScript contracts and environment types         |
-| [`@atom63/mdx`](./packages/mdx)                  | Web      | MDX prose components and blocks                                     |
-| [`@atom63/agent`](./packages/agent)              | Web      | Headless agent (chat) runtime and React hooks                       |
-
-## Quick start: React
+## Quick start
 
 ```bash
 pnpm add @atom63/styles@beta @atom63/ui-react@beta react-hook-form
 ```
 
-`@atom63/ui-react` needs React 19, React DOM 19 and `react-hook-form` 7 as peer dependencies;
-`react-hook-form` is required even if the app has no forms, so `Form` and your own `useForm` share
-one copy. `@atom63/mdx` takes `@atom63/ui-react` as a peer dependency too, so install it
-beside it. Import the stylesheet once, wrap the app in `Atom63Theme`, and
-use components from the package root:
-
 ```tsx
 import '@atom63/ui-react/styles.css'
-import { Atom63Theme, Button, Card, CardContent, CardHeader, CardTitle } from '@atom63/ui-react'
+import { Button, UIProvider } from '@atom63/ui-react'
 
 export function App() {
   return (
-    <Atom63Theme mode="light" theme="modern">
-      <Card>
-        <CardHeader>
-          <CardTitle>Hello, Atom63</CardTitle>
-        </CardHeader>
-        <CardContent>
-          <Button type="button">Get started</Button>
-        </CardContent>
-      </Card>
-    </Atom63Theme>
+    <UIProvider theme="aqua" os="windows">
+      <Button type="button">Save</Button>
+    </UIProvider>
   )
 }
 ```
 
-Modes are `light` and `dark`; bundled themes are `modern`, `aqua`, `macos`, `retro`, `terminal`, and `windows`.
+It needs React 19 and React DOM 19. `react-hook-form` is a peer dependency, so your forms and `Form` share one copy.
+To start from a whole project, run `pnpm dlx @atom63/create@beta my-app`.
 
-## Examples
+## Two settings
 
+| Setting | Changes | Comes with |
+| --- | --- | --- |
+| `theme` | Colour, material, corners, type | `modern`, `aqua`, `macos`, `windows`, `retro`, `terminal` |
+| `os` | Window buttons, menus, shortcuts, selection, the order of dialog buttons | `macos`, `windows` |
 
-## Contributing
+Any theme goes with either system, and your components stay the same. Aqua can have its window buttons on the right, and
+Terminal can have a Mac menu bar. [Desktop](https://system.atom63.io/docs/desktop) lists what each system changes.
 
-Bug reports, accessibility reports, and proposals are welcome. Read
-[CONTRIBUTING.md](./CONTRIBUTING.md) to set up the repository, and report security issues as
-described in [SECURITY.md](./SECURITY.md). Everyone taking part follows the
-[Code of Conduct](./CODE_OF_CONDUCT.md).
+Mode, brand colour, density, radius, font and type size are settings of their own.
+[Try them](https://system.atom63.io/themes).
 
-## Acknowledgements
+## What is in it
 
-Atom63 builds on [Base UI](https://base-ui.com) for accessible primitives and
-[Tailwind CSS](https://tailwindcss.com) for utilities, and its component APIs follow conventions
-popularized by [shadcn/ui](https://ui.shadcn.com).
+- Everyday parts: forms, tables, menus, dialogs, date pickers, charts.
+- Desktop parts: windows, title bars, menu bars, file selection.
+- Chat and agent parts: messages, steps, approvals, a composer, and a headless runtime in
+  [`@atom63/agent`](./packages/agent).
+- Article parts for MDX, in [`@atom63/mdx`](./packages/mdx).
+- A command line tool and MCP server, [`@atom63/cli`](./packages/cli), so a coding agent can look up a component before
+  it writes one.
 
-## License
+## Before you use it
 
-[MIT](./LICENSE). Created by You Zhang.
+Atom63 is a beta. Names and defaults still change between releases, and the
+[changelog](https://system.atom63.io/docs/changelog) says what did. Habits cover macOS and Windows only. There is no
+Linux, iOS or Android set.
+
+## More
+
+[Contributing](./CONTRIBUTING.md) · [Security](./SECURITY.md) · [Code of Conduct](./CODE_OF_CONDUCT.md) ·
+[License](./LICENSE) (MIT, [brand marks](./TRADEMARKS.md) excluded)
+
+Built on [Base UI](https://base-ui.com) and [Tailwind CSS](https://tailwindcss.com). API conventions follow
+[shadcn/ui](https://ui.shadcn.com).

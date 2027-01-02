@@ -1,7 +1,7 @@
 {
   "name": "@atom63/styles",
   "version": "0.1.0-beta.64",
-  "description": "CSS tokens, themes, contracts, and utilities for the Atom63 design system",
+  "description": "The CSS of the Atom63 design system: tokens and six themes, usable with or without React and Tailwind CSS",
   "license": "MIT",
   "repository": {
     "type": "git",
