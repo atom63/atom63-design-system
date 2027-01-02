@@ -10,6 +10,7 @@ import { Combobox as ComboboxPrimitive } from '@base-ui/react/combobox'
 import type * as React from 'react'
 
 import { cn } from '../../lib/cn'
+import { ChevronsUpDownIcon, CloseIcon } from '../../lib/icons'
 import { menuToneAttribute } from '../../lib/menu-tone'
 import { useUILabels } from '../../labels'
 import { Badge } from '../badge/badge'
@@ -32,34 +33,6 @@ import { ScrollArea } from '../scroll-area/scroll-area'
  */
 
 export const Combobox: typeof ComboboxPrimitive.Root = ComboboxPrimitive.Root
-
-function ChevronsUpDownIcon() {
-  return (
-    <svg aria-hidden fill="none" height="16" viewBox="0 0 16 16" width="16">
-      <path
-        d="M5 6.5 8 3.5 11 6.5M5 9.5l3 3 3-3"
-        stroke="currentColor"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        strokeWidth="1.5"
-      />
-    </svg>
-  )
-}
-
-function CloseIcon() {
-  return (
-    <svg aria-hidden fill="none" height="16" viewBox="0 0 16 16" width="16">
-      <path
-        d="m4 4 8 8M12 4l-8 8"
-        stroke="currentColor"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        strokeWidth="1.5"
-      />
-    </svg>
-  )
-}
 
 function CheckIcon() {
   return (

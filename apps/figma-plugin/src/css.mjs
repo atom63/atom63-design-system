@@ -243,11 +243,6 @@ function evalMathFn(node, env) {
   }
 }
 
-/** A single number, length, percentage, duration or angle. */
-export function evalNumber(nodes, env) {
-  return evalSum(nodes, env)
-}
-
 // ---------------------------------------------------------------- color functions
 
 const channel = (nodes, env, percentScale = 1) => {
