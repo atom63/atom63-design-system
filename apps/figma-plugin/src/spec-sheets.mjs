@@ -193,6 +193,3 @@ export function buildSpecSheet(name) {
     sections,
   }
 }
-
-/** The row name a comment maps back from: `<component> · spec/<section>/<key>`. */
-export const rowName = (component, section, key) => `${component} · spec/${section}/${key}`

@@ -5,6 +5,7 @@ import type { MenuTone } from '@atom63/ui-foundation'
 import * as React from 'react'
 
 import { cn } from '../../lib/cn'
+import { MenuCheckIcon, MenuChevronRightIcon } from '../../lib/icons'
 import { type ShortcutTextProps, useShortcutText } from '../../lib/shortcut-text'
 import { MenuToneContext, menuToneAttribute } from '../../lib/menu-tone'
 import { usePortalContainer } from '../portal-container'
@@ -39,34 +40,6 @@ export function ContextMenu(props: ContextMenuPrimitive.Root.Props): React.React
     <ContextMenuTriggerElementContext.Provider value={triggerRef}>
       <ContextMenuPrimitive.Root data-slot="context-menu" {...props} />
     </ContextMenuTriggerElementContext.Provider>
-  )
-}
-
-function CheckIcon() {
-  return (
-    <svg aria-hidden fill="none" height="14" viewBox="0 0 16 16" width="14">
-      <path
-        d="m3.5 8.5 3 3 6-7"
-        stroke="currentColor"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        strokeWidth="1.75"
-      />
-    </svg>
-  )
-}
-
-function ChevronRightIcon() {
-  return (
-    <svg aria-hidden fill="none" height="14" viewBox="0 0 16 16" width="14">
-      <path
-        d="m6 4 4 4-4 4"
-        stroke="currentColor"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        strokeWidth="1.5"
-      />
-    </svg>
   )
 }
 
@@ -220,7 +193,7 @@ export function ContextMenuSubTrigger({
     >
       {children}
       <span className="a63-Menu-sub-icon" aria-hidden>
-        {icon ?? <ChevronRightIcon />}
+        {icon ?? <MenuChevronRightIcon />}
       </span>
     </ContextMenuPrimitive.SubmenuTrigger>
   )
@@ -284,7 +257,7 @@ export function ContextMenuCheckboxItem({
     >
       <span className="a63-Menu-item-indicator" data-slot="context-menu-item-indicator">
         <ContextMenuPrimitive.CheckboxItemIndicator>
-          {indicatorIcon ?? <CheckIcon />}
+          {indicatorIcon ?? <MenuCheckIcon />}
         </ContextMenuPrimitive.CheckboxItemIndicator>
       </span>
       {children}
@@ -311,7 +284,7 @@ export function ContextMenuRadioItem({
     >
       <span className="a63-Menu-item-indicator" data-slot="context-menu-item-indicator">
         <ContextMenuPrimitive.RadioItemIndicator>
-          {indicatorIcon ?? <CheckIcon />}
+          {indicatorIcon ?? <MenuCheckIcon />}
         </ContextMenuPrimitive.RadioItemIndicator>
       </span>
       {children}

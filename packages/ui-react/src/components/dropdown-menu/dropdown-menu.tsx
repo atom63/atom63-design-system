@@ -9,6 +9,7 @@ import {
 import * as React from 'react'
 
 import { cn } from '../../lib/cn'
+import { MenuCheckIcon, MenuChevronRightIcon } from '../../lib/icons'
 import { type ShortcutTextProps, useShortcutText } from '../../lib/shortcut-text'
 import { MenuToneContext, menuToneAttribute } from '../../lib/menu-tone'
 import { useOpenChangeOnce } from '../../lib/open-change-once'
@@ -56,34 +57,6 @@ export function DropdownMenuSub(
   props: DropdownMenuPrimitive.SubmenuRoot.Props
 ): React.ReactElement {
   return <DropdownMenuPrimitive.SubmenuRoot data-slot="dropdown-menu-sub" {...props} />
-}
-
-function CheckIcon() {
-  return (
-    <svg aria-hidden fill="none" height="14" viewBox="0 0 16 16" width="14">
-      <path
-        d="m3.5 8.5 3 3 6-7"
-        stroke="currentColor"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        strokeWidth="1.75"
-      />
-    </svg>
-  )
-}
-
-function ChevronRightIcon() {
-  return (
-    <svg aria-hidden fill="none" height="14" viewBox="0 0 16 16" width="14">
-      <path
-        d="m6 4 4 4-4 4"
-        stroke="currentColor"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        strokeWidth="1.5"
-      />
-    </svg>
-  )
 }
 
 export function DropdownMenuPortal(props: DropdownMenuPrimitive.Portal.Props): React.ReactElement {
@@ -202,7 +175,7 @@ export function DropdownMenuCheckboxItem({
     >
       <span className="a63-Menu-item-indicator" data-slot="dropdown-menu-item-indicator">
         <DropdownMenuPrimitive.CheckboxItemIndicator>
-          {indicatorIcon ?? <CheckIcon />}
+          {indicatorIcon ?? <MenuCheckIcon />}
         </DropdownMenuPrimitive.CheckboxItemIndicator>
       </span>
       {children}
@@ -229,7 +202,7 @@ export function DropdownMenuRadioItem({
     >
       <span className="a63-Menu-item-indicator" data-slot="dropdown-menu-item-indicator">
         <DropdownMenuPrimitive.RadioItemIndicator>
-          {indicatorIcon ?? <CheckIcon />}
+          {indicatorIcon ?? <MenuCheckIcon />}
         </DropdownMenuPrimitive.RadioItemIndicator>
       </span>
       {children}
@@ -317,7 +290,7 @@ export function DropdownMenuSubTrigger({
     >
       {children}
       <span className="a63-Menu-sub-icon" aria-hidden>
-        {icon ?? <ChevronRightIcon />}
+        {icon ?? <MenuChevronRightIcon />}
       </span>
     </DropdownMenuPrimitive.SubmenuTrigger>
   )
