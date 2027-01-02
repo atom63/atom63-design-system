@@ -104,10 +104,11 @@ export async function openSet(page: Page, set: string, mode: string) {
   await page.locator('[data-covers]').first().waitFor()
   await fitWindow(page)
   // A dialog or a full screen in its frame opens a moment after the row around it.
+  // "Full screen" loads a frame for every row in every theme, which takes a busy runner about a minute.
   await expect
     .poll(() => page.evaluate(FIND_MISSING), {
       message: 'components a row names but does not draw',
-      timeout: 60_000,
+      timeout: 150_000,
     })
     .toEqual([])
 }
