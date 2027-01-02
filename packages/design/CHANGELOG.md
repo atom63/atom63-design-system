@@ -1,5 +1,11 @@
 # @atom63/design
 
+## 0.1.0-beta.30
+
+### Minor Changes
+
+- [#1168](https://github.com/atom63/atom63-design-system/pull/1168) [`a2880fa`](https://github.com/atom63/atom63-design-system/commit/a2880fad65fd4df657707486e0a983e0d3082e89) Thanks [@atom63](https://github.com/atom63)! - `Badge variant="overlay"`: a badge over a photo or video, such as a duration on a cover. It is dark with white text in light and dark mode, where the default badge turns light on a dark page. `glass` follows the mode, and its description no longer offers it for pictures.
+
 ## 0.1.0-beta.29
 
 ### Minor Changes
