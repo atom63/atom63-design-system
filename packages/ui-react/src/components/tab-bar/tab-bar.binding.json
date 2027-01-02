@@ -14,8 +14,18 @@
     "tone": "data-tone"
   },
   "states": {
-    "hover": { "part": "item", "selectors": [":hover"] },
-    "focus-visible": { "part": "item", "selectors": [":focus-visible"] },
-    "current": { "part": "item", "selectors": ["[aria-current='page']"] }
+    "hover": {
+      "part": "item",
+      "selectors": [":hover"],
+      "press": true
+    },
+    "focus-visible": {
+      "part": "item",
+      "selectors": [":focus-visible"]
+    },
+    "current": {
+      "part": "item",
+      "selectors": ["[aria-current='page']"]
+    }
   }
 }

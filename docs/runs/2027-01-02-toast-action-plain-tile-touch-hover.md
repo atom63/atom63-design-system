@@ -42,3 +42,7 @@ those of a tile with its caption hidden.
 - The hand-written stylesheets got the same query, the Windows caption and taskbar buttons included.
 - `packages/styles/scripts/lib/hover-media.test.mjs` reads every published stylesheet and fails on a hover outside the query.
   `touch-hover.browser.test.tsx` taps eight components on an emulated touchscreen.
+- Six controls with no pressed look of their own (`Calendar`, `Carousel`, `MediaLightbox`, `TabBar`, `Toggle`, `ToggleGroup`) had the hover
+  as their only answer to a finger. `"press": true` in the binding draws it under `:active` on a touchscreen.
+- Gotcha: a reset that clears a fill under `:hover` must stay outside the query when the rule it clears is outside it. A reviewer found
+  the current row of `SidebarNavTree` with a second plate after a tap, in macOS and Windows.

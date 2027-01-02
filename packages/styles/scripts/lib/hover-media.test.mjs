@@ -15,7 +15,8 @@ const read = file => readFileSync(path.join(root, file), 'utf8')
 
 /** The parts whose ::after is the hover plate, which hides itself on a touchscreen. */
 const plateFile = 'packages/styles/src/utils/hover-plate.css'
-const plates = new Set(read(plateFile).match(/\.(?:a63-[\w-]+|hover-plate)/g))
+const hidden = read(plateFile).split('@media (hover: none)')[1]
+const plates = new Set(hidden.match(/\.(?:a63-[\w-]+|hover-plate)/g))
 
 /** Kept on a touchscreen on purpose: a tap is how a finger runs or pauses the line of text. */
 const onTouch = ['.a63-TextTicker', '.a63-Marquee']

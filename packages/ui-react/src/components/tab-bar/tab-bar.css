@@ -136,6 +136,11 @@
     color: var(--a63-text-primary);
   }
 }
+@media (hover: none) {
+  .a63-TabBar .a63-TabBar-item:active {
+    color: var(--a63-text-primary);
+  }
+}
 
 /* Focus: a focus-ring outline inset into the destination, on the control radius. */
 .a63-TabBar .a63-TabBar-item:focus-visible {

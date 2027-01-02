@@ -213,13 +213,10 @@
     color: var(--sidebar-fg);
   }
 }
-.a63-SidebarNavTree-row-item[data-active='true'] {
+/* On a touchscreen too: the recipe's current row keeps its fill under :hover, and this outweighs it. */
+.a63-SidebarNavTree-row-item[data-active='true'],
+.a63-SidebarNavTree-row-item[data-active='true']:hover {
   background-color: transparent;
-}
-@media (hover: hover) {
-  .a63-SidebarNavTree-row-item[data-active='true']:hover {
-    background-color: transparent;
-  }
 }
 /* A neutral active section paints the plate on the whole row (link + toggle). */
 .a63-SidebarNavTree-row:has(

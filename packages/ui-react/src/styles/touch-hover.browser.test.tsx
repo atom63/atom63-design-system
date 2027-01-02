@@ -86,4 +86,61 @@ describe.runIf(server.browser === 'chromium')('hover after a tap', () => {
       }
     }
   )
+
+  it('shows the press of a control that has no pressed look of its own', async () => {
+    const { container } = render(
+      <UIProvider mode="light" theme="modern">
+        <style>{'* { transition: none !important }'}</style>
+        <Calendar mode="single" />
+      </UIProvider>
+    )
+    const next = container.querySelectorAll('button')[1]
+    const fill = () => getComputedStyle(next).backgroundColor
+    const rest = fill()
+    const { x, y, width, height } = next.getBoundingClientRect()
+    const frame = window.frameElement?.getBoundingClientRect()
+    const at = {
+      x: x + width / 2 + (frame?.x ?? 0),
+      y: y + height / 2 + (frame?.y ?? 0),
+      button: 'left' as const,
+      clickCount: 1,
+    }
+    await cdp().send('Emulation.setTouchEmulationEnabled', { enabled: true })
+    try {
+      await cdp().send('Input.dispatchMouseEvent', { ...at, type: 'mousePressed' })
+      expect(next.matches(':active')).toBe(true)
+      expect(fill()).not.toBe(rest)
+      await cdp().send('Input.dispatchMouseEvent', { ...at, type: 'mouseReleased' })
+      expect(fill()).toBe(rest)
+    } finally {
+      await cdp().send('Emulation.setTouchEmulationEnabled', { enabled: false })
+    }
+  })
+
+  it('leaves a current row with a toggle its one plate', async () => {
+    const { container } = render(
+      <UIProvider mode="light" theme="macos">
+        <style>{'* { transition: none !important }'}</style>
+        <div className="a63-SidebarNavTree-row">
+          <a
+            className="a63-Sidebar-menu-button a63-SidebarNavTree-item a63-SidebarNavTree-row-item"
+            data-active="true"
+            href="#a"
+          >
+            Guides
+          </a>
+        </div>
+      </UIProvider>
+    )
+    const link = container.querySelector('a')
+    if (!link) throw new Error('no link')
+    const rest = getComputedStyle(link).backgroundColor
+    await cdp().send('Emulation.setTouchEmulationEnabled', { enabled: true })
+    try {
+      await userEvent.hover(link)
+      expect(getComputedStyle(link).backgroundColor).toBe(rest)
+    } finally {
+      await cdp().send('Emulation.setTouchEmulationEnabled', { enabled: false })
+    }
+  })
 })

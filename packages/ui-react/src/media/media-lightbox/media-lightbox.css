@@ -358,6 +358,11 @@
     background-color: var(--a63-lightbox-on-media-surface-hover);
   }
 }
+@media (hover: none) {
+  .a63-media-lightbox-on-media:active {
+    background-color: var(--a63-lightbox-on-media-surface-hover);
+  }
+}
 
 /* An icon Button the caller puts in the toolbar is 2.75rem, as the built-in controls beside it. */
 [data-slot='media-lightbox-toolbar'] .a63-Button:is([data-size^='icon']) {
@@ -484,6 +489,11 @@
     background-color: var(--a63-lightbox-on-media-surface-hover);
   }
 }
+@media (hover: none) {
+  .a63-MediaLightbox-capsule-button:active {
+    background-color: var(--a63-lightbox-on-media-surface-hover);
+  }
+}
 
 /* Disabled, a capsule button dims to 30%. */
 .a63-MediaLightbox-capsule-button:disabled {
@@ -607,6 +617,11 @@
 /* Under the pointer, another thumbnail rises to 80%. */
 @media (hover: hover) {
   .a63-MediaLightbox-thumb:hover {
+    opacity: 0.8;
+  }
+}
+@media (hover: none) {
+  .a63-MediaLightbox-thumb:active {
     opacity: 0.8;
   }
 }
