@@ -22,6 +22,10 @@
 .a63-Accordion-header {
   display: flex;
   margin: 0;
+  /* The trigger's plate and hit area reach past it. Layout containment makes them ink, which a
+     scrolling container does not count, so it never scrolls sideways for them. It is on the heading
+     because Firefox still counts them when the trigger, which positions them, is the one contained. */
+  contain: layout;
 }
 
 .a63-Accordion-trigger {
@@ -36,9 +40,6 @@
   text-align: start;
   cursor: pointer;
   outline: none;
-  /* The plate and the hit area reach past the trigger. Layout containment makes them ink, which a
-     scrolling container does not count, so it never scrolls sideways for them. */
-  contain: layout;
   transition:
     background-color var(--a63-trigger-feedback-duration) var(--a63-trigger-feedback-ease),
     box-shadow var(--a63-trigger-feedback-duration) var(--a63-trigger-feedback-ease),

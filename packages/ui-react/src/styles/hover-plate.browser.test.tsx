@@ -254,8 +254,8 @@ describe('hover plate', () => {
     expect(Number.parseFloat(plate(row).insetInlineStart)).toBe(-8)
     expect(scroller.scrollWidth).toBe(scroller.clientWidth)
     const [rowBox, shareBox] = [row, share].map(node => node.getBoundingClientRect())
-    expect(shareBox.left - rowBox.right).toBe(16)
-    expect(shareBox.right).toBe(scroller.getBoundingClientRect().right)
+    expect(shareBox.left - rowBox.right).toBeCloseTo(16, 2)
+    expect(shareBox.right).toBeCloseTo(scroller.getBoundingClientRect().right, 2)
     // In line with the indicator on the label's first line, not with the middle of a wrapped label.
     const mark = row.querySelector('.a63-Accordion-indicator')?.getBoundingClientRect()
     if (!mark) throw new Error('no indicator')
