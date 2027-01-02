@@ -81,6 +81,20 @@ describe('MediaTile caption', () => {
     }
   })
 
+  it('shows no fill under a picture alone beside a taller tile', () => {
+    const { container } = render(
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 180px)' }}>
+        {tile({ caption: 'hidden' })}
+        {tile({ variant: 'plain' })}
+      </div>
+    )
+    const [alone, taller] = [
+      ...container.querySelectorAll<HTMLElement>('[data-slot="media-tile"]'),
+    ].map(node => node.getBoundingClientRect())
+    expect(taller.height).toBeGreaterThan(alone.height)
+    expect(alone.height).toBe(part(container, 'media')[0].getBoundingClientRect().height)
+  })
+
   it('keeps pictures and actions level across a row with labels of different lengths', () => {
     const action = <Button aria-label="View" size="icon-xs" variant="ghost" />
     const { container } = render(
