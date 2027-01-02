@@ -883,7 +883,8 @@ export const Inverse: Story = {
   play: async () => {
     const pill = await findInverseToast()
     const style = getComputedStyle(pill)
-    if (style.borderTopLeftRadius !== '9999px') {
+    // Half a one-line toast, so a taller one keeps the same corner.
+    if (Number.parseFloat(style.borderTopLeftRadius) * 2 < pill.getBoundingClientRect().height) {
       throw new Error(`Expected a pill, got ${style.borderTopLeftRadius}`)
     }
     const icon = pill.querySelector<HTMLElement>('[data-icon]')
@@ -926,8 +927,9 @@ export const InverseAction: Story = {
     const pill = await findInverseToast()
     const action = pill.querySelector<HTMLElement>('[data-button]')
     if (!action) throw new Error('Expected an action')
-    if (getComputedStyle(action).backgroundColor !== 'rgba(0, 0, 0, 0)') {
-      throw new Error('Expected an action with no fill')
+    const { backgroundColor } = getComputedStyle(action)
+    if (['rgba(0, 0, 0, 0)', getComputedStyle(pill).backgroundColor].includes(backgroundColor)) {
+      throw new Error('Expected an action with a fill of its own')
     }
   },
 }
