@@ -218,7 +218,10 @@
         "use": "button"
       }
     ],
-    "guidance": ["Keep it to a word or two."],
+    "guidance": [
+      "Keep it to a word or two.",
+      "Over a picture, such as a duration on a cover, use `variant=\"overlay\"`: the other variants follow the mode and turn light on a dark page."
+    ],
     "related": ["avatar", "kbd", "alert"]
   },
   "breadcrumb": {

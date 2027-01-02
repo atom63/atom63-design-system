@@ -55,6 +55,30 @@ export const Variants: Story = {
   ),
 }
 
+/* Over a picture: `overlay` is the same in light and dark, where `default` turns light on a dark page. */
+export const OverPicture: Story = {
+  render: () => (
+    <div
+      style={{
+        alignItems: 'end',
+        background:
+          'linear-gradient(120deg, var(--a63-category-amber), var(--a63-category-neutral-subtle) 50%, var(--a63-category-blue))',
+        blockSize: 120,
+        borderRadius: 'var(--radius-md)',
+        display: 'flex',
+        gap: 8,
+        padding: 8,
+      }}
+    >
+      {badgeContract.sizes.map(size => (
+        <Badge key={size} size={size} variant="overlay">
+          0:14
+        </Badge>
+      ))}
+    </div>
+  ),
+}
+
 /* The full Tailwind palette, backed by foundation --color-* tokens (works without
    Tailwind). These back category/tag colors (e.g. the card's resource tags). */
 export const Palette: Story = {

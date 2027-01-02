@@ -46,7 +46,8 @@ export type MediaTileProps = Omit<React.ComponentProps<'div'>, 'children' | 'onC
   actions?: React.ReactNode
   /**
    * Content over the picture's top-end corner, outside the button: a duration,
-   * a badge or a small on-media action. Draw it with the `--a63-on-media-*` tokens.
+   * a badge or a small on-media action. Use `<Badge variant="overlay">`, which is
+   * dark in both modes, or draw it with the `--a63-on-media-*` tokens.
    */
   corner?: React.ReactNode
   /**

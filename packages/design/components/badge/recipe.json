@@ -212,6 +212,20 @@
       }
     },
     {
+      "description": "overlay: over a picture, dark with white text in both modes.",
+      "when": {
+        "variant": "overlay"
+      },
+      "slots": {
+        "bg": {
+          "var": "--a63-on-media-surface"
+        },
+        "fg": {
+          "var": "--a63-on-media-foreground"
+        }
+      }
+    },
+    {
       "description": "muted: the muted surface and secondary text.",
       "when": {
         "variant": "muted"
