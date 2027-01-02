@@ -597,9 +597,24 @@ function measureReview() {
   }
 }
 
+/* The page is active and has stopped. Until then a press at the centre lands on the track
+   behind it, and a busy browser can take longer than any fixed wait to get there. */
+async function settlePage(index: number): Promise<void> {
+  const deadline = performance.now() + 10_000
+  for (;;) {
+    const slide = document.querySelector(
+      `[data-slot="media-lightbox-slide"][data-active][data-index="${index}"]`
+    )
+    if (slide && Math.abs(slide.getBoundingClientRect().left) < 1) return
+    if (performance.now() > deadline) throw new Error(`Page ${index} did not come to rest`)
+    await new Promise<void>(resolve => setTimeout(resolve, 50))
+  }
+}
+
 async function checkReview(): Promise<void> {
   await settleOpen()
-  for (const page of PORTRAITS) {
+  for (const [index, page] of PORTRAITS.entries()) {
+    await settlePage(index)
     const { controls, dock, picture } = measureReview()
     if (picture.height < 1) throw new Error(`${page.title} has no box`)
     if (picture.top < controls.bottom || picture.bottom > dock.top + 1) {

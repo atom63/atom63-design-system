@@ -13,6 +13,8 @@ and phone width.
   icon beside a label, so the two match. A window toolbar keeps 18px: its glyphs are sized for the capsule, not the button.
 - atom63.io (atom63-vite, a pull request of its own): the header has one pill and two quiet icons, its shortcut is plain text
   instead of a key cap in a pill, and the home page's own cards take the widget radius of the theme.
+- Released on YZ's card tap 「发 beta，atom63.io 上线」: #1140, then #1147 (`ui-react` beta.81, `styles` beta.63, `design` beta.27).
+  atom63.io takes it in atom63-vite #771.
 
 ## What broke, and gotchas
 
@@ -26,6 +28,10 @@ and phone width.
   at 1x. Icons from a blocked network leave an empty slot that reads as a wrong indent.
 - A theme's icon sizes reach the window toolbar too. The unit checks stay green when they shrink there; only the recorded
   baselines show it, so read them before merging.
+- Two checks failed once in the release's full CI and passed on one rerun, both because a busy runner was slower than a fixed
+  wait. The lightbox review story pressed a page that was still sliding in (WebKit); it now waits for the page to stop. The
+  theme review's "Full screen" set loads a frame per row and theme, about a minute of work against a limit of 60 seconds; the
+  limit is 150 now.
 
 ## Open
 
