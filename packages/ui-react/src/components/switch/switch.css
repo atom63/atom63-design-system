@@ -164,17 +164,19 @@
 }
 
 /* Hover while off: the track and its edge lean toward the text colour by the ink-lean weight. */
-.a63-Switch:where(:not([data-disabled])):hover:where(:not([data-checked])) {
-  border-color: color-mix(
-    in oklab,
-    var(--switch-border),
-    var(--a63-text-primary) var(--a63-mix-ink-lean)
-  );
-  background-color: color-mix(
-    in oklab,
-    var(--switch-track),
-    var(--a63-text-primary) var(--a63-mix-ink-lean)
-  );
+@media (hover: hover) {
+  .a63-Switch:where(:not([data-disabled])):hover:where(:not([data-checked])) {
+    border-color: color-mix(
+      in oklab,
+      var(--switch-border),
+      var(--a63-text-primary) var(--a63-mix-ink-lean)
+    );
+    background-color: color-mix(
+      in oklab,
+      var(--switch-track),
+      var(--a63-text-primary) var(--a63-mix-ink-lean)
+    );
+  }
 }
 
 /* Pressed: the thumb gives, 12% wider. */

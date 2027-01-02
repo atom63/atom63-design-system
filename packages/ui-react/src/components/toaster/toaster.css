@@ -437,8 +437,10 @@
 
 /* The close button of a default toast takes the control hover fill under a
    pointer. Sonner's sheet is unlayered, hence !important. */
-.a63-Toaster [data-sonner-toast]:not(.a63-Toast--inverse) [data-close-button]:hover {
-  background: var(--a63-surface-control-hover) !important;
+@media (hover: hover) {
+  .a63-Toaster [data-sonner-toast]:not(.a63-Toast--inverse) [data-close-button]:hover {
+    background: var(--a63-surface-control-hover) !important;
+  }
 }
 
 /* An inverse toast's buttons answer with the pill's text mixed into its fill. A tap leaves :hover

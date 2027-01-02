@@ -148,15 +148,17 @@
 }
 
 /* Under the pointer a quiet member takes the segment hover foreground and keeps its gloss. */
-.a63-ButtonGroup
-  > :is([data-slot='button'], [data-button]):is(
-    [data-variant='ghost'],
-    [data-variant='link'],
-    [data-variant='secondary'],
-    [data-variant='outline']
-  ):hover:not(:disabled):not([data-disabled]) {
-  color: var(--a63-segment-hover-foreground, var(--a63-text-primary));
-  background-image: var(--button-gloss);
+@media (hover: hover) {
+  .a63-ButtonGroup
+    > :is([data-slot='button'], [data-button]):is(
+      [data-variant='ghost'],
+      [data-variant='link'],
+      [data-variant='secondary'],
+      [data-variant='outline']
+    ):hover:not(:disabled):not([data-disabled]) {
+    color: var(--a63-segment-hover-foreground, var(--a63-text-primary));
+    background-image: var(--button-gloss);
+  }
 }
 
 /* A momentary press of a quiet member shows the selected cell: its fill and its foreground. */

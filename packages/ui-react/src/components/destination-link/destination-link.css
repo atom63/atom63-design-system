@@ -33,8 +33,10 @@
 }
 
 /* Hover: the accent text. */
-.a63-DestinationLink:hover {
-  color: var(--a63-text-accent);
+@media (hover: hover) {
+  .a63-DestinationLink:hover {
+    color: var(--a63-text-accent);
+  }
 }
 
 /* tone="muted": rests with the text around it, in secondary text. */
@@ -43,8 +45,10 @@
 }
 
 /* Muted on hover: full contrast, like a muted ghost Button, rather than a jump to the accent. */
-.a63-DestinationLink[data-tone='muted']:hover {
-  color: var(--a63-text-primary);
+@media (hover: hover) {
+  .a63-DestinationLink[data-tone='muted']:hover {
+    color: var(--a63-text-primary);
+  }
 }
 
 /* Focus: the control focus ring as an outline, 2px off the text. */

@@ -260,8 +260,10 @@
 }
 
 /* A nav button under the pointer: the control hover surface. */
-.a63-Calendar .a63-Calendar-nav-button:where(:not(:disabled)):hover {
-  background-color: var(--a63-surface-control-hover);
+@media (hover: hover) {
+  .a63-Calendar .a63-Calendar-nav-button:where(:not(:disabled)):hover {
+    background-color: var(--a63-surface-control-hover);
+  }
 }
 
 /* A nav button with keyboard focus: the control focus ring. */
@@ -336,8 +338,10 @@
 }
 
 /* A date under the pointer, unless selected: the control hover surface. */
-.a63-Calendar .a63-Calendar-day:where(:not([data-selected])) .a63-Calendar-day-button:hover {
-  background-color: var(--a63-surface-control-hover);
+@media (hover: hover) {
+  .a63-Calendar .a63-Calendar-day:where(:not([data-selected])) .a63-Calendar-day-button:hover {
+    background-color: var(--a63-surface-control-hover);
+  }
 }
 
 /* A date with keyboard focus: a half-strength focus ring. */

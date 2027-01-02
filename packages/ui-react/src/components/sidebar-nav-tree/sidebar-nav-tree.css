@@ -111,8 +111,10 @@
   cursor: pointer;
   text-align: start;
 }
-.a63-SidebarNavTree-group-trigger:hover {
-  color: var(--sidebar-fg);
+@media (hover: hover) {
+  .a63-SidebarNavTree-group-trigger:hover {
+    color: var(--sidebar-fg);
+  }
 }
 .a63-SidebarNavTree-group-trigger[data-panel-open] .a63-SidebarNavTree-chevron {
   rotate: 180deg;
@@ -150,13 +152,15 @@
   background-color: transparent;
 }
 /* Under the pointer an accent current row takes the hover plate and keeps its accent text. */
-.a63-SidebarNavTree-item[data-active='true'][data-tone='accent']:hover {
-  background-color: color-mix(
-    in oklab,
-    var(--sidebar-accent) var(--a63-mix-state-hover),
-    transparent
-  );
-  color: var(--a63-text-accent);
+@media (hover: hover) {
+  .a63-SidebarNavTree-item[data-active='true'][data-tone='accent']:hover {
+    background-color: color-mix(
+      in oklab,
+      var(--sidebar-accent) var(--a63-mix-state-hover),
+      transparent
+    );
+    color: var(--a63-text-accent);
+  }
 }
 .a63-SidebarNavTree-item > span {
   min-width: 0;
@@ -204,12 +208,18 @@
 .a63-SidebarNavTree-row-item:not([data-active='true']):hover::after {
   background-color: transparent;
 }
-.a63-SidebarNavTree-row:hover .a63-SidebarNavTree-row-item {
-  color: var(--sidebar-fg);
+@media (hover: hover) {
+  .a63-SidebarNavTree-row:hover .a63-SidebarNavTree-row-item {
+    color: var(--sidebar-fg);
+  }
 }
-.a63-SidebarNavTree-row-item[data-active='true'],
-.a63-SidebarNavTree-row-item[data-active='true']:hover {
+.a63-SidebarNavTree-row-item[data-active='true'] {
   background-color: transparent;
+}
+@media (hover: hover) {
+  .a63-SidebarNavTree-row-item[data-active='true']:hover {
+    background-color: transparent;
+  }
 }
 /* A neutral active section paints the plate on the whole row (link + toggle). */
 .a63-SidebarNavTree-row:has(
@@ -222,11 +232,16 @@
   ):hover::after {
   background-color: transparent;
 }
-.a63-SidebarNavTree-row:hover .a63-SidebarNavTree-row-item[data-active='true'] {
-  color: var(--sidebar-fg);
+@media (hover: hover) {
+  .a63-SidebarNavTree-row:hover .a63-SidebarNavTree-row-item[data-active='true'] {
+    color: var(--sidebar-fg);
+  }
 }
-.a63-SidebarNavTree-row:hover .a63-SidebarNavTree-row-item[data-active='true'][data-tone='accent'] {
-  color: var(--a63-text-accent);
+@media (hover: hover) {
+  .a63-SidebarNavTree-row:hover
+    .a63-SidebarNavTree-row-item[data-active='true'][data-tone='accent'] {
+    color: var(--a63-text-accent);
+  }
 }
 
 /* Trigger-only row: the section has no page, so the whole row is one control. */

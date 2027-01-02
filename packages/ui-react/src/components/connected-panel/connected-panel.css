@@ -232,11 +232,21 @@
 
 .a63-ConnectedPanel[data-variant='button-group']:not([data-open])
   > .a63-ButtonGroup
-  > [data-button]:is(:hover, :active, [data-popup-open]):not(:disabled):not([data-disabled]) {
+  > [data-button]:is(:active, [data-popup-open]):not(:disabled):not([data-disabled]) {
   background-color: var(--button-state-hover-background);
   background-image: none;
   box-shadow: none;
   color: var(--a63-text-primary);
+}
+@media (hover: hover) {
+  .a63-ConnectedPanel[data-variant='button-group']:not([data-open])
+    > .a63-ButtonGroup
+    > [data-button]:hover:not(:disabled):not([data-disabled]) {
+    background-color: var(--button-state-hover-background);
+    background-image: none;
+    box-shadow: none;
+    color: var(--a63-text-primary);
+  }
 }
 
 .a63-ConnectedPanel[data-variant='button-group'] > .a63-ButtonGroup > [data-button] {
@@ -346,17 +356,19 @@
   color: var(--a63-text-secondary);
 }
 
-.a63-ConnectedPanel[data-variant='button-group'][data-open]
-  > .a63-ButtonGroup
-  > [data-button]:hover:not(:disabled):not([data-disabled]) {
-  background-color: color-mix(
-    in oklab,
-    var(--a63-surface-control-hover) var(--a63-mix-state-hover),
-    transparent
-  );
-  background-image: none;
-  box-shadow: none;
-  color: var(--a63-text-primary);
+@media (hover: hover) {
+  .a63-ConnectedPanel[data-variant='button-group'][data-open]
+    > .a63-ButtonGroup
+    > [data-button]:hover:not(:disabled):not([data-disabled]) {
+    background-color: color-mix(
+      in oklab,
+      var(--a63-surface-control-hover) var(--a63-mix-state-hover),
+      transparent
+    );
+    background-image: none;
+    box-shadow: none;
+    color: var(--a63-text-primary);
+  }
 }
 
 .a63-ConnectedPanel[data-variant='button-group'][data-open] > .a63-ButtonGroup > [data-popup-open] {

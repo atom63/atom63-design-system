@@ -143,24 +143,28 @@
 }
 
 /* Under a pointer, the border strengthens toward the primary text by the ink-lean weight. */
-.a63-Textarea:not([data-unstyled]):hover {
-  --textarea-hover-border: color-mix(
-    in oklab,
-    var(--textarea-border),
-    var(--a63-text-primary) var(--a63-mix-ink-lean)
-  );
-  border-block-start-color: var(--textarea-hover-border);
-  border-inline-end-color: var(--textarea-hover-border);
-  border-block-end-color: var(--textarea-hover-border);
-  border-inline-start-color: var(--textarea-hover-border);
+@media (hover: hover) {
+  .a63-Textarea:not([data-unstyled]):hover {
+    --textarea-hover-border: color-mix(
+      in oklab,
+      var(--textarea-border),
+      var(--a63-text-primary) var(--a63-mix-ink-lean)
+    );
+    border-block-start-color: var(--textarea-hover-border);
+    border-inline-end-color: var(--textarea-hover-border);
+    border-block-end-color: var(--textarea-hover-border);
+    border-inline-start-color: var(--textarea-hover-border);
+  }
 }
 
 /* Filled, under a pointer: the control border shows (with focus, the focus border). */
-.a63-Textarea:not([data-unstyled])[data-variant='filled']:hover:where(:not(:focus-within)) {
-  border-block-start-color: var(--a63-border-control);
-  border-inline-end-color: var(--a63-border-control);
-  border-block-end-color: var(--a63-border-control);
-  border-inline-start-color: var(--a63-border-control);
+@media (hover: hover) {
+  .a63-Textarea:not([data-unstyled])[data-variant='filled']:hover:where(:not(:focus-within)) {
+    border-block-start-color: var(--a63-border-control);
+    border-inline-end-color: var(--a63-border-control);
+    border-block-end-color: var(--a63-border-control);
+    border-inline-start-color: var(--a63-border-control);
+  }
 }
 
 /* With focus, the border takes the focus border and the box draws the focus ring as an outline. A theme can draw focus as a line at the foot instead (--a63-field-focus-line-width). */
@@ -186,11 +190,13 @@
 }
 
 /* Plain keeps its separator under a pointer (with focus, the rule below). */
-.a63-Textarea:not([data-unstyled])[data-variant='plain']:hover:where(:not(:focus-within)) {
-  border-block-start-color: transparent;
-  border-inline-end-color: transparent;
-  border-block-end-color: var(--a63-border-subtle);
-  border-inline-start-color: transparent;
+@media (hover: hover) {
+  .a63-Textarea:not([data-unstyled])[data-variant='plain']:hover:where(:not(:focus-within)) {
+    border-block-start-color: transparent;
+    border-inline-end-color: transparent;
+    border-block-end-color: var(--a63-border-subtle);
+    border-inline-start-color: transparent;
+  }
 }
 
 /* Plain, with focus: the separator stays, and the ring is inset, so a menu or popover does not clip it. */

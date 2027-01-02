@@ -30,8 +30,15 @@ those of a tile with its caption hidden.
 
 ## Open
 
-- Of the 36 `ui-react` bindings that draw a hover, 17 still do not limit it to `(hover: hover)`, so their hover colour still
-  stays after a tap. Worth one pass over all of them.
 - `Item` still hovers at half its selected fill, as faint on white as `hover-plate` was. It is half on purpose, so that a hovered row
   differs from a selected one.
 - It reaches the apps with the next beta, which needs YZ's yes.
+
+## Follow-up: no hover colour stays after a tap
+
+- The recipe generator now puts every state that is `:hover` under `(hover: hover)`, so a recipe no longer has to ask for it. A binding
+  keeps its hover on a touchscreen with `"media": null`: the plates of `Accordion` and `Item`, which hide themselves there, and
+  `TextTicker`, which a finger runs by tapping.
+- The hand-written stylesheets got the same query, the Windows caption and taskbar buttons included.
+- `packages/styles/scripts/lib/hover-media.test.mjs` reads every published stylesheet and fails on a hover outside the query.
+  `touch-hover.browser.test.tsx` taps eight components on an emulated touchscreen.

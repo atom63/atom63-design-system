@@ -353,8 +353,10 @@
 }
 
 /* Hovered, a built-in control takes the strong on-media surface. */
-.a63-media-lightbox-on-media:hover {
-  background-color: var(--a63-lightbox-on-media-surface-hover);
+@media (hover: hover) {
+  .a63-media-lightbox-on-media:hover {
+    background-color: var(--a63-lightbox-on-media-surface-hover);
+  }
 }
 
 /* An icon Button the caller puts in the toolbar is 2.75rem, as the built-in controls beside it. */
