@@ -1,7 +1,7 @@
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset=".github/readme/looks-dark.webp" />
-  <img src=".github/readme/looks-light.webp" alt="One billing window cut into six strips, each in another look: macOS, Aqua, Modern, Retro, Terminal and Windows" width="100%" />
-</picture>
+[<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset=".github/readme/homepage-still.webp" />
+  <img src=".github/readme/homepage.webp" alt="The Atom63 homepage: a red knob turns, and the whole page changes from Modern to Aqua, macOS, Retro, Terminal and Windows" width="100%" />
+</picture>](https://system.atom63.io)
 
 # Atom63
 
@@ -35,7 +35,7 @@ export function App() {
 }
 ```
 
-It needs React 19 and React DOM 19. `react-hook-form` is a peer dependency, so your forms and `Form` share one copy.
+It needs React 19.2 and React DOM 19.2. `react-hook-form` is a peer dependency, so your forms and `Form` share one copy.
 To start from a whole project, run `pnpm dlx @atom63/create@beta my-app`.
 
 ## Two settings
@@ -45,7 +45,19 @@ To start from a whole project, run `pnpm dlx @atom63/create@beta my-app`.
 | `theme` | Colour, material, corners, type | `modern`, `aqua`, `macos`, `windows`, `retro`, `terminal` |
 | `os` | Window buttons, menus, shortcuts, selection, the order of dialog buttons | `macos`, `windows` |
 
-<img src=".github/readme/habits.gif" alt="An Aqua window changes from Mac to Windows habits: its buttons move from left to right, its menus move from the top of the screen into the window, and Command S becomes Control S" width="100%" />
+The same window in every theme, with Mac habits in the first row and Windows habits in the second:
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset=".github/readme/looks-dark.webp" />
+  <img src=".github/readme/looks-light.webp" alt="Six Print windows: Modern, Aqua and macOS with Mac habits, then Retro, Terminal and Windows with Windows habits" width="100%" />
+</picture>
+
+One theme, with the habits changed from Mac to Windows:
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset=".github/readme/habits-still.webp" />
+  <img src=".github/readme/habits.webp" alt="An Aqua window changes from Mac to Windows habits: its buttons move from left to right, its menus move from the top of the screen into the window, and Command S becomes Control S" width="100%" />
+</picture>
 
 Any theme goes with either system, and your components stay the same. Aqua can have its window buttons on the right, and
 Terminal can have a Mac menu bar. [Desktop](https://system.atom63.io/docs/desktop) lists what each system changes.
@@ -80,7 +92,7 @@ one:
 
 ## Built with it: OS63
 
-[<img src=".github/readme/os63.webp" alt="OS63, a desktop in the browser, with its file manager and settings open over a wallpaper" width="100%" />](https://os.atom63.io)
+[<img src="apps/docs/public/landing/os63.webp" alt="OS63, a desktop in the browser, with its file manager and settings open over a wallpaper" width="100%" />](https://os.atom63.io)
 
 [OS63](https://os.atom63.io) is a desktop in the browser. Its windows, menus, settings and controls come from Atom63, so
 it is where the system is tested hardest. The code is in [atom63/os63](https://github.com/atom63/os63).
