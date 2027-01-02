@@ -38,6 +38,11 @@
       "role": "A link row (a sidebar menu button).",
       "presence": "always"
     },
+    "item-plate": {
+      "role": "The row's hover fill, behind its content.",
+      "presence": "state",
+      "states": ["hover"]
+    },
     "toggle": {
       "role": "The expand control of a section with a link, or the whole row of one without.",
       "presence": "optional"
@@ -171,6 +176,18 @@
     "row-feedback": {
       "description": "Rows ease their fill on hover and as they become current; a section's chevron turns as it opens or closes.",
       "states": ["hover", "current", "expanded", "collapsed"],
+      "duration": {
+        "ref": "a63.motion.control.feedback.duration"
+      },
+      "easing": {
+        "ref": "a63.control.feedback.ease"
+      },
+      "direction": "none",
+      "reducedMotion": "static"
+    },
+    "hover-plate": {
+      "description": "The plate fades in and grows to its full size under the pointer, and goes back the same way; the content stays still. Under reduced motion it only fades.",
+      "states": ["hover"],
       "duration": {
         "ref": "a63.motion.control.feedback.duration"
       },

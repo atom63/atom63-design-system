@@ -1,0 +1,14 @@
+{
+  "$comment": "How the web renderer draws MediaFrame's recipe (packages/design/components/media-frame/recipe.json): the box as the root and the edge as its ::after. `pnpm generate:design` reads it to write media-frame.css.",
+  "recipe": "packages/design/components/media-frame/recipe.json",
+  "native": "media-frame.native.css",
+  "output": "media-frame.css",
+  "root": ".a63-MediaFrame",
+  "slotPrefix": "--media-frame-",
+  "parts": {
+    "root": "",
+    "edge": "::after"
+  },
+  "axes": {},
+  "states": {}
+}

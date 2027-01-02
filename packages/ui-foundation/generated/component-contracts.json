@@ -13,6 +13,7 @@
         "accordion-item",
         "accordion-trigger",
         "accordion-indicator",
+        "accordion-actions",
         "accordion-content",
         "accordion-content-inner"
       ],
@@ -2032,8 +2033,11 @@
       "source": "packages/design/components/empty/component.json",
       "exportName": "emptyContract",
       "maturity": "stable",
-      "description": "Empty is a composed low-emphasis state surface. EmptyMedia carries its only variant axis; EmptyErrorDetail adds a disclosure action inside that surface.",
-      "axes": [{ "name": "mediaVariants", "values": ["default", "icon"], "default": "default" }],
+      "description": "Empty is a composed low-emphasis state surface. variant (default/plain, data-variant) draws its dashed frame or none; EmptyMedia carries its own variant axis; EmptyErrorDetail adds a disclosure action inside that surface.",
+      "axes": [
+        { "name": "variants", "values": ["default", "plain"], "default": "default" },
+        { "name": "mediaVariants", "values": ["default", "icon"], "default": "default" }
+      ],
       "slots": [
         "empty",
         "empty-header",
@@ -2051,11 +2055,20 @@
       "tokenSlots": [],
       "visualArchetypes": ["surface", "action"],
       "intent": {
-        "description": "What an empty state is, independent of any platform: how its media is drawn and its tone.",
-        "axes": { "media": ["default", "icon"], "tone": ["neutral", "error"] },
+        "description": "What an empty state is, independent of any platform: its frame, how its media is drawn and its tone.",
+        "axes": {
+          "frame": ["dashed", "none"],
+          "media": ["default", "icon"],
+          "tone": ["neutral", "error"]
+        },
         "platforms": {
           "web": {
             "props": {
+              "variant": {
+                "list": "variants",
+                "map": { "default": { "frame": "dashed" }, "plain": { "frame": "none" } },
+                "extensions": {}
+              },
               "mediaVariant": {
                 "list": "mediaVariants",
                 "map": { "default": { "media": "default" }, "icon": { "media": "icon" } },
@@ -3059,6 +3072,17 @@
       "states": [],
       "tokenSlots": [],
       "visualArchetypes": []
+    },
+    "media-frame": {
+      "source": "packages/design/components/media-frame/component.json",
+      "exportName": "mediaFrameContract",
+      "maturity": "preview",
+      "description": "One media box: the ratio and the largest height are values of the picture at hand, not axes, so they are props of each renderer.",
+      "axes": [],
+      "slots": ["media-frame"],
+      "states": ["rest"],
+      "tokenSlots": [],
+      "visualArchetypes": ["surface"]
     },
     "media-lightbox": {
       "source": "packages/design/components/media-lightbox/component.json",

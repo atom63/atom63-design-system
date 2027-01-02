@@ -1,9 +1,11 @@
 import { accordionContract, themes } from '@atom63/ui-foundation'
 import {
   Accordion,
+  AccordionActions,
   AccordionContent,
   AccordionItem,
   AccordionTrigger,
+  Button,
   UIProvider,
 } from '@atom63/ui-react'
 import '@atom63/ui-react/styles.css'
@@ -61,6 +63,32 @@ export const PlusMinus: Story = {
       <AccordionItem value="b">
         <AccordionTrigger icon="plus-minus">Returns</AccordionTrigger>
         <AccordionContent>Free returns within 30 days.</AccordionContent>
+      </AccordionItem>
+    </Accordion>
+  ),
+}
+
+/** A row that opens and has an action of its own: the button is beside the trigger, not in it. */
+export const WithActions: Story = {
+  render: () => (
+    <Accordion collapsible defaultValue="brand" type="single">
+      <AccordionItem value="brand">
+        <AccordionTrigger>Brand film</AccordionTrigger>
+        <AccordionActions>
+          <Button size="sm" type="button" variant="outline">
+            Share
+          </Button>
+        </AccordionActions>
+        <AccordionContent>Cut 4, 1:20, with the new end card.</AccordionContent>
+      </AccordionItem>
+      <AccordionItem value="launch">
+        <AccordionTrigger>Launch teaser for the spring collection, vertical</AccordionTrigger>
+        <AccordionActions>
+          <Button size="sm" type="button" variant="outline">
+            Share
+          </Button>
+        </AccordionActions>
+        <AccordionContent>Cut 1, 0:15.</AccordionContent>
       </AccordionItem>
     </Accordion>
   ),

@@ -18,6 +18,10 @@
 @layer a63.themes {
   /* source: packages/design/tokens/themes/terminal/theme.resolver.json#/sets/01-data-a63-theme-terminal */
   [data-a63-theme='terminal'] {
+    /* Still: the system this theme is drawn after does not grow its hover. */
+    --a63-control-hover-plate-scale: 1;
+    --a63-control-hover-plate-scale-row: 1;
+    --a63-control-hover-plate-inset: 0px;
     --a63-control-radius: var(--radius-sm);
     /* Monospace label, the CRT terminal signature. Its glow is set per mode: only dark blooms. */
     --a63-control-font-face: var(--font-family-mono);

@@ -349,6 +349,9 @@
     --a63-control-font-weight-scale: 1;
     --a63-control-ghost-hover-shadow: initial;
     --a63-control-gloss: none;
+    --a63-control-hover-plate-inset: 4px;
+    --a63-control-hover-plate-scale: 0.9;
+    --a63-control-hover-plate-scale-row: 0.97;
     --a63-control-min-width: initial;
     --a63-control-outline-background: var(--a63-if-light, var(--a63-surface-panel))
       var(

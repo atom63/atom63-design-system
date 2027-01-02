@@ -131,7 +131,7 @@ export const accordionContract: {
     };
     defaultIconVariant: "chevron";
     iconVariants: readonly ["chevron", "plus-minus"];
-    slots: readonly ["accordion", "accordion-item", "accordion-trigger", "accordion-indicator", "accordion-content", "accordion-content-inner"];
+    slots: readonly ["accordion", "accordion-item", "accordion-trigger", "accordion-indicator", "accordion-actions", "accordion-content", "accordion-content-inner"];
     states: readonly ["closed", "hover", "open", "focus-visible", "disabled"];
     visualArchetypes: readonly ["surface", "trigger"];
 };
@@ -1695,6 +1695,8 @@ export type DropdownMenuItemVariant = (typeof dropdownMenuItemVariants)[number];
 
 // @public (undocumented)
 export const emptyContract: {
+    defaultVariant: "default";
+    variants: readonly ["default", "plain"];
     defaultMediaVariant: "default";
     mediaVariants: readonly ["default", "icon"];
     slots: readonly ["empty", "empty-header", "empty-icon", "empty-title", "empty-description", "empty-content", "empty-error-detail", "empty-error-toggle", "empty-error-box", "empty-error-text", "empty-error-copy"];
@@ -1706,6 +1708,11 @@ export const emptyContract: {
 //
 // @public (undocumented)
 export type EmptyMediaVariant = (typeof emptyMediaVariants)[number];
+
+// Warning: (ae-forgotten-export) The symbol "emptyVariants" needs to be exported by the entry point index.d.ts
+//
+// @public (undocumented)
+export type EmptyVariant = (typeof emptyVariants)[number];
 
 // @public (undocumented)
 export const feedbackStateContract: {
@@ -2286,6 +2293,13 @@ export const mdxTimelineContract: {
 export const mdxVideoContract: {
     slots: readonly ["mdx-video-stage"];
     visualArchetypes: readonly [];
+};
+
+// @public (undocumented)
+export const mediaFrameContract: {
+    slots: readonly ["media-frame"];
+    states: readonly ["rest"];
+    visualArchetypes: readonly ["surface"];
 };
 
 // @public (undocumented)
@@ -3644,7 +3658,7 @@ export const themeLevers: readonly [{
 }, {
     readonly id: "motion";
     readonly name: "Motion";
-    readonly description: "An animation a theme gives a control, such as the pulse of a dialog’s main button.";
+    readonly description: "An animation a theme gives a control, such as the pulse of a dialog’s main button, or how much its hover fill grows.";
 }, {
     readonly id: "paint";
     readonly name: "Paint";
@@ -3721,8 +3735,8 @@ export const themeRegistry: readonly [{
         readonly tokens: 3;
     }, {
         readonly lever: "motion";
-        readonly note: "The main button of a dialog pulses three times when it opens, then rests.";
-        readonly tokens: 1;
+        readonly note: "The main button of a dialog pulses three times when it opens, then rests. Hover fills in place: nothing grows under the pointer.";
+        readonly tokens: 3;
     }];
 }, {
     readonly id: "macos";
@@ -3763,6 +3777,10 @@ export const themeRegistry: readonly [{
         readonly lever: "focus";
         readonly note: "A soft 4px halo in the accent at about half strength, solid under prefers-contrast: more; a highlighted menu row is its fill alone.";
         readonly tokens: 4;
+    }, {
+        readonly lever: "motion";
+        readonly note: "Hover fills in place: nothing grows under the pointer.";
+        readonly tokens: 2;
     }];
 }, {
     readonly id: "retro";
@@ -3803,6 +3821,10 @@ export const themeRegistry: readonly [{
         readonly lever: "size";
         readonly note: "On a phone the tools of a window sit on 32px plates in the title bar, with the bar in view around each.";
         readonly tokens: 1;
+    }, {
+        readonly lever: "motion";
+        readonly note: "Hover fills in place: nothing grows under the pointer.";
+        readonly tokens: 2;
     }];
 }, {
     readonly id: "terminal";
@@ -3843,6 +3865,10 @@ export const themeRegistry: readonly [{
         readonly lever: "size";
         readonly note: "On a phone the tools of a window sit on 32px plates in the title bar, with the bar in view around each.";
         readonly tokens: 1;
+    }, {
+        readonly lever: "motion";
+        readonly note: "Hover fills in place: nothing grows under the pointer.";
+        readonly tokens: 2;
     }];
 }, {
     readonly id: "windows";
@@ -3883,6 +3909,10 @@ export const themeRegistry: readonly [{
         readonly lever: "size";
         readonly note: "A switch has a small knob that grows a little when held, and a progress bar is a 3px line.";
         readonly tokens: 9;
+    }, {
+        readonly lever: "motion";
+        readonly note: "Hover fills in place: nothing grows under the pointer.";
+        readonly tokens: 2;
     }];
 }];
 
@@ -4125,7 +4155,7 @@ export const visualArchetypes: {
         readonly id: "surface";
         readonly label: "Static content surfaces";
         readonly description: "In-flow containers and content surfaces that do not inherently manipulate state.";
-        readonly components: readonly ["Card", "Frame", "Alert", "ConnectedPanel", "DialogContent", "DrawerContent", "Empty", "Table", "List", "Toaster", "ChatMessage", "ChatSteps", "Amount", "AppView", "Message", "Chart", "Stat", "Prose", "PageTitle", "ChatConversation", "ChatApproval", "ChatSources", "ChatAttachment"];
+        readonly components: readonly ["Card", "Frame", "Alert", "ConnectedPanel", "DialogContent", "DrawerContent", "Empty", "Table", "List", "Toaster", "ChatMessage", "ChatSteps", "Amount", "AppView", "Message", "Chart", "Stat", "Prose", "PageTitle", "ChatConversation", "ChatApproval", "ChatSources", "ChatAttachment", "MediaFrame"];
         readonly contracts: readonly ["surface"];
     };
 };

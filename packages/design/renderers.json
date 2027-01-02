@@ -7,37 +7,77 @@
       "role": "product",
       "required": true,
       "cells": {
+        "accordion": {
+          "file": "packages/styles/src/recipe-cells/accordion.browser.test.ts",
+          "name": "Accordion golden cells match Chromium"
+        },
+        "agent-region": {
+          "file": "packages/styles/src/recipe-cells/agent-region.browser.test.ts",
+          "name": "AgentRegion golden cells match Chromium"
+        },
+        "alert": {
+          "file": "packages/styles/src/recipe-cells/alert.browser.test.ts",
+          "name": "Alert golden cells match Chromium"
+        },
+        "alert-dialog": {
+          "file": "packages/styles/src/recipe-cells/alert-dialog.browser.test.ts",
+          "name": "AlertDialog golden cells match Chromium"
+        },
+        "amount": {
+          "file": "packages/styles/src/recipe-cells/amount.browser.test.ts",
+          "name": "Amount golden cells match Chromium"
+        },
+        "app-view": {
+          "file": "packages/styles/src/recipe-cells/app-view.browser.test.ts",
+          "name": "AppView golden cells match Chromium"
+        },
+        "appearance-menu": {
+          "file": "packages/styles/src/recipe-cells/appearance-menu.browser.test.ts",
+          "name": "AppearanceMenu golden cells match Chromium"
+        },
+        "appearance-panel": {
+          "file": "packages/styles/src/recipe-cells/appearance-panel.browser.test.ts",
+          "name": "AppearancePanel golden cells match Chromium"
+        },
+        "autocomplete": {
+          "file": "packages/styles/src/recipe-cells/autocomplete.browser.test.ts",
+          "name": "Autocomplete golden cells match Chromium"
+        },
+        "avatar": {
+          "file": "packages/styles/src/recipe-cells/avatar.browser.test.ts",
+          "name": "Avatar golden cells match Chromium"
+        },
+        "badge": {
+          "file": "packages/styles/src/recipe-cells/badge.browser.test.ts",
+          "name": "Badge golden cells match Chromium"
+        },
+        "breadcrumb": {
+          "file": "packages/styles/src/recipe-cells/breadcrumb.browser.test.ts",
+          "name": "Breadcrumb golden cells match Chromium"
+        },
         "button": {
           "file": "packages/styles/src/recipe-cells/button.browser.test.ts",
           "name": "Button golden cells match Chromium"
         },
-        "switch": {
-          "file": "packages/styles/src/recipe-cells/switch.browser.test.ts",
-          "name": "Switch golden cells match Chromium"
+        "button-group": {
+          "file": "packages/styles/src/recipe-cells/button-group.browser.test.ts",
+          "name": "ButtonGroup golden cells match Chromium"
         },
-        "feedback-state": {
-          "file": "packages/styles/src/recipe-cells/feedback-state.browser.test.ts",
-          "name": "FeedbackState golden cells match Chromium"
+        "calendar": {
+          "file": "packages/styles/src/recipe-cells/calendar.browser.test.ts",
+          "name": "Calendar golden cells match Chromium"
         },
-        "file-dropzone": {
-          "file": "packages/styles/src/recipe-cells/file-dropzone.browser.test.ts",
-          "name": "FileDropzone golden cells match Chromium"
+        "card": {
+          "file": "packages/styles/src/recipe-cells/card.browser.test.ts",
+          "name": "Card golden cells match Chromium"
         },
-        "frame": {
-          "file": "packages/styles/src/recipe-cells/frame.browser.test.ts",
-          "name": "Frame golden cells match Chromium"
+        "carousel": {
+          "file": "packages/styles/src/recipe-cells/carousel.browser.test.ts",
+          "name": "Carousel golden cells match Chromium"
         },
-        "panel-setting-button": {
-          "file": "packages/styles/src/recipe-cells/panel-setting-button.browser.test.ts",
-          "name": "PanelSettingButton golden cells match Chromium"
-        },
-        "input-otp": {
-          "file": "packages/styles/src/recipe-cells/input-otp.browser.test.ts",
-          "name": "InputOTP golden cells match Chromium"
-        },
-        "pagination": {
-          "file": "packages/styles/src/recipe-cells/pagination.browser.test.ts",
-          "name": "Pagination golden cells match Chromium"
+        "chart": {
+          "file": "packages/styles/src/recipe-cells/chart.browser.test.ts",
+          "name": "Chart golden cells match Chromium"
         },
         "chat-approval": {
           "file": "packages/styles/src/recipe-cells/chat-approval.browser.test.ts",
@@ -51,229 +91,29 @@
           "file": "packages/styles/src/recipe-cells/chat-change.browser.test.ts",
           "name": "ChatChange golden cells match Chromium"
         },
-        "chat-status": {
-          "file": "packages/styles/src/recipe-cells/chat-status.browser.test.ts",
-          "name": "ChatStatus golden cells match Chromium"
+        "chat-composer": {
+          "file": "packages/styles/src/recipe-cells/chat-composer.browser.test.ts",
+          "name": "ChatComposer golden cells match Chromium"
         },
-        "radio": {
-          "file": "packages/styles/src/recipe-cells/radio.browser.test.ts",
-          "name": "Radio golden cells match Chromium"
-        },
-        "toggle": {
-          "file": "packages/styles/src/recipe-cells/toggle.browser.test.ts",
-          "name": "Toggle golden cells match Chromium"
-        },
-        "slider": {
-          "file": "packages/styles/src/recipe-cells/slider.browser.test.ts",
-          "name": "Slider golden cells match Chromium"
-        },
-        "skeleton": {
-          "file": "packages/styles/src/recipe-cells/skeleton.browser.test.ts",
-          "name": "Skeleton golden cells match Chromium"
-        },
-        "rating": {
-          "file": "packages/styles/src/recipe-cells/rating.browser.test.ts",
-          "name": "Rating golden cells match Chromium"
-        },
-        "resizable": {
-          "file": "packages/styles/src/recipe-cells/resizable.browser.test.ts",
-          "name": "Resizable golden cells match Chromium"
-        },
-        "separator": {
-          "file": "packages/styles/src/recipe-cells/separator.browser.test.ts",
-          "name": "Separator golden cells match Chromium"
-        },
-        "checkbox": {
-          "file": "packages/styles/src/recipe-cells/checkbox.browser.test.ts",
-          "name": "Checkbox golden cells match Chromium"
-        },
-        "menubar": {
-          "file": "packages/styles/src/recipe-cells/menubar.browser.test.ts",
-          "name": "Menubar golden cells match Chromium"
-        },
-        "copy-button": {
-          "file": "packages/styles/src/recipe-cells/copy-button.browser.test.ts",
-          "name": "CopyButton golden cells match Chromium"
-        },
-        "number-field": {
-          "file": "packages/styles/src/recipe-cells/number-field.browser.test.ts",
-          "name": "NumberField golden cells match Chromium"
-        },
-        "toolbar": {
-          "file": "packages/styles/src/recipe-cells/toolbar.browser.test.ts",
-          "name": "Toolbar golden cells match Chromium"
-        },
-        "stat": {
-          "file": "packages/styles/src/recipe-cells/stat.browser.test.ts",
-          "name": "Stat golden cells match Chromium"
-        },
-        "tooltip": {
-          "file": "packages/styles/src/recipe-cells/tooltip.browser.test.ts",
-          "name": "Tooltip golden cells match Chromium"
-        },
-        "popover": {
-          "file": "packages/styles/src/recipe-cells/popover.browser.test.ts",
-          "name": "Popover golden cells match Chromium"
-        },
-        "hover-card": {
-          "file": "packages/styles/src/recipe-cells/hover-card.browser.test.ts",
-          "name": "HoverCard golden cells match Chromium"
-        },
-        "form": {
-          "file": "packages/styles/src/recipe-cells/form.browser.test.ts",
-          "name": "Form golden cells match Chromium"
-        },
-        "badge": {
-          "file": "packages/styles/src/recipe-cells/badge.browser.test.ts",
-          "name": "Badge golden cells match Chromium"
-        },
-        "progress": {
-          "file": "packages/styles/src/recipe-cells/progress.browser.test.ts",
-          "name": "Progress golden cells match Chromium"
-        },
-        "destination-link": {
-          "file": "packages/styles/src/recipe-cells/destination-link.browser.test.ts",
-          "name": "DestinationLink golden cells match Chromium"
-        },
-        "amount": {
-          "file": "packages/styles/src/recipe-cells/amount.browser.test.ts",
-          "name": "Amount golden cells match Chromium"
-        },
-        "message": {
-          "file": "packages/styles/src/recipe-cells/message.browser.test.ts",
-          "name": "Message golden cells match Chromium"
-        },
-        "segmented-control": {
-          "file": "packages/styles/src/recipe-cells/segmented-control.browser.test.ts",
-          "name": "SegmentedControl golden cells match Chromium"
-        },
-        "alert": {
-          "file": "packages/styles/src/recipe-cells/alert.browser.test.ts",
-          "name": "Alert golden cells match Chromium"
-        },
-        "accordion": {
-          "file": "packages/styles/src/recipe-cells/accordion.browser.test.ts",
-          "name": "Accordion golden cells match Chromium"
-        },
-        "alert-dialog": {
-          "file": "packages/styles/src/recipe-cells/alert-dialog.browser.test.ts",
-          "name": "AlertDialog golden cells match Chromium"
-        },
-        "textarea": {
-          "file": "packages/styles/src/recipe-cells/textarea.browser.test.ts",
-          "name": "Textarea golden cells match Chromium"
-        },
-        "dialog": {
-          "file": "packages/styles/src/recipe-cells/dialog.browser.test.ts",
-          "name": "Dialog golden cells match Chromium"
-        },
-        "field": {
-          "file": "packages/styles/src/recipe-cells/field.browser.test.ts",
-          "name": "Field golden cells match Chromium"
-        },
-        "tabs": {
-          "file": "packages/styles/src/recipe-cells/tabs.browser.test.ts",
-          "name": "Tabs golden cells match Chromium"
-        },
-        "calendar": {
-          "file": "packages/styles/src/recipe-cells/calendar.browser.test.ts",
-          "name": "Calendar golden cells match Chromium"
-        },
-        "card": {
-          "file": "packages/styles/src/recipe-cells/card.browser.test.ts",
-          "name": "Card golden cells match Chromium"
-        },
-        "dropdown-menu": {
-          "file": "packages/styles/src/recipe-cells/dropdown-menu.browser.test.ts",
-          "name": "DropdownMenu golden cells match Chromium"
-        },
-        "toaster": {
-          "file": "packages/styles/src/recipe-cells/toaster.browser.test.ts",
-          "name": "Toaster golden cells match Chromium"
-        },
-        "input": {
-          "file": "packages/styles/src/recipe-cells/input.browser.test.ts",
-          "name": "Input golden cells match Chromium"
-        },
-        "item": {
-          "file": "packages/styles/src/recipe-cells/item.browser.test.ts",
-          "name": "Item golden cells match Chromium"
-        },
-        "avatar": {
-          "file": "packages/styles/src/recipe-cells/avatar.browser.test.ts",
-          "name": "Avatar golden cells match Chromium"
-        },
-        "carousel": {
-          "file": "packages/styles/src/recipe-cells/carousel.browser.test.ts",
-          "name": "Carousel golden cells match Chromium"
-        },
-        "toggle-group": {
-          "file": "packages/styles/src/recipe-cells/toggle-group.browser.test.ts",
-          "name": "ToggleGroup golden cells match Chromium"
-        },
-        "select": {
-          "file": "packages/styles/src/recipe-cells/select.browser.test.ts",
-          "name": "Select golden cells match Chromium"
-        },
-        "page-title": {
-          "file": "packages/styles/src/recipe-cells/page-title.browser.test.ts",
-          "name": "PageTitle golden cells match Chromium"
-        },
-        "load-more-trigger": {
-          "file": "packages/styles/src/recipe-cells/load-more-trigger.browser.test.ts",
-          "name": "LoadMoreTrigger golden cells match Chromium"
-        },
-        "tab-bar": {
-          "file": "packages/styles/src/recipe-cells/tab-bar.browser.test.ts",
-          "name": "TabBar golden cells match Chromium"
-        },
-        "steps": {
-          "file": "packages/styles/src/recipe-cells/steps.browser.test.ts",
-          "name": "Steps golden cells match Chromium"
-        },
-        "empty": {
-          "file": "packages/styles/src/recipe-cells/empty.browser.test.ts",
-          "name": "Empty golden cells match Chromium"
+        "chat-conversation": {
+          "file": "packages/styles/src/recipe-cells/chat-conversation.browser.test.ts",
+          "name": "ChatConversation golden cells match Chromium"
         },
         "chat-message": {
           "file": "packages/styles/src/recipe-cells/chat-message.browser.test.ts",
           "name": "ChatMessage golden cells match Chromium"
         },
-        "label": {
-          "file": "packages/styles/src/recipe-cells/label.browser.test.ts",
-          "name": "Label golden cells match Chromium"
+        "chat-sources": {
+          "file": "packages/styles/src/recipe-cells/chat-sources.browser.test.ts",
+          "name": "ChatSources golden cells match Chromium"
         },
-        "command": {
-          "file": "packages/styles/src/recipe-cells/command.browser.test.ts",
-          "name": "Command golden cells match Chromium"
+        "chat-status": {
+          "file": "packages/styles/src/recipe-cells/chat-status.browser.test.ts",
+          "name": "ChatStatus golden cells match Chromium"
         },
-        "kbd": {
-          "file": "packages/styles/src/recipe-cells/kbd.browser.test.ts",
-          "name": "Kbd golden cells match Chromium"
-        },
-        "breadcrumb": {
-          "file": "packages/styles/src/recipe-cells/breadcrumb.browser.test.ts",
-          "name": "Breadcrumb golden cells match Chromium"
-        },
-        "property-row": {
-          "file": "packages/styles/src/recipe-cells/property-row.browser.test.ts",
-          "name": "PropertyRow golden cells match Chromium"
-        },
-        "scroll-area": {
-          "file": "packages/styles/src/recipe-cells/scroll-area.browser.test.ts",
-          "name": "ScrollArea golden cells match Chromium"
-        },
-        "collapsible": {
-          "file": "packages/styles/src/recipe-cells/collapsible.browser.test.ts",
-          "name": "Collapsible golden cells match Chromium"
-        },
-        "combobox": {
-          "file": "packages/styles/src/recipe-cells/combobox.browser.test.ts",
-          "name": "Combobox golden cells match Chromium"
-        },
-        "app-view": {
-          "file": "packages/styles/src/recipe-cells/app-view.browser.test.ts",
-          "name": "AppView golden cells match Chromium"
+        "chat-steps": {
+          "file": "packages/styles/src/recipe-cells/chat-steps.browser.test.ts",
+          "name": "ChatSteps golden cells match Chromium"
         },
         "chat-suggestions": {
           "file": "packages/styles/src/recipe-cells/chat-suggestions.browser.test.ts",
@@ -283,101 +123,93 @@
           "file": "packages/styles/src/recipe-cells/chat-typing-indicator.browser.test.ts",
           "name": "ChatTypingIndicator golden cells match Chromium"
         },
-        "chat-steps": {
-          "file": "packages/styles/src/recipe-cells/chat-steps.browser.test.ts",
-          "name": "ChatSteps golden cells match Chromium"
+        "checkbox": {
+          "file": "packages/styles/src/recipe-cells/checkbox.browser.test.ts",
+          "name": "Checkbox golden cells match Chromium"
         },
-        "chat-conversation": {
-          "file": "packages/styles/src/recipe-cells/chat-conversation.browser.test.ts",
-          "name": "ChatConversation golden cells match Chromium"
+        "collapsible": {
+          "file": "packages/styles/src/recipe-cells/collapsible.browser.test.ts",
+          "name": "Collapsible golden cells match Chromium"
         },
-        "chat-composer": {
-          "file": "packages/styles/src/recipe-cells/chat-composer.browser.test.ts",
-          "name": "ChatComposer golden cells match Chromium"
+        "color-slider": {
+          "file": "packages/styles/src/recipe-cells/color-slider.browser.test.ts",
+          "name": "ColorSlider golden cells match Chromium"
         },
-        "chat-sources": {
-          "file": "packages/styles/src/recipe-cells/chat-sources.browser.test.ts",
-          "name": "ChatSources golden cells match Chromium"
+        "combobox": {
+          "file": "packages/styles/src/recipe-cells/combobox.browser.test.ts",
+          "name": "Combobox golden cells match Chromium"
+        },
+        "command": {
+          "file": "packages/styles/src/recipe-cells/command.browser.test.ts",
+          "name": "Command golden cells match Chromium"
         },
         "connected-panel": {
           "file": "packages/styles/src/recipe-cells/connected-panel.browser.test.ts",
           "name": "ConnectedPanel golden cells match Chromium"
         },
-        "autocomplete": {
-          "file": "packages/styles/src/recipe-cells/autocomplete.browser.test.ts",
-          "name": "Autocomplete golden cells match Chromium"
+        "copy-button": {
+          "file": "packages/styles/src/recipe-cells/copy-button.browser.test.ts",
+          "name": "CopyButton golden cells match Chromium"
         },
-        "prose": {
-          "file": "packages/styles/src/recipe-cells/prose.browser.test.ts",
-          "name": "Prose golden cells match Chromium"
+        "destination-link": {
+          "file": "packages/styles/src/recipe-cells/destination-link.browser.test.ts",
+          "name": "DestinationLink golden cells match Chromium"
         },
-        "chart": {
-          "file": "packages/styles/src/recipe-cells/chart.browser.test.ts",
-          "name": "Chart golden cells match Chromium"
-        },
-        "scrollable-list": {
-          "file": "packages/styles/src/recipe-cells/scrollable-list.browser.test.ts",
-          "name": "ScrollableList golden cells match Chromium"
-        },
-        "navigation-menu": {
-          "file": "packages/styles/src/recipe-cells/navigation-menu.browser.test.ts",
-          "name": "NavigationMenu golden cells match Chromium"
-        },
-        "loading-region": {
-          "file": "packages/styles/src/recipe-cells/loading-region.browser.test.ts",
-          "name": "LoadingRegion golden cells match Chromium"
-        },
-        "marquee": {
-          "file": "packages/styles/src/recipe-cells/marquee.browser.test.ts",
-          "name": "Marquee golden cells match Chromium"
-        },
-        "text-ticker": {
-          "file": "packages/styles/src/recipe-cells/text-ticker.browser.test.ts",
-          "name": "TextTicker golden cells match Chromium"
-        },
-        "sidebar": {
-          "file": "packages/styles/src/recipe-cells/sidebar.browser.test.ts",
-          "name": "Sidebar golden cells match Chromium"
-        },
-        "sheet": {
-          "file": "packages/styles/src/recipe-cells/sheet.browser.test.ts",
-          "name": "Sheet golden cells match Chromium"
+        "dialog": {
+          "file": "packages/styles/src/recipe-cells/dialog.browser.test.ts",
+          "name": "Dialog golden cells match Chromium"
         },
         "drawer": {
           "file": "packages/styles/src/recipe-cells/drawer.browser.test.ts",
           "name": "Drawer golden cells match Chromium"
         },
-        "button-group": {
-          "file": "packages/styles/src/recipe-cells/button-group.browser.test.ts",
-          "name": "ButtonGroup golden cells match Chromium"
+        "dropdown-menu": {
+          "file": "packages/styles/src/recipe-cells/dropdown-menu.browser.test.ts",
+          "name": "DropdownMenu golden cells match Chromium"
         },
-        "sidebar-nav-tree": {
-          "file": "packages/styles/src/recipe-cells/sidebar-nav-tree.browser.test.ts",
-          "name": "SidebarNavTree golden cells match Chromium"
+        "empty": {
+          "file": "packages/styles/src/recipe-cells/empty.browser.test.ts",
+          "name": "Empty golden cells match Chromium"
         },
-        "table": {
-          "file": "packages/styles/src/recipe-cells/table.browser.test.ts",
-          "name": "Table golden cells match Chromium"
+        "feedback-state": {
+          "file": "packages/styles/src/recipe-cells/feedback-state.browser.test.ts",
+          "name": "FeedbackState golden cells match Chromium"
         },
-        "media-tile": {
-          "file": "packages/styles/src/recipe-cells/media-tile.browser.test.ts",
-          "name": "MediaTile golden cells match Chromium"
+        "field": {
+          "file": "packages/styles/src/recipe-cells/field.browser.test.ts",
+          "name": "Field golden cells match Chromium"
         },
-        "window": {
-          "file": "packages/styles/src/recipe-cells/window.browser.test.ts",
-          "name": "Window golden cells match Chromium"
+        "file-dropzone": {
+          "file": "packages/styles/src/recipe-cells/file-dropzone.browser.test.ts",
+          "name": "FileDropzone golden cells match Chromium"
         },
-        "selection-box": {
-          "file": "packages/styles/src/recipe-cells/selection-box.browser.test.ts",
-          "name": "SelectionBox golden cells match Chromium"
+        "form": {
+          "file": "packages/styles/src/recipe-cells/form.browser.test.ts",
+          "name": "Form golden cells match Chromium"
         },
-        "inform-banner": {
-          "file": "packages/styles/src/recipe-cells/inform-banner.browser.test.ts",
-          "name": "InformBanner golden cells match Chromium"
+        "frame": {
+          "file": "packages/styles/src/recipe-cells/frame.browser.test.ts",
+          "name": "Frame golden cells match Chromium"
+        },
+        "grid-chrome": {
+          "file": "packages/styles/src/recipe-cells/grid-chrome.browser.test.ts",
+          "name": "GridChrome golden cells match Chromium"
+        },
+        "hover-card": {
+          "file": "packages/styles/src/recipe-cells/hover-card.browser.test.ts",
+          "name": "HoverCard golden cells match Chromium"
+        },
+        "image": {
+          "file": "packages/styles/src/recipe-cells/image.browser.test.ts",
+          "name": "Image golden cells match Chromium"
         },
         "inform": {
           "file": "packages/styles/src/recipe-cells/inform.browser.test.ts",
           "name": "Inform parts golden cells match Chromium"
+        },
+        "inform-banner": {
+          "file": "packages/styles/src/recipe-cells/inform-banner.browser.test.ts",
+          "name": "InformBanner golden cells match Chromium"
         },
         "inform-corner-flyout": {
           "file": "packages/styles/src/recipe-cells/inform-corner-flyout.browser.test.ts",
@@ -391,197 +223,353 @@
           "file": "packages/styles/src/recipe-cells/inform-spotlight.browser.test.ts",
           "name": "InformSpotlight golden cells match Chromium"
         },
-        "image": {
-          "file": "packages/styles/src/recipe-cells/image.browser.test.ts",
-          "name": "Image golden cells match Chromium"
+        "input": {
+          "file": "packages/styles/src/recipe-cells/input.browser.test.ts",
+          "name": "Input golden cells match Chromium"
         },
-        "ui-provider": {
-          "file": "packages/styles/src/recipe-cells/ui-provider.browser.test.ts",
-          "name": "UIProvider golden cells match Chromium"
+        "input-otp": {
+          "file": "packages/styles/src/recipe-cells/input-otp.browser.test.ts",
+          "name": "InputOTP golden cells match Chromium"
         },
-        "media-lightbox": {
-          "file": "packages/styles/src/recipe-cells/media-lightbox.browser.test.ts",
-          "name": "MediaLightbox golden cells match Chromium"
+        "item": {
+          "file": "packages/styles/src/recipe-cells/item.browser.test.ts",
+          "name": "Item golden cells match Chromium"
         },
-        "color-slider": {
-          "file": "packages/styles/src/recipe-cells/color-slider.browser.test.ts",
-          "name": "ColorSlider golden cells match Chromium"
+        "kbd": {
+          "file": "packages/styles/src/recipe-cells/kbd.browser.test.ts",
+          "name": "Kbd golden cells match Chromium"
         },
-        "widget-text": {
-          "file": "packages/styles/src/recipe-cells/widget-text.browser.test.ts",
-          "name": "WidgetText golden cells match Chromium"
+        "label": {
+          "file": "packages/styles/src/recipe-cells/label.browser.test.ts",
+          "name": "Label golden cells match Chromium"
         },
-        "widget-surface": {
-          "file": "packages/styles/src/recipe-cells/widget-surface.browser.test.ts",
-          "name": "WidgetSurface golden cells match Chromium"
+        "load-more-trigger": {
+          "file": "packages/styles/src/recipe-cells/load-more-trigger.browser.test.ts",
+          "name": "LoadMoreTrigger golden cells match Chromium"
         },
-        "widget-card": {
-          "file": "packages/styles/src/recipe-cells/widget-card.browser.test.ts",
-          "name": "WidgetCard golden cells match Chromium"
+        "loading-region": {
+          "file": "packages/styles/src/recipe-cells/loading-region.browser.test.ts",
+          "name": "LoadingRegion golden cells match Chromium"
         },
-        "widget-avatar": {
-          "file": "packages/styles/src/recipe-cells/widget-avatar.browser.test.ts",
-          "name": "WidgetAvatar golden cells match Chromium"
-        },
-        "widget-state-feedback": {
-          "file": "packages/styles/src/recipe-cells/widget-state-feedback.browser.test.ts",
-          "name": "WidgetStateFeedback golden cells match Chromium"
-        },
-        "widget-hosted-shell": {
-          "file": "packages/styles/src/recipe-cells/widget-hosted-shell.browser.test.ts",
-          "name": "Hosted widget shell golden cells match Chromium"
-        },
-        "widget-image": {
-          "file": "packages/styles/src/recipe-cells/widget-image.browser.test.ts",
-          "name": "WidgetImage golden cells match Chromium"
-        },
-        "widget-type": {
-          "file": "packages/styles/src/recipe-cells/widget-type.browser.test.ts",
-          "name": "Widget type ramp golden cells match Chromium"
-        },
-        "widget-grid": {
-          "file": "packages/styles/src/recipe-cells/widget-grid.browser.test.ts",
-          "name": "WidgetGrid golden cells match Chromium"
-        },
-        "mdx-stat-card": {
-          "file": "packages/styles/src/recipe-cells/mdx-stat-card.browser.test.ts",
-          "name": "MdxStatCard golden cells match Chromium"
-        },
-        "mdx-frame-item": {
-          "file": "packages/styles/src/recipe-cells/mdx-frame-item.browser.test.ts",
-          "name": "MdxFrameItem golden cells match Chromium"
-        },
-        "mdx-compare": {
-          "file": "packages/styles/src/recipe-cells/mdx-compare.browser.test.ts",
-          "name": "MdxCompare golden cells match Chromium"
-        },
-        "mdx-sequence": {
-          "file": "packages/styles/src/recipe-cells/mdx-sequence.browser.test.ts",
-          "name": "MdxSequence golden cells match Chromium"
-        },
-        "mdx-steps": {
-          "file": "packages/styles/src/recipe-cells/mdx-steps.browser.test.ts",
-          "name": "MdxSteps golden cells match Chromium"
-        },
-        "mdx-timeline": {
-          "file": "packages/styles/src/recipe-cells/mdx-timeline.browser.test.ts",
-          "name": "MdxTimeline golden cells match Chromium"
+        "marquee": {
+          "file": "packages/styles/src/recipe-cells/marquee.browser.test.ts",
+          "name": "Marquee golden cells match Chromium"
         },
         "mdx-callout": {
           "file": "packages/styles/src/recipe-cells/mdx-callout.browser.test.ts",
           "name": "MdxCallout golden cells match Chromium"
         },
-        "mdx-key-idea": {
-          "file": "packages/styles/src/recipe-cells/mdx-key-idea.browser.test.ts",
-          "name": "MdxKeyIdea golden cells match Chromium"
-        },
-        "mdx-resource-list": {
-          "file": "packages/styles/src/recipe-cells/mdx-resource-list.browser.test.ts",
-          "name": "MdxResourceList golden cells match Chromium"
-        },
-        "mdx-page-meta": {
-          "file": "packages/styles/src/recipe-cells/mdx-page-meta.browser.test.ts",
-          "name": "MdxPageMeta golden cells match Chromium"
-        },
-        "mdx-media-placeholder": {
-          "file": "packages/styles/src/recipe-cells/mdx-media-placeholder.browser.test.ts",
-          "name": "MdxMediaPlaceholder golden cells match Chromium"
-        },
-        "mdx-scroll-stage": {
-          "file": "packages/styles/src/recipe-cells/mdx-scroll-stage.browser.test.ts",
-          "name": "MdxScrollStage golden cells match Chromium"
-        },
-        "mdx-credits": {
-          "file": "packages/styles/src/recipe-cells/mdx-credits.browser.test.ts",
-          "name": "MdxCredits golden cells match Chromium"
-        },
-        "mdx-video": {
-          "file": "packages/styles/src/recipe-cells/mdx-video.browser.test.ts",
-          "name": "MdxVideo golden cells match Chromium"
+        "mdx-code-block": {
+          "file": "packages/styles/src/recipe-cells/mdx-code-block.browser.test.ts",
+          "name": "MdxCodeBlock golden cells match Chromium"
         },
         "mdx-color-swatch": {
           "file": "packages/styles/src/recipe-cells/mdx-color-swatch.browser.test.ts",
           "name": "MdxColorSwatch golden cells match Chromium"
         },
+        "mdx-compare": {
+          "file": "packages/styles/src/recipe-cells/mdx-compare.browser.test.ts",
+          "name": "MdxCompare golden cells match Chromium"
+        },
         "mdx-comparison-pair": {
           "file": "packages/styles/src/recipe-cells/mdx-comparison-pair.browser.test.ts",
           "name": "MdxComparisonPair golden cells match Chromium"
+        },
+        "mdx-credits": {
+          "file": "packages/styles/src/recipe-cells/mdx-credits.browser.test.ts",
+          "name": "MdxCredits golden cells match Chromium"
         },
         "mdx-demo-stage": {
           "file": "packages/styles/src/recipe-cells/mdx-demo-stage.browser.test.ts",
           "name": "MdxDemoStage golden cells match Chromium"
         },
-        "mdx-technical-frame": {
-          "file": "packages/styles/src/recipe-cells/mdx-technical-frame.browser.test.ts",
-          "name": "MdxTechnicalFrame golden cells match Chromium"
-        },
         "mdx-doc-example": {
           "file": "packages/styles/src/recipe-cells/mdx-doc-example.browser.test.ts",
           "name": "MdxDocExample golden cells match Chromium"
-        },
-        "mdx-code-block": {
-          "file": "packages/styles/src/recipe-cells/mdx-code-block.browser.test.ts",
-          "name": "MdxCodeBlock golden cells match Chromium"
-        },
-        "mdx-image-compare": {
-          "file": "packages/styles/src/recipe-cells/mdx-image-compare.browser.test.ts",
-          "name": "MdxImageCompare golden cells match Chromium"
-        },
-        "mdx-layer-stack": {
-          "file": "packages/styles/src/recipe-cells/mdx-layer-stack.browser.test.ts",
-          "name": "MdxLayerStack golden cells match Chromium"
-        },
-        "mdx-mermaid": {
-          "file": "packages/styles/src/recipe-cells/mdx-mermaid.browser.test.ts",
-          "name": "MdxMermaid golden cells match Chromium"
-        },
-        "mdx-page-toc": {
-          "file": "packages/styles/src/recipe-cells/mdx-page-toc.browser.test.ts",
-          "name": "MdxPageToc golden cells match Chromium"
-        },
-        "mdx-page-skeleton": {
-          "file": "packages/styles/src/recipe-cells/mdx-page-skeleton.browser.test.ts",
-          "name": "MdxPageSkeleton golden cells match Chromium"
-        },
-        "mdx-example": {
-          "file": "packages/styles/src/recipe-cells/mdx-example.browser.test.ts",
-          "name": "MdxExample golden cells match Chromium"
-        },
-        "mdx-media": {
-          "file": "packages/styles/src/recipe-cells/mdx-media.browser.test.ts",
-          "name": "MdxMedia golden cells match Chromium"
         },
         "mdx-editor": {
           "file": "packages/styles/src/recipe-cells/mdx-editor.browser.test.ts",
           "name": "MdxEditor golden cells match Chromium"
         },
-        "mdx-layout": {
-          "file": "packages/styles/src/recipe-cells/mdx-layout.browser.test.ts",
-          "name": "MdxLayout golden cells match Chromium"
-        },
-        "mdx-prose": {
-          "file": "packages/styles/src/recipe-cells/mdx-prose.browser.test.ts",
-          "name": "MdxProse golden cells match Chromium"
+        "mdx-example": {
+          "file": "packages/styles/src/recipe-cells/mdx-example.browser.test.ts",
+          "name": "MdxExample golden cells match Chromium"
         },
         "mdx-frame": {
           "file": "packages/styles/src/recipe-cells/mdx-frame.browser.test.ts",
           "name": "MdxFrame golden cells match Chromium"
         },
+        "mdx-frame-item": {
+          "file": "packages/styles/src/recipe-cells/mdx-frame-item.browser.test.ts",
+          "name": "MdxFrameItem golden cells match Chromium"
+        },
+        "mdx-image-compare": {
+          "file": "packages/styles/src/recipe-cells/mdx-image-compare.browser.test.ts",
+          "name": "MdxImageCompare golden cells match Chromium"
+        },
+        "mdx-key-idea": {
+          "file": "packages/styles/src/recipe-cells/mdx-key-idea.browser.test.ts",
+          "name": "MdxKeyIdea golden cells match Chromium"
+        },
+        "mdx-layer-stack": {
+          "file": "packages/styles/src/recipe-cells/mdx-layer-stack.browser.test.ts",
+          "name": "MdxLayerStack golden cells match Chromium"
+        },
+        "mdx-layout": {
+          "file": "packages/styles/src/recipe-cells/mdx-layout.browser.test.ts",
+          "name": "MdxLayout golden cells match Chromium"
+        },
+        "mdx-media": {
+          "file": "packages/styles/src/recipe-cells/mdx-media.browser.test.ts",
+          "name": "MdxMedia golden cells match Chromium"
+        },
+        "mdx-media-placeholder": {
+          "file": "packages/styles/src/recipe-cells/mdx-media-placeholder.browser.test.ts",
+          "name": "MdxMediaPlaceholder golden cells match Chromium"
+        },
+        "mdx-mermaid": {
+          "file": "packages/styles/src/recipe-cells/mdx-mermaid.browser.test.ts",
+          "name": "MdxMermaid golden cells match Chromium"
+        },
+        "mdx-page-meta": {
+          "file": "packages/styles/src/recipe-cells/mdx-page-meta.browser.test.ts",
+          "name": "MdxPageMeta golden cells match Chromium"
+        },
+        "mdx-page-skeleton": {
+          "file": "packages/styles/src/recipe-cells/mdx-page-skeleton.browser.test.ts",
+          "name": "MdxPageSkeleton golden cells match Chromium"
+        },
+        "mdx-page-toc": {
+          "file": "packages/styles/src/recipe-cells/mdx-page-toc.browser.test.ts",
+          "name": "MdxPageToc golden cells match Chromium"
+        },
+        "mdx-prose": {
+          "file": "packages/styles/src/recipe-cells/mdx-prose.browser.test.ts",
+          "name": "MdxProse golden cells match Chromium"
+        },
+        "mdx-resource-list": {
+          "file": "packages/styles/src/recipe-cells/mdx-resource-list.browser.test.ts",
+          "name": "MdxResourceList golden cells match Chromium"
+        },
+        "mdx-scroll-stage": {
+          "file": "packages/styles/src/recipe-cells/mdx-scroll-stage.browser.test.ts",
+          "name": "MdxScrollStage golden cells match Chromium"
+        },
+        "mdx-sequence": {
+          "file": "packages/styles/src/recipe-cells/mdx-sequence.browser.test.ts",
+          "name": "MdxSequence golden cells match Chromium"
+        },
+        "mdx-stat-card": {
+          "file": "packages/styles/src/recipe-cells/mdx-stat-card.browser.test.ts",
+          "name": "MdxStatCard golden cells match Chromium"
+        },
+        "mdx-steps": {
+          "file": "packages/styles/src/recipe-cells/mdx-steps.browser.test.ts",
+          "name": "MdxSteps golden cells match Chromium"
+        },
+        "mdx-technical-frame": {
+          "file": "packages/styles/src/recipe-cells/mdx-technical-frame.browser.test.ts",
+          "name": "MdxTechnicalFrame golden cells match Chromium"
+        },
+        "mdx-timeline": {
+          "file": "packages/styles/src/recipe-cells/mdx-timeline.browser.test.ts",
+          "name": "MdxTimeline golden cells match Chromium"
+        },
+        "mdx-video": {
+          "file": "packages/styles/src/recipe-cells/mdx-video.browser.test.ts",
+          "name": "MdxVideo golden cells match Chromium"
+        },
+        "media-frame": {
+          "file": "packages/styles/src/recipe-cells/media-frame.browser.test.ts",
+          "name": "MediaFrame golden cells match Chromium"
+        },
+        "media-lightbox": {
+          "file": "packages/styles/src/recipe-cells/media-lightbox.browser.test.ts",
+          "name": "MediaLightbox golden cells match Chromium"
+        },
+        "media-tile": {
+          "file": "packages/styles/src/recipe-cells/media-tile.browser.test.ts",
+          "name": "MediaTile golden cells match Chromium"
+        },
+        "menubar": {
+          "file": "packages/styles/src/recipe-cells/menubar.browser.test.ts",
+          "name": "Menubar golden cells match Chromium"
+        },
+        "message": {
+          "file": "packages/styles/src/recipe-cells/message.browser.test.ts",
+          "name": "Message golden cells match Chromium"
+        },
+        "navigation-menu": {
+          "file": "packages/styles/src/recipe-cells/navigation-menu.browser.test.ts",
+          "name": "NavigationMenu golden cells match Chromium"
+        },
+        "number-field": {
+          "file": "packages/styles/src/recipe-cells/number-field.browser.test.ts",
+          "name": "NumberField golden cells match Chromium"
+        },
         "page-layout": {
           "file": "packages/styles/src/recipe-cells/page-layout.browser.test.ts",
           "name": "PageLayout golden cells match Chromium"
-        },
-        "section-header": {
-          "file": "packages/styles/src/recipe-cells/section-header.browser.test.ts",
-          "name": "SectionHeader golden cells match Chromium"
         },
         "page-skeleton": {
           "file": "packages/styles/src/recipe-cells/page-skeleton.browser.test.ts",
           "name": "PageSkeleton golden cells match Chromium"
         },
-        "grid-chrome": {
-          "file": "packages/styles/src/recipe-cells/grid-chrome.browser.test.ts",
-          "name": "GridChrome golden cells match Chromium"
+        "page-title": {
+          "file": "packages/styles/src/recipe-cells/page-title.browser.test.ts",
+          "name": "PageTitle golden cells match Chromium"
+        },
+        "pagination": {
+          "file": "packages/styles/src/recipe-cells/pagination.browser.test.ts",
+          "name": "Pagination golden cells match Chromium"
+        },
+        "panel-setting-button": {
+          "file": "packages/styles/src/recipe-cells/panel-setting-button.browser.test.ts",
+          "name": "PanelSettingButton golden cells match Chromium"
+        },
+        "popover": {
+          "file": "packages/styles/src/recipe-cells/popover.browser.test.ts",
+          "name": "Popover golden cells match Chromium"
+        },
+        "progress": {
+          "file": "packages/styles/src/recipe-cells/progress.browser.test.ts",
+          "name": "Progress golden cells match Chromium"
+        },
+        "progressive-blur": {
+          "file": "packages/styles/src/recipe-cells/progressive-blur.browser.test.ts",
+          "name": "ProgressiveBlur golden cells match Chromium"
+        },
+        "property-row": {
+          "file": "packages/styles/src/recipe-cells/property-row.browser.test.ts",
+          "name": "PropertyRow golden cells match Chromium"
+        },
+        "prose": {
+          "file": "packages/styles/src/recipe-cells/prose.browser.test.ts",
+          "name": "Prose golden cells match Chromium"
+        },
+        "radio": {
+          "file": "packages/styles/src/recipe-cells/radio.browser.test.ts",
+          "name": "Radio golden cells match Chromium"
+        },
+        "rating": {
+          "file": "packages/styles/src/recipe-cells/rating.browser.test.ts",
+          "name": "Rating golden cells match Chromium"
+        },
+        "resizable": {
+          "file": "packages/styles/src/recipe-cells/resizable.browser.test.ts",
+          "name": "Resizable golden cells match Chromium"
+        },
+        "scroll-area": {
+          "file": "packages/styles/src/recipe-cells/scroll-area.browser.test.ts",
+          "name": "ScrollArea golden cells match Chromium"
+        },
+        "scrollable-list": {
+          "file": "packages/styles/src/recipe-cells/scrollable-list.browser.test.ts",
+          "name": "ScrollableList golden cells match Chromium"
+        },
+        "section-header": {
+          "file": "packages/styles/src/recipe-cells/section-header.browser.test.ts",
+          "name": "SectionHeader golden cells match Chromium"
+        },
+        "segmented-control": {
+          "file": "packages/styles/src/recipe-cells/segmented-control.browser.test.ts",
+          "name": "SegmentedControl golden cells match Chromium"
+        },
+        "select": {
+          "file": "packages/styles/src/recipe-cells/select.browser.test.ts",
+          "name": "Select golden cells match Chromium"
+        },
+        "selection-box": {
+          "file": "packages/styles/src/recipe-cells/selection-box.browser.test.ts",
+          "name": "SelectionBox golden cells match Chromium"
+        },
+        "separator": {
+          "file": "packages/styles/src/recipe-cells/separator.browser.test.ts",
+          "name": "Separator golden cells match Chromium"
+        },
+        "sheet": {
+          "file": "packages/styles/src/recipe-cells/sheet.browser.test.ts",
+          "name": "Sheet golden cells match Chromium"
+        },
+        "sidebar": {
+          "file": "packages/styles/src/recipe-cells/sidebar.browser.test.ts",
+          "name": "Sidebar golden cells match Chromium"
+        },
+        "sidebar-nav-tree": {
+          "file": "packages/styles/src/recipe-cells/sidebar-nav-tree.browser.test.ts",
+          "name": "SidebarNavTree golden cells match Chromium"
+        },
+        "skeleton": {
+          "file": "packages/styles/src/recipe-cells/skeleton.browser.test.ts",
+          "name": "Skeleton golden cells match Chromium"
+        },
+        "slider": {
+          "file": "packages/styles/src/recipe-cells/slider.browser.test.ts",
+          "name": "Slider golden cells match Chromium"
+        },
+        "stat": {
+          "file": "packages/styles/src/recipe-cells/stat.browser.test.ts",
+          "name": "Stat golden cells match Chromium"
+        },
+        "steps": {
+          "file": "packages/styles/src/recipe-cells/steps.browser.test.ts",
+          "name": "Steps golden cells match Chromium"
+        },
+        "swatch-token-control": {
+          "file": "packages/styles/src/recipe-cells/swatch-token-control.browser.test.ts",
+          "name": "SwatchTokenControl golden cells match Chromium"
+        },
+        "switch": {
+          "file": "packages/styles/src/recipe-cells/switch.browser.test.ts",
+          "name": "Switch golden cells match Chromium"
+        },
+        "tab-bar": {
+          "file": "packages/styles/src/recipe-cells/tab-bar.browser.test.ts",
+          "name": "TabBar golden cells match Chromium"
+        },
+        "table": {
+          "file": "packages/styles/src/recipe-cells/table.browser.test.ts",
+          "name": "Table golden cells match Chromium"
+        },
+        "tabs": {
+          "file": "packages/styles/src/recipe-cells/tabs.browser.test.ts",
+          "name": "Tabs golden cells match Chromium"
+        },
+        "text-ticker": {
+          "file": "packages/styles/src/recipe-cells/text-ticker.browser.test.ts",
+          "name": "TextTicker golden cells match Chromium"
+        },
+        "textarea": {
+          "file": "packages/styles/src/recipe-cells/textarea.browser.test.ts",
+          "name": "Textarea golden cells match Chromium"
+        },
+        "toaster": {
+          "file": "packages/styles/src/recipe-cells/toaster.browser.test.ts",
+          "name": "Toaster golden cells match Chromium"
+        },
+        "toggle": {
+          "file": "packages/styles/src/recipe-cells/toggle.browser.test.ts",
+          "name": "Toggle golden cells match Chromium"
+        },
+        "toggle-group": {
+          "file": "packages/styles/src/recipe-cells/toggle-group.browser.test.ts",
+          "name": "ToggleGroup golden cells match Chromium"
+        },
+        "toolbar": {
+          "file": "packages/styles/src/recipe-cells/toolbar.browser.test.ts",
+          "name": "Toolbar golden cells match Chromium"
+        },
+        "tooltip": {
+          "file": "packages/styles/src/recipe-cells/tooltip.browser.test.ts",
+          "name": "Tooltip golden cells match Chromium"
+        },
+        "ui-provider": {
+          "file": "packages/styles/src/recipe-cells/ui-provider.browser.test.ts",
+          "name": "UIProvider golden cells match Chromium"
+        },
+        "video": {
+          "file": "packages/styles/src/recipe-cells/video.browser.test.ts",
+          "name": "Video golden cells match Chromium"
         },
         "video-dialog": {
           "file": "packages/styles/src/recipe-cells/video-dialog.browser.test.ts",
@@ -591,33 +579,49 @@
           "file": "packages/styles/src/recipe-cells/video-modal.browser.test.ts",
           "name": "VideoModal golden cells match Chromium"
         },
-        "video": {
-          "file": "packages/styles/src/recipe-cells/video.browser.test.ts",
-          "name": "Video golden cells match Chromium"
-        },
-        "progressive-blur": {
-          "file": "packages/styles/src/recipe-cells/progressive-blur.browser.test.ts",
-          "name": "ProgressiveBlur golden cells match Chromium"
-        },
-        "appearance-panel": {
-          "file": "packages/styles/src/recipe-cells/appearance-panel.browser.test.ts",
-          "name": "AppearancePanel golden cells match Chromium"
-        },
         "visual-choice-control": {
           "file": "packages/styles/src/recipe-cells/visual-choice-control.browser.test.ts",
           "name": "VisualChoiceControl golden cells match Chromium"
         },
-        "swatch-token-control": {
-          "file": "packages/styles/src/recipe-cells/swatch-token-control.browser.test.ts",
-          "name": "SwatchTokenControl golden cells match Chromium"
+        "widget-avatar": {
+          "file": "packages/styles/src/recipe-cells/widget-avatar.browser.test.ts",
+          "name": "WidgetAvatar golden cells match Chromium"
         },
-        "appearance-menu": {
-          "file": "packages/styles/src/recipe-cells/appearance-menu.browser.test.ts",
-          "name": "AppearanceMenu golden cells match Chromium"
+        "widget-card": {
+          "file": "packages/styles/src/recipe-cells/widget-card.browser.test.ts",
+          "name": "WidgetCard golden cells match Chromium"
         },
-        "agent-region": {
-          "file": "packages/styles/src/recipe-cells/agent-region.browser.test.ts",
-          "name": "AgentRegion golden cells match Chromium"
+        "widget-grid": {
+          "file": "packages/styles/src/recipe-cells/widget-grid.browser.test.ts",
+          "name": "WidgetGrid golden cells match Chromium"
+        },
+        "widget-hosted-shell": {
+          "file": "packages/styles/src/recipe-cells/widget-hosted-shell.browser.test.ts",
+          "name": "Hosted widget shell golden cells match Chromium"
+        },
+        "widget-image": {
+          "file": "packages/styles/src/recipe-cells/widget-image.browser.test.ts",
+          "name": "WidgetImage golden cells match Chromium"
+        },
+        "widget-state-feedback": {
+          "file": "packages/styles/src/recipe-cells/widget-state-feedback.browser.test.ts",
+          "name": "WidgetStateFeedback golden cells match Chromium"
+        },
+        "widget-surface": {
+          "file": "packages/styles/src/recipe-cells/widget-surface.browser.test.ts",
+          "name": "WidgetSurface golden cells match Chromium"
+        },
+        "widget-text": {
+          "file": "packages/styles/src/recipe-cells/widget-text.browser.test.ts",
+          "name": "WidgetText golden cells match Chromium"
+        },
+        "widget-type": {
+          "file": "packages/styles/src/recipe-cells/widget-type.browser.test.ts",
+          "name": "Widget type ramp golden cells match Chromium"
+        },
+        "window": {
+          "file": "packages/styles/src/recipe-cells/window.browser.test.ts",
+          "name": "Window golden cells match Chromium"
         }
       },
       "transitions": {

@@ -7,6 +7,7 @@ import {
   CarouselNext,
   CarouselPrevious,
   Marquee,
+  MediaFrame,
   MediaTile,
   ProgressiveBlur,
   TextTicker,
@@ -111,6 +112,18 @@ const groups: readonly ThemeSpecimenGroup[] = [
           <div className="aspect-video overflow-hidden rounded-lg">
             <VideoThumbnail alt="Hills" playback="still" poster={PICTURE} src="/tour.mp4" />
           </div>
+        ),
+      },
+      {
+        covers: ['media-frame'],
+        label: 'Media frame, a tall picture and one still loading',
+        Specimen: () => (
+          <Stack>
+            <MediaFrame maxHeight={200} ratio={4 / 5}>
+              <img alt="" className="size-full object-cover" src={PICTURE} />
+            </MediaFrame>
+            <MediaFrame maxHeight={80} ratio={16 / 9} />
+          </Stack>
         ),
       },
       { covers: ['media-tile'], label: 'Media tile', Specimen: TileSpecimen },

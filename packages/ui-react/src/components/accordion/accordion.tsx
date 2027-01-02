@@ -7,7 +7,7 @@ import { cn } from '../../lib/cn'
 
 /*
  * Accordion — a stack of collapsible sections (Base UI Accordion). Faithful to
- * prod @atom63/ui: same parts (Root/Item/Trigger/Content) + the shadcn-style
+ * prod @atom63/ui: same parts (Root/Item/Trigger/Content, and Actions beside the trigger) + the shadcn-style
  * `type`/`collapsible`/`value` shim on the root and the `icon`
  * ('chevron' | 'plus-minus') switch on the trigger. Item borders, the trigger
  * highlight (--a63-surface-control-hover), focus ring and radii resolve from
@@ -198,6 +198,24 @@ export function AccordionTrigger({
         </span>
       </AccordionPrimitive.Trigger>
     </AccordionPrimitive.Header>
+  )
+}
+
+/**
+ * The item's own controls, at the end of its row: a button that acts on the row without opening it.
+ * Put it between `AccordionTrigger` and `AccordionContent`, so the keyboard meets the trigger, the
+ * actions and the content in that order. It sits outside the heading, which holds only the trigger.
+ */
+export function AccordionActions({
+  className,
+  ...props
+}: React.ComponentProps<'div'>): React.ReactElement {
+  return (
+    <div
+      className={cn('a63-Accordion-actions', className)}
+      data-slot="accordion-actions"
+      {...props}
+    />
   )
 }
 

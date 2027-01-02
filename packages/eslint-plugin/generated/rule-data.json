@@ -264,6 +264,9 @@
     "--a63-control-height-xl",
     "--a63-control-height-xs",
     "--a63-control-highlight",
+    "--a63-control-hover-plate-inset",
+    "--a63-control-hover-plate-scale",
+    "--a63-control-hover-plate-scale-row",
     "--a63-control-icon-only-size-lg",
     "--a63-control-icon-only-size-md",
     "--a63-control-icon-only-size-sm",
@@ -2789,6 +2792,15 @@
       "tier": "internal"
     },
     "--a63-control-highlight": {
+      "tier": "internal"
+    },
+    "--a63-control-hover-plate-inset": {
+      "tier": "internal"
+    },
+    "--a63-control-hover-plate-scale": {
+      "tier": "internal"
+    },
+    "--a63-control-hover-plate-scale-row": {
       "tier": "internal"
     },
     "--a63-control-icon-only-size-lg": {
@@ -7735,6 +7747,15 @@
     {
       "part": [
         "AccordionTrigger"
+      ],
+      "within": [
+        "Accordion"
+      ],
+      "rootClass": "a63-Accordion"
+    },
+    {
+      "part": [
+        "AccordionActions"
       ],
       "within": [
         "Accordion"

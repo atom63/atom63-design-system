@@ -3190,6 +3190,31 @@
         }
       }
     },
+    "media-frame": {
+      "react": {
+        "role": "product",
+        "required": true,
+        "cells": {
+          "status": "checked",
+          "check": "packages/styles/src/recipe-cells/media-frame.browser.test.ts › MediaFrame golden cells match Chromium"
+        },
+        "outcomes": {
+          "reserves-its-box": "tested",
+          "stays-within-both-limits": "tested"
+        }
+      },
+      "rune": {
+        "role": "conformance",
+        "required": false,
+        "cells": {
+          "status": "missing"
+        },
+        "outcomes": {
+          "reserves-its-box": "untested",
+          "stays-within-both-limits": "untested"
+        }
+      }
+    },
     "media-lightbox": {
       "react": {
         "role": "product",

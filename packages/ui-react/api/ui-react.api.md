@@ -86,6 +86,7 @@ import { DrawerDirection } from '@atom63/ui-foundation';
 import { DrawerFooterVariant } from '@atom63/ui-foundation';
 import { DropdownMenuItemVariant } from '@atom63/ui-foundation';
 import { EmptyMediaVariant } from '@atom63/ui-foundation';
+import { EmptyVariant } from '@atom63/ui-foundation';
 import { FeedbackStateKind } from '@atom63/ui-foundation';
 import { FeedbackStateSize } from '@atom63/ui-foundation';
 import { FieldLegendVariant } from '@atom63/ui-foundation';
@@ -230,6 +231,9 @@ import { useRender } from '@base-ui/react/use-render';
 
 // @public (undocumented)
 export function Accordion(input: AccordionProps): React$1.ReactElement;
+
+// @public
+export function AccordionActions(input: React$1.ComponentProps<'div'>): React$1.ReactElement;
 
 // @public (undocumented)
 export function AccordionContent(input: Accordion_2.Panel.Props): React$1.ReactElement;
@@ -1719,7 +1723,9 @@ export interface DropdownMenuSubTriggerProps extends Menu.SubmenuTrigger.Props {
 export function DropdownMenuTrigger(input: Menu.Trigger.Props): React$1.ReactElement;
 
 // @public (undocumented)
-export function Empty(input: React$1.ComponentProps<'div'>): React$1.ReactElement;
+export function Empty(input: React$1.ComponentProps<'div'> & {
+    variant?: EmptyVariant;
+}): React$1.ReactElement;
 
 // @public (undocumented)
 export function EmptyContent(input: React$1.ComponentProps<'div'>): React$1.ReactElement;
@@ -2274,6 +2280,15 @@ export type MarqueeProps = ComponentPropsWithoutRef<'div'> & {
     vertical?: boolean;
     repeat?: number;
     gap?: string;
+};
+
+// @public (undocumented)
+export function MediaFrame(input: MediaFrameProps): React$1.ReactElement;
+
+// @public (undocumented)
+export type MediaFrameProps = React$1.ComponentProps<'div'> & {
+    ratio: number;
+    maxHeight?: number | string;
 };
 
 // @public (undocumented)

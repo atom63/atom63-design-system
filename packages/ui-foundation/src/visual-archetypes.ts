@@ -173,6 +173,7 @@ export const visualArchetypes = {
       'ChatApproval',
       'ChatSources',
       'ChatAttachment',
+      'MediaFrame',
     ],
     contracts: ['surface'],
   },

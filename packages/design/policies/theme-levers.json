@@ -45,8 +45,8 @@
     {
       "id": "motion",
       "name": "Motion",
-      "description": "An animation a theme gives a control, such as the pulse of a dialog’s main button.",
-      "match": ["-animation$"]
+      "description": "An animation a theme gives a control, such as the pulse of a dialog’s main button, or how much its hover fill grows.",
+      "match": ["-animation$", "control-hover-plate-"]
     },
     {
       "id": "paint",

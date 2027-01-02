@@ -12,6 +12,6 @@
     "corner": "Pill Buttons, medium controls, nearly square panes and menus, and segments and menu rows that run edge to edge.",
     "focus": "A wide 4px focus halo.",
     "type": "Lucida Grande where the system has it, Go elsewhere. Button labels shade the gel, and weather text casts a soft shadow for contrast.",
-    "motion": "The main button of a dialog pulses three times when it opens, then rests."
+    "motion": "The main button of a dialog pulses three times when it opens, then rests. Hover fills in place: nothing grows under the pointer."
   }
 }

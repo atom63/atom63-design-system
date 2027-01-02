@@ -1,5 +1,6 @@
 export {
   Accordion,
+  AccordionActions,
   AccordionContent,
   AccordionItem,
   AccordionTrigger,
@@ -477,6 +478,8 @@ export { LoadingRegion } from './components/loading-region'
 export type { LoadingRegionProps } from './components/loading-region'
 export { Marquee } from './components/marquee'
 export type { MarqueeProps } from './components/marquee'
+export { MediaFrame } from './components/media-frame'
+export type { MediaFrameProps } from './components/media-frame'
 export { MediaTile } from './components/media-tile'
 export type { MediaTileProps } from './components/media-tile'
 export {

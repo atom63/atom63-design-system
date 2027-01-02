@@ -30,11 +30,7 @@
     },
     "neutral/collapsed": {},
     "neutral/expanded": {},
-    "neutral/hover": {
-      "item": {
-        "property:background-color": null
-      }
-    },
+    "neutral/hover": {},
     "neutral/current": {
       "item": {
         "property:background-color": null
@@ -49,11 +45,7 @@
     "accent/rest": {},
     "accent/collapsed": {},
     "accent/expanded": {},
-    "accent/hover": {
-      "item": {
-        "property:background-color": null
-      }
-    },
+    "accent/hover": {},
     "accent/current": {
       "item": {
         "property:color": ["oklch(0.5081 0.1951 259.18)","oklch(0.7821 0.1176 246.45)","oklch(0.5081 0.1951 259.18)","oklch(0.7821 0.1176 246.45)","oklch(0.4776 0.1834 259.18)","oklch(0.7821 0.1176 246.45)","oklch(0.5081 0.1951 259.18)","oklch(0.7821 0.1176 246.45)","oklch(0.2831 0.1443 263.11)","oklch(0.8556 0.0813 237.91)","oklch(0.5081 0.1951 259.18)","oklch(0.7821 0.1176 246.45)","oklch(0.4471 0.1717 259.18)","oklch(0.7821 0.1176 246.45)"]
@@ -69,6 +61,7 @@
   "unevaluable": {
     "item property:background-color": "--sidebar-accent is not set",
     "item property:color": "--sidebar-fg is not set",
+    "item-plate property:background-color": "--sidebar-accent is not set",
     "sub property:border-inline-start-color": "--sidebar-border is not set",
     "toggle property:background-color": "--sidebar-accent is not set",
     "toggle property:color": "--sidebar-fg is not set",

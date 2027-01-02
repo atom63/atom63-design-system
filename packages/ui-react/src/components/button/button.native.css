@@ -50,7 +50,7 @@
    quarters of the button's radius and 7px, and its corners are that radius less
    the 2px top inset, so it spans the face like a gel highlight. The 7px keeps it
    from shrinking to the middle of a long pill. */
-.a63-Button::after {
+.a63-Button:not([data-variant='ghost'])::after {
   content: '';
   position: absolute;
   top: 2px;
@@ -61,6 +61,14 @@
   background: var(--button-highlight);
   opacity: var(--button-highlight-opacity);
   pointer-events: none;
+}
+
+/* A ghost button has no gloss: its ::after is the hover plate (@atom63/styles/utils/hover-plate).
+   It covers the transparent edge too, and repeats the button's shadow, which a theme may draw
+   inside the face. */
+.a63-Button[data-variant='ghost']::after {
+  inset: calc(var(--button-border-width) * -1);
+  box-shadow: inherit;
 }
 
 /* Interaction floor without inflating the rendered box — the same pattern
@@ -98,7 +106,7 @@
  * Only geometry changes — the fill (--button-highlight) stays theme-driven, so
  * this is inert off Aqua (modern leaves it `none`). Keyed on the icon sizes,
  * which are the aspect-ratio:1 buttons. */
-.a63-Button[data-size^='icon']::after {
+.a63-Button[data-size^='icon']:not([data-variant='ghost'])::after {
   top: 1px;
   inset-inline: 0;
   height: 52%;

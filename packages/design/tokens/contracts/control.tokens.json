@@ -324,6 +324,25 @@
           "$value": "{a63.motion.ease.standard}"
         }
       },
+      "hover-plate": {
+        "scale": {
+          "$root": {
+            "$type": "number",
+            "$value": 0.9,
+            "$description": "Hover plate: the size a quiet control's hover fill grows from, such as a ghost Button's. 1 keeps it still, as a theme drawn after a system that does not move its hover sets."
+          },
+          "row": {
+            "$type": "number",
+            "$value": 0.97,
+            "$description": "The same for a row as wide as its list, which has less to grow."
+          }
+        },
+        "inset": {
+          "$type": "dimension",
+          "$value": { "value": 4, "unit": "px" },
+          "$description": "How far the hover plate of a row joined to others in one card stays from the card's edge and the hairlines. 0 fills the row."
+        }
+      },
       "gloss": {
         "$type": "gradient",
         "$value": [],

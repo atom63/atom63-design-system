@@ -2,7 +2,13 @@ import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { describe, expect, it } from 'vitest'
 
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from './accordion'
+import {
+  Accordion,
+  AccordionActions,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from './accordion'
 
 function Example() {
   return (
@@ -48,6 +54,38 @@ describe('Accordion', () => {
       'data-icon',
       'plus-minus'
     )
+  })
+
+  it('keeps an action of the row outside the heading and apart from opening it', async () => {
+    const user = userEvent.setup()
+    const pressed: string[] = []
+    render(
+      <Accordion defaultValue="b">
+        <AccordionItem value="a">
+          <AccordionTrigger>Film</AccordionTrigger>
+          <AccordionActions>
+            <button onClick={() => pressed.push('share')} type="button">
+              Share
+            </button>
+          </AccordionActions>
+          <AccordionContent>
+            <a href="#cut">Cut 4</a>
+          </AccordionContent>
+        </AccordionItem>
+      </Accordion>
+    )
+    const trigger = screen.getByRole('button', { name: 'Film' })
+    const action = screen.getByRole('button', { name: 'Share' })
+    expect(screen.getByRole('heading')).not.toContainElement(action)
+    await user.click(action)
+    expect(pressed).toEqual(['share'])
+    expect(trigger).toHaveAttribute('aria-expanded', 'false')
+    await user.click(trigger)
+    expect(trigger).toHaveAttribute('aria-expanded', 'true')
+    await user.tab()
+    expect(action).toHaveFocus()
+    await user.tab()
+    expect(screen.getByRole('link', { name: 'Cut 4' })).toHaveFocus()
   })
 
   it('expands a panel on click', async () => {

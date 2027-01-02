@@ -2,8 +2,8 @@
  * Accordion: what the recipe does not hold. The look of the stack, each item,
  * trigger, indicator and panel, and of a trigger in each state, is generated
  * from packages/design/components/accordion/recipe.json into accordion.css
- * (ADR 0010). This file holds the layout, the last item's missing hairline,
- * the indicator's turn and cross-fade, the panel's height animation (Base UI's
+ * (ADR 0010). This file holds the layout, the plate's box, the actions' place, the last item's
+ * missing hairline, the indicator's turn and cross-fade, the panel's height animation (Base UI's
  * --accordion-panel-height) and the reduced-motion state.
  */
 
@@ -50,6 +50,46 @@
 
 .a63-Accordion-trigger[data-disabled] {
   pointer-events: none;
+}
+
+/* The hover plate (@atom63/styles/utils/hover-plate) reaches past the label and the indicator at
+   both ends and keeps clear of the hairlines. It takes that box only while it shows: a box past
+   the item's edge, even a clear one, lets a scrolling container without padding scroll sideways. */
+.a63-Accordion-trigger::after {
+  inset-block: 2px;
+  border-radius: var(--radius-md);
+  transition:
+    background-color var(--a63-trigger-feedback-duration) var(--a63-trigger-feedback-ease),
+    scale var(--a63-trigger-feedback-duration) var(--a63-trigger-feedback-ease),
+    inset 0s var(--a63-trigger-feedback-duration);
+}
+
+.a63-Accordion-trigger:hover::after {
+  inset-inline: calc(var(--a63-spacing-item) * -1);
+  transition-delay: 0s;
+}
+
+/* ── Actions ───────────────────────────────────────────────────────────── */
+
+/* With actions the item is a row of two columns, the heading and the actions, and the panel
+   spans both. The gap leaves the trigger's plate an item step from the first action. */
+.a63-Accordion-item:has(> .a63-Accordion-actions) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: var(--a63-spacing-group);
+  align-items: start;
+}
+
+.a63-Accordion-item:has(> .a63-Accordion-actions) > .a63-Accordion-panel {
+  grid-column: 1 / -1;
+}
+
+/* As tall as a trigger of one line (the recipe's size, line height and padding), so the actions
+   stay in line with the label's first line and the indicator when the label wraps. */
+.a63-Accordion-actions {
+  display: flex;
+  align-items: center;
+  min-block-size: calc(1.4 * var(--a63-control-font-size-md) + 2 * var(--a63-space-2_5));
 }
 
 /* ── Indicator ─────────────────────────────────────────────────────────── */
@@ -142,7 +182,8 @@
   .a63-Accordion-indicator-chevron,
   .a63-Accordion-indicator-plus,
   .a63-Accordion-indicator-minus,
-  .a63-Accordion-trigger {
+  .a63-Accordion-trigger,
+  .a63-Accordion-trigger::after {
     transition: none;
   }
   .a63-Accordion-panel[data-open],

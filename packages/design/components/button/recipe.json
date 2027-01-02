@@ -1291,6 +1291,44 @@
       }
     },
     {
+      "description": "A ghost button draws its hover and press on the plate behind its label, so the fill can grow into place.",
+      "when": {
+        "variant": "ghost",
+        "state": ["hover", "pressed"]
+      },
+      "properties": {
+        "background-color": {
+          "keyword": "transparent"
+        }
+      }
+    },
+    {
+      "description": "The plate of a ghost button: the hover fill under the pointer.",
+      "part": "plate",
+      "when": {
+        "variant": "ghost",
+        "state": "hover"
+      },
+      "properties": {
+        "background-color": {
+          "ref": "button.state-hover-background"
+        }
+      }
+    },
+    {
+      "description": "Pressed, the plate takes the press fill.",
+      "part": "plate",
+      "when": {
+        "variant": "ghost",
+        "state": "pressed"
+      },
+      "properties": {
+        "background-color": {
+          "ref": "button.state-active-background"
+        }
+      }
+    },
+    {
       "description": "Muted tone: a quiet secondary action (toolbar, row and card-header actions). The glyph and label rest in the secondary text colour and go to full contrast under the pointer, on keyboard focus, while pressed and while its menu is open. Only ghost reads the tone.",
       "when": {
         "variant": "ghost",

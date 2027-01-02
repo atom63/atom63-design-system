@@ -12,7 +12,10 @@
         "use": "tabs"
       }
     ],
-    "guidance": ["Name each section so it makes sense while closed."],
+    "guidance": [
+      "Name each section so it makes sense while closed.",
+      "For a row that opens and also has an action of its own, put the button in AccordionActions, between the trigger and the content."
+    ],
     "related": ["collapsible", "tabs"]
   },
   "agent-region": {
@@ -925,7 +928,8 @@
     ],
     "guidance": [
       "It announces nothing to a screen reader.",
-      "Explain why content is absent and offer an action only when there is a useful next step."
+      "Explain why content is absent and offer an action only when there is a useful next step.",
+      "Keep the dashed frame where it marks a place beside other content. Use variant=\"plain\" when the page, panel or card holds nothing else."
     ],
     "related": ["feedback-state", "alert", "button"]
   },
@@ -1850,6 +1854,30 @@
     ],
     "guidance": ["Give it a poster and a caption."],
     "related": ["frame", "image"]
+  },
+  "media-frame": {
+    "summary": "MediaFrame holds one picture or video at its own ratio, as large as its width and a largest height allow, before the file has loaded.",
+    "when": "One picture or video of any shape shown large, when its ratio is known from data and its height has a limit.",
+    "whenNot": [
+      {
+        "case": "A picture people press or pick",
+        "use": "media-tile"
+      },
+      {
+        "case": "A picture at a fixed ratio in a grid or a card",
+        "instead": "Image from @atom63/ui-react/media"
+      },
+      {
+        "case": "Pictures looked at full screen",
+        "instead": "MediaLightbox from @atom63/ui-react/media-lightbox"
+      }
+    ],
+    "guidance": [
+      "Pass the ratio from the file's own width and height, kept with its address, so the box is right before the file arrives.",
+      "Give maxHeight in a length of the viewport or of a size container, such as 70svh or 100cqh; a percentage has nothing to measure.",
+      "The frame draws the corner, the edge and the ground, so the media inside needs none; an Image takes aspectRatio=\"fill\"."
+    ],
+    "related": ["media-tile", "carousel"]
   },
   "media-lightbox": {
     "summary": "MediaLightbox is the full-screen viewer for a gallery: a modal track of slides with chrome that floats over the photo on its own on-media backplate.",

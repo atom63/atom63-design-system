@@ -16,6 +16,10 @@
 @layer a63.themes {
   /* source: packages/design/tokens/themes/macos/theme.resolver.json#/sets/01-data-a63-theme-macos */
   [data-a63-theme='macos'] {
+    /* Still: the system this theme is drawn after does not grow its hover. */
+    --a63-control-hover-plate-scale: 1;
+    --a63-control-hover-plate-scale-row: 1;
+    --a63-control-hover-plate-inset: 0px;
     /* Controls are flat: the fill or the border alone draws them. */
     --a63-control-shadow: 0 0 #0000;
     --a63-control-shadow-active: 0 0 #0000;

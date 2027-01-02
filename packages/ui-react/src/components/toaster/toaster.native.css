@@ -57,6 +57,26 @@
   margin-right: 0; /* craft-allow: physical-properties — Sonner's right is a screen edge */
 }
 
+/* Below 600px Sonner drops --width: the host is as wide as the screen and starts at the offset, so
+   it runs past the far edge, and each toast is a share of it. Here the host fits between the two
+   offsets and the pill hugs its words inside it, as on a wide screen. Sonner's sheet is unlayered,
+   hence !important; the sides are screen edges. */
+@media (max-width: 600px) {
+  .a63-Toaster--inverse {
+    left: var(
+      --mobile-offset-left
+    ) !important; /* craft-allow: physical-properties — Sonner's offsets are screen edges */
+    right: var(
+      --mobile-offset-right
+    ) !important; /* craft-allow: physical-properties — Sonner's offsets are screen edges */
+    width: auto !important;
+  }
+
+  .a63-Toaster .a63-Toast--inverse {
+    width: fit-content !important;
+  }
+}
+
 /* The status icon (a spinner, a check) follows the message. */
 .a63-Toast--inverse [data-icon] {
   order: 1;

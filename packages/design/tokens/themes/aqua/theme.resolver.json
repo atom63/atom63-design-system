@@ -137,6 +137,23 @@
           },
           "a63": {
             "control": {
+              "hover-plate": {
+                "scale": {
+                  "$root": {
+                    "$type": "number",
+                    "$value": 1,
+                    "$description": "Still: the system this theme is drawn after does not grow its hover."
+                  },
+                  "row": {
+                    "$type": "number",
+                    "$value": 1
+                  }
+                },
+                "inset": {
+                  "$type": "dimension",
+                  "$value": { "value": 0, "unit": "px" }
+                }
+              },
               "radius": {
                 "$type": "dimension",
                 "$value": "{radius.md}"

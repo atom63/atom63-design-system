@@ -15,6 +15,10 @@
 @layer a63.themes {
   /* source: packages/design/tokens/themes/retro/theme.resolver.json#/sets/01-data-a63-theme-retro */
   [data-a63-theme='retro'] {
+    /* Still: the system this theme is drawn after does not grow its hover. */
+    --a63-control-hover-plate-scale: 1;
+    --a63-control-hover-plate-scale-row: 1;
+    --a63-control-hover-plate-inset: 0px;
     --a63-control-radius: var(--radius-sm);
     --a63-control-focus-ring-width: 2px;
     --a63-control-shadow: var(--retro-bevel-raised);

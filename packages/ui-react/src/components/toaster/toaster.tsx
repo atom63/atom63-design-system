@@ -149,7 +149,7 @@ export function Toaster({
   const container = mounted ? (portalContainer ?? document.body) : null
   const toaster = (
     <Sonner
-      className={cn('a63-Toaster toaster group', className)}
+      className={cn('a63-Toaster toaster group', inverse && 'a63-Toaster--inverse', className)}
       data-slot={toasterContract.slots[0]}
       dir={dir ?? (container ? directionOf(container) : undefined)}
       mobileOffset={mobileOffset}

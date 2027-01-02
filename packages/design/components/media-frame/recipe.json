@@ -1,0 +1,56 @@
+{
+  "$schema": "../../schema/recipe.schema.json",
+  "component": "media-frame",
+  "description": "How MediaFrame looks: a box with the large corner on the muted surface, so a file still on its way has a ground, and Image's hairline edge over the media, so a white picture does not run into a white page. The web renderer prints it as the rules of media-frame.css; media-frame.native.css holds the fit (the ratio, the width and the largest height), how the media fills the box and the ::after that carries the edge.",
+  "axes": [],
+  "rules": [
+    {
+      "description": "The box: the large corner, on the muted surface.",
+      "when": {},
+      "properties": {
+        "border-radius": {
+          "var": "--radius-lg"
+        },
+        "background-color": {
+          "var": "--a63-surface-muted"
+        }
+      }
+    },
+    {
+      "description": "The edge: the same hairline as Image's, 1px just inside the box in the primary text at the ink-wash amount.",
+      "part": "edge",
+      "when": {},
+      "properties": {
+        "outline-width": {
+          "dim": [1, "px"]
+        },
+        "outline-style": {
+          "keyword": "solid"
+        },
+        "outline-color": {
+          "mix": {
+            "space": "oklab",
+            "stops": [
+              {
+                "color": {
+                  "var": "--a63-text-primary"
+                },
+                "weight": {
+                  "var": "--a63-mix-ink-wash"
+                }
+              },
+              {
+                "color": {
+                  "keyword": "transparent"
+                }
+              }
+            ]
+          }
+        },
+        "outline-offset": {
+          "dim": [-1, "px"]
+        }
+      }
+    }
+  ]
+}

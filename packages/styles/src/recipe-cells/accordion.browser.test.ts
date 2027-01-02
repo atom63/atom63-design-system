@@ -8,7 +8,7 @@ import binding from '../../../ui-react/src/components/accordion/accordion.bindin
 import { checkCells, host, type Drawn } from './cells'
 
 /**
- * An Accordion as the web binding draws a cell: one item with its trigger, indicator and panel,
+ * An Accordion as the web binding draws a cell: one item with its trigger, indicator, actions and panel,
  * the states on the trigger (open and disabled as attributes, hover and focus by real input).
  */
 async function draw(id: string): Promise<Drawn> {
@@ -27,11 +27,12 @@ async function draw(id: string): Promise<Drawn> {
   if (states.includes('disabled')) trigger.dataset.disabled = ''
   const indicator = part('span', 'indicator')
   trigger.append(indicator)
+  const actions = part('div', 'actions')
   const content = part('div', 'panel')
   const inner = part('div', 'content-inner')
   inner.textContent = 'Body text.'
   content.append(inner)
-  item.append(trigger, content)
+  item.append(trigger, actions, content)
   // A second item, so the drawn one is not the last (which has no hairline).
   root.append(item, part('div', 'item'))
   host.replaceChildren(root)
@@ -41,7 +42,8 @@ async function draw(id: string): Promise<Drawn> {
     await userEvent.keyboard('{Tab}')
   }
   return {
-    elements: { root, item, trigger, indicator, content, 'content-inner': inner },
+    elements: { root, item, trigger, indicator, actions, content, 'content-inner': inner },
+    pseudos: { plate: { element: trigger, pseudo: '::after' } },
     probes: {},
   }
 }

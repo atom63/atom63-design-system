@@ -443,6 +443,26 @@ export const Endpoints: Story = {
   ),
 }
 
+/** `plain` has no box: for a page or a panel that holds nothing else. */
+export const Plain: Story = {
+  render: () => (
+    <Empty variant="plain">
+      <EmptyHeader>
+        <EmptyMedia variant="icon">
+          <Inbox aria-hidden />
+        </EmptyMedia>
+        <EmptyTitle>No messages</EmptyTitle>
+        <EmptyDescription>New ones show here as they arrive.</EmptyDescription>
+      </EmptyHeader>
+      <EmptyContent>
+        <Button size="sm" variant="outline">
+          Write one
+        </Button>
+      </EmptyContent>
+    </Empty>
+  ),
+}
+
 export const ContractMetadata: Story = {
   render: () => (
     <pre style={{ fontSize: 12, margin: 0, whiteSpace: 'pre-wrap' }}>

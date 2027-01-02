@@ -121,8 +121,9 @@
   translate: 0 -50%;
 }
 
-.a63-PageTitle-back:hover {
-  color: var(--a63-text-secondary);
+/* The hover plate (@atom63/styles/utils/hover-plate). */
+.a63-PageTitle-back:hover::after {
+  background-color: var(--a63-surface-control-hover);
 }
 
 .a63-PageTitle-back:focus-visible {

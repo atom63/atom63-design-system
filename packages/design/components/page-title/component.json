@@ -157,6 +157,18 @@
       },
       "direction": "none",
       "reducedMotion": "static"
+    },
+    "back-hover": {
+      "description": "The back link's plate fades in and grows to its full size under the pointer, and goes back the same way. Under reduced motion it only fades.",
+      "states": ["rest", "collapsed"],
+      "duration": {
+        "ref": "a63.motion.control.feedback.duration"
+      },
+      "easing": {
+        "ref": "a63.control.feedback.ease"
+      },
+      "direction": "none",
+      "reducedMotion": "static"
     }
   },
   "contract": {

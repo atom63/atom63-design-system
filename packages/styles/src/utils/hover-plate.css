@@ -1,0 +1,96 @@
+/*
+ * The hover plate: what rests with no fill of its own (a ghost Button, a row, a back link) takes
+ * its hover fill on a plate behind the content. The plate fades in and grows from just under its
+ * size; the content stays still. One box and one motion for every part that has it; each part's
+ * recipe gives its fill, and its native stylesheet an inset or a corner of its own.
+ *
+ * `hover-plate` gives an app's own row or link the same plate. Shape it through its ::after:
+ * `after:-inset-x-2 after:rounded-md`.
+ *
+ * What the keyboard moves (the highlight of a menu, a select or a command list) has no plate: it
+ * must arrive at once. A surface with a fill of its own (a card, a media tile) lifts that fill.
+ */
+@layer components {
+  :where(
+    .hover-plate,
+    .a63-Accordion-trigger,
+    .a63-Button[data-variant='ghost'],
+    .a63-Item,
+    .a63-PageTitle-back,
+    .a63-Sidebar-group-action,
+    .a63-Sidebar-menu-action,
+    .a63-Sidebar-menu-button:not([data-active='true']),
+    .a63-Sidebar-menu-sub-button:not([data-active='true']),
+    .a63-SidebarNavTree-row
+  ) {
+    position: relative;
+    isolation: isolate;
+
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      border-radius: inherit;
+      pointer-events: none;
+      scale: var(--a63-control-hover-plate-scale);
+      transition:
+        background-color var(--a63-control-feedback-duration) var(--a63-control-feedback-ease),
+        scale var(--a63-control-feedback-duration) var(--a63-control-feedback-ease);
+    }
+  }
+
+  /* A row as wide as its list has less to grow. */
+  :where(
+    .hover-plate,
+    .a63-Accordion-trigger,
+    .a63-ConnectedPanel-trigger,
+    .a63-Item,
+    .a63-Sidebar-menu-button:not([data-active='true']),
+    .a63-Sidebar-menu-sub-button:not([data-active='true']),
+    .a63-SidebarNavTree-row
+  )::after {
+    scale: var(--a63-control-hover-plate-scale-row);
+  }
+
+  :where(
+      .hover-plate,
+      .a63-Accordion-trigger,
+      .a63-Button[data-variant='ghost'],
+      .a63-Item,
+      .a63-PageTitle-back,
+      .a63-Sidebar-group-action,
+      .a63-Sidebar-menu-action,
+      .a63-Sidebar-menu-button:not([data-active='true']),
+      .a63-Sidebar-menu-sub-button:not([data-active='true']),
+      .a63-SidebarNavTree-row
+    ):where(:hover, :active, [data-pressed])::after {
+    scale: 1;
+  }
+
+  :where(.hover-plate:hover)::after {
+    background-color: color-mix(
+      in oklab,
+      var(--a63-selected-background) var(--a63-mix-state-hover),
+      transparent
+    );
+  }
+
+  /* Reduced motion keeps the fade and drops the growth. */
+  @media (prefers-reduced-motion: reduce) {
+    :where(
+      .hover-plate,
+      .a63-Accordion-trigger,
+      .a63-Button[data-variant='ghost'],
+      .a63-Item,
+      .a63-PageTitle-back,
+      .a63-Sidebar-group-action,
+      .a63-Sidebar-menu-action,
+      .a63-Sidebar-menu-button:not([data-active='true']),
+      .a63-Sidebar-menu-sub-button:not([data-active='true']),
+      .a63-SidebarNavTree-row
+    )::after {
+      scale: 1;
+    }
+  }
+}

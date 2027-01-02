@@ -69,7 +69,7 @@ type ComponentDefinition = Pick<ComponentCatalogItem, 'additionalValueExports' |
 
 const componentDefinitions: Record<string, ComponentDefinition> = {
   accordion: {
-    usageExports: ['Accordion', 'AccordionItem', 'AccordionTrigger', 'AccordionContent'],
+    usageExports: ['Accordion', 'AccordionItem', 'AccordionTrigger', 'AccordionActions', 'AccordionContent'],
   },
   'agent-region': { usageExports: ['AgentRegion'] },
   alert: { usageExports: ['Alert', 'AlertTitle', 'AlertDescription'] },
@@ -171,6 +171,7 @@ const componentDefinitions: Record<string, ComponentDefinition> = {
   'load-more-trigger': { usageExports: ['LoadMoreTrigger'] },
   'loading-region': { usageExports: ['LoadingRegion'] },
   marquee: { usageExports: ['Marquee'] },
+  'media-frame': { usageExports: ['MediaFrame'] },
   'media-tile': { usageExports: ['MediaTile'] },
   menubar: {
     usageExports: ['Menubar', 'MenubarMenu', 'MenubarTrigger', 'MenubarContent', 'MenubarItem'],
@@ -389,6 +390,7 @@ export const componentCatalogGroups = [
       'feedback-state',
       'frame',
       'item',
+      'media-frame',
       'message',
       'prose',
       'scroll-area',

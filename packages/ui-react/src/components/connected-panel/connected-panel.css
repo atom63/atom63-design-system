@@ -321,12 +321,13 @@
   translate: -50% 0;
 }
 
-/* The DS Button paints its gloss/reflection on ::after; suppress it so the ghost
-   trigger reads flat against the panel surface. ::before is NOT included: since
-   the button recipe moved its 44px interaction floor onto that pseudo-element,
-   hiding it would silently drop this trigger below the touch target. It paints
-   nothing, so there is nothing to suppress. */
-.a63-ConnectedPanel-trigger::after {
+/* The trigger's hover plate (@atom63/styles/utils/hover-plate) fills the row, which has no border.
+   A split row draws its fills on the segments themselves, so none of them has a plate. */
+.a63-ConnectedPanel .a63-ConnectedPanel-trigger::after {
+  inset: 0;
+}
+
+.a63-ConnectedPanel[data-variant='button-group'] > .a63-ButtonGroup > [data-button]::after {
   display: none;
 }
 

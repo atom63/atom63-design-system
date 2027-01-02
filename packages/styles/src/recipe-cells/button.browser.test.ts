@@ -39,7 +39,11 @@ async function draw(id: string): Promise<Drawn> {
     ;(document.activeElement as HTMLElement | null)?.blur()
     await userEvent.keyboard('{Tab}')
   }
-  return { elements: { root: button, label }, probes }
+  return {
+    elements: { root: button, label },
+    probes,
+    pseudos: { plate: { element: button, pseudo: '::after' } },
+  }
 }
 
 describe('Button golden cells match Chromium', () => {

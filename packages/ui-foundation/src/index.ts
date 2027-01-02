@@ -152,7 +152,7 @@ export type { DrawerDirection, DrawerFooterVariant } from './components/drawer'
 export { dropdownMenuContract } from './components/dropdown-menu'
 export type { DropdownMenuItemVariant } from './components/dropdown-menu'
 export { emptyContract } from './components/empty'
-export type { EmptyMediaVariant } from './components/empty'
+export type { EmptyMediaVariant, EmptyVariant } from './components/empty'
 export { comboboxContract } from './components/combobox/combobox-contract'
 export type { ComboboxSize } from './components/combobox/combobox-contract'
 export { datePickerContract } from './components/date-picker/date-picker-contract'
@@ -204,6 +204,7 @@ export type {
 } from './components/load-more-trigger/load-more-trigger-contract'
 export { loadingRegionContract } from './components/loading-region/loading-region-contract'
 export { marqueeContract } from './components/marquee/marquee-contract'
+export { mediaFrameContract } from './components/media-frame/media-frame-contract'
 export { mediaTileContract } from './components/media-tile/media-tile-contract'
 export type {
   MediaTileCaption,

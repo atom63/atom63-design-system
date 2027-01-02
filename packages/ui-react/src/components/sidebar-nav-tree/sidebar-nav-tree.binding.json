@@ -7,23 +7,48 @@
   "slotPrefix": "--sidebar-nav-tree-",
   "parts": {
     "root": "",
-    "group-label": { "at": ".a63-SidebarNavTree-group-label" },
-    "item": { "at": ".a63-SidebarNavTree-item" },
-    "toggle": { "at": ".a63-SidebarNavTree-toggle" },
-    "sub": { "at": ".a63-SidebarNavTree-sub-list" }
+    "group-label": {
+      "at": ".a63-SidebarNavTree-group-label"
+    },
+    "item": {
+      "at": ".a63-SidebarNavTree-item"
+    },
+    "item-plate": {
+      "in": "item",
+      "selector": ":not([data-active='true'])::after"
+    },
+    "toggle": {
+      "at": ".a63-SidebarNavTree-toggle"
+    },
+    "sub": {
+      "at": ".a63-SidebarNavTree-sub-list"
+    }
   },
   "axes": {
-    "tone": { "part": "item", "attribute": "data-tone" }
+    "tone": {
+      "part": "item",
+      "attribute": "data-tone"
+    }
   },
   "states": {
     "hover": [
-      { "part": "item", "selectors": [":hover"] },
-      { "part": "toggle", "selectors": [":hover"], "media": "(hover: hover)" }
+      {
+        "part": "item",
+        "selectors": [":hover"]
+      },
+      {
+        "part": "toggle",
+        "selectors": [":hover"],
+        "media": "(hover: hover)"
+      }
     ],
     "current": {
       "part": "item",
       "selectors": ["[data-active='true']", "[data-active='true']:hover"]
     },
-    "focus-visible": { "part": "toggle", "selectors": [":focus-visible"] }
+    "focus-visible": {
+      "part": "toggle",
+      "selectors": [":focus-visible"]
+    }
   }
 }

@@ -137,6 +137,15 @@
   color: var(--a63-text-primary);
 }
 
+/* plain: no box at all, for a page or a panel that holds nothing else, where a frame would frame nothing. */
+.a63-Empty[data-variant='plain'] {
+  border: 0;
+  background-color: transparent;
+  background-image: none;
+  backdrop-filter: none;
+  box-shadow: none;
+}
+
 /* The title: the heading face (the app face where no heading is skinned) at the base step, strong. */
 .a63-Empty .a63-Empty-title {
   font-family: var(--a63-font-heading, var(--a63-font-app));

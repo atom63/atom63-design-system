@@ -12,6 +12,14 @@ import {
 } from './empty'
 
 describe('Empty', () => {
+  it('draws its frame by default and none when plain', () => {
+    const { container, rerender } = render(<Empty />)
+    const root = container.querySelector('[data-slot="empty"]')
+    expect(root).toHaveAttribute('data-variant', 'default')
+    rerender(<Empty variant="plain" />)
+    expect(root).toHaveAttribute('data-variant', 'plain')
+  })
+
   it('renders each part with its class + data-slot', () => {
     const { container } = render(
       <Empty>

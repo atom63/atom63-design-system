@@ -62,6 +62,11 @@
       "role": "The pressable surface: it takes the whole hit area and carries the fill, border, shadow and focus ring.",
       "presence": "always"
     },
+    "plate": {
+      "role": "The hover and press fill of a ghost button, behind its label, which grows from just under its size.",
+      "presence": "state",
+      "states": ["hover", "pressed"]
+    },
     "label": {
       "role": "The content the caller passes, text and icons in one row; its text truncates with an ellipsis when the button is narrower than it.",
       "presence": "always"
@@ -273,6 +278,18 @@
     "press-feedback": {
       "description": "Fill, border, shadow, colour and the press transform ease to their new values as the state changes, so feedback follows the pointer without a jump.",
       "states": ["hover", "pressed", "focus-visible", "disabled"],
+      "duration": {
+        "ref": "a63.motion.control.feedback.duration"
+      },
+      "easing": {
+        "ref": "a63.control.feedback.ease"
+      },
+      "direction": "none",
+      "reducedMotion": "static"
+    },
+    "hover-plate": {
+      "description": "The plate fades in and grows to its full size under the pointer, and goes back the same way; the content stays still. Under reduced motion it only fades.",
+      "states": ["hover", "pressed"],
       "duration": {
         "ref": "a63.motion.control.feedback.duration"
       },

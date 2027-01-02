@@ -162,7 +162,16 @@ async function draw(id: string): Promise<Drawn> {
         : [groupAction, menuButton, menuAction, subButton],
       pseudo
     )
-  return { elements, probes }
+  return {
+    elements,
+    probes,
+    pseudos: {
+      'group-action-plate': { element: groupAction, pseudo: '::after' },
+      'menu-action-plate': { element: menuAction, pseudo: '::after' },
+      'menu-button-plate': { element: menuButton, pseudo: '::after' },
+      'menu-sub-button-plate': { element: subButton, pseudo: '::after' },
+    },
+  }
 }
 
 describe('Sidebar golden cells match Chromium', () => {

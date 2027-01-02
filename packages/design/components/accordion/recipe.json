@@ -1,7 +1,7 @@
 {
   "$schema": "../../schema/recipe.schema.json",
   "component": "accordion",
-  "description": "How an Accordion looks, and how a trigger looks in each state: where a value is drawn straight onto a part, that property. A static surface stack with disclosure triggers: items are set apart by a hairline (the subtle border at the soft-edge weight); a trigger is a semibold header row on no fill that takes the trigger hover fill under a pointer and the trigger open fill and shadow while its section is open, with the trigger focus ring. The indicator sits in secondary text, and the content is set in secondary text at the control font size. The web renderer prints it as the rules of accordion.css; accordion.native.css holds the layout, the last item’s missing hairline, the indicator’s turn and cross-fade, the panel’s height animation and the reduced-motion state.",
+  "description": "How an Accordion looks, and how a trigger looks in each state: where a value is drawn straight onto a part, that property. A static surface stack with disclosure triggers: items are set apart by a hairline (the subtle border at the soft-edge weight); a trigger is a semibold header row on no fill that takes the trigger hover fill on a plate behind it under a pointer and the trigger open fill and shadow while its section is open, with the trigger focus ring. The indicator sits in secondary text, and the content is set in secondary text at the control font size. The web renderer prints it as the rules of accordion.css; accordion.native.css holds the layout, the last item’s missing hairline, the plate’s box, the place of an item’s actions, the indicator’s turn and cross-fade, the panel’s height animation and the reduced-motion state.",
   "axes": [],
   "rules": [
     {
@@ -99,8 +99,8 @@
       }
     },
     {
-      "description": "Hover: the heading is underlined, since a fill would hug a label that starts at the item's edge. A theme can still give the trigger a hover fill.",
-      "part": "trigger",
+      "description": "Hover: the control hover fill on a plate that reaches past the label at both ends, so it does not hug a label that starts at the item's edge. A theme can give it a fill of its own.",
+      "part": "plate",
       "when": {
         "state": "hover"
       },
@@ -108,11 +108,8 @@
         "background-color": {
           "var": "--a63-trigger-hover-background",
           "fallback": {
-            "keyword": "transparent"
+            "var": "--a63-surface-control-hover"
           }
-        },
-        "text-decoration": {
-          "keyword": "underline"
         }
       }
     },
@@ -163,6 +160,16 @@
       },
       "properties": {
         "opacity": 0.5
+      }
+    },
+    {
+      "description": "The item’s own actions, at the end of its row: an item step between them, in the control face.",
+      "part": "actions",
+      "when": {},
+      "properties": {
+        "gap": {
+          "var": "--a63-space-2"
+        }
       }
     }
   ]

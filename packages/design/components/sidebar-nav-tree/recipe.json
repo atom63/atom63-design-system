@@ -31,8 +31,20 @@
       }
     },
     {
-      "description": "Under the pointer a row takes half the Sidebar's selected plate.",
+      "description": "Under the pointer a row keeps the Sidebar's text.",
       "part": "item",
+      "when": {
+        "state": "hover"
+      },
+      "properties": {
+        "color": {
+          "var": "--sidebar-fg"
+        }
+      }
+    },
+    {
+      "description": "Under the pointer a row takes half the Sidebar's selected plate, on the plate behind its label.",
+      "part": "item-plate",
       "when": {
         "state": "hover"
       },
@@ -56,9 +68,6 @@
               }
             ]
           }
-        },
-        "color": {
-          "var": "--sidebar-fg"
         }
       }
     },

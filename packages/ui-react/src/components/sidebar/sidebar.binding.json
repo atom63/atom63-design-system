@@ -1,5 +1,5 @@
 {
-  "$comment": "How the web renderer draws Sidebar's recipe (packages/design/components/sidebar/recipe.json): the desktop column as the root, carrying its variant and side; every other part an element of its own, as rows, groups and the static column also render in the phone sheet and outside the root (a rule that tests the root's variant or side then reads the part inside it); a static column's variant, a row's variant, size and tone, a static row's size and a nested row's size and tone on those elements; a row's badge read again beside its row (`~`), so it can follow the row's state; the content plate beside an inset sidebar is the content area inside a wrapper that holds one. Each state goes on the element that shows it; an action's hover holds only where a pointer can hover, as it always has. `pnpm generate:design` reads it to write sidebar.css. The recipe's aliases (the --sidebar-* custom properties a caller may set) are declared on the wrapper, on every UIProvider or Atom63Theme scope inside it (a custom property that names another resolves where it is declared, so a nested mode scope declares them again for its own mode) and on the phone sheet, which may portal outside the wrapper.",
+  "$comment": "How the web renderer draws Sidebar's recipe (packages/design/components/sidebar/recipe.json): the desktop column as the root, carrying its variant and side; every other part an element of its own, as rows, groups and the static column also render in the phone sheet and outside the root (a rule that tests the root's variant or side then reads the part inside it); a static column's variant, a row's variant, size and tone, a static row's size and a nested row's size and tone on those elements; a row's badge read again beside its row (`~`), so it can follow the row's state; the content plate beside an inset sidebar is the content area inside a wrapper that holds one. An action's or a row's plate is its ::after (not on the current row, whose ::after is the mark a theme may draw). Each state goes on the element that shows it; an action's hover holds only where a pointer can hover, as it always has. `pnpm generate:design` reads it to write sidebar.css. The recipe's aliases (the --sidebar-* custom properties a caller may set) are declared on the wrapper, on every UIProvider or Atom63Theme scope inside it (a custom property that names another resolves where it is declared, so a nested mode scope declares them again for its own mode) and on the phone sheet, which may portal outside the wrapper.",
   "recipe": "packages/design/components/sidebar/recipe.json",
   "native": "sidebar.native.css",
   "output": "sidebar.css",
@@ -51,17 +51,29 @@
     "group-action": {
       "at": ".a63-Sidebar-group-action"
     },
+    "group-action-plate": {
+      "in": "group-action",
+      "selector": "::after"
+    },
     "menu": {
       "at": ".a63-Sidebar-menu"
     },
     "menu-button": {
       "at": ".a63-Sidebar-menu-button"
     },
+    "menu-button-plate": {
+      "in": "menu-button",
+      "selector": ":not([data-active='true'])::after"
+    },
     "menu-row": {
       "at": ".a63-Sidebar-menu-row"
     },
     "menu-action": {
       "at": ".a63-Sidebar-menu-action"
+    },
+    "menu-action-plate": {
+      "in": "menu-action",
+      "selector": "::after"
     },
     "menu-badge": {
       "at": ".a63-Sidebar-menu-badge"
@@ -75,6 +87,10 @@
     },
     "menu-sub-button": {
       "at": ".a63-Sidebar-menu-sub-button"
+    },
+    "menu-sub-button-plate": {
+      "in": "menu-sub-button",
+      "selector": ":not([data-active='true'])::after"
     }
   },
   "axes": {
