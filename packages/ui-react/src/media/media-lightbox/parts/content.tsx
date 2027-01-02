@@ -3,7 +3,7 @@
 import { mergeProps } from '@base-ui/react/merge-props'
 import { useRender } from '@base-ui/react/use-render'
 import { motion } from 'motion/react'
-import { type CSSProperties, useEffect, useRef, useState } from 'react'
+import { type CSSProperties, useContext, useEffect, useRef, useState } from 'react'
 import type * as React from 'react'
 import { cn } from '../../../lib/cn'
 import { arrowIndexDelta, isRtlTrack } from '../direction'
@@ -14,7 +14,7 @@ import { isZoomable } from '../slide-media'
 import { usePullToDismiss } from '../use-pull-to-dismiss'
 import { whenMediaViewTransitionSettles } from '../view-transition'
 import { useLightboxConfig, useLightboxState } from './context'
-import { useLightboxRefs } from './refs'
+import { LightboxGetOriginContext, useLightboxRefs } from './refs'
 import { LightboxZoomOptionsRegistryProvider, type LightboxZoomOptions } from './zoom-options'
 import { useLightboxZoomRegistry } from './zoom-registry'
 
@@ -37,9 +37,17 @@ function isLightboxKeyTarget(target: EventTarget | null, root: HTMLElement | nul
   return root.contains(target)
 }
 
-/** The control a closing morph lands on: the thumbnail itself, or the button or link around it. */
+/**
+ * The control a closing morph lands on: the thumbnail itself, or the button or link around it. Not
+ * any focusable ancestor, which can be the scroll region the whole gallery sits in.
+ */
 function focusTargetOf(origin: HTMLElement | null | undefined): HTMLElement | null {
-  return origin?.closest<HTMLElement>(FOCUSABLE_SELECTOR) ?? null
+  if (!origin?.isConnected) {
+    return null
+  }
+  return origin.matches(FOCUSABLE_SELECTOR)
+    ? origin
+    : origin.closest<HTMLElement>('a[href], button:not([disabled])')
 }
 
 export type LightboxContentProps = useRender.ComponentProps<'div'>
@@ -58,7 +66,7 @@ export function LightboxContent({
   ...props
 }: LightboxContentProps): React.ReactElement {
   const { rootRef, backdropRef, stageRef, trackRef, zoomRef } = useLightboxRefs()
-  const { items, labels, origin, reducedMotion, transition } = useLightboxConfig()
+  const { items, labels, reducedMotion, transition } = useLightboxConfig()
   const { close, goTo, index } = useLightboxState()
   const registerZoom = useLightboxZoomRegistry()
 
@@ -67,10 +75,7 @@ export function LightboxContent({
   const viewTransition = transition === 'view-transition'
 
   const restoreFocusRef = useRef<HTMLElement | null>(null)
-  const originRef = useRef(origin)
-  useEffect(() => {
-    originRef.current = origin
-  }, [origin])
+  const getOrigin = useContext(LightboxGetOriginContext)
 
   // `Zoom` is a descendant of `Content` (inside `Slide`), so it cannot pass its
   // options as props to the single `useMediaZoom` call below — it publishes
@@ -124,14 +129,14 @@ export function LightboxContent({
   // tab stop; `FOCUSABLE_SELECTOR` excludes it for the same reason.
   useEffect(() => {
     restoreFocusRef.current = document.activeElement as HTMLElement | null
-    const openedFrom = originRef.current
+    const openedFrom = getOrigin()
     rootRef.current?.focus({ preventScroll: true })
 
     return () => {
-      const landedOn = originRef.current
-      const trigger =
-        (landedOn !== openedFrom ? focusTargetOf(landedOn) : null) ?? restoreFocusRef.current
+      const landedOn = getOrigin()
       const restore = () => {
+        const trigger =
+          (landedOn !== openedFrom ? focusTargetOf(landedOn) : null) ?? restoreFocusRef.current
         trigger?.focus({ preventScroll: true })
       }
       if (document.documentElement.classList.contains('a63-media-lightbox-vt')) {
@@ -140,7 +145,7 @@ export function LightboxContent({
       }
       restore()
     }
-  }, [rootRef])
+  }, [getOrigin, rootRef])
 
   // Held past the overlay's own life when a trackpad dismisses it: the coast
   // that follows the swipe would otherwise scroll the page it uncovers.

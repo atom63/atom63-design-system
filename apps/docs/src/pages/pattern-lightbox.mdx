@@ -15,7 +15,7 @@ Open the OS63 picture for the zoom gestures: it has small text to read.
 | Change the picture | Swipe sideways | Scroll sideways, or press an arrow button | Left and Right, Home and End |
 | Zoom in and out | Pinch, or double-tap | Double-click, or Ctrl and scroll | `+` and `-`, `0` to fit |
 | Move a zoomed picture | Drag, or flick and let it run on | Drag, or scroll with two fingers | Arrow keys |
-| Close | Pull down | Press the close button, or the space around the picture | Escape |
+| Close | Pull down | Press the close button, or the space around the picture | Escape, twice when zoomed in |
 
 - Pull a zoomed picture past its edge, or pinch it smaller than the screen: it stretches, then springs back.
 - Swipe to the last picture and close it. It lands on its own tile, not on the one you opened.
@@ -24,13 +24,17 @@ Open the OS63 picture for the zoom gestures: it has small text to read.
 
 ## Usage
 
-`MediaLightbox` is the viewer, and `useMediaLightbox` holds its open state, index and the tile it grows out of. The viewer needs its recipe: `@atom63/ui-react/recipes.css`, or `@atom63/ui-react/recipes/media-lightbox.css` on its own.
+`MediaLightbox` is the viewer, and `useMediaLightbox` holds its open state, index and the tile it grows out of. `getOrigin` finds the tile for a picture: without it, a gallery closes into the tile it opened from, also after paging. The viewer needs its recipe: `@atom63/ui-react/recipes.css`, or `@atom63/ui-react/recipes/media-lightbox.css` on its own.
 
 ```tsx
+import { useRef } from 'react'
 import { MediaLightbox, useMediaLightbox, type MediaLightboxItem } from '@atom63/ui-react/media'
 
 function Gallery({ items }: { items: MediaLightboxItem[] }) {
-  const lightbox = useMediaLightbox(items.length)
+  const tiles = useRef<(HTMLButtonElement | null)[]>([])
+  const lightbox = useMediaLightbox(items.length, {
+    getOrigin: index => tiles.current[index] ?? null,
+  })
 
   return (
     <>
@@ -39,6 +43,9 @@ function Gallery({ items }: { items: MediaLightboxItem[] }) {
           aria-label={`View ${item.alt}`}
           key={item.id}
           onClick={event => lightbox.openAt(index, event.currentTarget)}
+          ref={element => {
+            tiles.current[index] = element
+          }}
           type="button"
         >
           <img alt="" src={item.src} />

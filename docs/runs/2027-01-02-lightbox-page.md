@@ -9,12 +9,16 @@ The step after the promotion work (`2027-01-02-ds-promotion.md`): the viewer was
 - `MediaLightbox` puts the keyboard focus on the thumbnail the photo closed into. It used to go back to the one it opened from,
   which is another picture once the gallery was paged.
 - The blue mark of the current page in the docs sidebar sat 8px too high: it was drawn on the sidebar row's `::before`, which is
-  the row's touch target and has its own height and shift. It is on `::after` now.
+  the row's touch target and has its own height and shift. It is on the current row's `::after` now.
 
 ## Gotchas
 
 - `Image` with `aspectRatio="fill"` takes its size from its box: without `size-full` it collapses, and the tile is empty.
 - The wallpapers are ATOM63's own, drawn in code for OS63, so they need no credit.
+
+- The sidebar row's `::after` is the hover plate on every row but the current one: a rule on all rows takes the hover fill away.
+- A view transition hands over the closing thumbnail in the commit that unmounts `Lightbox.Content`, so Content never renders
+  with it. Root keeps it and Content reads it in its cleanup. A test with only the `flip` transition misses this.
 
 ## Open
 

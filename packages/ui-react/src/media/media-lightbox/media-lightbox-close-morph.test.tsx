@@ -62,18 +62,46 @@ describe('the closing morph', () => {
     expect(target).toBe(fourth)
   })
 
-  it('puts focus on the thumbnail it closed into, not the one it opened from', async () => {
-    const first = tile()
-    const fourth = tile()
-    first.focus()
-    const props = { items, onIndexChange: vi.fn(), onOpenChange: vi.fn() }
-    const { rerender } = render(<MediaLightbox {...props} index={0} open origin={first} />)
-    rerender(<MediaLightbox {...props} index={3} open origin={first} />)
-    rerender(<MediaLightbox {...props} index={3} open={false} origin={fourth} />)
+  it.each(['flip', 'view-transition'] as const)(
+    'puts focus on the thumbnail it closed into, not the one it opened from (%s)',
+    async transition => {
+      const first = tile()
+      const fourth = tile()
+      first.focus()
+      const props = { items, onIndexChange: vi.fn(), onOpenChange: vi.fn(), transition }
+      const { rerender } = render(<MediaLightbox {...props} index={0} open origin={first} />)
+      rerender(<MediaLightbox {...props} index={3} open origin={first} />)
+      rerender(<MediaLightbox {...props} index={3} open={false} origin={fourth} />)
 
-    await waitFor(() => {
-      expect(document.activeElement).toBe(fourth)
-    })
+      await waitFor(() => {
+        expect(document.activeElement).toBe(fourth)
+      })
+    }
+  )
+
+  it('gives focus back to the opener when the thumbnail it closed into cannot take it', async () => {
+    const first = tile()
+    const region = document.createElement('div')
+    region.tabIndex = 0
+    const picture = document.createElement('img')
+    region.append(picture)
+    document.body.append(region)
+    const removed = tile()
+    removed.remove()
+    const props = { items, onIndexChange: vi.fn(), onOpenChange: vi.fn() }
+
+    for (const landedOn of [picture, removed]) {
+      first.focus()
+      const { rerender, unmount } = render(
+        <MediaLightbox {...props} index={0} open origin={first} />
+      )
+      rerender(<MediaLightbox {...props} index={3} open={false} origin={landedOn} />)
+      await waitFor(() => {
+        expect(document.activeElement).toBe(first)
+      })
+      unmount()
+    }
+    region.remove()
   })
 
   it('does not restart the opening zoom when closing hands it a new origin', () => {

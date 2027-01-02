@@ -1,6 +1,15 @@
 'use client'
 
-import { Children, useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
+import {
+  Children,
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+  type ReactNode,
+} from 'react'
 import { createPortal } from 'react-dom'
 import { AnimatePresence } from 'motion/react'
 import { usePortalContainer } from '../../../components/portal-container'
@@ -15,7 +24,7 @@ import type {
 } from '../types'
 import { whenMediaViewTransitionSettles } from '../view-transition'
 import { LightboxConfigContext, LightboxStateContext, useLightboxConfig } from './context'
-import { LightboxRefsContext } from './refs'
+import { LightboxGetOriginContext, LightboxRefsContext } from './refs'
 import { LightboxThumbnailsRegistryProvider } from './thumbnails-registry'
 import { IDLE_ZOOM_API, LightboxZoomRegistryProvider } from './zoom-registry'
 
@@ -67,6 +76,13 @@ export function LightboxRoot({
   const trackRef = useRef<HTMLDivElement>(null)
   const mediaRef = useRef<HTMLDivElement>(null)
   const zoomRef = useRef<HTMLDivElement>(null)
+
+  const originRef = useRef(origin)
+  // A layout effect, so it is current when Content's cleanup restores the focus.
+  useLayoutEffect(() => {
+    originRef.current = origin
+  }, [origin])
+  const getOrigin = useCallback(() => originRef.current ?? null, [])
 
   const refs = useMemo(
     () => ({
@@ -139,7 +155,9 @@ export function LightboxRoot({
       <LightboxZoomRegistryProvider value={setZoomApi}>
         <LightboxConfigContext.Provider value={config}>
           <LightboxStateContext.Provider value={state}>
-            <LightboxRefsContext.Provider value={refs}>{children}</LightboxRefsContext.Provider>
+            <LightboxGetOriginContext.Provider value={getOrigin}>
+              <LightboxRefsContext.Provider value={refs}>{children}</LightboxRefsContext.Provider>
+            </LightboxGetOriginContext.Provider>
           </LightboxStateContext.Provider>
         </LightboxConfigContext.Provider>
       </LightboxZoomRegistryProvider>

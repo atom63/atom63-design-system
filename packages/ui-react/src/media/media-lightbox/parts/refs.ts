@@ -17,6 +17,12 @@ export interface LightboxRefs {
   zoomRef: RefObject<HTMLDivElement | null>
 }
 
+/**
+ * Reads the thumbnail `Root` was last given. Root holds it, not Content: a view transition hands over the
+ * closing thumbnail in the same commit that unmounts Content, which never renders with it.
+ */
+export const LightboxGetOriginContext = createContext<() => HTMLElement | null>(() => null)
+
 export const LightboxRefsContext = createContext<LightboxRefs | null>(null)
 
 export function useLightboxRefs(): LightboxRefs {

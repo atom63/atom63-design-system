@@ -235,32 +235,24 @@ body {
   border-radius: var(--radius-sm);
 }
 
-/* ::after, because the sidebar's own ::before is the row's touch target. */
-.docs-sidebar .a63-SidebarNavTree-item::after {
+/*
+ * The current page's mark takes the row's ::after: its ::before is the touch target, and on every
+ * other row ::after is the hover plate.
+ */
+.docs-sidebar .a63-SidebarNavTree-item[data-active='true']::after {
   content: '';
   position: absolute;
-  top: var(--a63-space-1_5);
-  bottom: var(--a63-space-1_5);
-  left: 0;
+  inset-block: var(--a63-space-1_5);
+  inset-inline: 0 auto;
   width: 2px;
+  height: auto;
   border-radius: var(--radius-full);
   background-color: var(--a63-action-primary);
-  opacity: 0;
-  transform: scaleY(0.4);
-  transition:
-    opacity var(--a63-control-feedback-duration) var(--a63-control-feedback-ease),
-    transform var(--a63-control-feedback-duration) var(--a63-control-feedback-ease);
 }
 
 .docs-sidebar .a63-SidebarNavTree-item[data-active='true'] {
   background-color: color-mix(in oklch, var(--a63-action-primary) 8%, transparent);
   color: var(--a63-text-primary);
-}
-
-.docs-sidebar .a63-SidebarNavTree-item[data-active='true']::after {
-  height: auto;
-  opacity: 1;
-  transform: scaleY(1);
 }
 
 .docs-reading-canvas {
