@@ -409,6 +409,16 @@
       "statusCode": 301
     },
     {
+      "source": "/patterns/pattern-lightbox",
+      "destination": "/docs/lightbox",
+      "statusCode": 301
+    },
+    {
+      "source": "/patterns/pattern-lightbox.md",
+      "destination": "/docs/lightbox.md",
+      "statusCode": 301
+    },
+    {
       "source": "/patterns/pattern-local-layout",
       "destination": "/docs/local-layout",
       "statusCode": 301

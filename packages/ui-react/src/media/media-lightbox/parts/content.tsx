@@ -37,6 +37,11 @@ function isLightboxKeyTarget(target: EventTarget | null, root: HTMLElement | nul
   return root.contains(target)
 }
 
+/** The control a closing morph lands on: the thumbnail itself, or the button or link around it. */
+function focusTargetOf(origin: HTMLElement | null | undefined): HTMLElement | null {
+  return origin?.closest<HTMLElement>(FOCUSABLE_SELECTOR) ?? null
+}
+
 export type LightboxContentProps = useRender.ComponentProps<'div'>
 
 /**
@@ -53,7 +58,7 @@ export function LightboxContent({
   ...props
 }: LightboxContentProps): React.ReactElement {
   const { rootRef, backdropRef, stageRef, trackRef, zoomRef } = useLightboxRefs()
-  const { items, labels, reducedMotion, transition } = useLightboxConfig()
+  const { items, labels, origin, reducedMotion, transition } = useLightboxConfig()
   const { close, goTo, index } = useLightboxState()
   const registerZoom = useLightboxZoomRegistry()
 
@@ -62,6 +67,10 @@ export function LightboxContent({
   const viewTransition = transition === 'view-transition'
 
   const restoreFocusRef = useRef<HTMLElement | null>(null)
+  const originRef = useRef(origin)
+  useEffect(() => {
+    originRef.current = origin
+  }, [origin])
 
   // `Zoom` is a descendant of `Content` (inside `Slide`), so it cannot pass its
   // options as props to the single `useMediaZoom` call below — it publishes
@@ -98,7 +107,8 @@ export function LightboxContent({
     trackRef,
   })
 
-  // Focus moves into the lightbox on open and returns to the trigger on close.
+  // Focus moves into the lightbox on open and returns to the trigger on close, or to the thumbnail
+  // the photo closed into when the gallery was paged to another one.
   // Wait until the morph has released the thumbnail: restoring focus in the
   // same frame `scale`s it via `focus-within`, and the closing snapshot aims
   // at ~1.04×, then the tile's rounded clip shears off the extra.
@@ -114,10 +124,13 @@ export function LightboxContent({
   // tab stop; `FOCUSABLE_SELECTOR` excludes it for the same reason.
   useEffect(() => {
     restoreFocusRef.current = document.activeElement as HTMLElement | null
+    const openedFrom = originRef.current
     rootRef.current?.focus({ preventScroll: true })
 
     return () => {
-      const trigger = restoreFocusRef.current
+      const landedOn = originRef.current
+      const trigger =
+        (landedOn !== openedFrom ? focusTargetOf(landedOn) : null) ?? restoreFocusRef.current
       const restore = () => {
         trigger?.focus({ preventScroll: true })
       }

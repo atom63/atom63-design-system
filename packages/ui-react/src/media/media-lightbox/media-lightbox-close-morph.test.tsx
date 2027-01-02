@@ -1,4 +1,4 @@
-import { cleanup, render } from '@testing-library/react'
+import { cleanup, render, waitFor } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { MediaLightbox } from './media-lightbox'
 import * as originMorph from './origin-morph'
@@ -60,6 +60,20 @@ describe('the closing morph', () => {
       slides.findIndex(element => !element.hasAttribute('inert'))
     )
     expect(target).toBe(fourth)
+  })
+
+  it('puts focus on the thumbnail it closed into, not the one it opened from', async () => {
+    const first = tile()
+    const fourth = tile()
+    first.focus()
+    const props = { items, onIndexChange: vi.fn(), onOpenChange: vi.fn() }
+    const { rerender } = render(<MediaLightbox {...props} index={0} open origin={first} />)
+    rerender(<MediaLightbox {...props} index={3} open origin={first} />)
+    rerender(<MediaLightbox {...props} index={3} open={false} origin={fourth} />)
+
+    await waitFor(() => {
+      expect(document.activeElement).toBe(fourth)
+    })
   })
 
   it('does not restart the opening zoom when closing hands it a new origin', () => {

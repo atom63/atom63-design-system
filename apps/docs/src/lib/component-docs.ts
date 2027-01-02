@@ -23,7 +23,7 @@ const outsideCatalog: Readonly<Record<string, { label: string; path: string }>> 
   image: { label: 'Image', path: pathForSlug('pattern-media') },
   'inform-corner-flyout': { label: 'InformCornerFlyout', path: pathForSlug('pattern-inform') },
   'mdx-prose': { label: 'MDX prose', path: pathForSlug('pattern-mdx') },
-  'media-lightbox': { label: 'MediaLightbox', path: pathForSlug('pattern-media') },
+  'media-lightbox': { label: 'MediaLightbox', path: pathForSlug('pattern-lightbox') },
   'page-layout': { label: 'PageLayout', path: pathForSlug('pattern-layout') },
   'section-header': { label: 'SectionHeader', path: pathForSlug('pattern-section-header') },
   'visual-choice-control': {

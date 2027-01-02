@@ -1,0 +1,21 @@
+# A Lightbox page to try by hand (2027-01-02)
+
+The step after the promotion work (`2027-01-02-ds-promotion.md`): the viewer was only described, in a section of the Media page.
+
+## Outcome
+
+- `/docs/lightbox`: a live gallery of four pictures, a table of what to try by touch, mouse and keyboard, then the usage docs that
+  were on the Media page, which now points here.
+- `MediaLightbox` puts the keyboard focus on the thumbnail the photo closed into. It used to go back to the one it opened from,
+  which is another picture once the gallery was paged.
+- The blue mark of the current page in the docs sidebar sat 8px too high: it was drawn on the sidebar row's `::before`, which is
+  the row's touch target and has its own height and shift. It is on `::after` now.
+
+## Gotchas
+
+- `Image` with `aspectRatio="fill"` takes its size from its box: without `size-full` it collapses, and the tile is empty.
+- The wallpapers are ATOM63's own, drawn in code for OS63, so they need no credit.
+
+## Open
+
+- The gestures were run in Chromium, with touch emulated. Pinch and flick on a real phone are YZ's to try.
