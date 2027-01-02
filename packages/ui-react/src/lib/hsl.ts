@@ -13,7 +13,7 @@ export function rgbToHsl(r: number, g: number, b: number): [number, number, numb
 
   const s = l > 0.5 ? delta / (2 - max - min) : delta / (max + min)
 
-  let h = 0
+  let h: number
   if (max === rn) h = ((gn - bn) / delta + (gn < bn ? 6 : 0)) / 6
   else if (max === gn) h = ((bn - rn) / delta + 2) / 6
   else h = ((rn - gn) / delta + 4) / 6
