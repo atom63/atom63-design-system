@@ -6,7 +6,7 @@ From a read-only review of `ef4a9819` in YZ's vault-harness project. That projec
 
 - #1167: six bugs, each with a test that fails on the old code. `InformProvider` with site data blocked, `Chart` with shrinking data, a new range in `DatePicker`, files dropped on a named `FileDropzone`, buttons in a draggable `ScrollableList`, and arrow keys in a `Carousel`.
 - The pull request this record is in: one copy of the icons shared by Autocomplete and Combobox and by ContextMenu and DropdownMenu (`lib/icons.tsx`), one HSL conversion (`lib/hsl.ts`), and two unused functions gone from the Figma plugin.
-- Both wait for the beta after #1158.
+- Both ship in the beta after #1158 (`ui-react` beta.84).
 
 ## Gotchas
 
