@@ -8411,7 +8411,7 @@
                                         "dim": [0.875, "rem"]
                                       },
                                       {
-                                        "dim": [0.625, "rem"]
+                                        "dim": [0.75, "rem"]
                                       }
                                     ]
                                   },
@@ -8424,7 +8424,7 @@
                           }
                         }
                       },
-                      "$description": "The glyph of an icon-only control keeps its 0.56 of the box on a Mac’s shorter ones (18/10, 21/12, 24/14, 27/15, 30/17). A phone keeps its own sizes."
+                      "$description": "The glyph of an icon-only control on a Mac’s shorter ones: 12, 13, 14, 15 and 16px in 18, 21, 24, 27 and 30, each on a whole pixel. A labelled button’s icon is never larger than these. A phone keeps its own sizes."
                     },
                     "sm": {
                       "$type": "dimension",
@@ -8450,7 +8450,7 @@
                                         "dim": [1, "rem"]
                                       },
                                       {
-                                        "dim": [0.75, "rem"]
+                                        "dim": [0.8125, "rem"]
                                       }
                                     ]
                                   },
@@ -8564,7 +8564,7 @@
                                         "dim": [1.375, "rem"]
                                       },
                                       {
-                                        "dim": [1.0625, "rem"]
+                                        "dim": [1, "rem"]
                                       }
                                     ]
                                   },
@@ -8929,6 +8929,14 @@
                       }
                     }
                   }
+                },
+                "icon-size": {
+                  "$type": "dimension",
+                  "$value": {
+                    "value": 1.125,
+                    "unit": "rem"
+                  },
+                  "$description": "A tool’s glyph is sized for its 36px capsule, not for the 24px button in it."
                 }
               }
             }

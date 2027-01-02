@@ -74,6 +74,7 @@
         "switch-travel$",
         "min-(size|width)(-lg|-xl)?$",
         "icon-only-size-(xs|sm|md|lg|xl)$",
+        "window-tool-icon-size$",
         "font-size",
         "font-weight(-scale)?$",
         "-gap$",

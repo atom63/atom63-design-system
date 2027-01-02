@@ -3758,7 +3758,7 @@ export const themeRegistry: readonly [{
     }, {
         readonly lever: "size";
         readonly note: "Controls and menu rows are 24px tall with 13px text at the default density; sidebar rows stay at 32px.";
-        readonly tokens: 34;
+        readonly tokens: 35;
     }, {
         readonly lever: "focus";
         readonly note: "A soft 4px halo in the accent at about half strength, solid under prefers-contrast: more; a highlighted menu row is its fill alone.";

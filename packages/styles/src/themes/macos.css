@@ -1435,11 +1435,13 @@
     );
     --a63-control-min-size-lg: var(--a63-control-min-size);
     --a63-control-min-size-xl: var(--a63-control-min-size);
-    /* The glyph of an icon-only control keeps its 0.56 of the box on a Mac’s shorter ones (18/10, 21/12, 24/14, 27/15, 30/17). A phone keeps its own sizes. */
+    /* The glyph of an icon-only control on a Mac’s shorter ones: 12, 13, 14, 15 and 16px in 18, 21, 24, 27 and 30, each on a whole pixel. A labelled button’s icon is never larger than these. A phone keeps its own sizes. */
     --a63-control-icon-only-size-xs: calc(
-      0.875rem - (0.875rem - 0.625rem) * var(--a63-environment-desktop)
+      0.875rem - (0.875rem - 0.75rem) * var(--a63-environment-desktop)
     );
-    --a63-control-icon-only-size-sm: calc(1rem - (1rem - 0.75rem) * var(--a63-environment-desktop));
+    --a63-control-icon-only-size-sm: calc(
+      1rem - (1rem - 0.8125rem) * var(--a63-environment-desktop)
+    );
     --a63-control-icon-only-size-md: calc(
       1.125rem - (1.125rem - 0.875rem) * var(--a63-environment-desktop)
     );
@@ -1447,7 +1449,7 @@
       1.25rem - (1.25rem - 0.9375rem) * var(--a63-environment-desktop)
     );
     --a63-control-icon-only-size-xl: calc(
-      1.375rem - (1.375rem - 1.0625rem) * var(--a63-environment-desktop)
+      1.375rem - (1.375rem - 1rem) * var(--a63-environment-desktop)
     );
     /* A wide knob in a 54 by 24px track. */
     --a63-switch-thumb-size: calc(22px - (22px - 20px) * var(--a63-environment-desktop));
@@ -1475,6 +1477,8 @@
     --a63-window-tool-radius: calc(
       var(--radius-lg) * (1.4 + (1.8 - 1.4) * var(--a63-environment-phone))
     );
+    /* A tool’s glyph is sized for its 36px capsule, not for the 24px button in it. */
+    --a63-window-tool-icon-size: 1.125rem;
   }
 
   /* source: packages/design/tokens/themes/macos/theme.resolver.json#/sets/08-radius-scope */

@@ -9,7 +9,8 @@ and phone width.
 - Here: the macOS and Windows quiet fills step off the page, the chosen segmented card is lighter than its tray in macOS dark, and
   the macOS Command field fits a phone.
 - YZ, on the pictures: 「icon size要优化吗」. The macOS look drew its controls at three quarters of the web's height and kept the web's
-  glyphs in icon-only ones, 18px in a 24px button. They keep the system's own 0.56 of the box now, 14px.
+  glyphs in icon-only ones, 18px in a 24px button. They are 14px now, as is the
+  icon beside a label, so the two match. A window toolbar keeps 18px: its glyphs are sized for the capsule, not the button.
 - atom63.io (atom63-vite, a pull request of its own): the header has one pill and two quiet icons, its shortcut is plain text
   instead of a key cap in a pill, and the home page's own cards take the widget radius of the theme.
 
@@ -23,6 +24,8 @@ and phone width.
   text against the wrong grey.
 - Screenshots at 2x on a phone width draw no backdrop blur in headless Chromium, so a glass palette looks see-through. Take them
   at 1x. Icons from a blocked network leave an empty slot that reads as a wrong indent.
+- A theme's icon sizes reach the window toolbar too. The unit checks stay green when they shrink there; only the recorded
+  baselines show it, so read them before merging.
 
 ## Open
 
