@@ -111,3 +111,8 @@
     transition: none;
   }
 }
+
+/* The trigger’s arrow is centred without a CSS reset too, where an inline svg would sit on the text’s baseline. */
+[data-slot='autocomplete-icon'] > svg {
+  display: block;
+}
