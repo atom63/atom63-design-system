@@ -9,6 +9,7 @@ export type OpticalRule =
   | 'corner'
   | 'leading'
   | 'placed'
+  | 'window'
   | 'foreign'
 
 export interface OpticalOptions {
