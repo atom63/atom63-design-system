@@ -1,5 +1,7 @@
 ---
+'@atom63/cli': patch
 '@atom63/design': patch
+'@atom63/eslint-plugin': patch
 '@atom63/styles': patch
 '@atom63/ui-foundation': patch
 '@atom63/ui-react': patch
