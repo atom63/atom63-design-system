@@ -20,6 +20,16 @@ Also fixed: the finger left after a pinch could not pan; a double-tap on a photo
 
 The pan limits now hold the photo's edge to the edge of the slide, clear of the dock, where they used to hold it to the photo's own frame.
 
+## Release
+
+YZ, 2027-01-02: 「好 先上beta」. ui-react beta.83 (#1154) is the only package with a new version. Merged 20 minutes after that, on npm
+within 9 minutes of the merge. atom63.io took it in atom63-vite #773; the other apps wait for a later round.
+
+On the site's production build, in an emulated iPhone 13, a flick coasts and a pinch below fit springs back; on beta.82 both stood still.
+
+- Running `ci.yml` on `main` by hand before marking the Version Packages pull request ready shows a Firefox or WebKit failure early,
+  while other pull requests are still landing. This one had none.
+
 ## Gotchas
 
 - Measure a photo's place from the layout (`offsetLeft`), never from `getBoundingClientRect`: the open animation is still drawing it
